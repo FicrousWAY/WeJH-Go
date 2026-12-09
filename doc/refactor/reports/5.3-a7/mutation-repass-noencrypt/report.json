@@ -1,0 +1,402 @@
+{
+  "startedAt": "2026-12-01T14:36:06+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 23,
+  "steps": 210,
+  "failedSteps": 7,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "GET /api/func/home/get",
+    "POST /api/info",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "USR-006",
+      "step": "repass of a user with type 0 and NULL create time",
+      "pass": false,
+      "diffs": [
+        "users[3].zf_password: ref \"QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799306,3262c150) session_*(604799817,880f8bc3) session_*(604799510,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799326,3262c150) session_*(604799833,880f8bc3) session_*(604799530,38866cef)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/repass",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"pwd\":\"changed\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/repass",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"pwd\":\"changed\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-006",
+      "step": "repass update fails",
+      "pass": false,
+      "diffs": [
+        "status: ref 200 cand 500",
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"\"",
+        "body (non-JSON or JSON mismatch): ref \"{\\\"code\\\":200500,\\\"data\\\":null,\\\"msg\\\":\\\"系统异常，请稍后重试!\\\"}\" cand \"\"",
+        "external calls: ref 1 cand 0: ref [{Method:POST Path:/uc/api/repass Query: ContentType:application/json Body:{\"iid\":\"i\",\"pwd\":\"again\",\"stuid\":\"202301010101\"} Matched:true}] cand []",
+        "users[3].zf_password: ref \"QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799201,3262c150) session_*(604799711,880f8bc3) session_*(604799403,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,3262c150) session_*(604799727,880f8bc3) session_*(604799423,38866cef)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/repass",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"pwd\":\"again\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-006",
+      "step": "delete fails locally after the user center deleted it",
+      "pass": false,
+      "diffs": [
+        "status: ref 200 cand 500",
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"\"",
+        "body (non-JSON or JSON mismatch): ref \"{\\\"code\\\":200500,\\\"data\\\":null,\\\"msg\\\":\\\"系统异常，请稍后重试!\\\"}\" cand \"\"",
+        "external calls: ref 1 cand 0: ref [{Method:POST Path:/uc/api/del Query: ContentType:application/json Body:{\"iid\":\"i\",\"stuid\":\"202301010101\"} Matched:true}] cand []",
+        "users[3].zf_password: ref \"QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799097,3262c150) session_*(604799607,880f8bc3) session_*(604799300,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,3262c150) session_*(604799624,880f8bc3) session_*(604799321,38866cef)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/del",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-006",
+      "step": "users table unavailable for admin routes",
+      "pass": false,
+      "diffs": [
+        "users_off[3].zf_password: ref \"QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY\" cand \"zf-secret\"",
+        "users_off[3].phone_num: ref \"sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999917,721db28d) session_*(604799505,880f8bc3) session_*(604799197,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999937,721db28d) session_*(604799521,880f8bc3) session_*(604799217,38866cef)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/",
+            "domain": "",
+            "maxAge": 2592000,
+            "expires": "2026-12-31T06:36:26Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/",
+            "domain": "",
+            "maxAge": 2592000,
+            "expires": "2026-12-31T06:36:26Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-006",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "users[3].zf_password: ref \"QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999816,721db28d) session_*(604799404,880f8bc3) session_*(604799096,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999836,721db28d) session_*(604799420,880f8bc3) session_*(604799116,38866cef)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-020",
+      "step": "ok re-encrypts bound secrets",
+      "pass": false,
+      "diffs": [
+        "users[3].zf_password: ref \"MAOckAyjXXGlIxXoMyfPEOzKUVi89SFOXHkfdmZnMsDZlYFo1kX83hHU5_LGPFTjmMehuiVYL_wP2MAhMQrgIiLtCozv9BXRWt6_NUF1qrc\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"i9RhJkXia7Hi1NJKskw9JkvK3lIVm3YV-yEaZLHK4iLmMNCOImJPiuxyQMPuKnhrwQUxpWCIN62inWRsThWQsV99oS8vIvZs3P6WO0XWrBA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799222,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/repass",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"pwd\":\"newpass\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/repass",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"iid\":\"i\",\"pwd\":\"newpass\",\"stuid\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-020",
+      "step": "info after repass",
+      "pass": false,
+      "diffs": [
+        "status: ref 200 cand 500",
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"\"",
+        "body (non-JSON or JSON mismatch): ref \"{\\\"code\\\":1,\\\"data\\\":{\\\"user\\\":{\\\"bind\\\":{\\\"oauth\\\":false,\\\"yxy\\\":true,\\\"zf\\\":true},\\\"createTime\\\":\\\"2024-01-02T03:04:05+08:00\\\",\\\"id\\\":4,\\\"phoneNum\\\":\\\"13800000000\\\",\\\"studentID\\\":\\\"202301010101\\\",\\\"themePreference\\\":\\\"light\\\",\\\"userType\\\":0,\\\"username\\\":\\\"202301010101\\\"}},\\\"msg\\\":\\\"OK\\\"}\" cand \"\"",
+        "users[3].zf_password: ref \"MAOckAyjXXGlIxXoMyfPEOzKUVi89SFOXHkfdmZnMsDZlYFo1kX83hHU5_LGPFTjmMehuiVYL_wP2MAhMQrgIiLtCozv9BXRWt6_NUF1qrc\" cand \"zf-secret\"",
+        "users[3].phone_num: ref \"i9RhJkXia7Hi1NJKskw9JkvK3lIVm3YV-yEaZLHK4iLmMNCOImJPiuxyQMPuKnhrwQUxpWCIN62inWRsThWQsV99oS8vIvZs3P6WO0XWrBA\" cand \"13800000000\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799107,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799123,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 203,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

@@ -1,0 +1,736 @@
+{
+  "startedAt": "2026-12-09T17:04:51+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 16,
+  "steps": 217,
+  "failedSteps": 22,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SUP-021",
+      "step": "approve record 1",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799408,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799427,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "reject record 6",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799305,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799323,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "cancel reject non-rejected",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799202,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799221,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "cancel reject missing id",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799104,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799123,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "cancel reject 6",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798999,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799017,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "cancel reject 3",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798894,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798913,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "batch missing ids",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798793,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798812,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "batch with unknown id",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798691,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798709,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "batch with borrowing record",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"4\" cand \"6\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798589,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798607,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "batch approve",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"3\" cand \"7\"",
+        "supplies[3].stock: ref \"1\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798377,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798395,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "batch on approved now fails",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"3\" cand \"7\"",
+        "supplies[3].stock: ref \"1\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798275,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798293,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "single approve stock insufficient",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"3\" cand \"7\"",
+        "supplies[3].stock: ref \"1\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798173,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798190,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200520,\"data\":null,\"msg\":\"物资库存不足\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200520,\"data\":null,\"msg\":\"物资库存不足\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-021",
+      "step": "duplicate ids counted once by IN",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"3\" cand \"7\"",
+        "supplies[3].stock: ref \"1\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798070,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798086,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "cancel return formal",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"1\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799300,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799318,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "cancel lend formal",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799194,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799212,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "cancel lend non-formal deletes record",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799092,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799112,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "cancel return underflows unsigned stock after status already changed (partial write)",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"application/json; charset=utf-8\"",
+        "$.code: ref number(200500) cand number(1)",
+        "$.msg: ref string(系统异常，请稍后重试!) cand string(OK)",
+        "supplies[1].stock: ref \"2\" cand \"4\"",
+        "supplies[4].stock: ref \"0\" cand \"2\"",
+        "supplies[4].borrowed: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798989,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799008,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "batch return with non-borrowing",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"2\" cand \"4\"",
+        "supplies[4].stock: ref \"0\" cand \"2\"",
+        "supplies[4].borrowed: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798886,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798904,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200523,\"data\":null,\"msg\":\"含有非借用中的记录，请重新选择\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200523,\"data\":null,\"msg\":\"含有非借用中的记录，请重新选择\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "batch confirm return ok",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"5\"",
+        "supplies[4].stock: ref \"0\" cand \"2\"",
+        "supplies[4].borrowed: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798779,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798797,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "batch return unknown id",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"5\"",
+        "supplies[4].stock: ref \"0\" cand \"2\"",
+        "supplies[4].borrowed: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798676,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798694,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "batch confirm return underflows borrowed of supplies 4 after statuses changed (partial write)",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"5\"",
+        "supplies[4].stock: ref \"2\" cand \"4\"",
+        "supplies[4].borrowed: ref \"0\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798566,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798584,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-022",
+      "step": "batch cancel lend mixed kinds",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"5\"",
+        "supplies[4].stock: ref \"2\" cand \"4\"",
+        "supplies[4].borrowed: ref \"0\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798454,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798471,3262c150)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 195,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

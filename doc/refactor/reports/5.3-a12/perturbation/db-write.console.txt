@@ -1,0 +1,34 @@
+FAIL ADM-010 / create ok
+    announcements[0].title: ref "标题" cand "标题!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799414,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799429,3262c150)]
+FAIL ADM-010 / create ok no content
+    announcements[0].title: ref "标题" cand "标题!"
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799311,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799331,3262c150)]
+FAIL ADM-010 / list
+    $.data.0.title: ref string(标题) cand string(标题!)
+    $.data.1.title: ref string(t2) cand string(t2!)
+    announcements[0].title: ref "标题" cand "标题!"
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799214,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799232,3262c150)]
+FAIL ADM-010 / update missing id
+    announcements[0].title: ref "标题" cand "标题!"
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799113,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799133,3262c150)]
+FAIL ADM-010 / update missing title
+    announcements[0].title: ref "标题" cand "标题!"
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799016,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799035,3262c150)]
+FAIL ADM-010 / update ok empty content keeps old content
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798916,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798935,3262c150)]
+FAIL ADM-010 / update nonexistent id
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798813,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798830,3262c150)]
+FAIL ADM-010 / delete missing id
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798712,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798730,3262c150)]
+FAIL ADM-010 / delete id zero
+    announcements[1].title: ref "t2" cand "t2!"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798610,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798628,3262c150)]
+scenarios=1 steps=18 failed=9 lifecycleDiffs=0 covered=4/103 unknownRouteRefs=0

@@ -1,0 +1,671 @@
+{
+  "startedAt": "2026-12-01T14:09:43+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 7,
+  "steps": 80,
+  "failedSteps": 18,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/user/login/session",
+    "POST /api/user/theme"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "THM-001",
+      "step": "permission get existing",
+      "pass": false,
+      "diffs": [
+        "$.data.theme_name: array length ref 4 cand 3"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_name\":[\"默认浅色\",\"默认深色\",\"改名\",\"n\"]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_name\":[\"默认浅色\",\"默认深色\",\"n\"]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student with permission",
+      "pass": false,
+      "diffs": [
+        "$.data.theme_list: array length ref 4 cand 2"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose ok",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)",
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799411,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799431,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose zero ids",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799311,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799331,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "login student2",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799210,880f8bc3) session_*(604799917,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799230,880f8bc3) session_*(604799935,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:09:50Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:09:50Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student without row gets default",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799104,880f8bc3) session_*(604799811,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799120,880f8bc3) session_*(604799825,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student2 choose not permitted",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798998,880f8bc3) session_*(604799705,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799018,880f8bc3) session_*(604799723,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student2 choose defaults",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[0].current_theme_dark_id: ref \"2\" cand \"4\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798895,880f8bc3) session_*(604799602,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798915,880f8bc3) session_*(604799620,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "duplicate permission rows for one student; choose updates all of them",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)",
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799715,880f8bc3) session_*(604799816,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,880f8bc3) session_*(604799836,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list uses the first permission row",
+      "pass": false,
+      "diffs": [
+        "$.data.theme_list: array length ref 4 cand 2",
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799611,880f8bc3) session_*(604799712,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799631,880f8bc3) session_*(604799732,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose only light id",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799511,880f8bc3) session_*(604799612,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799529,880f8bc3) session_*(604799631,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose wrong types",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799412,880f8bc3) session_*(604799513,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799430,880f8bc3) session_*(604799532,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list fails on a NULL theme config among permitted themes",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"application/json; charset=utf-8\"",
+        "$.code: ref number(200500) cand number(1)",
+        "$.data: ref null(\u003cnil\u003e) cand object(map[current_theme_dark_id:4 current_theme_id:3 theme_list:[map[is_dark_mode:false name:默认浅色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#fff background_img: background_position: bar_icon:map[function_icon: home_icon:h my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500:#1 base_600:#2 base_700:#3] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:1] map[is_dark_mode:true name:默认深色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#000 background_img: background_position: bar_icon:map[function_icon: home_icon: my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500: base_600: base_700:] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:2]]])",
+        "$.msg: ref string(系统异常，请稍后重试!) cand string(OK)",
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799308,880f8bc3) session_*(604799409,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,880f8bc3) session_*(604799429,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list fails on corrupt permission json",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,880f8bc3) session_*(604799307,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799224,880f8bc3) session_*(604799325,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose fails on corrupt permission json",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799103,880f8bc3) session_*(604799204,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799121,880f8bc3) session_*(604799223,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "theme table unavailable",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798998,880f8bc3) session_*(604799098,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799016,880f8bc3) session_*(604799117,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose fails",
+      "pass": false,
+      "diffs": [
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798897,880f8bc3) session_*(604798998,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798916,880f8bc3) session_*(604799017,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "$.data.theme_list: array length ref 4 cand 2",
+        "theme_permissions[1].current_theme_id: ref \"3\" cand \"1\"",
+        "theme_permissions[1].current_theme_dark_id: ref \"4\" cand \"2\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798792,880f8bc3) session_*(604798893,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798810,880f8bc3) session_*(604798912,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 62,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

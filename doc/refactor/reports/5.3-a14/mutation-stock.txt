@@ -1,0 +1,70 @@
+FAIL SUP-011 / update existing spec without id adds stock
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799009,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799028,17617653)]
+FAIL SUP-011 / update unknown id
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798908,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798926,17617653)]
+FAIL SUP-011 / list after
+    $.data.1.specs.1.stock: ref number(3) cand number(1)
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798806,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798825,17617653)]
+FAIL SUP-011 / login admin
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799921,3262c150) session_*(604798707,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799934,3262c150) session_*(604798726,17617653)]
+FAIL SUP-011 / admin list includes soft-deleted
+    $.data.3.specs.1.stock: ref number(3) cand number(1)
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799819,3262c150) session_*(604798605,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799832,3262c150) session_*(604798624,17617653)]
+FAIL SUP-011 / admin insert
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799715,3262c150) session_*(604798501,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799729,3262c150) session_*(604798521,17617653)]
+FAIL SUP-011 / admin list campus 3 empty
+    supplies[1].stock: ref "3" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799614,3262c150) session_*(604798400,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799628,3262c150) session_*(604798420,17617653)]
+FAIL SUP-014 / update adds stock to an existing spec then panics on the new spec image
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799715,3262c150) session_*(604799614,17617653) session_*(604799816,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,3262c150) session_*(604799633,17617653) session_*(604799831,880f8bc3)]
+FAIL SUP-014 / update of a soft-deleted id
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799614,3262c150) session_*(604799513,17617653) session_*(604799715,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799633,3262c150) session_*(604799532,17617653) session_*(604799730,880f8bc3)]
+FAIL SUP-014 / update existing id with null image
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799512,3262c150) session_*(604799411,17617653) session_*(604799612,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799530,3262c150) session_*(604799430,17617653) session_*(604799628,880f8bc3)]
+FAIL SUP-014 / insert with null image and two specs
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799408,3262c150) session_*(604799307,17617653) session_*(604799509,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799426,3262c150) session_*(604799326,17617653) session_*(604799524,880f8bc3)]
+FAIL SUP-014 / user list campus 2 after
+    $.data.1.specs.0.stock: ref number(7) cand number(3)
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799309,3262c150) session_*(604799208,17617653) session_*(604799409,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,3262c150) session_*(604799226,17617653) session_*(604799424,880f8bc3)]
+FAIL SUP-014 / admin list campus 3
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799208,3262c150) session_*(604799107,17617653) session_*(604799309,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799227,3262c150) session_*(604799126,17617653) session_*(604799324,880f8bc3)]
+FAIL SUP-014 / delete id 0 uses the first supply and the first borrow record
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799098,3262c150) session_*(604798997,17617653) session_*(604799199,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,3262c150) session_*(604799016,17617653) session_*(604799214,880f8bc3)]
+FAIL SUP-014 / empty borrow contact panics during delete
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798993,3262c150) session_*(604798892,17617653) session_*(604799093,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799010,3262c150) session_*(604798910,17617653) session_*(604799108,880f8bc3)]
+FAIL SUP-014 / supplies table unavailable
+    supplies_off[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798888,3262c150) session_*(604798788,17617653) session_*(604798989,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798905,3262c150) session_*(604798804,17617653) session_*(604799002,880f8bc3)]
+FAIL SUP-014 / admin list fails
+    supplies_off[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798786,3262c150) session_*(604798685,17617653) session_*(604798886,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798805,3262c150) session_*(604798704,17617653) session_*(604798902,880f8bc3)]
+FAIL SUP-014 / insert fails
+    supplies_off[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798684,3262c150) session_*(604798583,17617653) session_*(604798785,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798702,3262c150) session_*(604798602,17617653) session_*(604798800,880f8bc3)]
+FAIL SUP-014 / update fails
+    supplies_off[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798584,3262c150) session_*(604798483,17617653) session_*(604798684,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798601,3262c150) session_*(604798501,17617653) session_*(604798699,880f8bc3)]
+FAIL SUP-014 / delete fails
+    supplies_off[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798482,3262c150) session_*(604798381,17617653) session_*(604798582,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798500,3262c150) session_*(604798400,17617653) session_*(604798598,880f8bc3)]
+FAIL SUP-014 / restored
+    supplies[0].stock: ref "7" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798380,3262c150) session_*(604798279,17617653) session_*(604798480,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798398,3262c150) session_*(604798298,17617653) session_*(604798496,880f8bc3)]
+scenarios=14 steps=194 failed=21 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

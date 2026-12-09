@@ -1,0 +1,471 @@
+{
+  "startedAt": "2026-12-09T16:28:47+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 6,
+  "steps": 105,
+  "failedSteps": 10,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/information",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "LST-010",
+      "step": "pfforu delete own (mark processed)",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798293,880f8bc3) session_*(604799299,38866cef) session_*(604798489,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798310,880f8bc3) session_*(604799317,38866cef) session_*(604798507,a32f5194)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "login admin",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799918,3262c150) session_*(604798193,880f8bc3) session_*(604799199,38866cef) session_*(604798388,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799933,3262c150) session_*(604798210,880f8bc3) session_*(604799216,38866cef) session_*(604798407,a32f5194)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:51Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:51Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "admin list all found",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799813,3262c150) session_*(604798088,880f8bc3) session_*(604799094,38866cef) session_*(604798283,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799828,3262c150) session_*(604798105,880f8bc3) session_*(604799111,38866cef) session_*(604798302,a32f5194)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"data\":[{\"id\":7,\"type\":false,\"campus\":\"朝晖\",\"kind\":\"其他\",\"publish_time\":\"2026-12-09T16:28:50+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"“For You”工程 屏峰校区\",\"item_name\":\"伞\",\"lost_or_found_place\":\"\",\"lost_or_found_time\":\"\",\"pickup_place\":\"\",\"contact\":\"\",\"introduction\":\"\"},{\"id\":2,\"type\":false,\"campus\":\"屏峰\",\"kind\":\"电子产品\",\"publish_time\":\"2025-01-02T10:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"“For You”工程 朝晖校区\",\"item_name\":\"耳机\",\"lost_or_found_place\":\"食堂\",\"lost_or_found_time\":\"中午\",\"pickup_place\":\"\",\"contact\":\"qq\",\"introduction\":\"\"}],\"total_page_num\":1},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"data\":[{\"id\":7,\"type\":false,\"campus\":\"朝晖\",\"kind\":\"其他\",\"publish_time\":\"2026-12-09T16:28:50+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"“For You”工程 屏峰校区\",\"item_name\":\"伞\",\"lost_or_found_place\":\"\",\"lost_or_found_time\":\"\",\"pickup_place\":\"\",\"contact\":\"\",\"introduction\":\"\"},{\"id\":2,\"type\":false,\"campus\":\"屏峰\",\"kind\":\"电子产品\",\"publish_time\":\"2025-01-02T10:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"“For You”工程 朝晖校区\",\"item_name\":\"耳机\",\"lost_or_found_place\":\"食堂\",\"lost_or_found_time\":\"中午\",\"pickup_place\":\"\",\"contact\":\"qq\",\"introduction\":\"\"}],\"total_page_num\":1},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "admin updates any record",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799708,3262c150) session_*(604797983,880f8bc3) session_*(604798989,38866cef) session_*(604798178,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799724,3262c150) session_*(604798000,880f8bc3) session_*(604799006,38866cef) session_*(604798197,a32f5194)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "admin deletes any record",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799603,3262c150) session_*(604797878,880f8bc3) session_*(604798884,38866cef) session_*(604798073,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799617,3262c150) session_*(604797895,880f8bc3) session_*(604798901,38866cef) session_*(604798092,a32f5194)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "login pfstuac",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799498,3262c150) session_*(604797773,880f8bc3) session_*(604798783,38866cef) session_*(604797972,a32f5194) session_*(604799915,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799514,3262c150) session_*(604797790,880f8bc3) session_*(604798797,38866cef) session_*(604797986,a32f5194) session_*(604799933,801e8b8a)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:52Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":9,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":4,\"username\":\"pfstuac\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:52Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":9,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":4,\"username\":\"pfstuac\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "student affairs list",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799395,3262c150) session_*(604797670,880f8bc3) session_*(604798679,38866cef) session_*(604797869,a32f5194) session_*(604799812,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799410,3262c150) session_*(604797686,880f8bc3) session_*(604798694,38866cef) session_*(604797883,a32f5194) session_*(604799829,801e8b8a)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"data\":[],\"total_page_num\":0},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"data\":[],\"total_page_num\":0},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "login unnamed foru",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799293,3262c150) session_*(604799921,acad5299) session_*(604797568,880f8bc3) session_*(604798577,38866cef) session_*(604797766,a32f5194) session_*(604799709,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799309,3262c150) session_*(604799937,acad5299) session_*(604797585,880f8bc3) session_*(604798593,38866cef) session_*(604797782,a32f5194) session_*(604799728,801e8b8a)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:52Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":2,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":2,\"username\":\"foru\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:28:52Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":2,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":2,\"username\":\"foru\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "unnamed foru publisher is empty",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799188,3262c150) session_*(604799817,acad5299) session_*(604797463,880f8bc3) session_*(604798472,38866cef) session_*(604797662,a32f5194) session_*(604799605,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799203,3262c150) session_*(604799831,acad5299) session_*(604797480,880f8bc3) session_*(604798488,38866cef) session_*(604797676,a32f5194) session_*(604799623,801e8b8a)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-010",
+      "step": "admin list with page size zero",
+      "pass": false,
+      "diffs": [
+        "lost_and_found_records[0].is_processed: ref \"1\" cand \"0\"",
+        "lost_and_found_records[4].is_processed: ref \"1\" cand \"0\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799082,3262c150) session_*(604799711,acad5299) session_*(604797357,880f8bc3) session_*(604798367,38866cef) session_*(604797556,a32f5194) session_*(604799499,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799097,3262c150) session_*(604799725,acad5299) session_*(604797374,880f8bc3) session_*(604798382,38866cef) session_*(604797570,a32f5194) session_*(604799517,801e8b8a)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 95,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

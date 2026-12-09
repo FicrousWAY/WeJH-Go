@@ -1,0 +1,78 @@
+suite: engine-and-system
+# Shared external-service stubs. The liveness probe calls funnel classtable once per login type at startup.
+stub:
+  - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+
+scenarios:
+  - id: ENG-001
+    desc: unknown route, wrong method, trailing slash and init gate on an initialized system
+    routes: [ENGINE /notfound, ENGINE wrong-method, ENGINE trailing-slash]
+    seed: [base]
+    steps:
+      - name: unknown path
+        request: {method: GET, path: /api/does-not-exist}
+        expect: {status: 200, code: 200404, msg: Not Found}
+      - name: unknown path outside api prefix
+        request: {method: POST, path: /nothing}
+        expect: {status: 200, code: 200404}
+      - name: wrong method on existing path
+        request: {method: GET, path: /api/announcement}
+        expect: {status: 200, code: 200404}
+      - name: trailing slash on POST route
+        request: {method: POST, path: /api/announcement/}
+      - name: trailing slash on GET route
+        request: {method: GET, path: /api/func/theme/get/}
+      - name: init route rejected when initialized
+        request: {method: GET, path: /api/init}
+        expect: {status: 200, code: 200404}
+      - name: CORS preflight
+        request: {method: OPTIONS, path: /api/announcement, headers: {Origin: "https://example.invalid", Access-Control-Request-Method: POST}}
+
+  - id: SYS-001
+    desc: public system endpoints with empty and populated data
+    routes: [POST /api/announcement, POST /api/applist, POST /api/info]
+    seed: [base]
+    steps:
+      - name: announcements empty
+        request: {method: POST, path: /api/announcement}
+        expect: {code: 1}
+      - name: applist empty
+        request: {method: POST, path: /api/applist}
+        expect: {code: 1}
+      - name: info
+        request: {method: POST, path: /api/info}
+        expect: {code: 1}
+        normalize: [{path: $.data.time, kind: time}]
+      - name: announcements populated (more than the limit of 20)
+        sql:
+          - >-
+            INSERT INTO announcements (title, content, publish_time) VALUES
+            ('a1','c1','2024-01-01 00:00:00'),('a2','','2024-01-02 00:00:00'),('a3','c3','2024-01-03 00:00:00'),('a4','c4','2024-01-04 00:00:00'),
+            ('a5','c5','2024-01-05 00:00:00'),('a6','c6','2024-01-06 00:00:00'),('a7','c7','2024-01-07 00:00:00'),('a8','c8','2024-01-08 00:00:00'),
+            ('a9','c9','2024-01-09 00:00:00'),('a10','c10','2024-01-10 00:00:00'),('a11','c11','2024-01-11 00:00:00'),('a12','c12','2024-01-12 00:00:00'),
+            ('a13','c13','2024-01-13 00:00:00'),('a14','c14','2024-01-14 00:00:00'),('a15','c15','2024-01-15 00:00:00'),('a16','c16','2024-01-16 00:00:00'),
+            ('a17','c17','2024-01-17 00:00:00'),('a18','c18','2024-01-18 00:00:00'),('a19','c19','2024-01-19 00:00:00'),('a20','c20','2024-01-20 00:00:00'),
+            ('a21','c21','2024-01-21 00:00:00')
+        request: {method: POST, path: /api/announcement}
+        expect: {code: 1}
+      - name: applist populated (more than the limit of 10)
+        sql:
+          - >-
+            INSERT INTO app_lists (title, route, background_color, icon, `require`) VALUES
+            ('t1','/r1','#1','i1',''),('t2','/r2','#2','i2','zf'),('t3','/r3','#3','i3',''),('t4','/r4','#4','i4',''),('t5','/r5','#5','i5',''),
+            ('t6','/r6','#6','i6',''),('t7','/r7','#7','i7',''),('t8','/r8','#8','i8',''),('t9','/r9','#9','i9',''),('t10','/r10','#10','i10',''),('t11','/r11','#11','i11','')
+        request: {method: POST, path: /api/applist}
+        expect: {code: 1}
+
+  - id: SYS-002
+    desc: business routes on an uninitialized system are hidden behind CheckInit
+    routes: [POST /api/announcement]
+    seed: [uninit]
+    steps:
+      - name: announcement before init
+        request: {method: POST, path: /api/announcement}
+        expect: {status: 200, code: 200404}
+      - name: info before init
+        request: {method: POST, path: /api/info}
+        expect: {code: 200404}

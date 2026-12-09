@@ -1,0 +1,22 @@
+FAIL FUN-022 / miss cache then store
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599917} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199935}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599917,d71cbaf1) session_*(604799705,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199935,d71cbaf1) session_*(604799729,880f8bc3)]
+FAIL FUN-022 / cache hit does not call funnel
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599816} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199834}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599816,d71cbaf1) session_*(604799604,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199834,d71cbaf1) session_*(604799627,880f8bc3)]
+FAIL FUN-022 / null data is not cached
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599715} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199734}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599715,d71cbaf1) session_*(604799504,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199734,d71cbaf1) session_*(604799527,880f8bc3)]
+FAIL FUN-022 / corrupt cache value
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599614} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199630}
+    redis[3]: ref {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:3599917} cand {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:7199934}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599614,d71cbaf1) room:2025:上:屏峰:3:3:1-2(3599917,25a86927) session_*(604799401,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199630,d71cbaf1) room:2025:上:屏峰:3:3:1-2(7199934,25a86927) session_*(604799424,880f8bc3)]
+FAIL FUN-022 / cached object fails to decode as array
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599512} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199529}
+    redis[3]: ref {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:3599814} cand {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:7199832}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599512,d71cbaf1) room:2025:上:屏峰:3:3:1-2(3599814,25a86927) session_*(604799299,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199529,d71cbaf1) room:2025:上:屏峰:3:3:1-2(7199832,25a86927) session_*(604799323,880f8bc3)]
+FAIL FUN-022 / funnel error
+    redis[2]: ref {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:3599411} cand {Key:room:2025:上:屏峰:1:3:1-2 Type:string Value:[{"roomName":"A101"}] PTTL:7199427}
+    redis[3]: ref {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:3599713} cand {Key:room:2025:上:屏峰:3:3:1-2 Type:string Value:{"not":"array"} PTTL:7199731}
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(3599411,d71cbaf1) room:2025:上:屏峰:3:3:1-2(3599713,25a86927) session_*(604799198,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) room:2025:上:屏峰:1:3:1-2(7199427,d71cbaf1) room:2025:上:屏峰:3:3:1-2(7199731,25a86927) session_*(604799221,880f8bc3)]
+scenarios=1 steps=8 failed=6 lifecycleDiffs=0 covered=1/103 unknownRouteRefs=0

@@ -1,0 +1,983 @@
+FAIL ADM-001 / login student
+    expect code 1, ref got 200500
+FAIL ADM-001 / student denied
+    expect code 200502, ref got 200503
+FAIL ADM-001 / login foru
+    expect code 1, ref got 200500
+FAIL ADM-001 / foru denied
+    expect code 200502, ref got 200503
+FAIL ADM-001 / login stuac
+    expect code 1, ref got 200500
+FAIL ADM-001 / stuac denied
+    expect code 200502, ref got 200503
+FAIL ADM-001 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-001 / admin ok
+    expect code 1, ref got 200503
+FAIL ADM-010 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-010 / create missing title
+    expect code 200501, ref got 200503
+FAIL ADM-010 / create empty title
+    expect code 200501, ref got 200503
+FAIL ADM-010 / create invalid json
+    expect code 200501, ref got 200503
+FAIL ADM-010 / create wrong type
+    expect code 200501, ref got 200503
+FAIL ADM-010 / create ok
+    expect code 1, ref got 200503
+FAIL ADM-010 / create ok no content
+    expect code 1, ref got 200503
+FAIL ADM-010 / update missing id
+    expect code 200501, ref got 200503
+FAIL ADM-010 / update missing title
+    expect code 200501, ref got 200503
+FAIL ADM-010 / update ok empty content keeps old content
+    expect code 1, ref got 200503
+FAIL ADM-010 / update nonexistent id
+    expect code 1, ref got 200503
+FAIL ADM-010 / delete missing id
+    expect code 200501, ref got 200503
+FAIL ADM-010 / delete id zero
+    expect code 200501, ref got 200503
+FAIL ADM-010 / delete ok
+    expect code 1, ref got 200503
+FAIL ADM-010 / delete nonexistent
+    expect code 1, ref got 200503
+FAIL ADM-020 / login student
+    expect code 1, ref got 200500
+FAIL ADM-020 / student denied
+    expect code 200502, ref got 200503
+FAIL ADM-020 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-020 / create missing require
+    expect code 200501, ref got 200503
+FAIL ADM-020 / create ok
+    expect code 1, ref got 200503
+FAIL ADM-020 / create ok 2
+    expect code 1, ref got 200503
+FAIL ADM-020 / update partial (zero values omitted)
+    expect code 1, ref got 200503
+FAIL ADM-020 / update invalid json
+    expect code 200501, ref got 200503
+FAIL ADM-020 / delete missing id
+    expect code 200501, ref got 200503
+FAIL ADM-020 / delete ok
+    expect code 1, ref got 200503
+FAIL ADM-030 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-030 / create missing line
+    expect code 200501, ref got 200503
+FAIL ADM-030 / create bad time
+    expect code 200501, ref got 200503
+FAIL ADM-030 / create ok
+    expect code 1, ref got 200503
+FAIL ADM-030 / create ok minimal
+    expect code 1, ref got 200503
+FAIL ADM-030 / update bad time
+    expect code 200501, ref got 200503
+FAIL ADM-030 / update missing id
+    expect code 200501, ref got 200503
+FAIL ADM-030 / update ok
+    expect code 1, ref got 200503
+FAIL ADM-030 / delete missing id
+    expect code 200501, ref got 200503
+FAIL ADM-030 / delete ok
+    expect code 1, ref got 200503
+FAIL ADM-040 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-040 / systeminfo invalid json
+    expect code 200501, ref got 200503
+FAIL ADM-040 / systeminfo ok
+    expect code 1, ref got 200503
+FAIL ADM-040 / systeminfo empty body sets empty values
+    expect code 1, ref got 200503
+FAIL ADM-040 / encrypt set
+    expect code 1, ref got 200503
+FAIL ADM-040 / encrypt invalid json
+    expect code 200501, ref got 200503
+FAIL ADM-040 / reset
+    expect code 1, ref got 200503
+FAIL ADM-040 / admin check after reset is hidden
+    expect code 200404, ref got 200503
+FAIL ADM-041 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-041 / reset with cold cache
+    expect code 1, ref got 200503
+FAIL ADM-050 / login admin
+    expect code 1, ref got 200500
+FAIL ADM-050 / create admin
+    expect code 1, ref got 200503
+FAIL ADM-050 / create with empty body
+    expect code 1, ref got 200503
+FAIL ADM-050 / create invalid json
+    expect code 200501, ref got 200503
+FAIL ADM-050 / new admin can log in
+    expect code 1, ref got 200503
+FAIL ADM-050 / status zf bound
+    expect code 1, ref got 200503
+FAIL ADM-050 / status oauth bound
+    expect code 1, ref got 200503
+FAIL ADM-050 / status none bound
+    expect code 1, ref got 200503
+FAIL ADM-050 / status unknown student
+    expect code 200500, ref got 200503
+FAIL THM-001 / login admin
+    expect code 1, ref got 200500
+FAIL THM-001 / get all
+    expect code 1, ref got 200503
+FAIL THM-001 / create missing config
+    expect code 1, ref got 200503
+FAIL THM-001 / create missing name
+    expect code 200501, ref got 200503
+FAIL THM-001 / create ok
+    expect code 1, ref got 200503
+FAIL THM-001 / update ok
+    expect code 1, ref got 200503
+FAIL THM-001 / update missing id
+    expect code 200501, ref got 200503
+FAIL THM-001 / update nonexistent
+    expect code 1, ref got 200503
+FAIL THM-001 / permission missing ids
+    expect code 200501, ref got 200503
+FAIL THM-001 / permission empty list
+    expect code 200500, ref got 200503
+FAIL THM-001 / permission unknown theme
+    expect code 200500, ref got 200503
+FAIL THM-001 / permission on all-type theme is a no-op
+    expect code 1, ref got 200503
+FAIL THM-001 / permission mixed valid and invalid
+    expect code 1, ref got 200503
+FAIL THM-001 / permission all invalid
+    expect code 1, ref got 200503
+FAIL THM-001 / permission repeat is idempotent
+    expect code 1, ref got 200503
+FAIL THM-001 / permission get missing param
+    expect code 200501, ref got 200503
+FAIL THM-001 / permission get existing
+    expect code 1, ref got 200503
+FAIL THM-001 / permission get creates default for unknown
+    expect code 1, ref got 200503
+FAIL THM-001 / get all after
+    expect code 1, ref got 200503
+FAIL THM-002 / login admin
+    expect code 1, ref got 200500
+FAIL THM-002 / delete missing id
+    expect code 200501, ref got 200503
+FAIL THM-002 / delete unknown
+    expect code 200500, ref got 200503
+FAIL THM-002 / delete limited light used as current
+    expect code 1, ref got 200503
+FAIL THM-002 / delete default dark (rollback because no remaining dark default)
+    expect code 200500, ref got 200503
+FAIL THM-002 / delete limited dark
+    expect code 1, ref got 200503
+FAIL THM-002 / delete corrupt permission json
+    expect code 200500, ref got 200503
+FAIL THM-010 / login student
+    expect code 1, ref got 200500
+FAIL THM-010 / student with permission
+    expect code 1, ref got 200503
+FAIL THM-010 / choose invalid json
+    expect code 200501, ref got 200503
+FAIL THM-010 / choose nonexistent theme
+    expect code 200500, ref got 200503
+FAIL THM-010 / choose same id twice is rejected by CheckThemeExist
+    expect code 200500, ref got 200503
+FAIL THM-010 / choose ok
+    expect code 1, ref got 200503
+FAIL THM-010 / choose zero ids
+    expect code 200500, ref got 200503
+FAIL THM-010 / login student2
+    expect code 1, ref got 200500
+FAIL THM-010 / student without row gets default
+    expect code 1, ref got 200503
+FAIL THM-010 / student2 choose not permitted
+    expect code 200500, ref got 200503
+FAIL THM-010 / student2 choose defaults
+    expect code 1, ref got 200503
+FAIL THM-011 / login student2
+    expect code 1, ref got 200500
+FAIL THM-011 / no default themes
+    expect code 200500, ref got 200503
+FAIL THM-020 / login student
+    expect code 1, ref got 200500
+FAIL THM-020 / invalid value
+    expect code 200501, ref got 200503
+FAIL THM-020 / missing value
+    expect code 200501, ref got 200503
+FAIL THM-020 / dark
+    expect code 1, ref got 200503
+FAIL THM-020 / session login reflects preference
+    expect code 1, ref got 200500
+FAIL THM-020 / auto
+    expect code 1, ref got 200503
+FAIL USR-001 / foru ok
+    expect code 1, ref got 200500
+FAIL USR-001 / student ok via user center
+    expect code 1, ref got 200500
+FAIL USR-001 / grad ok via user center
+    expect code 1, ref got 200500
+FAIL USR-002 / login student
+    expect code 1, ref got 200500
+FAIL USR-002 / info
+    expect code 1, ref got 200503
+FAIL USR-002 / session login renews cookie
+    expect code 1, ref got 200500
+FAIL USR-002 / login student2
+    expect code 1, ref got 200500
+FAIL USR-002 / info oauth-bound user
+    expect code 1, ref got 200503
+FAIL USR-010 / uc 403 reactivation still creates user
+    expect code 1, ref got 200500
+FAIL USR-010 / new user is logged in
+    expect code 1, ref got 200503
+FAIL USR-010 / lower-case input is upper-cased
+    expect code 1, ref got 200500
+FAIL USR-020 / login student
+    expect code 1, ref got 200500
+FAIL USR-020 / missing fields
+    expect code 200501, ref got 200503
+FAIL USR-020 / student id mismatch
+    expect code 200513, ref got 200503
+FAIL USR-020 / uc 400
+    expect code 200510, ref got 200503
+FAIL USR-020 / uc 401
+    expect code 200511, ref got 200503
+FAIL USR-020 / uc 413 same password
+    expect code 200529, ref got 200503
+FAIL USR-020 / uc 500
+    expect code 200500, ref got 200503
+FAIL USR-020 / ok re-encrypts bound secrets
+    expect code 1, ref got 200503
+FAIL USR-020 / info after repass
+    expect code 1, ref got 200503
+FAIL USR-030 / login student2
+    expect code 1, ref got 200500
+FAIL USR-030 / missing fields
+    expect code 200501, ref got 200503
+FAIL USR-030 / mismatch
+    expect code 200513, ref got 200503
+FAIL USR-030 / uc 400
+    expect code 200510, ref got 200503
+FAIL USR-030 / uc 500
+    expect code 200500, ref got 200503
+FAIL USR-030 / uc 401 still deletes locally
+    expect code 1, ref got 200503
+FAIL USR-030 / login grad
+    expect code 1, ref got 200500
+FAIL USR-030 / uc 200 deletes
+    expect code 1, ref got 200503
+FAIL USR-040 / login student2
+    expect code 1, ref got 200500
+FAIL USR-040 / zf invalid json
+    expect code 200501, ref got 200503
+FAIL USR-040 / zf wrong password 412
+    expect code 200504, ref got 200503
+FAIL USR-040 / zf 416
+    expect code 200526, ref got 200503
+FAIL USR-040 / zf 413 retried five times
+    expect code 200500, ref got 200503
+FAIL USR-040 / zf ok
+    expect code 1, ref got 200503
+FAIL USR-040 / oauth ok
+    expect code 1, ref got 200503
+FAIL USR-040 / oauth invalid funnel body
+    expect code 200500, ref got 200503
+FAIL USR-040 / info
+    expect code 1, ref got 200503
+FAIL USR-041 / login student2
+    expect code 1, ref got 200500
+FAIL USR-041 / fail 1
+    expect code 200500, ref got 200503
+FAIL USR-050 / login student2
+    expect code 1, ref got 200500
+FAIL USR-050 / invalid json
+    expect code 200501, ref got 200503
+FAIL USR-050 / ok
+    expect code 1, ref got 200503
+FAIL USR-050 / not bound yxy
+    expect code 200507, ref got 200503
+FAIL USR-050 / wrong phone
+    expect code 200517, ref got 200503
+FAIL USR-050 / rate limited
+    expect code 200524, ref got 200503
+FAIL USR-050 / other code
+    expect code 200500, ref got 200503
+FAIL USR-050 / token endpoint broken
+    expect code 200500, ref got 200503
+FAIL USR-051 / login student2
+    expect code 1, ref got 200500
+FAIL USR-051 / wrong code 110007
+    expect code 200509, ref got 200503
+FAIL USR-051 / wrong code 110008
+    expect code 200509, ref got 200503
+FAIL USR-051 / wrong phone
+    expect code 200517, ref got 200503
+FAIL USR-051 / card not bound
+    expect code 200528, ref got 200503
+FAIL USR-051 / other error
+    expect code 200500, ref got 200503
+FAIL USR-051 / ok stores device, uid and encrypted phone
+    expect code 1, ref got 200503
+FAIL USR-051 / info
+    expect code 1, ref got 200503
+FAIL FUN-001 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-001 / get none
+    expect code 200500, ref got 200503
+FAIL FUN-001 / update invalid json
+    expect code 200501, ref got 200503
+FAIL FUN-001 / create via update
+    expect code 1, ref got 200503
+FAIL FUN-001 / get
+    expect code 1, ref got 200503
+FAIL FUN-001 / update to empty list keeps content (zero value omitted)
+    expect code 1, ref got 200503
+FAIL FUN-001 / update missing content
+    expect code 1, ref got 200503
+FAIL FUN-001 / update new content
+    expect code 1, ref got 200503
+FAIL FUN-001 / get again
+    expect code 1, ref got 200503
+FAIL FUN-010 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-010 / create missing year
+    expect code 200501, ref got 200503
+FAIL FUN-010 / create ok
+    expect code 1, ref got 200503
+FAIL FUN-010 / create ok 2
+    expect code 1, ref got 200503
+FAIL FUN-010 / get missing term
+    expect code 200501, ref got 200503
+FAIL FUN-010 / get term 上
+    expect code 1, ref got 200503
+FAIL FUN-010 / get none
+    expect code 1, ref got 200503
+FAIL FUN-010 / update id zero
+    expect code 200501, ref got 200503
+FAIL FUN-010 / update missing field with id
+    expect code 200501, ref got 200503
+FAIL FUN-010 / update ok
+    expect code 1, ref got 200503
+FAIL FUN-010 / login grad (nothing bound)
+    expect code 1, ref got 200500
+FAIL FUN-010 / other user updates foreign lesson
+    expect code 1, ref got 200503
+FAIL FUN-010 / delete missing id
+    expect code 200501, ref got 200503
+FAIL FUN-010 / other user deletes foreign lesson
+    expect code 1, ref got 200503
+FAIL FUN-010 / get after
+    expect code 1, ref got 200503
+FAIL FUN-020 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-020 / classtable missing term
+    expect code 200501, ref got 200503
+FAIL FUN-020 / classtable ok
+    expect code 1, ref got 200503
+FAIL FUN-020 / score ok
+    expect code 1, ref got 200503
+FAIL FUN-020 / midterm null data
+    expect code 1, ref got 200503
+FAIL FUN-020 / exam empty array
+    expect code 1, ref got 200503
+FAIL FUN-020 / exam funnel 500 body
+    expect code 200500, ref got 200503
+FAIL FUN-020 / midterm timeout-like invalid body
+    expect code 200500, ref got 200503
+FAIL FUN-020 / score funnel 416 clears ZF binding
+    expect code 200526, ref got 200503
+FAIL FUN-020 / classtable after unbinding has no api
+    expect code 200527, ref got 200503
+FAIL FUN-023 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-023 / classtable wrong password clears ZF binding
+    expect code 200504, ref got 200503
+FAIL FUN-023 / info shows zf unbound
+    expect code 1, ref got 200503
+FAIL FUN-021 / login student2 (oauth bound)
+    expect code 1, ref got 200500
+FAIL FUN-021 / oauth classtable
+    expect code 1, ref got 200503
+FAIL FUN-021 / oauth exam 416 clears oauth binding
+    expect code 200526, ref got 200503
+FAIL FUN-021 / login grad (nothing bound)
+    expect code 1, ref got 200500
+FAIL FUN-021 / nothing bound
+    expect code 200527, ref got 200503
+FAIL FUN-022 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-022 / missing week
+    expect code 200501, ref got 200503
+FAIL FUN-022 / miss cache then store
+    expect code 1, ref got 200503
+FAIL FUN-022 / cache hit does not call funnel
+    expect code 1, ref got 200503
+FAIL FUN-022 / null data is not cached
+    expect code 1, ref got 200503
+FAIL FUN-022 / corrupt cache value
+    expect code 1, ref got 200503
+FAIL FUN-022 / cached object fails to decode as array
+    expect code 200500, ref got 200503
+FAIL FUN-022 / funnel error
+    expect code 200500, ref got 200503
+FAIL FUN-030 / login student (zf bound)
+    expect code 1, ref got 200500
+FAIL FUN-030 / no oauth binding
+    expect code 200504, ref got 200503
+FAIL FUN-030 / login student2 (oauth bound)
+    expect code 1, ref got 200500
+FAIL FUN-030 / current ok
+    expect code 1, ref got 200503
+FAIL FUN-030 / history ok
+    expect code 1, ref got 200503
+FAIL FUN-030 / history wrong password (clears lib password only)
+    expect code 200504, ref got 200503
+FAIL FUN-030 / current 413 retried
+    expect code 200500, ref got 200503
+FAIL YXY-001 / login student2 (no yxy)
+    expect code 1, ref got 200500
+FAIL YXY-001 / not bound
+    expect code 200507, ref got 200503
+FAIL YXY-001 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-001 / default campus zhpf
+    expect code 1, ref got 200503
+FAIL YXY-001 / mgs campus
+    expect code 1, ref got 200503
+FAIL YXY-001 / unknown campus becomes zhpf
+    expect code 1, ref got 200503
+FAIL YXY-001 / campus mismatch
+    expect code 200525, ref got 200503
+FAIL YXY-001 / other code
+    expect code 200500, ref got 200503
+FAIL YXY-001 / invalid body
+    expect code 200500, ref got 200503
+FAIL YXY-001 / card not bound unbinds yxy
+    expect code 200528, ref got 200503
+FAIL YXY-001 / after unbind
+    expect code 200507, ref got 200503
+FAIL YXY-002 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-002 / record invalid json
+    expect code 200501, ref got 200503
+FAIL YXY-002 / record miss room cache
+    expect code 1, ref got 200503
+FAIL YXY-002 / record room cache hit
+    expect code 1, ref got 200503
+FAIL YXY-002 / record campus mismatch
+    expect code 200525, ref got 200503
+FAIL YXY-002 / record mgs room lookup mismatch
+    expect code 200525, ref got 200503
+FAIL YXY-002 / record server error
+    expect code 200500, ref got 200503
+FAIL YXY-002 / consumption miss cache
+    expect code 1, ref got 200503
+FAIL YXY-002 / consumption cache hit
+    expect code 1, ref got 200503
+FAIL YXY-002 / consumption mgs mismatch
+    expect code 200525, ref got 200503
+FAIL YXY-002 / consumption mgs records error
+    expect code 1, ref got 200503
+FAIL YXY-005 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-005 / consumption records campus mismatch (cold cache)
+    expect code 200525, ref got 200503
+FAIL YXY-005 / consumption records server error
+    expect code 200500, ref got 200503
+FAIL YXY-005 / record card not bound (cold mgs cache)
+    expect code 200528, ref got 200503
+FAIL YXY-005 / consumption after unbind
+    expect code 200507, ref got 200503
+FAIL YXY-003 / login student2 (no yxy)
+    expect code 1, ref got 200500
+FAIL YXY-003 / not bound get
+    expect code 200507, ref got 200503
+FAIL YXY-003 / not bound post
+    expect code 200507, ref got 200503
+FAIL YXY-003 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-003 / get creates default
+    expect code 1, ref got 200503
+FAIL YXY-003 / get mgs creates second
+    expect code 1, ref got 200503
+FAIL YXY-003 / subscribe body ignored
+    expect code 1, ref got 200503
+FAIL YXY-003 / subscribe again increments count
+    expect code 1, ref got 200503
+FAIL YXY-003 / get after
+    expect code 1, ref got 200503
+FAIL YXY-004 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-004 / subscribe first time
+    expect code 1, ref got 200503
+FAIL YXY-010 / login student2 (no yxy)
+    expect code 1, ref got 200500
+FAIL YXY-010 / not bound
+    expect code 200507, ref got 200503
+FAIL YXY-010 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-010 / no device id
+    expect code 200514, ref got 200503
+FAIL YXY-010 / balance ok then silent login
+    expect code 1, ref got 200503
+FAIL YXY-010 / balance ok with failing silent login
+    expect code 1, ref got 200503
+FAIL YXY-010 / record invalid json
+    expect code 200501, ref got 200503
+FAIL YXY-010 / record ok
+    expect code 1, ref got 200503
+FAIL YXY-010 / record param error from yxy
+    expect code 200501, ref got 200503
+FAIL YXY-010 / record server error
+    expect code 200500, ref got 200503
+FAIL YXY-010 / balance server error
+    expect code 200500, ref got 200503
+FAIL YXY-010 / record session expired clears device only
+    expect code 200514, ref got 200503
+FAIL YXY-010 / balance after expiry
+    expect code 200514, ref got 200503
+FAIL YXY-010 / balance card not bound unbinds uid
+    expect code 200528, ref got 200503
+FAIL YXY-010 / record after unbind
+    expect code 200507, ref got 200503
+FAIL YXY-011 / login student (yxy bound)
+    expect code 1, ref got 200500
+FAIL YXY-011 / balance session expired
+    expect code 200514, ref got 200503
+FAIL YXY-011 / record card not bound
+    expect code 200528, ref got 200503
+FAIL YXY-020 / login student2 (no yxy)
+    expect code 1, ref got 200500
+FAIL YXY-020 / info no search
+    expect code 1, ref got 200503
+FAIL YXY-020 / info search
+    expect code 1, ref got 200503
+FAIL YXY-020 / info error
+    expect code 200500, ref got 200503
+FAIL YXY-020 / info unexpected shape
+    expect code 200500, ref got 200503
+FAIL YXY-020 / announcement defaults
+    expect code 1, ref got 200503
+FAIL YXY-020 / announcement bounds
+    expect code 1, ref got 200503
+FAIL YXY-020 / announcement page 3 size 5
+    expect code 1, ref got 200503
+FAIL YXY-020 / announcement invalid int
+    expect code 200501, ref got 200503
+FAIL YXY-020 / announcement error
+    expect code 200500, ref got 200503
+FAIL YXY-020 / config redirect
+    expect status 302, ref got 200
+FAIL LST-001 / login student
+    expect code 1, ref got 200500
+FAIL LST-001 / all types page 1 size 10
+    expect code 1, ref got 200503
+FAIL LST-001 / lost only on campus
+    expect code 1, ref got 200503
+FAIL LST-001 / found only with kind
+    expect code 1, ref got 200503
+FAIL LST-001 / double-encoded campus is unescaped twice
+    expect code 1, ref got 200503
+FAIL LST-001 / unknown lost_or_found value treated as found
+    expect code 1, ref got 200503
+FAIL LST-001 / page 2
+    expect code 1, ref got 200503
+FAIL LST-001 / invalid page_num
+    expect code 200501, ref got 200503
+FAIL LST-001 / kind list
+    expect code 1, ref got 200503
+FAIL LST-010 / login student
+    expect code 1, ref got 200500
+FAIL LST-010 / student denied
+    expect code 200502, ref got 200503
+FAIL LST-010 / login pfforu
+    expect code 1, ref got 200500
+FAIL LST-010 / pfforu own list
+    expect code 1, ref got 200503
+FAIL LST-010 / pfforu insert
+    expect code 1, ref got 200503
+FAIL LST-010 / pfforu insert without images
+    expect code 1, ref got 200503
+FAIL LST-010 / insert invalid json
+    expect code 200501, ref got 200503
+FAIL LST-010 / pfforu list after inserts
+    expect code 1, ref got 200503
+FAIL LST-010 / update unknown id
+    expect code 200500, ref got 200503
+FAIL LST-010 / login zhforu
+    expect code 1, ref got 200500
+FAIL LST-010 / zhforu cannot update pf record
+    expect code 200502, ref got 200503
+FAIL LST-010 / pfforu update own record keeps img2 pattern bug
+    expect code 1, ref got 200503
+FAIL LST-010 / delete invalid id
+    expect code 200501, ref got 200503
+FAIL LST-010 / delete unknown
+    expect code 200500, ref got 200503
+FAIL LST-010 / zhforu cannot delete pf record
+    expect code 200502, ref got 200503
+FAIL LST-010 / pfforu delete own (mark processed)
+    expect code 1, ref got 200503
+FAIL LST-010 / login admin
+    expect code 1, ref got 200500
+FAIL LST-010 / admin list all found
+    expect code 1, ref got 200503
+FAIL LST-010 / admin updates any record
+    expect code 1, ref got 200503
+FAIL LST-010 / admin deletes any record
+    expect code 1, ref got 200503
+FAIL LST-010 / login pfstuac
+    expect code 1, ref got 200500
+FAIL LST-010 / student affairs list
+    expect code 1, ref got 200503
+FAIL LST-010 / login unnamed foru
+    expect code 1, ref got 200500
+FAIL LST-010 / unnamed foru publisher is empty
+    expect code 1, ref got 200503
+FAIL LST-020 / login pfforu
+    expect code 1, ref got 200500
+FAIL LST-020 / upload jpeg
+    expect code 1, ref got 200503
+FAIL LST-020 / upload png converted
+    expect code 1, ref got 200503
+FAIL LST-020 / upload png without extension
+    expect code 1, ref got 200503
+FAIL LST-020 / upload text
+    expect code 200518, ref got 200503
+FAIL LST-020 / upload broken png
+    expect code 200518, ref got 200503
+FAIL NTC-001 / login student
+    expect code 1, ref got 200500
+FAIL NTC-001 / public list
+    expect code 1, ref got 200503
+FAIL NTC-001 / login zhforu
+    expect code 1, ref got 200500
+FAIL NTC-001 / foru own list
+    expect code 1, ref got 200503
+FAIL NTC-001 / insert
+    expect code 1, ref got 200503
+FAIL NTC-001 / insert invalid json
+    expect code 200501, ref got 200503
+FAIL NTC-001 / update own
+    expect code 1, ref got 200503
+FAIL NTC-001 / update foreign
+    expect code 200502, ref got 200503
+FAIL NTC-001 / update unknown
+    expect code 200500, ref got 200503
+FAIL NTC-001 / delete invalid
+    expect code 200501, ref got 200503
+FAIL NTC-001 / delete foreign
+    expect code 200502, ref got 200503
+FAIL NTC-001 / delete own
+    expect code 1, ref got 200503
+FAIL NTC-001 / delete unknown
+    expect code 200500, ref got 200503
+FAIL NTC-001 / login admin
+    expect code 1, ref got 200500
+FAIL NTC-001 / admin list all
+    expect code 1, ref got 200503
+FAIL NTC-001 / admin cannot update ForU notice
+    expect code 200502, ref got 200503
+FAIL NTC-001 / admin deletes own
+    expect code 1, ref got 200503
+FAIL NTC-001 / login pfstuac
+    expect code 1, ref got 200500
+FAIL NTC-001 / student affairs has empty publisher
+    expect code 1, ref got 200503
+FAIL SUP-001 / login student (has personal info)
+    expect code 1, ref got 200500
+FAIL SUP-001 / qa missing publisher
+    expect code 200501, ref got 200503
+FAIL SUP-001 / qa by publisher
+    expect code 1, ref got 200503
+FAIL SUP-001 / qa unknown publisher
+    expect code 1, ref got 200503
+FAIL SUP-001 / supplies missing campus
+    expect code 200501, ref got 200503
+FAIL SUP-001 / supplies campus 2
+    expect code 1, ref got 200503
+FAIL SUP-001 / supplies campus 3 empty (null data)
+    expect code 1, ref got 200503
+FAIL SUP-001 / supplies campus overflow
+    expect code 200501, ref got 200503
+FAIL SUP-001 / info existing (decrypted contact)
+    expect code 1, ref got 200503
+FAIL SUP-001 / info save missing field
+    expect code 200501, ref got 200503
+FAIL SUP-001 / info save update
+    expect code 1, ref got 200503
+FAIL SUP-001 / login student2 (no personal info)
+    expect code 1, ref got 200500
+FAIL SUP-001 / info none returns empty struct with student id
+    expect code 1, ref got 200503
+FAIL SUP-001 / info save create
+    expect code 1, ref got 200503
+FAIL SUP-001 / info after create
+    expect code 1, ref got 200503
+FAIL SUP-002 / login student2 (no personal info)
+    expect code 1, ref got 200500
+FAIL SUP-002 / apply without personal info
+    expect code 200519, ref got 200503
+FAIL SUP-002 / login student (has personal info)
+    expect code 1, ref got 200500
+FAIL SUP-002 / apply missing count
+    expect code 200501, ref got 200503
+FAIL SUP-002 / apply unknown supplies
+    expect code 200500, ref got 200503
+FAIL SUP-002 / apply stock not enough
+    expect code 200520, ref got 200503
+FAIL SUP-002 / apply duplicate pending
+    expect code 200521, ref got 200503
+FAIL SUP-002 / apply soft-deleted supplies (Unscoped lookup, zero stock)
+    expect code 200520, ref got 200503
+FAIL SUP-002 / apply ok
+    expect code 1, ref got 200503
+FAIL SUP-002 / list missing status
+    expect code 200501, ref got 200503
+FAIL SUP-002 / list pending and rejected
+    expect code 1, ref got 200503
+FAIL SUP-002 / list borrowing
+    expect code 1, ref got 200503
+FAIL SUP-002 / list returned none
+    expect code 1, ref got 200503
+FAIL SUP-002 / cancel missing id
+    expect code 200501, ref got 200503
+FAIL SUP-002 / cancel unknown
+    expect code 200500, ref got 200503
+FAIL SUP-002 / cancel foreign record
+    expect code 200500, ref got 200503
+FAIL SUP-002 / cancel non-pending
+    expect code 200500, ref got 200503
+FAIL SUP-002 / cancel ok
+    expect code 1, ref got 200503
+FAIL SUP-002 / login student2 (no personal info)
+    expect code 1, ref got 200500
+FAIL SUP-002 / other student sees rejected and borrowing records
+    expect code 1, ref got 200503
+FAIL SUP-010 / login foru
+    expect code 1, ref got 200500
+FAIL SUP-010 / foru denied
+    expect code 200502, ref got 200503
+FAIL SUP-010 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-010 / stuac list own
+    expect code 1, ref got 200503
+FAIL SUP-010 / create missing content
+    expect code 200501, ref got 200503
+FAIL SUP-010 / create
+    expect code 1, ref got 200503
+FAIL SUP-010 / update foreign (admin's) rejected
+    expect code 200500, ref got 200503
+FAIL SUP-010 / update unknown
+    expect code 200500, ref got 200503
+FAIL SUP-010 / update own
+    expect code 1, ref got 200503
+FAIL SUP-010 / delete missing id
+    expect code 200501, ref got 200503
+FAIL SUP-010 / delete foreign rejected
+    expect code 200500, ref got 200503
+FAIL SUP-010 / login admin
+    expect code 1, ref got 200500
+FAIL SUP-010 / admin list all ordered by publisher
+    expect code 1, ref got 200503
+FAIL SUP-010 / admin updates any
+    expect code 1, ref got 200503
+FAIL SUP-010 / admin deletes any
+    expect code 1, ref got 200503
+FAIL SUP-010 / delete unknown
+    expect code 200500, ref got 200503
+FAIL SUP-011 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-011 / list missing campus
+    expect code 200501, ref got 200503
+FAIL SUP-011 / list own campus 2
+    expect code 1, ref got 200503
+FAIL SUP-011 / insert missing specs
+    expect code 200501, ref got 200503
+FAIL SUP-011 / insert spec missing stock is accepted (no dive validation, stock 0)
+    expect code 1, ref got 200503
+FAIL SUP-011 / insert ok two specs
+    expect code 1, ref got 200503
+FAIL SUP-011 / insert empty specs is a no-op
+    expect code 1, ref got 200503
+FAIL SUP-011 / update existing spec by id (img changed)
+    expect code 1, ref got 200503
+FAIL SUP-011 / update adds new spec
+    expect code 1, ref got 200503
+FAIL SUP-011 / update existing spec without id adds stock
+    expect code 1, ref got 200503
+FAIL SUP-011 / update unknown id
+    expect code 200500, ref got 200503
+FAIL SUP-011 / list after
+    expect code 1, ref got 200503
+FAIL SUP-011 / login admin
+    expect code 1, ref got 200500
+FAIL SUP-011 / admin list includes soft-deleted
+    expect code 1, ref got 200503
+FAIL SUP-011 / admin insert
+    expect code 1, ref got 200503
+FAIL SUP-011 / admin list campus 3 empty
+    expect code 1, ref got 200503
+FAIL SUP-012 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-012 / invalid id
+    expect code 200501, ref got 200503
+FAIL SUP-012 / unknown
+    expect code 200500, ref got 200503
+FAIL SUP-012 / no records hard delete
+    expect code 1, ref got 200503
+FAIL SUP-012 / borrowing history soft delete and pending removal
+    expect code 1, ref got 200503
+FAIL SUP-012 / only pending records hard delete
+    expect code 1, ref got 200503
+FAIL SUP-012 / soft-deleted is not found
+    expect code 200500, ref got 200503
+FAIL SUP-020 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-020 / missing paging
+    expect code 200501, ref got 200503
+FAIL SUP-020 / invalid status
+    expect code 200501, ref got 200503
+FAIL SUP-020 / choice/status mismatch
+    expect code 200500, ref got 200503
+FAIL SUP-020 / all records
+    expect code 1, ref got 200503
+FAIL SUP-020 / approval view
+    expect code 1, ref got 200503
+FAIL SUP-020 / return view orders by NOW-relative due date
+    expect code 1, ref got 200503
+FAIL SUP-020 / status filter
+    expect code 1, ref got 200503
+FAIL SUP-020 / name and spec filter
+    expect code 1, ref got 200503
+FAIL SUP-020 / id and student filter
+    expect code 1, ref got 200503
+FAIL SUP-020 / page 2
+    expect code 1, ref got 200503
+FAIL SUP-020 / student info missing param
+    expect code 200501, ref got 200503
+FAIL SUP-020 / student info existing
+    expect code 1, ref got 200503
+FAIL SUP-020 / student info unknown
+    expect code 1, ref got 200503
+FAIL SUP-021 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-021 / check invalid choice
+    expect code 200501, ref got 200503
+FAIL SUP-021 / check unknown record
+    expect code 200500, ref got 200503
+FAIL SUP-021 / check rejected record
+    expect code 200522, ref got 200503
+FAIL SUP-021 / check borrowing record
+    expect code 200500, ref got 200503
+FAIL SUP-021 / approve record 1
+    expect code 1, ref got 200503
+FAIL SUP-021 / reject record 6
+    expect code 1, ref got 200503
+FAIL SUP-021 / cancel reject non-rejected
+    expect code 200500, ref got 200503
+FAIL SUP-021 / cancel reject missing id
+    expect code 200501, ref got 200503
+FAIL SUP-021 / cancel reject 6
+    expect code 1, ref got 200503
+FAIL SUP-021 / cancel reject 3
+    expect code 1, ref got 200503
+FAIL SUP-021 / batch missing ids
+    expect code 200501, ref got 200503
+FAIL SUP-021 / batch with unknown id
+    expect code 200500, ref got 200503
+FAIL SUP-021 / batch with borrowing record
+    expect code 200500, ref got 200503
+FAIL SUP-021 / batch stock insufficient (record 3 wants 2 of S)
+    expect code 200520, ref got 200503
+FAIL SUP-021 / batch approve
+    expect code 1, ref got 200503
+FAIL SUP-021 / batch on approved now fails
+    expect code 200500, ref got 200503
+FAIL SUP-021 / single approve stock insufficient
+    expect code 200520, ref got 200503
+FAIL SUP-021 / duplicate ids counted once by IN
+    expect code 200500, ref got 200503
+FAIL SUP-022 / login admin
+    expect code 1, ref got 200500
+FAIL SUP-022 / return invalid option
+    expect code 200501, ref got 200503
+FAIL SUP-022 / return non-borrowing
+    expect code 200523, ref got 200503
+FAIL SUP-022 / return unknown
+    expect code 200500, ref got 200503
+FAIL SUP-022 / confirm return formal
+    expect code 1, ref got 200503
+FAIL SUP-022 / cancel return of non-returned
+    expect code 200500, ref got 200503
+FAIL SUP-022 / cancel return formal
+    expect code 1, ref got 200503
+FAIL SUP-022 / cancel lend formal
+    expect code 1, ref got 200503
+FAIL SUP-022 / cancel lend non-formal deletes record
+    expect code 1, ref got 200503
+FAIL SUP-022 / cancel return underflows unsigned stock after status already changed (partial write)
+    expect code 200500, ref got 200503
+FAIL SUP-022 / batch return with non-borrowing
+    expect code 200523, ref got 200503
+FAIL SUP-022 / batch confirm return ok
+    expect code 1, ref got 200503
+FAIL SUP-022 / batch return unknown id
+    expect code 200500, ref got 200503
+FAIL SUP-022 / batch confirm return underflows borrowed of supplies 4 after statuses changed (partial write)
+    expect code 200500, ref got 200503
+FAIL SUP-022 / batch cancel lend mixed kinds
+    expect code 1, ref got 200503
+FAIL SUP-023 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-023 / missing fields
+    expect code 200501, ref got 200503
+FAIL SUP-023 / unknown record
+    expect code 200500, ref got 200503
+FAIL SUP-023 / non-pending record
+    expect code 200500, ref got 200503
+FAIL SUP-023 / same supplies skips duplicate check
+    expect code 1, ref got 200503
+FAIL SUP-023 / switch to supplies without an existing record
+    expect code 1, ref got 200503
+FAIL SUP-023 / switch to supplies the student is already borrowing
+    expect code 200521, ref got 200503
+FAIL SUP-023 / stock not enough
+    expect code 200520, ref got 200503
+FAIL SUP-023 / unknown target supplies
+    expect code 200500, ref got 200503
+FAIL SUP-023 / ok re-encrypts contact
+    expect code 1, ref got 200503
+FAIL SUP-024 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-024 / missing field
+    expect code 200501, ref got 200503
+FAIL SUP-024 / formal ok creates personal info
+    expect code 1, ref got 200503
+FAIL SUP-024 / formal stock not enough
+    expect code 200520, ref got 200503
+FAIL SUP-024 / formal unknown supplies
+    expect code 200500, ref got 200503
+FAIL SUP-024 / non-formal creates supplies
+    expect code 1, ref got 200503
+FAIL SUP-024 / non-formal existing supplies reused
+    expect code 1, ref got 200503
+FAIL SUP-024 / login admin
+    expect code 1, ref got 200500
+FAIL SUP-024 / admin import against Admin organization
+    expect code 1, ref got 200503
+FAIL SUP-025 / login stuac
+    expect code 1, ref got 200500
+FAIL SUP-025 / missing campus
+    expect code 200501, ref got 200503
+FAIL SUP-025 / export campus 2
+    expect code 1, ref got 200503
+FAIL SUP-025 / export campus without data
+    expect code 1, ref got 200503
+FAIL SUP-025 / login admin
+    expect code 1, ref got 200500
+FAIL SUP-025 / admin export
+    expect code 1, ref got 200503
+scenarios=58 steps=577 failed=491 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0

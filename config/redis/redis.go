@@ -1,6 +1,10 @@
 package redis
 
-import "github.com/go-redis/redis/v8"
+import (
+	"net"
+
+	"github.com/go-redis/redis/v8"
+)
 
 type redisConfig struct {
 	Host     string
@@ -16,9 +20,9 @@ func Init() {
 	info := getConfig()
 
 	RedisClient = redis.NewClient(&redis.Options{
-		Addr:     info.Host + ":" + info.Port,
+		Addr:     net.JoinHostPort(info.Host, info.Port), // IPv6 地址需要方括号
 		Password: info.Password,
 		DB:       info.DB,
 	})
 	RedisInfo = info
-}
+} // 创建全局 Redis 客户端

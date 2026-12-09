@@ -1,0 +1,199 @@
+suite: func-basic
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: [{name: 高数}]}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student (zf bound), actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginStudent2: &loginStudent2 {name: login student2 (oauth bound), actor: student2, login: {username: "202301010102", password: stupass2}, expect: {code: 1}}
+  loginGrad: &loginGrad {name: login grad (nothing bound), actor: grad, login: {username: "202301010103", password: stupass3}, expect: {code: 1}}
+  lesson: &lesson {campus: 屏峰, lessonName: 课, lessonPlace: 教A, sections: "1-2", week: "1-16", weekday: "1", term: 上, year: "2025"}
+  room: &room {year: "2025", term: 上, campus: 屏峰, weekday: "1", sections: "1-2", week: "3"}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: FUN-001
+    desc: customize home create/update/get
+    routes: [GET /api/func/home/get, POST /api/func/home/update]
+    seed: [base]
+    steps:
+      - {name: anon get, request: {method: GET, path: /api/func/home/get}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: get none, actor: student, request: {method: GET, path: /api/func/home/get}, expect: {code: 200500}}
+      - {name: update invalid json, actor: student, request: {method: POST, path: /api/func/home/update, raw: "{\"content\": \"x\"}", contentType: application/json}, expect: {code: 200501}}
+      - {name: create via update, actor: student, request: {method: POST, path: /api/func/home/update, json: {content: [a, b, c]}}, expect: {code: 1}}
+      - {name: get, actor: student, request: {method: GET, path: /api/func/home/get}, expect: {code: 1}}
+      - {name: update to empty list keeps content (zero value omitted), actor: student, request: {method: POST, path: /api/func/home/update, json: {content: []}}, expect: {code: 1}}
+      - {name: update missing content, actor: student, request: {method: POST, path: /api/func/home/update, json: {}}, expect: {code: 1}}
+      - {name: update new content, actor: student, request: {method: POST, path: /api/func/home/update, json: {content: [x]}}, expect: {code: 1}}
+      - {name: get again, actor: student, request: {method: GET, path: /api/func/home/get}, expect: {code: 1}}
+
+  - id: FUN-002
+    desc: customize home and lessons with NULL columns, duplicate rows, other users' rows, unknown ids and database failures (Step 5.3 group 2 evidence)
+    routes: [GET /api/func/home/get, POST /api/func/home/update, POST /api/func/lesson/create, POST /api/func/lesson/get, POST /api/func/lesson/update, POST /api/func/lesson/delete]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - *loginStudent2
+      - *loginGrad
+      - name: home rows with NULL content, duplicates and another user
+        sql:
+          - >-
+            INSERT INTO customize_homes (username, content) VALUES
+            ('202301010102', NULL), ('202301010101', 'first;one'), ('202301010101', 'second'), ('other', 'o')
+        actor: student
+        request: {method: GET, path: /api/func/home/get}
+        expect: {code: 1}
+      - {name: home NULL content reads as one empty item, actor: student2, request: {method: GET, path: /api/func/home/get}, expect: {code: 1}}
+      - {name: home update writes the first duplicate only, actor: student, request: {method: POST, path: /api/func/home/update, json: {content: [n1, n2]}}, expect: {code: 1}}
+      - {name: home update of NULL content, actor: student2, request: {method: POST, path: /api/func/home/update, json: {content: [""]}}, expect: {code: 1}}
+      - {name: home update with empty strings, actor: student2, request: {method: POST, path: /api/func/home/update, json: {content: ["", ""]}}, expect: {code: 1}}
+      - {name: home null content, actor: grad, request: {method: POST, path: /api/func/home/update, json: {content: null}}, expect: {code: 1}}
+      - {name: home get after empty create, actor: grad, request: {method: GET, path: /api/func/home/get}, expect: {code: 1}}
+      - name: lessons with NULL columns and other users in the same term
+        sql:
+          - >-
+            INSERT INTO lessons (username, campus, lesson_name, lesson_place, sections, week, weekday, term, year) VALUES
+            ('202301010101', NULL, 'n', NULL, '1', '1', '1', '上', '2025'),
+            ('202301010101', 'c2', 'second', 'p2', '2', '2', '2', '上', '2025'),
+            ('202301010102', 'c', 'other', 'p', '1', '1', '1', '上', '2025'),
+            ('202301010101', 'c', 'next', 'p', '1', '1', '1', '下', '2025'),
+            ('202301010101', 'c', 'last', 'p', '1', '1', '1', '上', '2024')
+        actor: student
+        request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}
+        expect: {code: 1}
+      - {name: lesson update unknown id, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 99, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: 上, year: "2025"}}, expect: {code: 1}}
+      - {name: lesson update negative id, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: -1, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: 上, year: "2025"}}, expect: {code: 1}}
+      - {name: lesson update wrong id type, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: "1", campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: 上, year: "2025"}}, expect: {code: 200501}}
+      - {name: lesson update lowercase id key, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {id: 1, campus: y, lessonName: y, lessonPlace: y, sections: y, week: y, weekday: y, term: 上, year: "2025"}}, expect: {code: 1}}
+      - {name: lesson update NULL row, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: z, lessonName: z, lessonPlace: z, sections: z, week: z, weekday: z, term: 上, year: "2025"}}, expect: {code: 1}}
+      - {name: lesson delete unknown id, actor: student, request: {method: POST, path: /api/func/lesson/delete, json: {ID: 99}}, expect: {code: 1}}
+      - {name: lesson delete anonymous, request: {method: POST, path: /api/func/lesson/delete, json: {ID: 2}}, expect: {code: 200503}}
+      - {name: lesson get after writes, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}, expect: {code: 1}}
+      - name: home get fails when the table is unavailable
+        sql: ["RENAME TABLE customize_homes TO customize_homes_off"]
+        actor: student
+        request: {method: GET, path: /api/func/home/get}
+        expect: {code: 200500}
+      - {name: home update fails, actor: student, request: {method: POST, path: /api/func/home/update, json: {content: [f]}}, expect: {code: 200500}}
+      - name: lesson get fails when the table is unavailable
+        sql: ["RENAME TABLE customize_homes_off TO customize_homes", "RENAME TABLE lessons TO lessons_off"]
+        actor: student
+        request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}
+        expect: {code: 200500}
+      - {name: lesson create fails, actor: student, request: {method: POST, path: /api/func/lesson/create, json: *lesson}, expect: {code: 200500}}
+      - {name: lesson update fails, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: 上, year: "2025"}}, expect: {code: 200500}}
+      - {name: lesson delete fails, actor: student, request: {method: POST, path: /api/func/lesson/delete, json: {ID: 1}}, expect: {code: 200500}}
+      - name: lesson get after restore
+        sql: ["RENAME TABLE lessons_off TO lessons"]
+        actor: student
+        request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}
+        expect: {code: 1}
+
+  - id: FUN-010
+    desc: custom lessons CRUD (no ownership check on update/delete in legacy)
+    routes: [POST /api/func/lesson/create, POST /api/func/lesson/get, POST /api/func/lesson/update, POST /api/func/lesson/delete]
+    seed: [base]
+    steps:
+      - {name: anon create, request: {method: POST, path: /api/func/lesson/create, json: *lesson}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: create missing year, actor: student, request: {method: POST, path: /api/func/lesson/create, json: {campus: a, lessonName: b, lessonPlace: c, sections: d, week: e, weekday: f, term: g}}, expect: {code: 200501}}
+      - {name: create ok, actor: student, request: {method: POST, path: /api/func/lesson/create, json: *lesson}, expect: {code: 1}}
+      - {name: create ok 2, actor: student, request: {method: POST, path: /api/func/lesson/create, json: {campus: 朝晖, lessonName: 二, lessonPlace: 楼, sections: "3", week: "2", weekday: "2", term: 下, year: "2025"}}, expect: {code: 1}}
+      - {name: get missing term, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {year: "2025"}}, expect: {code: 200501}}
+      - {name: get term 上, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}, expect: {code: 1}}
+      - {name: get none, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "1999"}}, expect: {code: 1}}
+      - {name: update id zero, actor: student, request: {method: POST, path: /api/func/lesson/update, json: *lesson}, expect: {code: 200501}}
+      - {name: update missing field with id, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1}}, expect: {code: 200501}}
+      - {name: update ok, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: 莫干山, lessonName: 改, lessonPlace: B, sections: "5", week: "1", weekday: "3", term: 上, year: "2025"}}, expect: {code: 1}}
+      - *loginGrad
+      - {name: other user updates foreign lesson, actor: grad, request: {method: POST, path: /api/func/lesson/update, json: {ID: 2, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: x, year: x}}, expect: {code: 1}}
+      - {name: delete missing id, actor: student, request: {method: POST, path: /api/func/lesson/delete, json: {}}, expect: {code: 200501}}
+      - {name: other user deletes foreign lesson, actor: grad, request: {method: POST, path: /api/func/lesson/delete, json: {ID: 1}}, expect: {code: 1}}
+      - {name: get after, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}, expect: {code: 1}}
+
+  - id: FUN-020
+    desc: ZF class table, score, mid-term score and exam through funnel with ZF binding
+    routes: [POST /api/func/zf/classtable, POST /api/func/zf/score, POST /api/func/zf/midtermscore, POST /api/func/zf/exam]
+    seed: [base]
+    restart: true
+    stub:
+      - *probe
+      - *ucok
+      - {method: POST, path: /funnel/student/zf/score, body: {code: 200, message: ok, data: {scoreList: [{name: a, score: "90"}]}}}
+      - {method: POST, path: /funnel/student/zf/midtermscore, body: {code: 200, message: ok, data: null}}
+      - {method: POST, path: /funnel/student/zf/exam, body: {code: 200, message: ok, data: []}}
+    steps:
+      - {name: anon, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: classtable missing term, actor: student, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025"}}, expect: {code: 200501}}
+      - {name: classtable ok, actor: student, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 1}}
+      - {name: score ok, actor: student, request: {method: POST, path: /api/func/zf/score, json: {year: "2025", term: 上}}, expect: {code: 1}}
+      - {name: midterm null data, actor: student, request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025", term: 上}}, expect: {code: 1}}
+      - {name: exam empty array, actor: student, request: {method: POST, path: /api/func/zf/exam, json: {year: "2025", term: 上}}, expect: {code: 1}}
+      - {name: exam funnel 500 body, actor: student, stub: [{method: POST, path: /funnel/student/zf/exam, body: {code: 500, message: x}}], request: {method: POST, path: /api/func/zf/exam, json: {year: "2025", term: 上}}, expect: {code: 200500}}
+      - {name: midterm timeout-like invalid body, actor: student, stub: [{method: POST, path: /funnel/student/zf/midtermscore, raw: ""}], request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025", term: 上}}, expect: {code: 200500}}
+      - {name: score funnel 416 clears ZF binding, actor: student, stub: [{method: POST, path: /funnel/student/zf/score, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/zf/score, json: {year: "2025", term: 上}}, expect: {code: 200526}}
+      - {name: classtable after unbinding has no api, actor: student, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 200527}}
+
+  - id: FUN-023
+    desc: ZF wrong password (412) clears the ZF binding
+    routes: [POST /api/func/zf/classtable]
+    seed: [base]
+    restart: true
+    steps:
+      - *loginStudent
+      - {name: classtable wrong password clears ZF binding, actor: student, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 412, message: x}}], request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 200504}}
+      - {name: info shows zf unbound, actor: student, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+
+  - id: FUN-021
+    desc: ZF routes with OAuth binding and with no binding
+    routes: [POST /api/func/zf/classtable, POST /api/func/zf/exam]
+    seed: [base]
+    restart: true
+    stub:
+      - *probe
+      - *ucok
+      - {method: POST, path: /funnel/student/zf/exam, body: {code: 200, message: ok, data: [{x: 1}]}}
+    steps:
+      - *loginStudent2
+      - {name: oauth classtable, actor: student2, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 下}}, expect: {code: 1}}
+      - {name: oauth exam 416 clears oauth binding, actor: student2, stub: [{method: POST, path: /funnel/student/zf/exam, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/zf/exam, json: {year: "2025", term: 下}}, expect: {code: 200526}}
+      - *loginGrad
+      - {name: nothing bound, actor: grad, request: {method: POST, path: /api/func/zf/exam, json: {year: "2025", term: 下}}, expect: {code: 200527}}
+
+  - id: FUN-022
+    desc: free classroom lookup with Redis cache
+    routes: [POST /api/func/zf/room]
+    seed: [base]
+    restart: true
+    stub:
+      - *probe
+      - *ucok
+      - {method: POST, path: /funnel/student/zf/room, body: {code: 200, message: ok, data: [{roomName: A101}]}}
+    steps:
+      - *loginStudent
+      - {name: missing week, actor: student, request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: c, weekday: "1", sections: "1"}}, expect: {code: 200501}}
+      - {name: miss cache then store, actor: student, request: {method: POST, path: /api/func/zf/room, json: *room}, expect: {code: 1}}
+      - {name: cache hit does not call funnel, actor: student, request: {method: POST, path: /api/func/zf/room, json: *room}, expect: {code: 1}}
+      - {name: null data is not cached, actor: student, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 200, message: ok, data: null}}], request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "2", sections: "1-2", week: "3"}}, expect: {code: 1}}
+      - {name: corrupt cache value, actor: student, sql: [], request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "3", sections: "1-2", week: "3"}}, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 200, message: ok, data: {not: array}}}], expect: {code: 1}}
+      - {name: cached object fails to decode as array, actor: student, request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "3", sections: "1-2", week: "3"}}, expect: {code: 200500}}
+      - {name: funnel error, actor: student, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 500, message: x}}], request: {method: POST, path: /api/func/zf/room, json: {year: "2024", term: 上, campus: 屏峰, weekday: "1", sections: "1-2", week: "3"}}, expect: {code: 200500}}
+
+  - id: FUN-030
+    desc: library current and history borrowing
+    routes: [POST /api/func/library/current, POST /api/func/library/history]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - {method: POST, path: /funnel/student/library/borrow/current, body: {code: 200, message: ok, data: [{book: b}]}}
+      - {method: POST, path: /funnel/student/library/borrow/history, body: {code: 200, message: ok, data: []}}
+    steps:
+      - {name: anon, request: {method: POST, path: /api/func/library/current}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: no oauth binding, actor: student, request: {method: POST, path: /api/func/library/current}, expect: {code: 200504}}
+      - *loginStudent2
+      - {name: current ok, actor: student2, request: {method: POST, path: /api/func/library/current}, expect: {code: 1}}
+      - {name: history ok, actor: student2, request: {method: POST, path: /api/func/library/history}, expect: {code: 1}}
+      - {name: history wrong password (clears lib password only), actor: student2, stub: [{method: POST, path: /funnel/student/library/borrow/history, body: {code: 412, message: x}}], request: {method: POST, path: /api/func/library/history}, expect: {code: 200504}}
+      - {name: current 413 retried, actor: student2, stub: [{method: POST, path: /funnel/student/library/borrow/current, body: {code: 413, message: x}}], request: {method: POST, path: /api/func/library/current}, expect: {code: 200500}}

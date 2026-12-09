@@ -1,0 +1,291 @@
+# Refactor Decisions
+
+Decisions are append-only; supersede an entry with a new dated entry instead of editing it.
+
+## D-001 (2026-10-29) Frozen legacy reference
+
+- Reference commit `5e35679ec56521fcf945f2d9bf682be0e1b85fc5`, tree `d87a61a0fb26283141f5ce5379583fcbeca7c46b`. No uncommitted application changes existed at start (only the three untracked runbook documents).
+- Snapshot: `git archive` into `.refactor/legacy-ref/5e35679/` (git-ignored; reproducible from the commit). It is its own module `wejh-go`, so it never imports edited current-tree code.
+- Frozen binary build: `go build -tags=jsoniter -trimpath` in the snapshot with the local Go toolchain. The `jsoniter` tag follows README; the repository `dockerfile`/CI do not pass it, so the deployed encoder is **unconfirmed** (open question Q-001). Candidate and reference are always built with identical tags.
+
+## D-002 (2026-10-29) Selected versions (selection only; not yet applied to the application)
+
+| Component | Selected | Reason |
+| --- | --- | --- |
+| Go toolchain (local) | go1.26.5 darwin/arm64 (installed) | Builds `go 1.22.9` module; used for both reference and candidate builds. |
+| Go directive after Phase 3 | 1.24.7 | Minimum required by mygo v1.6.11 / template. |
+| mygo | v1.6.11 (tag e0313d7) | Declared by pinned template; main differs only in 2 lines of jwt/kit (not used). |
+| gbc / gbc-template | 7a54e3d / 7c5ff37 | Pinned inspected snapshots; reference scaffold = template checkout. |
+| GORM Gen | v0.3.26 | Declared by template (v0.3.29 exists; not selected to avoid unreviewed drift). |
+| GORM | v1.31.0, Gin v1.11.0 | Declared by template; applied only in a separately verified Phase 3 batch. |
+| swaggo/swag, gin-swagger | v1.16.6, v1.6.1 | Latest releases at selection time; fixed versions. |
+| MySQL fixture | `mysql:8.0` @ sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b | Production version unknown (Q-002). |
+| Redis fixture | `redis:7` @ sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5 | Production version unknown (Q-002). |
+
+## D-003 (2026-10-29) Documentation tool
+
+swaggo + gin-swagger (runbook default). Native mygo Swagger is not adopted: its envelope is fixed to `code/message/data`.
+
+## Open questions / deferred issues
+
+- Q-001: Which JSON encoder/build tags does production use (`jsoniter` per README vs default `encoding/json` per dockerfile/CI)?
+- Q-002: Production MySQL/Redis versions and a sanitized schema copy (needed for Step 4.1; the baseline gate uses the legacy AutoMigrate schema in a disposable DB).
+- Q-003: `config/session/config.go` lower-cases `session.name`; Redis session store ignores `redis.db` (always DB 0 via gin-contrib redis `NewStore`). Recorded as legacy behavior to preserve.
+- Q-004 (deferred fix, not applied): `/api/func/lesson/update` and `/delete` act on any lesson id without an ownership check (update also reassigns the lesson to the caller; delete does not read the session at all). Preserved as legacy behavior in Step 5.3 (D-015, gated by FUN-010/FUN-002); a fix needs an owner decision because it changes visible behavior.
+- Q-005 (deferred fix, not applied): `/api/admin/theme/permission/create` loses grants. Legacy appends missing default permission rows to the capacity-20 slice returned by GORM Find while holding pointers into it. When the slice grows (more than 20 rows in total), changes made through the stale pointers, to every existing row processed after the growth, are not saved, yet the response is success. Reproduced by THM-003 (21 students, the first without a row: the other 20 stay ungranted). The candidate keeps this behavior on purpose (D-016); a fix changes stored permissions and needs an owner decision.
+- Q-006 (observation): theme type checks differ between SQL and Go. SQL `type = 'all'` is case-insensitive under utf8mb4_0900_ai_ci, while the Go checks `== "all"` are exact, so a theme typed 'ALL' is a default in queries but gets the limited-theme delete and grant paths. Preserved (THM-003).
+
+## D-004 (2026-10-29) Differential harness design
+
+- Location: `tests/contract/harness` (own Go module `contractharness`, so `go build ./...` of the application is unaffected), scenarios in `tests/contract/scenarios/*.yaml`, fixtures in `tests/contract/fixtures/`.
+- Isolation: one disposable MySQL 8.0 container with two schemas (`wejh_contract_ref`, `wejh_contract_cand`), two Redis containers (16379 ref, 16380 cand), separate working directories (`.refactor/contract-work/{ref,cand}`), and one programmable HTTP stub per side for funnel / user center / yxy. Both processes get `HTTP_PROXY`/`HTTPS_PROXY` pointing at a closed local port, so no request can reach a real external service.
+- Schema: each binary creates its own tables at startup (legacy AutoMigrate, allowed only in the disposable baseline DB). The harness compares both business schemas (columns, types, nullability, defaults, keys, collation, comments, indexes) after every startup.
+- Per step it compares: HTTP status; all headers except Date/Content-Length/Set-Cookie; Set-Cookie attributes (name, path, domain, MaxAge, Secure, HttpOnly, SameSite, Expires within tolerance, value emptiness); JSON bodies structurally with `UseNumber` (missing ≠ null ≠ [], number literals exact, array order exact) or raw bytes for non-JSON; ordered external-call traces (method, path, query, content type, body); then a full side-effect snapshot: every table row (sorted by all columns), every Redis key with type, value and PTTL, and every file/directory under `./tmp`, `./img`, `./files`.
+- Expectations (`expect`) are sanity assertions on the reference only; they prove a scenario reached the intended branch. They are never a substitute for ref/cand equality and are corrected when they misdescribe legacy behavior (see change log).
+
+## D-005 (2026-10-29) Named normalization rules (the only tolerated differences)
+
+| Rule | Scope | Reason |
+| --- | --- | --- |
+| `time` | named JSON paths only (e.g. `$.data.time`, `publishTime` of rows created during the run) | both sides call `time.Now()` independently; requires parseable RFC3339, identical zone offset, equal zero-ness, ≤5 s apart |
+| DB time-type columns | `datetime/timestamp/date/time` columns | same reason; NULL vs non-NULL and >5 s differences still fail |
+| Redis PTTL | all keys | ≤5 s tolerance; -1/-2 must match exactly |
+| `session_*` key names | gin-contrib session keys | random session IDs; values (gob-encoded user id) compared exactly; ties sorted by PTTL |
+| Set-Cookie value | session cookie | securecookie value embeds a timestamp/MAC; only emptiness compared |
+| `uuid` | named JSON paths and file names | upload/export names come from `uuid.NewString()` |
+| `random` (`device_id`, `users.device_id`) | named scenarios only | `utils.GenerateRandomDeviceID` uses math/rand; values replaced by `<rand:N>` in first-appearance order, so cross-request/DB relationships are still verified |
+| `unordered` | named JSON arrays built by ranging over a Go map (`/func/supplies-borrow/supplies`, `/stuac/supplies-borrow/supplies`) | legacy order is random; element multiset compared |
+| startup external calls | liveness probe at boot | probe runs one goroutine per login type; compared as a multiset |
+| xlsx `docProps/core.xml` created/modified | export files | generation-time metadata only; all other zip entries compared byte-for-byte |
+
+## D-006 (2026-10-29) Fixture assumptions
+
+- `./img` exists in the working directory (deployment-provided); `./tmp` and `./files` are created by the legacy code on demand.
+- Process environment: `TZ=UTC`, `GIN_MODE=release`; the legacy `main` forces `time.Local = CST(+8)` regardless. MySQL server time zone is the container default (UTC); production value unknown (Q-002).
+- Configuration: single funnel API in `zfCircuit.apis` (makes the random load balancer deterministic), probe duration 1 h, session driver redis, wechat driver memory, log writer file.
+
+## D-007 (2026-11-13) mygo component adoption (Step 3.2)
+
+| Component | Decision | Reason / compatibility settings |
+| --- | --- | --- |
+| `ndb` (DB connection) | ADOPTED in `config/database` via `ndb.New(legacyNdbConfig())`, no IoC boot | Overrides: DefaultDatetimePrecision=3 (the gate proved precision 0 changes DDL for users.create_time and supplies.deleted_at), TranslateError=false, DisableForeignKeyConstraintWhenMigrating=true, OpenLogger=false (gorm logger.Default as before), pool = database/sql defaults. DSN unchanged. AutoMigrate kept until Step 4.2. |
+| `config` | DEFERRED (owner decision) | `config.Boot(dir)` loads a config directory into IoC viper instances and expects an `app` section: this changes the deployment configuration layout. Legacy `config/config` (viper, ./config.yaml, WatchConfig) stays. |
+| `nlog` | DEFERRED (owner decision) | logrus JSON to ./logs/app.log would replace the zap/WeJH-SDK log format and location used by operators; log output is not in the verified contract (G-6). |
+| `httpserver` / `reply` / `middleware/cors` | NOT ADOPTED on legacy routes | requestid header, different recovery body, 10 s shutdown and the code/message/data envelope all change observable behavior (reports/0.2-a1). |
+| `session` | NOT ADOPTED | gin-contrib/sessions 1.0.4 (boj/redistore) is kept and verified cross-compatible with legacy sessions in both directions (reports/3.1-a4/session-cross-compat.txt). |
+| `nesty`, `nedis`, `lock`, `jwt`, `wechat`, `feishu` | NOT ADOPTED | no legacy counterpart is being replaced in this compatibility refactor; external clients stay until their module migrates (Step 5.3). |
+
+TranslateError: `grep` finds no use of gorm.ErrDuplicatedKey/ErrForeignKeyViolated or raw MySQL error codes, and current routes map DB errors to fixed codes. A changed setting would therefore not be observable today; it is kept false so error identities stay unchanged for later migrations.
+
+## D-008 (2026-11-24) Owner decisions of 2026-11-24 and resulting choices
+
+| Topic | Owner instruction | Resulting choice |
+| --- | --- | --- |
+| Business schema / sanitization (Q-002) | "Keep the pre-refactor project's strategy" | The baseline schema is the schema the legacy project itself creates (frozen 5e35679 AutoMigrate), captured with SHOW CREATE TABLE from a disposable database and written as reviewed SQL. No production dump is used. Existing databases are adopted only after an automated schema-equivalence check against this baseline (Step 4.1). Risk recorded: production drift from the legacy models is detected at adoption time, not before. |
+| MySQL / Redis versions | "Latest stable versions" | MySQL 9.7.4 LTS (`mysql:lts@sha256:1f2ca53a…bbbf1`; `latest` = 26.10 innovation release, not chosen); Redis 8.12.0 (`redis:latest@sha256:ace7d4c0…fc21`). Fixtures pinned in scripts/contract_env.sh. |
+| Configuration and logging | "Adopt mygo config and log formats, same requirements" | Step 3.2b (mygo config) and 3.2c (nlog) proceed as gated batches. The configuration layout and log format change for operators; HTTP behavior must stay equivalent. Supersedes the DEFERRED rows of D-007. |
+| jsoniter (Q-001) | "Decide yourself" | Release builds use the standard `encoding/json` (no build tags), matching the gbc template Dockerfile. Evidence: every batch since 1.2-a2 passed the full gate under both encoders; env-a1 passed with legacy built `-tags=jsoniter` (as documented in README) against the candidate built without tags. scripts/build_contract_bins.sh now defaults to REF_TAGS=jsoniter / CAND_TAGS="". |
+| Evidence size | "Trim reports; remove unimportant JSON reports" | All per-run `report.json` files (53 files, 18 MB of full step dumps) and redundant route-inventory copies were deleted. Kept: console summaries, binary hashes, comparisons, READMEs. The harness now writes compact reports (summary + failing steps only); `-full-report` restores full dumps for debugging. |
+
+## D-009 (2026-11-24) Configuration moved to the mygo format (Step 3.2b)
+
+Loaded with `mygo/config.Boot("conf/")`; the default scope is `conf/config.yaml`. `conf/config.yaml` is git-ignored and `conf/config.example.yaml` is the template. The root `config.example.yaml` was removed. `config.Config` stays the viper instance used by the code and keeps `WatchConfig()`. A missing file still fails at start with "Config not found".
+
+| Legacy key | New key | Default when unset (unchanged semantics) |
+| --- | --- | --- |
+| `server.port` | `http_server.addr` (full address, e.g. `":8080"`) | none (as before) |
+| `database.user/pass/host/port/name` | `db.username/password/host/port/database` (ndb keys, decoded onto the legacy-compatible ndb defaults of D-007) | ndb defaults host localhost, port 3306 (legacy produced an empty host/port DSN, which also failed) |
+| `redis.host` + `redis.port` / `db` / `pass` | `redis.addrs[0]` (`host:port`) / `db` / `password` (nedis keys) | localhost:6379, DB 0, empty password |
+| `session.name` / `session.driver` | unchanged | `wejh-session` (lower-cased) / memory |
+| `wechat.appid/appsecret/driver` | `biz.wechat.appid/appsecret/driver` | appid/appsecret required (fatal), driver memory |
+| `funnel.host` | `biz.funnel.host` | empty |
+| `zfCircuit.studentId/oauthPassword/zfPassword/duration/apis` | `biz.zf_circuit.student_id/oauth_password/zf_password/duration/apis` | empty / 0 |
+| `user.host` | `biz.user_center.host` | empty |
+| `yxy.host` | `biz.yxy.host` | empty |
+| `log.*` | unchanged until Step 3.2c (nlog) | as before |
+
+Operator action at release: convert each environment's `config.yaml` to `conf/config.yaml` with this table.
+
+## D-010 (2026-11-24) Logging moved to mygo nlog (Step 3.2c)
+
+- `config/logger.Init` boots `nlog` from the `log` section of conf/config.yaml (keys filename, max_size, max_age, max_backups, local_time, compress, level as logrus levels 0–6). It then replaces the global zap logger with a bridge (`config/logger/nlogcore.go`, `NewZapBridge`). The 63 existing `zap.L()` calls stay unchanged and write logrus JSON lines (`app`, `level`, `msg`, `error`, `ts`, `time`, business fields under `body`) to the nlog file (default ./logs/app.log).
+- Level mapping: debug/info/warn/error/fatal are one-to-one. zap panic/dpanic are written at `error` with `body.zap_level`, because logrus would itself panic at PanicLevel; zap still performs the panic or exit after the write, as before.
+- Consequences for operators: log file name, format and rotation keys change (owner decision D-008). The legacy WeJH-SDK zapHelper console+file writer is gone, and `go mod tidy` removed github.com/zjutjh/WeJH-SDK and its transitive modules. Gin's own access logger (gin.Default) is unchanged.
+- Legacy log keys → nlog: `log.level "info"` → `level: 4`; `log.loggerDir` + `log.name` → `filename`; `logMaxSize` → `max_size`; `logMaxAge` → `max_age`; `logCompress` → `compress`; `disableStacktrace` / `writer` have no nlog equivalent (stack traces are no longer written; output is file only, or `/dev/stdout` via filename).
+
+## D-011 (2026-11-24) SQL ownership: baseline, runner, adoption (Step 4.1)
+
+- Schema authority: `deploy/sql/migrations/*.up.sql`, reviewed and numbered. `000001_baseline.up.sql` is the legacy-created schema captured on MySQL 9.7.4 (D-008); reviewed details are listed in its header. `SHA256SUMS` pins the released files, and the tool refuses to run if any of them is edited. There are no down migrations: rollback is by backup and restore (Step 7.2).
+- Runner: golang-migrate v4.19.1 (`schema_migrations(version, dirty)`), wrapped by `deploy/sql/cmd/dbmigrate` (`up`, `version`, `check`, `adopt`). It lives in its own Go module `wejh-go/deploy/sql`, so its large driver dependency graph and the x/* upgrades it would force stay out of the application module and binary. The tool takes an explicit DSN (`-dsn` / `WEJH_MIGRATE_DSN`) and never reads the application config.
+- Fresh environments: `dbmigrate up`. Existing environments: `dbmigrate adopt`. It applies the migrations to a scratch database `<db>__wejh_baseline_check` and compares business tables (table options, columns with type/nullability/default/extra/collation/comment, indexes), excluding schema_migrations. Only if they are identical does it `force` the latest version. A refused database is left unchanged. adopt and check need an operator account with CREATE/DROP DATABASE; the application runtime account needs DML only (Step 4.2).
+- Business initialization/config data (configs rows such as initKey/encryptKey) is not part of the migrations and is not seeded by them.
+
+## D-012 (2026-11-26) Owner-approved fixes from the Phase 3–4 review
+
+The owner instructed "Fix all" for the eight review findings. Two of them change behavior in failure modes and are therefore explicit scope decisions, not silent historical bug fixes:
+- Session store: `sessionRedis.NewStore` errors are no longer ignored. Legacy kept running with a nil store and every request panicked (HTTP 500); the candidate now exits at startup with "Session store init failed" when Redis is unreachable.
+- `http_server.addr` is validated at startup (non-empty host:port). A missing key no longer binds :80 silently, and "8080" without the colon fails with an explicit message.
+The other fixes do not change any verified behavior: dbmigrate `up` refuses unversioned existing databases; Redis addresses are joined with net.JoinHostPort (IPv6-safe; IPv4/hostname results unchanged); zap Panic/DPanic are written at logrus panic level and are never filtered; an empty schema_migrations gives a precise startup error; the stdout-logging change is documented in conf/config.example.yaml; the Makefile gates are `.NOTPARALLEL`.
+
+## D-013 (2026-11-26) GORM Gen configuration (Step 5.1)
+
+- Generator: `cmd/gen` (main module, because the generated `dao/query` imports gorm.io/gen at run time). It takes an explicit DSN and never imports packages that read runtime config. `make gen` builds a disposable `wejh_gen_dev` with `dbmigrate up` and runs it. Versions: gorm.io/gen v0.3.26 with gorm.io/plugin/dbresolver v1.6.2, gorm.io/datatypes v1.2.7 and gorm.io/hints v1.1.2, aligned with the gbc template. Gen's default dbresolver v1.5.0 does not compile against GORM 1.31.
+- Allowlist: the 18 business tables of the baseline; schema_migrations is never generated. Output: `dao/model` (persistence models, `*.gen.go`) and `dao/query` (typed queries with default query + query interfaces).
+- Types: FieldNullable=false and FieldCoverable=false (non-pointer, like the legacy models, so NULL text/numbers read as zero values); FieldSignable=true (unsigned stays unsigned); type and index tags are kept. Explicit map: tinyint(1)→bool, tinyint unsigned→uint8, other tinyint→int8. Every timestamp/datetime column (all NULL DEFAULT NULL in the baseline) maps to `*time.Time` so NULL↔nil is exact; legacy models relied on `default:null` tags instead. supplies.deleted_at stays gorm.DeletedAt. Generated models are persistence types only and must never be serialized as legacy API responses (repositories map them to DTOs in Step 5.2+).
+- Chinese trailing comments: `cmd/gen/gencomment.go` runs after `g.Execute()` and appends "<中文业务名词>：<用途>" comments built from per-model nouns and per-method phrases (closures by enclosing function and order). An unknown model, method or closure fails generation, so comments never fall back to generic text. The step is idempotent and gofmt-formatted; generated files are never edited by hand.
+
+## D-014 (2026-11-26) Announcement slice layout and semantics (Step 5.2)
+
+- Layout: the application package `app/application/announcement` holds the API (`Service`), the business rules (`service_impl.go`, e.g. PublishTime = now on create) and the repository port (`Repository`, `Record`). The GORM Gen implementation lives in `app/repositories/announcementRepository` and is the only code that sees `dao/model`; it maps generated models to `Record` explicitly. Dependencies are built in `config/router/deps.go` with `query.Use(database.DB)`; the global `query.SetDefault` is not used.
+- Preserved semantics, each matched to the legacy GORM call: List has no ORDER BY, only LIMIT; an empty result is a non-nil empty slice (JSON `[]`), an error is nil. NULL title/content read as "" and NULL publish_time as the zero time. Update writes only non-zero fields (struct Updates) and, like legacy `Where(&Announcement{ID: id})`, adds no condition when id is 0 so GORM reports ErrMissingWhereClause; Delete does the same. Unknown ids are not errors. The adapter keeps the legacy error mapping (list → ServerError, create → AbortWithError, update/delete → ParamError).
+- The legacy `announcementServices` package and the old admin/system announcement controllers are now unreachable from the router, but are kept until Step 5.4 removes old implementations after all slices pass (runbook 5.4). The `db-write` harness perturbation now targets the new service, since mutating the old service is no longer observable.
+- Binary dependencies: importing dao/query links gorm.io/gen (field, helper and internal packages) and gorm.io/datatypes into the application. No postgres, sqlserver or sqlite driver package is linked (`go list -deps .`).
+
+## D-015 (2026-11-30) Custom home and lessons (Step 5.3 group 2)
+
+- Same layout as D-014: `app/application/{customizehome,lesson}` (API, rules, repository port), `app/repositories/{customizeHomeRepository,lessonRepository}` (Gen), adapters in `app/compat/legacy/{customizeHome,lesson}.go`. `funcRouterInit` now receives the dependencies like the other routers.
+- Session lookup stays in the adapters through the legacy `sessionServices.GetUserSession` (cookie id → users row) until the login/session group (5.3 group 4) migrates it. It is transport-side identity resolution, not business logic of these slices, and is listed in routeMapping as "session via legacy sessionServices (D-015)".
+- Custom home: the ";" join/split format is a business rule in the service. Lookup is `First` by username (ORDER BY id LIMIT 1; with duplicates the first row is read and updated), no condition when the username is empty; not found → create on save, ServerError on get. Save on an existing row writes only non-zero fields, so an empty list never clears content. The request tag typo `binging` is kept, so `content` is not validated.
+- Lessons: list conditions are the non-empty username/term/year (struct-condition semantics), no ORDER BY. Update requires a non-zero `ID` (ParamError otherwise, before the session check) and writes non-zero fields; update and delete do not check ownership (Q-004).
+
+## D-016 (2026-12-01) Themes and theme permissions (Step 5.3 group 3, batch a3)
+
+- Layout as D-014/D-015: `app/application/theme` (Config/permission JSON types identical to the legacy models, Repository port, Service), `app/repositories/themeRepository` (each method documents the legacy GORM call it replaces), `app/compat/legacy/theme.go` (8 adapters). The admin delete and grant flows keep the legacy order: existence check by row count (so duplicate ids fail), then First by id, then the operation.
+- The stored JSON is byte-compatible because the marshaled types have the same fields, tags and order as the legacy models. The request forms embed the same struct shapes, so gin/validator behavior (including the ignored `required` on the struct-typed theme_config) is unchanged.
+- Deliberately preserved legacy defects: lost grants after slice growth (Q-005, reproduced with a capacity-20 value slice whose element type has the legacy layout); duplicate student rows collapse to the last row's data on delete; default permission rows are created lazily by read endpoints (including for unknown student ids); the case-sensitivity mismatch (Q-006).
+- The delete flow runs in one Gen transaction (`query.Transaction`) and rolls back on any error, as before. `AddDefaultThemePermission` is still called by legacy registration (userController/reg.go) through themeServices until group 4; the new service has its own equivalent (`ensureDefault`).
+
+## D-017 (2026-12-01) Session lookup and user reads (Step 5.3 group 4, batch a5)
+
+- `app/application/user` holds the User type (decrypted fields), the Repository port and the Service; `app/repositories/userRepository` reads users through Gen. Decryption is in the service and matches legacy DecryptUserKeyInfo: the key is always read first (a cache miss writes Redis), the JHPassword salt suffix is stripped, and malformed ciphertext panics as before.
+- Cookie session handling is transport and lives in the compat layer: `app/compat/legacy/session.go` currentUser/clearSession reproduce sessionServices.GetUserSession/ClearUserSession (missing id → error; unknown user → delete id, save, error; the id is asserted as int). All migrated adapters now use it with user.Service; none imports sessionServices any more.
+- Still legacy, by design for now: the CheckLogin/CheckAdmin/supplies/lost-and-found middlewares and unmigrated controllers call sessionServices.GetUserSession. They are rewired to the compat helper in Step 5.4, after all callers migrate.
+- Temporary dependency B-002: the encryption key comes from legacy `app/config.GetEncryptKey` (Redis cache over the configs table), injected as `user.KeyProvider`. It moves when the system-config module migrates (remaining integrations / admin set routes).
+
+## D-018 (2026-12-01) Login routes (Step 5.3 group 4, batch a6)
+
+- Password, session and WeChat login run through user.Service (FindByUsername, Authenticate, GetByID, WechatOpenID, FindByWechatOpenID) and the compat session helpers (currentUser, setSession: MaxAge 7 days, Path=/api, id stored as int).
+- Preserved legacy details: undergraduates and postgraduates (including NULL type, read as 0) are checked by the user center; every other type compares the local SHA-256 hash. User-center errors pass through as their apiException codes. Session login maps an invalid session to ServerError (not NotLogin), and its response omits `bind.oauth`. WeChat login omits `themePreference`, treats any lookup error as "user not found", and with an empty openID would read the lowest-id user. Duplicate usernames resolve to the lowest id.
+- Temporary bridge B-003: the user-center Login and the WeChat Code2Session client are the legacy ones (`userCenterServices.Login`, `wechat.MiniProgram`), injected through `user.LoginPorts` in config/router/deps.go, until the external integrations migrate (group 7). The WeChat success path is still not gate-covered (G-1).
+- The `cookie` harness perturbation now targets the compat setSession; the legacy sessionServices.SetUserSession is no longer on any migrated route.
+
+## D-019 (2026-12-01) Registration and account lifecycle (Step 5.3 group 4, batch a7)
+
+- user.Service gains RegisterStudent, DeleteAccount, ResetPassword, CreateAdmin, BindStatus; the external user-center calls (register, delete, repass) join B-003 in `user.Ports`. Registration's default theme permission now uses `theme.Service.EnsureDefault`; legacy themeServices.AddDefaultThemePermission has no routed caller left.
+- Preserved details:
+  - registration checks the username by a decrypting lookup, so the key is read;
+  - the user center's ReactiveError is ignored (compared with ==, as before);
+  - the user row is created even when the theme permission then fails, and an insert failure after the user center accepted returns ServerError;
+  - WeChat registration rejects an openID already bound (an empty openID matches the lowest-id user), then writes the whole row back like GORM Save: UPDATE of all non-key columns, including an empty theme_preference over the DB default, with GORM's upsert fallback when no row changes;
+  - password reset re-encrypts secrets with the new hash as salt and writes non-zero fields, matched on username and id;
+  - account deletion leaves the session in place;
+  - admin creation validates nothing and does not read the key;
+  - bind status matches `student_id = ?` exactly (empty matches admin rows) and does not decrypt.
+- Not gate-covered: the WeChat registration success path and its SaveAllColumns write, because Code2Session cannot succeed offline (G-1). The write is implemented as an explicit Select of every non-key column; GORM's own Save would be an upsert, which keeps 'auto' instead of writing ''.
+
+## D-020 (2026-12-01) Account bindings (Step 5.3 group 4, batch a8)
+
+- user.Service gains BindFunnelPassword (zf/oauth), SendYxyCode and LoginYxy. The circuit-breaker host pick, the funnel bind call, device-id generation and the three yxy calls join B-003 in `user.Ports`, wired to the unchanged legacy functions.
+- Preserved details:
+  - the funnel year parameter is `string(rune(year))`;
+  - the plaintext password is set before the funnel call, and on success all secrets are encrypted and the whole row is written back, ignoring write errors;
+  - yxy login performs three successive encrypt+Save write-backs (device id, uid, phone) with a decrypt between them;
+  - a token failure maps to ServerError, while send and login failures pass through.
+- Each write-back uses SaveAllColumns (D-019), which also covers GORM's upsert fallback when a Save changes nothing (USR-007 repeats a yxy login with identical values).
+- With this batch every /api/user route runs on new code. The legacy userController, userServices (except DelPassword, still used by zf/library controllers), sessionServices (middlewares) and adminServices remain only for unmigrated callers and are removed in Step 5.4.
+
+## D-021 (2026-12-09) Notices (Step 5.3 group 5, batch a9)
+
+- `app/application/notice` (Service with PublisherOf, Create, Update, Delete, ListForAdmin, ListAll), `app/repositories/noticeRepository` (Gen), adapters in `app/compat/legacy/notice.go`. Image removal is injected (`notice.ImageRemover`); config/router/deps.go wires it to the legacy rule `os.Remove("./img/" + TrimPrefix(url, config.GetWebpUrlKey()))`, reading the key on every call (B-002).
+- Preserved legacy details:
+  - publisher mapping: zhforu/pfforu/mgsforu → `"For You" 工程`, admin type → `Admin`, others "" (an empty publisher lists every notice);
+  - a missing session makes the publisher nil, and it is dereferenced at the same points as before (insert/list before the query; update/delete after the lookup), so the panic behavior is unchanged;
+  - a non-string image field panics on the type assertion;
+  - lookups use the legacy `LostAndFoundRecord{ID}` struct condition, which GORM resolves to the current table (`notices.id`); id 0 therefore adds no WHERE, so the lookup reads the lowest id, update fails with a missing WHERE, and delete ignores its error yet removes the images and succeeds;
+  - update writes title and content including zero values;
+  - lists are ordered by publish_time desc;
+  - deleting with an empty image URL calls os.Remove("./img/"), which removes an empty ./img directory.
+- Not gate-covered: actual image file removal. No scenario stores a notice image that exists under ./img; the webpUrlKey read and its Redis cache side effect are covered.
+
+## D-022 (2026-12-09) Lost-and-found records (Step 5.3 group 5, batch a10)
+
+- `app/application/lostfound` (Service: PublisherOf, PublicList, AdminList, Kinds, Create, Authorize, Update, Delete), `app/repositories/lostFoundRepository` (Gen), adapters in `app/compat/legacy/lostfound.go`. Updates are split into Authorize then Update, so that the image type assertion still happens after the ownership check, as in legacy.
+- Preserved legacy details:
+  - six named publisher accounts map to campus publishers, admin to `Admin`, others to "";
+  - campus and kind are QueryUnescaped a second time; an unknown lost_or_found value counts as 寻物;
+  - public lists filter on type only when it is given, while admin lists always filter on type (an unset type means false);
+  - `Not("is_processed", true)` excludes NULL is_processed rows too; lists are ordered by publish_time desc, with GORM's own Limit/Offset handling of zero or negative page values;
+  - total_page_num = ceil(count / page_size), so page_size 0 yields NaN/Inf and the legacy JSON-encoding failure;
+  - id 0 lookups use no WHERE, and the id-0 update fails on the missing WHERE;
+  - updates write all columns except id, type, publish_time and publisher, zero values included;
+  - the image cleanup on update compares old images against (img2, img2, img3), a legacy bug kept as is;
+  - delete marks the record processed, clears its images, then removes the three files, reading webpUrlKey each time.
+- Image upload (POST /api/foru/upload_img) is a separate batch (a11): it is pure file handling.
+
+## D-023 (2026-12-09) Image upload (Step 5.3 group 5, batch a11)
+
+- `app/application/imageupload` holds the file pipeline, ported statement by statement from legacy UploadImg:
+  - content sniffing on the first 512 bytes;
+  - for PNG, rename to `<base>.png`, re-encode to `<base>.jpg` at quality 95, delete the `.png` and reopen the `.jpg`;
+  - decode as JPEG and re-encode to `./img/<uuid>.jpg` at quality 40, then delete the temp file;
+  - temp files are kept on failure, and `defer` closes only the first-opened handle.
+- The compat adapter keeps transport behavior: the multipart parse error is ignored, a missing `img` field panics, and the upload is saved to ./tmp before conversion. It returns webpUrlKey + file name, with the key from legacy app/config (B-002). The file-name generator (uuid.NewString) is injected.
+- The `file` harness perturbation now targets the new service.
+
+## D-024 (2026-12-09) Supplies Q&A (Step 5.3 group 6, batch a12)
+
+- Group 6 shares one application package, `app/application/supplies`, and one repository package, `app/repositories/suppliesRepository`, split into a file per area. This batch adds the identity rule (IdentityOf), QAService and the Q&A repository methods; adapters live in `app/compat/legacy/supplies.go`.
+- Preserved legacy details:
+  - identity is "学生事务大厅" for the student-affairs type and "Admin" for admin; any other type writes ServerError and yields a nil identity that callers dereference, so the panic points are unchanged;
+  - the user list filters `publisher = ?` exactly, unordered; the super-admin list is ordered by publisher;
+  - update and delete look the row up first (id 0 adds no WHERE) and then check ownership; a non-owner gets ServerError, not NotAdmin;
+  - update writes title, content and a fresh publish_time, keeping the publisher.
+
+## D-025 (2026-12-09) Supplies personal info (Step 5.3 group 6, batch a13)
+
+- PersonalInfoService (Get, Save) in `app/application/supplies/personalinfo.go`, repository methods in `suppliesRepository/personalinfo.go`, adapters appended to `app/compat/legacy/supplies.go`. The encryption key comes from legacy app/config (B-002).
+- Preserved legacy details:
+  - a missing record returns an object holding only `student_id`, with no error; an empty student id reads the first row;
+  - a found record always has its contact decrypted, so a stored empty contact panics in the legacy AES unpadding (SUP-003);
+  - save encrypts the contact; GORM Save semantics are kept exactly. With an empty student_id (an admin) it is a plain INSERT, which fails on the second save with a duplicate key; otherwise an UPDATE of all non-key columns, falling back to INSERT ... ON DUPLICATE KEY UPDATE when no row changes (first save, or an identical re-save);
+  - the admin lookup's identity check is kept, though it can only pass.
+
+## D-026 (2026-12-09) Supplies (Step 5.3 group 6, batch a14)
+
+- SupplyService (ListForUser, ListForAdmin, Insert, Update, Delete) in `app/application/supplies/supply.go`; repository methods in `suppliesRepository/supply.go`; adapters in `app/compat/legacy/supply.go`. The adapter keeps the legacy response shape: items grouped by name through a Go map, so the outer order is nondeterministic, exactly as in legacy, and the gate compares it with the `unordered` rule.
+- Soft delete: generated `model.Supply` keeps `gorm.DeletedAt`, so Gen queries carry the same `deleted_at IS NULL` scope as legacy. The admin list uses Unscoped; delete uses a soft delete when the supply has a borrowed (3) or returned (4) record, otherwise an Unscoped hard delete. Pending (1) and rejected (2) records of the supply are then deleted.
+- Preserved legacy details:
+  - struct conditions skip zero values, so delete with id 0 reads the first supply and the first borrow record without any WHERE, and removes every pending or rejected record (SUP-014);
+  - the image check on delete uses the caller's identity as organization;
+  - the first borrow record is decrypted, so an empty contact panics;
+  - update handles specs one by one, and earlier writes persist when a later spec fails. New specs assert the image without a nil check; existing specs nil-check, remove the old image if it changed, and overwrite name/spec/campus/stock/img with deleted_at cleared (the legacy Select("*") effect);
+  - an existing spec without an id adds stock (`stock = stock + n`, Gen UpdateSimple).
+
+## D-027 (2026-12-09) User borrowing (Step 5.3 group 6, batch a15)
+
+- BorrowService (ListForUser, Applicant, Apply, Cancel) in `app/application/supplies/borrow.go`; repository methods in `suppliesRepository/borrow.go`; adapters in `app/compat/legacy/borrow.go`. `supplies.BorrowRecord` now carries every column.
+- Preserved legacy details:
+  - **Apply:** session, then personal info (not found → PersonalInfoNotFill; found → contact decrypted, so an empty contact panics), then body binding. The supply lookup is Unscoped, so soft-deleted supplies can be applied for. Then the stock check, then the pending/borrowed duplicate check: an existing record is decrypted, so an invalid stored contact panics. Then the insert with the contact re-encrypted and status 1.
+  - **List:** status 1 lists `(… status 1 …) OR (… status 2 …)` ordered by apply_time desc; other statuses are ordered by borrow_time then apply_time desc. Each record's supply is looked up Unscoped in turn, and any failure fails the whole list.
+  - **Cancel:** the looked-up record is decrypted; a non-owner or non-pending record gets ServerError.
+
+## D-028 (2026-12-09) Admin borrow records (Step 5.3 group 6, batch a16)
+
+- AdminBorrowService (Records, Check, BatchCheck, CancelReject, Return, BatchReturn, CancelReturn, Update) in `app/application/supplies/adminborrow.go`; repository in `suppliesRepository/adminborrow.go`; adapters in `app/compat/legacy/adminborrow.go`. Each service method follows the legacy suppliesServices function step by step.
+- **Justified special SQL (runbook 5.4):** `AdminRecordPage` runs the legacy GORM chain unchanged on Gen's underlying connection (`UnderlyingDB().Session(NewDB)`), scanning into the generated `model.BorrowRecord`, which has the same column set. The chain is `Table("borrow_records").Select("borrow_records.*, supplies.*")` plus JOIN, struct conditions qualified with borrow_records, raw `status IN ?`, and ORDER BY clauses including `CASE WHEN DATE_ADD(borrow_time, INTERVAL 7 DAY) > NOW() …`. One chain serves both Count and Find. Gen's typed API cannot reproduce the scan behavior: same-named columns (id, name, campus, organization) are overwritten by the supply's values, and the handler then re-reads the real record by the remaining fields. SUP-020 covers it, and a gate mutation proves the route runs it.
+- Preserved legacy details:
+  - lookups decrypt contacts, and batch lookups reject duplicate ids through the count check;
+  - stock adjustments run Unscoped on unsigned columns, so an underflow fails after the status update has already been written (partial write; existing SUP-022 steps);
+  - a supply id of 0 adds no WHERE;
+  - batch cancel resets every requested id per formal item and returns only the last operation's error;
+  - update re-checks duplicates only when the supply changes, and re-encrypts the contact.
+
+## D-029 (2026-12-09) Supplies import/export (Step 5.3 group 6, batch a17)
+
+- ImportExportService (Import, ExportRows) in `app/application/supplies/importexport.go`; repository methods appended to `suppliesRepository/adminborrow.go`; adapters in `app/compat/legacy/supplyexcel.go`. The xlsx layout (styles, widths, merged title, header, cell values, time format, ./files/<uuid>.xlsx) is copied verbatim into the adapter as the export format. The service supplies the rows. The file URL prefix comes from legacy app/config (B-002).
+- Preserved legacy details:
+  - import creates missing personal info through the Save upsert path, and decrypts existing info (an empty contact panics);
+  - non-formal kinds create a zero-stock supply when absent;
+  - formal kinds require an existing non-deleted supply (otherwise ServerError without the cause), check stock, and deduct it with the soft-delete scope;
+  - the record is inserted as borrowed (status 3), with apply and borrow time taken from two separate clock reads;
+  - export filters by campus and organization (admin: all) and `status IN (3,4)` (equivalent to the legacy `status = 3 OR status = 4`), decrypts contacts, and reads each supply Unscoped.

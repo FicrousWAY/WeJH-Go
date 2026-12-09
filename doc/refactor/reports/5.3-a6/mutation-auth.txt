@@ -1,0 +1,45 @@
+FAIL USR-001 / admin wrong password
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    set-cookie count: ref 0 cand 1
+    $.code: ref number(200504) cand number(1)
+    $.data: ref null(<nil>) cand object(map[user:map[bind:map[oauth:false yxy:false zf:false] createTime:2024-01-02T03:04:05+08:00 id:1 phoneNum: studentID: themePreference:auto userType:3 username:admin]])
+    $.msg: ref string(密码错误) cand string(OK)
+    external calls: ref 0 cand 1: ref [] cand [{Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"bad","stu_id":"admin"} Matched:true}]
+    redis keys ref 2 cand 3: ref [encryptKey initKey] cand [encryptKey initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799936,3262c150)]
+FAIL USR-001 / foru ok
+    external calls: ref 0 cand 1: ref [] cand [{Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"forupass","stu_id":"foru"} Matched:true}]
+    redis keys ref 3 cand 4: ref [encryptKey initKey session_*] cand [encryptKey initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,acad5299)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799836,3262c150) session_*(604799936,acad5299)]
+FAIL USR-001 / student ok via user center
+    redis keys ref 4 cand 5: ref [encryptKey initKey session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799818,acad5299) session_*(604799918,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,3262c150) session_*(604799835,acad5299) session_*(604799935,880f8bc3)]
+FAIL USR-001 / grad ok via user center
+    redis keys ref 5 cand 6: ref [encryptKey initKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799716,acad5299) session_*(604799815,880f8bc3) session_*(604799918,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799631,3262c150) session_*(604799733,acad5299) session_*(604799832,880f8bc3) session_*(604799934,c34d21ed)]
+FAIL USR-001 / user center 409
+    redis keys ref 5 cand 6: ref [encryptKey initKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799615,acad5299) session_*(604799714,880f8bc3) session_*(604799817,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799531,3262c150) session_*(604799632,acad5299) session_*(604799732,880f8bc3) session_*(604799833,c34d21ed)]
+FAIL USR-001 / user center 404
+    redis keys ref 5 cand 6: ref [encryptKey initKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799515,acad5299) session_*(604799614,880f8bc3) session_*(604799717,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799431,3262c150) session_*(604799532,acad5299) session_*(604799632,880f8bc3) session_*(604799733,c34d21ed)]
+FAIL USR-001 / user center 500
+    redis keys ref 5 cand 6: ref [encryptKey initKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799414,acad5299) session_*(604799513,880f8bc3) session_*(604799616,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799329,3262c150) session_*(604799431,acad5299) session_*(604799530,880f8bc3) session_*(604799632,c34d21ed)]
+FAIL USR-001 / user center invalid body
+    redis keys ref 5 cand 6: ref [encryptKey initKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799313,acad5299) session_*(604799413,880f8bc3) session_*(604799515,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799229,3262c150) session_*(604799330,acad5299) session_*(604799430,880f8bc3) session_*(604799531,c34d21ed)]
+FAIL USR-005 / foru local password
+    external calls: ref 0 cand 1: ref [] cand [{Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"forupass","stu_id":"foru"} Matched:true}]
+FAIL USR-005 / stuac wrong password
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    set-cookie count: ref 0 cand 1
+    $.code: ref number(200504) cand number(1)
+    $.data: ref null(<nil>) cand object(map[user:map[bind:map[oauth:false yxy:false zf:false] createTime:2024-01-02T03:04:05+08:00 id:3 phoneNum: studentID: themePreference:dark userType:4 username:stuac]])
+    $.msg: ref string(密码错误) cand string(OK)
+    external calls: ref 0 cand 1: ref [] cand [{Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x","stu_id":"stuac"} Matched:true}]
+    redis keys ref 3 cand 4: ref [encryptKey initKey session_*] cand [encryptKey initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799823,acad5299)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799840,acad5299) session_*(604799937,17617653)]
+FAIL USR-005 / duplicate username uses the lowest id
+    external calls: ref 0 cand 1: ref [] cand [{Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"adminpass","stu_id":"admin"} Matched:true}]
+scenarios=13 steps=101 failed=11 lifecycleDiffs=0 covered=13/103 unknownRouteRefs=0

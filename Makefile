@@ -4,4 +4,61 @@ build:
 build-linux:
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o wejh
 
-.PHONY: build build-linux
+# ---- Refactor verification gates (see doc/claudeCodeRefactor.en.md) ----
+# The gates share one set of fixture containers (contract_env.sh up recreates them) and later gates reuse
+# state written by earlier ones, so they must never run in parallel, even under `make -j`.
+.NOTPARALLEL:
+# Reports go to .refactor/runs/<target>-<timestamp>/ unless REPORT is given.
+STAMP := $(shell date +%Y%m%d-%H%M%S)
+
+# Frozen legacy binary vs candidate binary on Docker MySQL/Redis fixtures; all 103 routes must be covered.
+verify-legacy-equivalence:
+	scripts/verify_legacy_equivalence.sh $(or $(REPORT),.refactor/runs/equivalence-$(STAMP)) -require-full-coverage
+
+# Slow suite (timeouts, transport errors, breaker/probe recovery, shutdown timing; a few minutes); not part of the per-batch gate.
+verify-legacy-slow:
+	scripts/contract_env.sh up
+	scripts/build_contract_bins.sh >/dev/null
+	cd tests/contract/harness && go build -o ../../../.refactor/bin/harness .
+	cd deploy/sql && go build -o ../../.refactor/bin/dbmigrate ./cmd/dbmigrate
+	.refactor/bin/harness -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out $(or $(REPORT),.refactor/runs/slow-$(STAMP)) -probe-duration 10s -scenarios 'tests/contract/scenarios-slow/*.yaml'
+
+# Step 4.1 checks for deploy/sql/migrations on disposable databases (run after one equivalence gate run,
+# which writes the legacy fixture config it reuses).
+verify-schema-baseline:
+	scripts/verify_schema_baseline.sh $(or $(REPORT),.refactor/runs/schema-$(STAMP))
+
+# Step 4.2 checks: no runtime DDL (DML-only account, schema unchanged by startup) and clear refusal of
+# missing/mismatched/dirty schema versions. Run after verify-legacy-equivalence.
+verify-no-runtime-ddl:
+	scripts/verify_no_runtime_ddl.sh $(or $(REPORT),.refactor/runs/no-ddl-$(STAMP))
+
+# Regenerate dao/model and dao/query from a disposable database built by deploy/sql migrations (Step 5.1).
+gen:
+	scripts/contract_env.sh up
+	cd deploy/sql && go build -o ../../.refactor/bin/dbmigrate ./cmd/dbmigrate
+	docker exec wejh-contract-mysql mysql -uroot -pcontract -e "DROP DATABASE IF EXISTS wejh_gen_dev; CREATE DATABASE wejh_gen_dev DEFAULT CHARACTER SET utf8mb4" 2>/dev/null
+	.refactor/bin/dbmigrate -dsn 'root:contract@tcp(127.0.0.1:13306)/wejh_gen_dev' up
+	go run ./cmd/gen -dsn 'root:contract@tcp(127.0.0.1:13306)/wejh_gen_dev'
+
+# Step 5.1 checks: fresh generation equals dao/, determinism, no DDL, metadata vs schema, build, comments.
+verify-generated:
+	scripts/verify_generated.sh $(or $(REPORT),.refactor/runs/generated-$(STAMP))
+
+# Proves the harness fails on deliberate response/DB/Redis/external-call/Cookie/file/status changes.
+verify-harness-sensitivity:
+	scripts/perturbation_check.sh $(or $(REPORT),.refactor/runs/perturb-$(STAMP))
+
+# Static AST route inventory reconciled with the runtime Gin registration for the candidate tree.
+verify-route-inventory:
+	scripts/route_inventory.sh . $(or $(REPORT),.refactor/runs/routes-$(STAMP))
+
+# AST audit of trailing Chinese purpose comments on every project-owned function and closure.
+# Fails until the Step 5.4 sweep annotates the legacy code.
+verify-function-comments:
+	go run ./tests/contract/tools/funccomment -summary $$(ls -d app config cmd register dao tests main.go 2>/dev/null)
+
+# Aggregate of the gates implemented so far; exits non-zero if any gate fails.
+verify-refactor: verify-route-inventory verify-legacy-equivalence verify-no-runtime-ddl verify-schema-baseline verify-generated verify-function-comments
+
+.PHONY: build build-linux gen verify-generated verify-no-runtime-ddl verify-schema-baseline verify-legacy-slow verify-legacy-equivalence verify-harness-sensitivity verify-route-inventory verify-function-comments verify-refactor

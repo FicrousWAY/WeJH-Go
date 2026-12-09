@@ -1,0 +1,15 @@
+FAIL SUP-001 / info existing (decrypted contact)
+    $.data.contact: ref string(13800000000) cand string(S1PL6z9VKnw-nGNipNDXUQ)
+FAIL SUP-001 / info after create
+    $.data.contact: ref string(13900000000) cand string(tNfzN7QjBlcVaUkBJS__JA)
+FAIL SUP-003 / admin reads the empty-id row
+    $.data.contact: ref string(e) cand string(WmKTqP_E16ihcE-kNtxB9w)
+FAIL SUP-003 / stored empty contact panics on read
+    status: ref 500 cand 200
+    header Content-Type: ref "" cand "application/json; charset=utf-8"
+    body (non-JSON or JSON mismatch): ref "" cand "{\"code\":1,\"data\":{\"name\":\"n\",\"gender\":\"g\",\"student_id\":\"empty-contact\",\"college\":\"c\",\"dormitory\":\"d\",\"contact\":\"\"},\"msg\":\"OK\"}"
+FAIL SUP-003 / restored
+    $.data.contact: ref string(e) cand string(WmKTqP_E16ihcE-kNtxB9w)
+FAIL SUP-020 / student info existing
+    $.data.contact: ref string(13800000000) cand string(S1PL6z9VKnw-nGNipNDXUQ)
+scenarios=13 steps=177 failed=6 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

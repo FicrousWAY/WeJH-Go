@@ -8,3 +8,6 @@ wejh-go.exe
 wejh
 logs
 .serena
+# refactor: frozen legacy reference, upstream snapshots, fixture runtime data
+.refactor/
+!tests/unit/**/config.yaml

@@ -1,0 +1,18 @@
+go: added github.com/zjutjh/mygo v1.6.11
+go: downgraded github.com/gomodule/redigo v2.0.0+incompatible => v1.9.2
+go: upgraded github.com/bradfitz/gomemcache v0.0.0-20230905024940-24af94b03874 => v0.0.0-20250403215159-8d39553ac7cf
+go: upgraded github.com/fsnotify/fsnotify v1.7.0 => v1.9.0
+go: upgraded github.com/gabriel-vasile/mimetype v1.4.8 => v1.4.9
+go: upgraded github.com/gin-contrib/cors v1.7.2 => v1.7.6
+go: upgraded github.com/gin-contrib/sessions v1.0.2 => v1.0.4
+go: upgraded github.com/gorilla/sessions v1.3.0 => v1.4.0
+go: upgraded github.com/sagikazarmark/locafero v0.4.0 => v0.11.0
+go: upgraded github.com/sourcegraph/conc v0.3.0 => v0.3.1-0.20240121214520-5f936abd7ae8
+go: upgraded github.com/spf13/afero v1.11.0 => v1.15.0
+go: upgraded github.com/spf13/cast v1.7.1 => v1.10.0
+go: upgraded github.com/spf13/pflag v1.0.5 => v1.0.10
+go: upgraded github.com/spf13/viper v1.19.0 => v1.21.0
+go: upgraded golang.org/x/mod v0.25.0 => v0.26.0
+go: upgraded golang.org/x/sync v0.16.0 => v0.17.0
+go: upgraded golang.org/x/text v0.27.0 => v0.28.0
+go: upgraded golang.org/x/tools v0.34.0 => v0.35.0

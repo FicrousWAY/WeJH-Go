@@ -1,32 +1,31 @@
 package router
 
 import (
+	"wejh-go/app/compat/legacy"
+	"wejh-go/app/config"
 	"wejh-go/app/controllers/adminController"
-	"wejh-go/app/controllers/funcControllers/lostAndFoundRecordController"
-	"wejh-go/app/controllers/funcControllers/noticeController"
-	"wejh-go/app/controllers/funcControllers/suppliesController"
 	"wejh-go/app/midwares"
 
 	"github.com/gin-gonic/gin"
 )
 
 // 注册杂项路由
-func adminRouterInit(r *gin.RouterGroup) {
+func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 
 	admin := r.Group("/admin", midwares.CheckAdmin)
 	{
-		admin.GET("/check", adminController.CheckAdmin)
+		admin.GET("/check", legacy.CheckAdmin(deps.user))
 		announcement := admin.Group("/announcement")
 		{
-			announcement.POST("/create", adminController.CreateAnnouncement)
-			announcement.POST("/delete", adminController.DeleteAnnouncement)
-			announcement.POST("/update", adminController.UpdateAnnouncement)
+			announcement.POST("/create", legacy.CreateAnnouncement(deps.announcement))
+			announcement.POST("/delete", legacy.DeleteAnnouncement(deps.announcement))
+			announcement.POST("/update", legacy.UpdateAnnouncement(deps.announcement))
 		}
 		applist := admin.Group("/applist")
 		{
-			applist.POST("/create", adminController.CreateApplist)
-			applist.POST("/delete", adminController.DeleteApplist)
-			applist.POST("/update", adminController.UpdateApplist)
+			applist.POST("/create", legacy.CreateAppList(deps.applist))
+			applist.POST("/delete", legacy.DeleteAppList(deps.applist))
+			applist.POST("/update", legacy.UpdateAppList(deps.applist))
 		}
 		schoolbus := admin.Group("/schoolbus")
 		{
@@ -42,36 +41,36 @@ func adminRouterInit(r *gin.RouterGroup) {
 		}
 		user := admin.Group("/user")
 		{
-			user.POST("/create", adminController.CreateAdminAccount)
-			user.GET("/status", adminController.GetUserBindStatus)
+			user.POST("/create", legacy.CreateAdminAccount(deps.user))
+			user.GET("/status", legacy.GetUserBindStatus(deps.user))
 		}
 		theme := admin.Group("/theme")
 		{
-			theme.POST("/create", adminController.CreateTheme)
-			theme.PUT("/update", adminController.UpdateTheme)
-			theme.GET("/get", adminController.GetAllTheme)
-			theme.DELETE("/delete", adminController.DeleteTheme)
-			theme.POST("/permission/create", adminController.AddThemePermission)
-			theme.GET("/permission/get", adminController.GetThemePermission)
+			theme.POST("/create", legacy.CreateTheme(deps.theme))
+			theme.PUT("/update", legacy.UpdateTheme(deps.theme))
+			theme.GET("/get", legacy.GetAllTheme(deps.theme))
+			theme.DELETE("/delete", legacy.DeleteTheme(deps.theme))
+			theme.POST("/permission/create", legacy.AddThemePermission(deps.theme))
+			theme.GET("/permission/get", legacy.GetThemePermission(deps.theme))
 		}
 	}
 
 	forU := r.Group("/foru", midwares.CheckLostAndFoundAdmin)
 	{
-		forU.POST("/upload_img", lostAndFoundRecordController.UploadImg)
+		forU.POST("/upload_img", legacy.UploadImg(deps.imageUpload, config.GetWebpUrlKey))
 		lost := forU.Group("/lost")
 		{
-			lost.POST("", lostAndFoundRecordController.InsertRecord)
-			lost.PUT("", lostAndFoundRecordController.UpdateRecord)
-			lost.GET("", lostAndFoundRecordController.GetRecordsByAdmin)
-			lost.DELETE("", lostAndFoundRecordController.DeleteRecord)
+			lost.POST("", legacy.InsertLostRecord(deps.lostfound, deps.user))
+			lost.PUT("", legacy.UpdateLostRecord(deps.lostfound, deps.user))
+			lost.GET("", legacy.GetLostRecordsByAdmin(deps.lostfound, deps.user))
+			lost.DELETE("", legacy.DeleteLostRecord(deps.lostfound, deps.user))
 		}
 		notice := forU.Group("/information")
 		{
-			notice.POST("", noticeController.InsertNotice)
-			notice.GET("", noticeController.GetNoticeByAdmin)
-			notice.DELETE("", noticeController.DeleteNotice)
-			notice.PUT("", noticeController.UpdateNotice)
+			notice.POST("", legacy.InsertNotice(deps.notice, deps.user))
+			notice.GET("", legacy.GetNoticeByAdmin(deps.notice, deps.user))
+			notice.DELETE("", legacy.DeleteNotice(deps.notice, deps.user))
+			notice.PUT("", legacy.UpdateNotice(deps.notice, deps.user))
 		}
 	}
 
@@ -82,31 +81,31 @@ func adminRouterInit(r *gin.RouterGroup) {
 		{
 			qa := suppliesBorrow.Group("/qa")
 			{
-				qa.GET("", suppliesController.GetQAListByAdmin)
-				qa.POST("", suppliesController.CreateQA)
-				qa.PUT("", suppliesController.UpdateQA)
-				qa.DELETE("", suppliesController.DeleteQA)
+				qa.GET("", legacy.GetQAListByAdmin(deps.qa, deps.user))
+				qa.POST("", legacy.CreateQA(deps.qa, deps.user))
+				qa.PUT("", legacy.UpdateQA(deps.qa, deps.user))
+				qa.DELETE("", legacy.DeleteQA(deps.qa, deps.user))
 			}
 			supplies := suppliesBorrow.Group("/supplies")
 			{
-				supplies.POST("", suppliesController.InsertSupplies)
-				supplies.PUT("", suppliesController.UpdateSupplies)
-				supplies.DELETE("", suppliesController.DeleteSupplies)
-				supplies.GET("", suppliesController.GetSuppliesByAdmin)
+				supplies.POST("", legacy.InsertSupplies(deps.supply, deps.user))
+				supplies.PUT("", legacy.UpdateSupplies(deps.supply, deps.user))
+				supplies.DELETE("", legacy.DeleteSupplies(deps.supply, deps.user))
+				supplies.GET("", legacy.GetSuppliesByAdmin(deps.supply, deps.user))
 			}
-			suppliesBorrow.GET("/student-info", suppliesController.GetPersonalInfoByAdmin)
-			suppliesBorrow.POST("/supplies-import", suppliesController.InsertSuppliesRecord)
-			suppliesBorrow.GET("/supplies-export", suppliesController.ExportSuppliesRecord)
+			suppliesBorrow.GET("/student-info", legacy.GetPersonalInfoByAdmin(deps.personalInfo, deps.user))
+			suppliesBorrow.POST("/supplies-import", legacy.InsertSuppliesRecord(deps.importExport, deps.user))
+			suppliesBorrow.GET("/supplies-export", legacy.ExportSuppliesRecord(deps.importExport, deps.user, config.GetFileUrlKey))
 
-			suppliesBorrow.GET("record", suppliesController.GetSuppliesRecordByAdmin)
-			suppliesBorrow.POST("supplies-check", suppliesController.CheckRecordByAdmin)
-			suppliesBorrow.POST("batch-supplies-check", suppliesController.BatchCheckRecordByAdmin)
-			suppliesBorrow.POST("cancel-reject", suppliesController.CancelRejectRecordByAdmin)
-			suppliesBorrow.POST("supplies-return", suppliesController.ReturnRecordByAdmin)
-			suppliesBorrow.POST("batch-supplies-return", suppliesController.BatchReturnRecordByAdmin)
-			suppliesBorrow.POST("supplies-cancel", suppliesController.CancelReturnRecordByAdmin)
-			suppliesBorrow.PUT("supplies-update", suppliesController.UpdateRecordByAdmin)
+			suppliesBorrow.GET("record", legacy.GetSuppliesRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("supplies-check", legacy.CheckRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("batch-supplies-check", legacy.BatchCheckRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("cancel-reject", legacy.CancelRejectRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("supplies-return", legacy.ReturnRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("batch-supplies-return", legacy.BatchReturnRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.POST("supplies-cancel", legacy.CancelReturnRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.PUT("supplies-update", legacy.UpdateRecordByAdmin(deps.adminBorrow, deps.user))
 
 		}
 	}
-}
+} // 注册管理端路由

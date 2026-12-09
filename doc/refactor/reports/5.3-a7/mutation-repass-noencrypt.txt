@@ -1,0 +1,40 @@
+FAIL USR-006 / repass of a user with type 0 and NULL create time
+    users[3].zf_password: ref "QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY" cand "zf-secret"
+    users[3].phone_num: ref "sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799306,3262c150) session_*(604799817,880f8bc3) session_*(604799510,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799326,3262c150) session_*(604799833,880f8bc3) session_*(604799530,38866cef)]
+FAIL USR-006 / repass update fails
+    status: ref 200 cand 500
+    header Content-Type: ref "text/plain; charset=utf-8" cand ""
+    body (non-JSON or JSON mismatch): ref "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}" cand ""
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/uc/api/repass Query: ContentType:application/json Body:{"iid":"i","pwd":"again","stuid":"202301010101"} Matched:true}] cand []
+    users[3].zf_password: ref "QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY" cand "zf-secret"
+    users[3].phone_num: ref "sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799201,3262c150) session_*(604799711,880f8bc3) session_*(604799403,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,3262c150) session_*(604799727,880f8bc3) session_*(604799423,38866cef)]
+FAIL USR-006 / delete fails locally after the user center deleted it
+    status: ref 200 cand 500
+    header Content-Type: ref "text/plain; charset=utf-8" cand ""
+    body (non-JSON or JSON mismatch): ref "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}" cand ""
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/uc/api/del Query: ContentType:application/json Body:{"iid":"i","stuid":"202301010101"} Matched:true}] cand []
+    users[3].zf_password: ref "QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY" cand "zf-secret"
+    users[3].phone_num: ref "sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799097,3262c150) session_*(604799607,880f8bc3) session_*(604799300,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,3262c150) session_*(604799624,880f8bc3) session_*(604799321,38866cef)]
+FAIL USR-006 / users table unavailable for admin routes
+    users_off[3].zf_password: ref "QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY" cand "zf-secret"
+    users_off[3].phone_num: ref "sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999917,721db28d) session_*(604799505,880f8bc3) session_*(604799197,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999937,721db28d) session_*(604799521,880f8bc3) session_*(604799217,38866cef)]
+FAIL USR-006 / restored
+    users[3].zf_password: ref "QEP1nRxIrD5HrYtVcGPNsy7y18O_N70PkJdFeGafQrhjMMxsN--NAjEj6eKKKGnQ7R6m5dBQ23I7U3Xi5Cl1v_9ghrOpQ7FthwHybQfsJvY" cand "zf-secret"
+    users[3].phone_num: ref "sIKkBhG759XaOICKOB74o6c4WM6I3JIAvL8c8320QmejTGhRPmPVNbGZ84Ga6yXe5gjuhsF78V3leIR7LGanckECgNK0wbn4sqvwmqG5ygA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999816,721db28d) session_*(604799404,880f8bc3) session_*(604799096,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999836,721db28d) session_*(604799420,880f8bc3) session_*(604799116,38866cef)]
+FAIL USR-020 / ok re-encrypts bound secrets
+    users[3].zf_password: ref "MAOckAyjXXGlIxXoMyfPEOzKUVi89SFOXHkfdmZnMsDZlYFo1kX83hHU5_LGPFTjmMehuiVYL_wP2MAhMQrgIiLtCozv9BXRWt6_NUF1qrc" cand "zf-secret"
+    users[3].phone_num: ref "i9RhJkXia7Hi1NJKskw9JkvK3lIVm3YV-yEaZLHK4iLmMNCOImJPiuxyQMPuKnhrwQUxpWCIN62inWRsThWQsV99oS8vIvZs3P6WO0XWrBA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799222,880f8bc3)]
+FAIL USR-020 / info after repass
+    status: ref 200 cand 500
+    header Content-Type: ref "application/json; charset=utf-8" cand ""
+    body (non-JSON or JSON mismatch): ref "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}" cand ""
+    users[3].zf_password: ref "MAOckAyjXXGlIxXoMyfPEOzKUVi89SFOXHkfdmZnMsDZlYFo1kX83hHU5_LGPFTjmMehuiVYL_wP2MAhMQrgIiLtCozv9BXRWt6_NUF1qrc" cand "zf-secret"
+    users[3].phone_num: ref "i9RhJkXia7Hi1NJKskw9JkvK3lIVm3YV-yEaZLHK4iLmMNCOImJPiuxyQMPuKnhrwQUxpWCIN62inWRsThWQsV99oS8vIvZs3P6WO0XWrBA" cand "13800000000"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799107,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799123,880f8bc3)]
+scenarios=23 steps=210 failed=7 lifecycleDiffs=0 covered=31/103 unknownRouteRefs=0

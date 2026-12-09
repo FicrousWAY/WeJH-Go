@@ -1,0 +1,3 @@
+scenarios=1 steps=5 failed=0 lifecycleDiffs=0 covered=3/103 unknownRouteRefs=0
+ENVIRONMENT INVALID SYS-001 / announcements empty took 25.137s (limit 20s)
+ENVIRONMENT INVALID SYS-001 / announcements populated (more than the limit of 20) took 25.142s (limit 20s)

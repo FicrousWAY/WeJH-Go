@@ -1,0 +1,350 @@
+{
+  "startedAt": "2026-11-26T11:12:07+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 11,
+  "steps": 95,
+  "failedSteps": 5,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/info"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SYS-001",
+      "step": "announcements populated (more than the limit of 20)",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(c1) cand string(c21)",
+        "$.data.0.id: ref number(1) cand number(21)",
+        "$.data.0.publishTime: ref string(2024-01-01T00:00:00+08:00) cand string(2024-01-21T00:00:00+08:00)",
+        "$.data.0.title: ref string(a1) cand string(a21)",
+        "$.data.1.content: ref string() cand string(c20)",
+        "$.data.1.id: ref number(2) cand number(20)",
+        "$.data.1.publishTime: ref string(2024-01-02T00:00:00+08:00) cand string(2024-01-20T00:00:00+08:00)",
+        "$.data.1.title: ref string(a2) cand string(a20)",
+        "$.data.2.content: ref string(c3) cand string(c19)",
+        "$.data.2.id: ref number(3) cand number(19)",
+        "$.data.2.publishTime: ref string(2024-01-03T00:00:00+08:00) cand string(2024-01-19T00:00:00+08:00)",
+        "$.data.2.title: ref string(a3) cand string(a19)",
+        "$.data.3.content: ref string(c4) cand string(c18)",
+        "$.data.3.id: ref number(4) cand number(18)",
+        "$.data.3.publishTime: ref string(2024-01-04T00:00:00+08:00) cand string(2024-01-18T00:00:00+08:00)",
+        "$.data.3.title: ref string(a4) cand string(a18)",
+        "$.data.4.content: ref string(c5) cand string(c17)",
+        "$.data.4.id: ref number(5) cand number(17)",
+        "$.data.4.publishTime: ref string(2024-01-05T00:00:00+08:00) cand string(2024-01-17T00:00:00+08:00)",
+        "$.data.4.title: ref string(a5) cand string(a17)",
+        "$.data.5.content: ref string(c6) cand string(c16)",
+        "$.data.5.id: ref number(6) cand number(16)",
+        "$.data.5.publishTime: ref string(2024-01-06T00:00:00+08:00) cand string(2024-01-16T00:00:00+08:00)",
+        "$.data.5.title: ref string(a6) cand string(a16)",
+        "$.data.6.content: ref string(c7) cand string(c15)",
+        "$.data.6.id: ref number(7) cand number(15)",
+        "$.data.6.publishTime: ref string(2024-01-07T00:00:00+08:00) cand string(2024-01-15T00:00:00+08:00)",
+        "$.data.6.title: ref string(a7) cand string(a15)",
+        "$.data.7.content: ref string(c8) cand string(c14)",
+        "$.data.7.id: ref number(8) cand number(14)",
+        "$.data.7.publishTime: ref string(2024-01-08T00:00:00+08:00) cand string(2024-01-14T00:00:00+08:00)",
+        "$.data.7.title: ref string(a8) cand string(a14)",
+        "$.data.8.content: ref string(c9) cand string(c13)",
+        "$.data.8.id: ref number(9) cand number(13)",
+        "$.data.8.publishTime: ref string(2024-01-09T00:00:00+08:00) cand string(2024-01-13T00:00:00+08:00)",
+        "$.data.8.title: ref string(a9) cand string(a13)",
+        "$.data.9.content: ref string(c10) cand string(c12)",
+        "$.data.9.id: ref number(10) cand number(12)",
+        "$.data.9.publishTime: ref string(2024-01-10T00:00:00+08:00) cand string(2024-01-12T00:00:00+08:00)",
+        "$.data.9.title: ref string(a10) cand string(a12)",
+        "$.data.11.content: ref string(c12) cand string(c10)",
+        "$.data.11.id: ref number(12) cand number(10)",
+        "$.data.11.publishTime: ref string(2024-01-12T00:00:00+08:00) cand string(2024-01-10T00:00:00+08:00)",
+        "$.data.11.title: ref string(a12) cand string(a10)",
+        "$.data.12.content: ref string(c13) cand string(c9)",
+        "$.data.12.id: ref number(13) cand number(9)",
+        "$.data.12.publishTime: ref string(2024-01-13T00:00:00+08:00) cand string(2024-01-09T00:00:00+08:00)",
+        "$.data.12.title: ref string(a13) cand string(a9)",
+        "$.data.13.content: ref string(c14) cand string(c8)",
+        "$.data.13.id: ref number(14) cand number(8)",
+        "$.data.13.publishTime: ref string(2024-01-14T00:00:00+08:00) cand string(2024-01-08T00:00:00+08:00)",
+        "$.data.13.title: ref string(a14) cand string(a8)",
+        "$.data.14.content: ref string(c15) cand string(c7)",
+        "$.data.14.id: ref number(15) cand number(7)",
+        "$.data.14.publishTime: ref string(2024-01-15T00:00:00+08:00) cand string(2024-01-07T00:00:00+08:00)",
+        "$.data.14.title: ref string(a15) cand string(a7)",
+        "$.data.15.content: ref string(c16) cand string(c6)",
+        "$.data.15.id: ref number(16) cand number(6)",
+        "$.data.15.publishTime: ref string(2024-01-16T00:00:00+08:00) cand string(2024-01-06T00:00:00+08:00)",
+        "$.data.15.title: ref string(a16) cand string(a6)",
+        "$.data.16.content: ref string(c17) cand string(c5)",
+        "$.data.16.id: ref number(17) cand number(5)",
+        "$.data.16.publishTime: ref string(2024-01-17T00:00:00+08:00) cand string(2024-01-05T00:00:00+08:00)",
+        "$.data.16.title: ref string(a17) cand string(a5)",
+        "$.data.17.content: ref string(c18) cand string(c4)",
+        "$.data.17.id: ref number(18) cand number(4)",
+        "$.data.17.publishTime: ref string(2024-01-18T00:00:00+08:00) cand string(2024-01-04T00:00:00+08:00)",
+        "$.data.17.title: ref string(a18) cand string(a4)",
+        "$.data.18.content: ref string(c19) cand string(c3)",
+        "$.data.18.id: ref number(19) cand number(3)",
+        "$.data.18.publishTime: ref string(2024-01-19T00:00:00+08:00) cand string(2024-01-03T00:00:00+08:00)",
+        "$.data.18.title: ref string(a19) cand string(a3)",
+        "$.data.19.content: ref string(c20) cand string()",
+        "$.data.19.id: ref number(20) cand number(2)",
+        "$.data.19.publishTime: ref string(2024-01-20T00:00:00+08:00) cand string(2024-01-02T00:00:00+08:00)",
+        "$.data.19.title: ref string(a20) cand string(a2)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"a1\",\"content\":\"c1\",\"publishTime\":\"2024-01-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"a2\",\"content\":\"\",\"publishTime\":\"2024-01-02T00:00:00+08:00\"},{\"id\":3,\"title\":\"a3\",\"content\":\"c3\",\"publishTime\":\"2024-01-03T00:00:00+08:00\"},{\"id\":4,\"title\":\"a4\",\"content\":\"c4\",\"publishTime\":\"2024-01-04T00:00:00+08:00\"},{\"id\":5,\"title\":\"a5\",\"content\":\"c5\",\"publishTime\":\"2024-01-05T00:00:00+08:00\"},{\"id\":6,\"title\":\"a6\",\"content\":\"c6\",\"publishTime\":\"2024-01-06T00:00:00+08:00\"},{\"id\":7,\"title\":\"a7\",\"content\":\"c7\",\"publishTime\":\"2024-01-07T00:00:00+08:00\"},{\"id\":8,\"title\":\"a8\",\"content\":\"c8\",\"publishTime\":\"2024-01-08T00:00:00+08:00\"},{\"id\":9,\"title\":\"a9\",\"content\":\"c9\",\"publishTime\":\"2024-01-09T00:00:00+08:00\"},{\"id\":10,\"title\":\"a10\",\"content\":\"c10\",\"publishTime\":\"2024-01-10T00:00:00+08:00\"},{\"id\":11,\"title\":\"a11\",\"content\":\"c11\",\"publishTime\":\"2024-01-11T00:00:00+08:00\"},{\"id\":12,\"title\":\"a12\",\"content\":\"c12\",\"publishTime\":\"2024-01-12T00:00:00+08:00\"},{\"id\":13,\"title\":\"a13\",\"content\":\"c13\",\"publishTime\":\"2024-01-13T00:00:00+08:00\"},{\"id\":14,\"title\":\"a14\",\"content\":\"c14\",\"publishTime\":\"2024-01-14T00:00:00+08:00\"},{\"id\":15,\"title\":\"a15\",\"content\":\"c15\",\"publishTime\":\"2024-01-15T00:00:00+08:00\"},{\"id\":16,\"title\":\"a16\",\"content\":\"c16\",\"publishTime\":\"2024-01-16T00:00:00+08:00\"},{\"id\":17,\"title\":\"a17\",\"content\":\"c17\",\"publishTime\":\"2024-01-17T00:00:00+08:00\"},{\"id\":18,\"title\":\"a18\",\"content\":\"c18\",\"publishTime\":\"2024-01-18T00:00:00+08:00\"},{\"id\":19,\"title\":\"a19\",\"content\":\"c19\",\"publishTime\":\"2024-01-19T00:00:00+08:00\"},{\"id\":20,\"title\":\"a20\",\"content\":\"c20\",\"publishTime\":\"2024-01-20T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":21,\"title\":\"a21\",\"content\":\"c21\",\"publishTime\":\"2024-01-21T00:00:00+08:00\"},{\"id\":20,\"title\":\"a20\",\"content\":\"c20\",\"publishTime\":\"2024-01-20T00:00:00+08:00\"},{\"id\":19,\"title\":\"a19\",\"content\":\"c19\",\"publishTime\":\"2024-01-19T00:00:00+08:00\"},{\"id\":18,\"title\":\"a18\",\"content\":\"c18\",\"publishTime\":\"2024-01-18T00:00:00+08:00\"},{\"id\":17,\"title\":\"a17\",\"content\":\"c17\",\"publishTime\":\"2024-01-17T00:00:00+08:00\"},{\"id\":16,\"title\":\"a16\",\"content\":\"c16\",\"publishTime\":\"2024-01-16T00:00:00+08:00\"},{\"id\":15,\"title\":\"a15\",\"content\":\"c15\",\"publishTime\":\"2024-01-15T00:00:00+08:00\"},{\"id\":14,\"title\":\"a14\",\"content\":\"c14\",\"publishTime\":\"2024-01-14T00:00:00+08:00\"},{\"id\":13,\"title\":\"a13\",\"content\":\"c13\",\"publishTime\":\"2024-01-13T00:00:00+08:00\"},{\"id\":12,\"title\":\"a12\",\"content\":\"c12\",\"publishTime\":\"2024-01-12T00:00:00+08:00\"},{\"id\":11,\"title\":\"a11\",\"content\":\"c11\",\"publishTime\":\"2024-01-11T00:00:00+08:00\"},{\"id\":10,\"title\":\"a10\",\"content\":\"c10\",\"publishTime\":\"2024-01-10T00:00:00+08:00\"},{\"id\":9,\"title\":\"a9\",\"content\":\"c9\",\"publishTime\":\"2024-01-09T00:00:00+08:00\"},{\"id\":8,\"title\":\"a8\",\"content\":\"c8\",\"publishTime\":\"2024-01-08T00:00:00+08:00\"},{\"id\":7,\"title\":\"a7\",\"content\":\"c7\",\"publishTime\":\"2024-01-07T00:00:00+08:00\"},{\"id\":6,\"title\":\"a6\",\"content\":\"c6\",\"publishTime\":\"2024-01-06T00:00:00+08:00\"},{\"id\":5,\"title\":\"a5\",\"content\":\"c5\",\"publishTime\":\"2024-01-05T00:00:00+08:00\"},{\"id\":4,\"title\":\"a4\",\"content\":\"c4\",\"publishTime\":\"2024-01-04T00:00:00+08:00\"},{\"id\":3,\"title\":\"a3\",\"content\":\"c3\",\"publishTime\":\"2024-01-03T00:00:00+08:00\"},{\"id\":2,\"title\":\"a2\",\"content\":\"\",\"publishTime\":\"2024-01-02T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "ADM-010",
+      "step": "list",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(内容) cand string()",
+        "$.data.0.id: ref number(1) cand number(2)",
+        "$.data.0.title: ref string(标题) cand string(t2)",
+        "$.data.1.content: ref string() cand string(内容)",
+        "$.data.1.id: ref number(2) cand number(1)",
+        "$.data.1.title: ref string(t2) cand string(标题)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"标题\",\"content\":\"内容\",\"publishTime\":\"2026-11-26T11:12:13+08:00\"},{\"id\":2,\"title\":\"t2\",\"content\":\"\",\"publishTime\":\"2026-11-26T11:12:13+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":2,\"title\":\"t2\",\"content\":\"\",\"publishTime\":\"2026-11-26T11:12:13+08:00\"},{\"id\":1,\"title\":\"标题\",\"content\":\"内容\",\"publishTime\":\"2026-11-26T11:12:13+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "ADM-011",
+      "step": "list rows with NULL title, content and publish_time",
+      "pass": false,
+      "diffs": [
+        "$.data.0.id: ref number(1) cand number(3)",
+        "$.data.0.publishTime: ref string(0001-01-01T00:00:00Z) cand string(2024-03-01T00:00:00+08:00)",
+        "$.data.2.id: ref number(3) cand number(1)",
+        "$.data.2.publishTime: ref string(2024-03-01T00:00:00+08:00) cand string(0001-01-01T00:00:00Z)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"\",\"content\":\"\",\"publishTime\":\"0001-01-01T00:00:00Z\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":1,\"title\":\"\",\"content\":\"\",\"publishTime\":\"0001-01-01T00:00:00Z\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "ADM-011",
+      "step": "list after update",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(c) cand string()",
+        "$.data.0.id: ref number(1) cand number(3)",
+        "$.data.0.publishTime: ref string(0001-01-01T00:00:00Z) cand string(2024-03-01T00:00:00+08:00)",
+        "$.data.0.title: ref string(filled) cand string()",
+        "$.data.2.content: ref string() cand string(c)",
+        "$.data.2.id: ref number(3) cand number(1)",
+        "$.data.2.publishTime: ref string(2024-03-01T00:00:00+08:00) cand string(0001-01-01T00:00:00Z)",
+        "$.data.2.title: ref string() cand string(filled)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"filled\",\"content\":\"c\",\"publishTime\":\"0001-01-01T00:00:00Z\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":1,\"title\":\"filled\",\"content\":\"c\",\"publishTime\":\"0001-01-01T00:00:00Z\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "ADM-011",
+      "step": "list after the table is restored",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(c) cand string()",
+        "$.data.0.id: ref number(1) cand number(3)",
+        "$.data.0.publishTime: ref string(0001-01-01T00:00:00Z) cand string(2024-03-01T00:00:00+08:00)",
+        "$.data.0.title: ref string(filled) cand string()",
+        "$.data.2.content: ref string() cand string(c)",
+        "$.data.2.id: ref number(3) cand number(1)",
+        "$.data.2.publishTime: ref string(2024-03-01T00:00:00+08:00) cand string(0001-01-01T00:00:00Z)",
+        "$.data.2.title: ref string() cand string(filled)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"filled\",\"content\":\"c\",\"publishTime\":\"0001-01-01T00:00:00Z\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"content\":\"\",\"publishTime\":\"2024-03-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"t\",\"content\":\"\",\"publishTime\":\"2024-02-29T12:34:56+08:00\"},{\"id\":1,\"title\":\"filled\",\"content\":\"c\",\"publishTime\":\"0001-01-01T00:00:00Z\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 90,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

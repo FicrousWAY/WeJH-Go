@@ -1,0 +1,9 @@
+FAIL USR-002 / info
+    $.data.user.phoneNum: ref string(13800000000) cand string(Sw1wfakgojJFjBMrt6nDl4uRw_5LYzbPuBjZD037eie2nkCe2smE61GZHWkK-QUGG4__vz1-tcjaxqUqtaESCxeKbrzNaV28t371XkFlfJs)
+FAIL USR-020 / info after repass
+    $.data.user.phoneNum: ref string(13800000000) cand string(i9RhJkXia7Hi1NJKskw9JkvK3lIVm3YV-yEaZLHK4iLmMNCOImJPiuxyQMPuKnhrwQUxpWCIN62inWRsThWQsV99oS8vIvZs3P6WO0XWrBA)
+FAIL USR-051 / info
+    $.data.user.phoneNum: ref string(13911112222) cand string(xLL7x47YT6SMqeODbBHFC1kfkyLQb6PqrfNopWoUDnEPfMwoM66_ZSkJ1wBv2M9O21fGOF_oQmdYOJx302cUm6P3OHv90YlVCRYNkN9Ezyo)
+FAIL FUN-023 / info shows zf unbound
+    $.data.user.phoneNum: ref string(13800000000) cand string(Sw1wfakgojJFjBMrt6nDl4uRw_5LYzbPuBjZD037eie2nkCe2smE61GZHWkK-QUGG4__vz1-tcjaxqUqtaESCxeKbrzNaV28t371XkFlfJs)
+scenarios=20 steps=178 failed=4 lifecycleDiffs=0 covered=25/103 unknownRouteRefs=0

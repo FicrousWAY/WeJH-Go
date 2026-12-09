@@ -1,0 +1,15 @@
+FAIL YXY-001 / default campus zhpf
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / mgs campus
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=mgs&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=mgs_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / unknown campus becomes zhpf
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / campus mismatch
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / other code
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / invalid body
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+FAIL YXY-001 / card not bound unbinds yxy
+    external call[0]: ref {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true} cand {Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf_&uid=yxy-uid-1 ContentType: Body: Matched:true}
+scenarios=1 steps=12 failed=7 lifecycleDiffs=0 covered=1/103 unknownRouteRefs=0

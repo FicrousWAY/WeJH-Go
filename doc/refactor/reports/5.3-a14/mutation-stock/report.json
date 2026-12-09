@@ -1,0 +1,712 @@
+{
+  "startedAt": "2026-12-09T16:50:39+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 14,
+  "steps": 194,
+  "failedSteps": 21,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SUP-011",
+      "step": "update existing spec without id adds stock",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)",
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799009,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799028,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "update unknown id",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798908,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798926,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "list after",
+      "pass": false,
+      "diffs": [
+        "$.data.1.specs.1.stock: ref number(3) cand number(1)",
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798806,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798825,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":2,\"img\":\"https://img.example.invalid/suit2.jpg\",\"name\":\"西装\",\"specs\":[{\"borrowed\":0,\"id\":1,\"spec\":\"S\",\"stock\":6},{\"borrowed\":1,\"id\":2,\"spec\":\"M\",\"stock\":3},{\"borrowed\":0,\"id\":11,\"spec\":\"L\",\"stock\":1}]},{\"campus\":2,\"img\":\"\",\"name\":\"裙子\",\"specs\":[{\"borrowed\":0,\"id\":7,\"spec\":\"S\",\"stock\":4}]},{\"campus\":2,\"img\":\"i\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"S\",\"stock\":0},{\"borrowed\":0,\"id\":9,\"spec\":\"S\",\"stock\":2},{\"borrowed\":0,\"id\":10,\"spec\":\"M\",\"stock\":3}]}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":2,\"img\":\"https://img.example.invalid/suit2.jpg\",\"name\":\"西装\",\"specs\":[{\"borrowed\":0,\"id\":1,\"spec\":\"S\",\"stock\":6},{\"borrowed\":1,\"id\":2,\"spec\":\"M\",\"stock\":1},{\"borrowed\":0,\"id\":11,\"spec\":\"L\",\"stock\":1}]},{\"campus\":2,\"img\":\"\",\"name\":\"裙子\",\"specs\":[{\"borrowed\":0,\"id\":7,\"spec\":\"S\",\"stock\":4}]},{\"campus\":2,\"img\":\"i\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"S\",\"stock\":0},{\"borrowed\":0,\"id\":9,\"spec\":\"S\",\"stock\":2},{\"borrowed\":0,\"id\":10,\"spec\":\"M\",\"stock\":3}]}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "login admin",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799921,3262c150) session_*(604798707,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799934,3262c150) session_*(604798726,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:50:48Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T08:50:48Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "admin list includes soft-deleted",
+      "pass": false,
+      "diffs": [
+        "$.data.3.specs.1.stock: ref number(3) cand number(1)",
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799819,3262c150) session_*(604798605,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799832,3262c150) session_*(604798624,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":2,\"img\":\"\",\"name\":\"旧西装\",\"specs\":[{\"borrowed\":2,\"id\":5,\"spec\":\"XL\",\"stock\":0}]},{\"campus\":2,\"img\":\"\",\"name\":\"裙子\",\"specs\":[{\"borrowed\":0,\"id\":7,\"spec\":\"S\",\"stock\":4}]},{\"campus\":2,\"img\":\"i\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"S\",\"stock\":0},{\"borrowed\":0,\"id\":9,\"spec\":\"S\",\"stock\":2},{\"borrowed\":0,\"id\":10,\"spec\":\"M\",\"stock\":3}]},{\"campus\":2,\"img\":\"https://img.example.invalid/suit2.jpg\",\"name\":\"西装\",\"specs\":[{\"borrowed\":0,\"id\":1,\"spec\":\"S\",\"stock\":6},{\"borrowed\":1,\"id\":2,\"spec\":\"M\",\"stock\":3},{\"borrowed\":0,\"id\":11,\"spec\":\"L\",\"stock\":1}]},{\"campus\":2,\"img\":\"\",\"name\":\"衬衫\",\"specs\":[{\"borrowed\":0,\"id\":3,\"spec\":\"L\",\"stock\":3}]}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":2,\"img\":\"\",\"name\":\"衬衫\",\"specs\":[{\"borrowed\":0,\"id\":3,\"spec\":\"L\",\"stock\":3}]},{\"campus\":2,\"img\":\"\",\"name\":\"旧西装\",\"specs\":[{\"borrowed\":2,\"id\":5,\"spec\":\"XL\",\"stock\":0}]},{\"campus\":2,\"img\":\"\",\"name\":\"裙子\",\"specs\":[{\"borrowed\":0,\"id\":7,\"spec\":\"S\",\"stock\":4}]},{\"campus\":2,\"img\":\"i\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"S\",\"stock\":0},{\"borrowed\":0,\"id\":9,\"spec\":\"S\",\"stock\":2},{\"borrowed\":0,\"id\":10,\"spec\":\"M\",\"stock\":3}]},{\"campus\":2,\"img\":\"https://img.example.invalid/suit2.jpg\",\"name\":\"西装\",\"specs\":[{\"borrowed\":0,\"id\":1,\"spec\":\"S\",\"stock\":6},{\"borrowed\":1,\"id\":2,\"spec\":\"M\",\"stock\":1},{\"borrowed\":0,\"id\":11,\"spec\":\"L\",\"stock\":1}]}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "admin insert",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799715,3262c150) session_*(604798501,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799729,3262c150) session_*(604798521,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-011",
+      "step": "admin list campus 3 empty",
+      "pass": false,
+      "diffs": [
+        "supplies[1].stock: ref \"3\" cand \"1\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799614,3262c150) session_*(604798400,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799628,3262c150) session_*(604798420,17617653)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "update adds stock to an existing spec then panics on the new spec image",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799715,3262c150) session_*(604799614,17617653) session_*(604799816,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,3262c150) session_*(604799633,17617653) session_*(604799831,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "update of a soft-deleted id",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799614,3262c150) session_*(604799513,17617653) session_*(604799715,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799633,3262c150) session_*(604799532,17617653) session_*(604799730,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "update existing id with null image",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799512,3262c150) session_*(604799411,17617653) session_*(604799612,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799530,3262c150) session_*(604799430,17617653) session_*(604799628,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "insert with null image and two specs",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799408,3262c150) session_*(604799307,17617653) session_*(604799509,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799426,3262c150) session_*(604799326,17617653) session_*(604799524,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "user list campus 2 after",
+      "pass": false,
+      "diffs": [
+        "$.data.1.specs.0.stock: ref number(7) cand number(3)",
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799309,3262c150) session_*(604799208,17617653) session_*(604799409,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,3262c150) session_*(604799226,17617653) session_*(604799424,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"img\":\"https://img.example.invalid/suit.jpg\",\"name\":\"西装\",\"specs\":[{\"id\":1,\"spec\":\"S\",\"stock\":7},{\"id\":2,\"spec\":\"M\",\"stock\":1}]},{\"img\":\"\",\"name\":\"衬衫\",\"specs\":[{\"id\":3,\"spec\":\"L\",\"stock\":3}]},{\"img\":\"x\",\"name\":\"裙子\",\"specs\":[{\"id\":7,\"spec\":\"S\",\"stock\":0}]}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"img\":\"https://img.example.invalid/suit.jpg\",\"name\":\"西装\",\"specs\":[{\"id\":1,\"spec\":\"S\",\"stock\":3},{\"id\":2,\"spec\":\"M\",\"stock\":1}]},{\"img\":\"\",\"name\":\"衬衫\",\"specs\":[{\"id\":3,\"spec\":\"L\",\"stock\":3}]},{\"img\":\"x\",\"name\":\"裙子\",\"specs\":[{\"id\":7,\"spec\":\"S\",\"stock\":0}]}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "admin list campus 3",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799208,3262c150) session_*(604799107,17617653) session_*(604799309,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799227,3262c150) session_*(604799126,17617653) session_*(604799324,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":3,\"img\":\"\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"A\",\"stock\":1},{\"borrowed\":0,\"id\":9,\"spec\":\"B\",\"stock\":0}]}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"campus\":3,\"img\":\"\",\"name\":\"外套\",\"specs\":[{\"borrowed\":0,\"id\":8,\"spec\":\"A\",\"stock\":1},{\"borrowed\":0,\"id\":9,\"spec\":\"B\",\"stock\":0}]}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "delete id 0 uses the first supply and the first borrow record",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799098,3262c150) session_*(604798997,17617653) session_*(604799199,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,3262c150) session_*(604799016,17617653) session_*(604799214,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "empty borrow contact panics during delete",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798993,3262c150) session_*(604798892,17617653) session_*(604799093,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799010,3262c150) session_*(604798910,17617653) session_*(604799108,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "supplies table unavailable",
+      "pass": false,
+      "diffs": [
+        "supplies_off[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798888,3262c150) session_*(604798788,17617653) session_*(604798989,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798905,3262c150) session_*(604798804,17617653) session_*(604799002,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "admin list fails",
+      "pass": false,
+      "diffs": [
+        "supplies_off[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798786,3262c150) session_*(604798685,17617653) session_*(604798886,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798805,3262c150) session_*(604798704,17617653) session_*(604798902,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "insert fails",
+      "pass": false,
+      "diffs": [
+        "supplies_off[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798684,3262c150) session_*(604798583,17617653) session_*(604798785,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798702,3262c150) session_*(604798602,17617653) session_*(604798800,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "update fails",
+      "pass": false,
+      "diffs": [
+        "supplies_off[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798584,3262c150) session_*(604798483,17617653) session_*(604798684,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798601,3262c150) session_*(604798501,17617653) session_*(604798699,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "delete fails",
+      "pass": false,
+      "diffs": [
+        "supplies_off[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798482,3262c150) session_*(604798381,17617653) session_*(604798582,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798500,3262c150) session_*(604798400,17617653) session_*(604798598,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-014",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "supplies[0].stock: ref \"7\" cand \"3\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798380,3262c150) session_*(604798279,17617653) session_*(604798480,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798398,3262c150) session_*(604798298,17617653) session_*(604798496,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"img\":\"\",\"name\":\"领带\",\"specs\":[{\"id\":4,\"spec\":\"F\",\"stock\":2}]}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"img\":\"\",\"name\":\"领带\",\"specs\":[{\"id\":4,\"spec\":\"F\",\"stock\":2}]}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 173,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

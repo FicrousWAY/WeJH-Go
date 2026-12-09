@@ -1,0 +1,75 @@
+FAIL THM-001 / permission get existing
+    $.data.theme_name: array length ref 4 cand 3
+FAIL THM-010 / student with permission
+    $.data.theme_list: array length ref 4 cand 2
+FAIL THM-010 / choose ok
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799411,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799431,880f8bc3)]
+FAIL THM-010 / choose zero ids
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799311,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799331,880f8bc3)]
+FAIL THM-010 / login student2
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799210,880f8bc3) session_*(604799917,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799230,880f8bc3) session_*(604799935,ceaac3ae)]
+FAIL THM-010 / student without row gets default
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799104,880f8bc3) session_*(604799811,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799120,880f8bc3) session_*(604799825,ceaac3ae)]
+FAIL THM-010 / student2 choose not permitted
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798998,880f8bc3) session_*(604799705,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799018,880f8bc3) session_*(604799723,ceaac3ae)]
+FAIL THM-010 / student2 choose defaults
+    theme_permissions[0].current_theme_dark_id: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798895,880f8bc3) session_*(604799602,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798915,880f8bc3) session_*(604799620,ceaac3ae)]
+FAIL THM-012 / duplicate permission rows for one student; choose updates all of them
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799715,880f8bc3) session_*(604799816,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,880f8bc3) session_*(604799836,ceaac3ae)]
+FAIL THM-012 / list uses the first permission row
+    $.data.theme_list: array length ref 4 cand 2
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799611,880f8bc3) session_*(604799712,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799631,880f8bc3) session_*(604799732,ceaac3ae)]
+FAIL THM-012 / choose only light id
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799511,880f8bc3) session_*(604799612,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799529,880f8bc3) session_*(604799631,ceaac3ae)]
+FAIL THM-012 / choose wrong types
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799412,880f8bc3) session_*(604799513,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799430,880f8bc3) session_*(604799532,ceaac3ae)]
+FAIL THM-012 / list fails on a NULL theme config among permitted themes
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200500) cand number(1)
+    $.data: ref null(<nil>) cand object(map[current_theme_dark_id:4 current_theme_id:3 theme_list:[map[is_dark_mode:false name:默认浅色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#fff background_img: background_position: bar_icon:map[function_icon: home_icon:h my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500:#1 base_600:#2 base_700:#3] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:1] map[is_dark_mode:true name:默认深色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#000 background_img: background_position: bar_icon:map[function_icon: home_icon: my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500: base_600: base_700:] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:2]]])
+    $.msg: ref string(系统异常，请稍后重试!) cand string(OK)
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799308,880f8bc3) session_*(604799409,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,880f8bc3) session_*(604799429,ceaac3ae)]
+FAIL THM-012 / list fails on corrupt permission json
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,880f8bc3) session_*(604799307,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799224,880f8bc3) session_*(604799325,ceaac3ae)]
+FAIL THM-012 / choose fails on corrupt permission json
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799103,880f8bc3) session_*(604799204,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799121,880f8bc3) session_*(604799223,ceaac3ae)]
+FAIL THM-012 / theme table unavailable
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798998,880f8bc3) session_*(604799098,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799016,880f8bc3) session_*(604799117,ceaac3ae)]
+FAIL THM-012 / choose fails
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798897,880f8bc3) session_*(604798998,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798916,880f8bc3) session_*(604799017,ceaac3ae)]
+FAIL THM-012 / restored
+    $.data.theme_list: array length ref 4 cand 2
+    theme_permissions[1].current_theme_id: ref "3" cand "1"
+    theme_permissions[1].current_theme_dark_id: ref "4" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798792,880f8bc3) session_*(604798893,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798810,880f8bc3) session_*(604798912,ceaac3ae)]
+scenarios=7 steps=80 failed=18 lifecycleDiffs=0 covered=10/103 unknownRouteRefs=0

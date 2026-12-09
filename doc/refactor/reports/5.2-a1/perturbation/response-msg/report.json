@@ -1,0 +1,253 @@
+{
+  "startedAt": "2026-11-26T11:13:43+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": "/Users/ficrousway/GitHub/WeJH-Go/.refactor/perturb/response-msg/candidate.bin",
+  "scenarios": 1,
+  "steps": 5,
+  "failedSteps": 5,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/info"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SYS-001",
+      "step": "announcements empty",
+      "pass": false,
+      "diffs": [
+        "$.msg: ref string(OK) cand string(Ok)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"Ok\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SYS-001",
+      "step": "applist empty",
+      "pass": false,
+      "diffs": [
+        "$.msg: ref string(OK) cand string(Ok)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"Ok\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SYS-001",
+      "step": "info",
+      "pass": false,
+      "diffs": [
+        "$.msg: ref string(OK) cand string(Ok)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"fileUrl\":\"https://file.example.invalid/\",\"is_begin\":true,\"jpgUrl\":\"https://img.example.invalid/\",\"registerTips\":\"注册提示\",\"schoolBusUrl\":\"https://bus.example.invalid/\",\"scoreTerm\":\"下\",\"scoreYear\":\"2024\",\"term\":\"上\",\"termStartDate\":\"2025-09-08\",\"termYear\":\"2025\",\"time\":\"2026-11-26T11:13:44.662363+08:00\",\"week\":64},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"fileUrl\":\"https://file.example.invalid/\",\"is_begin\":true,\"jpgUrl\":\"https://img.example.invalid/\",\"registerTips\":\"注册提示\",\"schoolBusUrl\":\"https://bus.example.invalid/\",\"scoreTerm\":\"下\",\"scoreYear\":\"2024\",\"term\":\"上\",\"termStartDate\":\"2025-09-08\",\"termYear\":\"2025\",\"time\":\"2026-11-26T11:13:44.701139+08:00\",\"week\":64},\"msg\":\"Ok\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SYS-001",
+      "step": "announcements populated (more than the limit of 20)",
+      "pass": false,
+      "diffs": [
+        "$.msg: ref string(OK) cand string(Ok)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"a1\",\"content\":\"c1\",\"publishTime\":\"2024-01-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"a2\",\"content\":\"\",\"publishTime\":\"2024-01-02T00:00:00+08:00\"},{\"id\":3,\"title\":\"a3\",\"content\":\"c3\",\"publishTime\":\"2024-01-03T00:00:00+08:00\"},{\"id\":4,\"title\":\"a4\",\"content\":\"c4\",\"publishTime\":\"2024-01-04T00:00:00+08:00\"},{\"id\":5,\"title\":\"a5\",\"content\":\"c5\",\"publishTime\":\"2024-01-05T00:00:00+08:00\"},{\"id\":6,\"title\":\"a6\",\"content\":\"c6\",\"publishTime\":\"2024-01-06T00:00:00+08:00\"},{\"id\":7,\"title\":\"a7\",\"content\":\"c7\",\"publishTime\":\"2024-01-07T00:00:00+08:00\"},{\"id\":8,\"title\":\"a8\",\"content\":\"c8\",\"publishTime\":\"2024-01-08T00:00:00+08:00\"},{\"id\":9,\"title\":\"a9\",\"content\":\"c9\",\"publishTime\":\"2024-01-09T00:00:00+08:00\"},{\"id\":10,\"title\":\"a10\",\"content\":\"c10\",\"publishTime\":\"2024-01-10T00:00:00+08:00\"},{\"id\":11,\"title\":\"a11\",\"content\":\"c11\",\"publishTime\":\"2024-01-11T00:00:00+08:00\"},{\"id\":12,\"title\":\"a12\",\"content\":\"c12\",\"publishTime\":\"2024-01-12T00:00:00+08:00\"},{\"id\":13,\"title\":\"a13\",\"content\":\"c13\",\"publishTime\":\"2024-01-13T00:00:00+08:00\"},{\"id\":14,\"title\":\"a14\",\"content\":\"c14\",\"publishTime\":\"2024-01-14T00:00:00+08:00\"},{\"id\":15,\"title\":\"a15\",\"content\":\"c15\",\"publishTime\":\"2024-01-15T00:00:00+08:00\"},{\"id\":16,\"title\":\"a16\",\"content\":\"c16\",\"publishTime\":\"2024-01-16T00:00:00+08:00\"},{\"id\":17,\"title\":\"a17\",\"content\":\"c17\",\"publishTime\":\"2024-01-17T00:00:00+08:00\"},{\"id\":18,\"title\":\"a18\",\"content\":\"c18\",\"publishTime\":\"2024-01-18T00:00:00+08:00\"},{\"id\":19,\"title\":\"a19\",\"content\":\"c19\",\"publishTime\":\"2024-01-19T00:00:00+08:00\"},{\"id\":20,\"title\":\"a20\",\"content\":\"c20\",\"publishTime\":\"2024-01-20T00:00:00+08:00\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"a1\",\"content\":\"c1\",\"publishTime\":\"2024-01-01T00:00:00+08:00\"},{\"id\":2,\"title\":\"a2\",\"content\":\"\",\"publishTime\":\"2024-01-02T00:00:00+08:00\"},{\"id\":3,\"title\":\"a3\",\"content\":\"c3\",\"publishTime\":\"2024-01-03T00:00:00+08:00\"},{\"id\":4,\"title\":\"a4\",\"content\":\"c4\",\"publishTime\":\"2024-01-04T00:00:00+08:00\"},{\"id\":5,\"title\":\"a5\",\"content\":\"c5\",\"publishTime\":\"2024-01-05T00:00:00+08:00\"},{\"id\":6,\"title\":\"a6\",\"content\":\"c6\",\"publishTime\":\"2024-01-06T00:00:00+08:00\"},{\"id\":7,\"title\":\"a7\",\"content\":\"c7\",\"publishTime\":\"2024-01-07T00:00:00+08:00\"},{\"id\":8,\"title\":\"a8\",\"content\":\"c8\",\"publishTime\":\"2024-01-08T00:00:00+08:00\"},{\"id\":9,\"title\":\"a9\",\"content\":\"c9\",\"publishTime\":\"2024-01-09T00:00:00+08:00\"},{\"id\":10,\"title\":\"a10\",\"content\":\"c10\",\"publishTime\":\"2024-01-10T00:00:00+08:00\"},{\"id\":11,\"title\":\"a11\",\"content\":\"c11\",\"publishTime\":\"2024-01-11T00:00:00+08:00\"},{\"id\":12,\"title\":\"a12\",\"content\":\"c12\",\"publishTime\":\"2024-01-12T00:00:00+08:00\"},{\"id\":13,\"title\":\"a13\",\"content\":\"c13\",\"publishTime\":\"2024-01-13T00:00:00+08:00\"},{\"id\":14,\"title\":\"a14\",\"content\":\"c14\",\"publishTime\":\"2024-01-14T00:00:00+08:00\"},{\"id\":15,\"title\":\"a15\",\"content\":\"c15\",\"publishTime\":\"2024-01-15T00:00:00+08:00\"},{\"id\":16,\"title\":\"a16\",\"content\":\"c16\",\"publishTime\":\"2024-01-16T00:00:00+08:00\"},{\"id\":17,\"title\":\"a17\",\"content\":\"c17\",\"publishTime\":\"2024-01-17T00:00:00+08:00\"},{\"id\":18,\"title\":\"a18\",\"content\":\"c18\",\"publishTime\":\"2024-01-18T00:00:00+08:00\"},{\"id\":19,\"title\":\"a19\",\"content\":\"c19\",\"publishTime\":\"2024-01-19T00:00:00+08:00\"},{\"id\":20,\"title\":\"a20\",\"content\":\"c20\",\"publishTime\":\"2024-01-20T00:00:00+08:00\"}],\"msg\":\"Ok\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SYS-001",
+      "step": "applist populated (more than the limit of 10)",
+      "pass": false,
+      "diffs": [
+        "$.msg: ref string(OK) cand string(Ok)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"t1\",\"route\":\"/r1\",\"backgroundColor\":\"#1\",\"icon\":\"i1\",\"require\":\"\"},{\"id\":2,\"title\":\"t2\",\"route\":\"/r2\",\"backgroundColor\":\"#2\",\"icon\":\"i2\",\"require\":\"zf\"},{\"id\":3,\"title\":\"t3\",\"route\":\"/r3\",\"backgroundColor\":\"#3\",\"icon\":\"i3\",\"require\":\"\"},{\"id\":4,\"title\":\"t4\",\"route\":\"/r4\",\"backgroundColor\":\"#4\",\"icon\":\"i4\",\"require\":\"\"},{\"id\":5,\"title\":\"t5\",\"route\":\"/r5\",\"backgroundColor\":\"#5\",\"icon\":\"i5\",\"require\":\"\"},{\"id\":6,\"title\":\"t6\",\"route\":\"/r6\",\"backgroundColor\":\"#6\",\"icon\":\"i6\",\"require\":\"\"},{\"id\":7,\"title\":\"t7\",\"route\":\"/r7\",\"backgroundColor\":\"#7\",\"icon\":\"i7\",\"require\":\"\"},{\"id\":8,\"title\":\"t8\",\"route\":\"/r8\",\"backgroundColor\":\"#8\",\"icon\":\"i8\",\"require\":\"\"},{\"id\":9,\"title\":\"t9\",\"route\":\"/r9\",\"backgroundColor\":\"#9\",\"icon\":\"i9\",\"require\":\"\"},{\"id\":10,\"title\":\"t10\",\"route\":\"/r10\",\"backgroundColor\":\"#10\",\"icon\":\"i10\",\"require\":\"\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"t1\",\"route\":\"/r1\",\"backgroundColor\":\"#1\",\"icon\":\"i1\",\"require\":\"\"},{\"id\":2,\"title\":\"t2\",\"route\":\"/r2\",\"backgroundColor\":\"#2\",\"icon\":\"i2\",\"require\":\"zf\"},{\"id\":3,\"title\":\"t3\",\"route\":\"/r3\",\"backgroundColor\":\"#3\",\"icon\":\"i3\",\"require\":\"\"},{\"id\":4,\"title\":\"t4\",\"route\":\"/r4\",\"backgroundColor\":\"#4\",\"icon\":\"i4\",\"require\":\"\"},{\"id\":5,\"title\":\"t5\",\"route\":\"/r5\",\"backgroundColor\":\"#5\",\"icon\":\"i5\",\"require\":\"\"},{\"id\":6,\"title\":\"t6\",\"route\":\"/r6\",\"backgroundColor\":\"#6\",\"icon\":\"i6\",\"require\":\"\"},{\"id\":7,\"title\":\"t7\",\"route\":\"/r7\",\"backgroundColor\":\"#7\",\"icon\":\"i7\",\"require\":\"\"},{\"id\":8,\"title\":\"t8\",\"route\":\"/r8\",\"backgroundColor\":\"#8\",\"icon\":\"i8\",\"require\":\"\"},{\"id\":9,\"title\":\"t9\",\"route\":\"/r9\",\"backgroundColor\":\"#9\",\"icon\":\"i9\",\"require\":\"\"},{\"id\":10,\"title\":\"t10\",\"route\":\"/r10\",\"backgroundColor\":\"#10\",\"icon\":\"i10\",\"require\":\"\"}],\"msg\":\"Ok\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 0,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

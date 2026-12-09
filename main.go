@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"net"
 	"net/http"
 	"os/signal"
 	"sync"
@@ -48,8 +49,14 @@ func main() {
 
 	var wg sync.WaitGroup
 
+	// http_server.addr 必须是 host:port（例如 ":8080"）；缺失时不再静默监听 :80，写成 "8080" 时给出明确提示。
+	addr := config.Config.GetString("http_server.addr")
+	if _, _, err := net.SplitHostPort(addr); addr == "" || err != nil {
+		zap.L().Fatal(`Invalid http_server.addr in conf/config.yaml (expected host:port such as ":8080")`, zap.String("addr", addr), zap.Error(err))
+	}
+
 	srv := &http.Server{
-		Addr:              ":" + config.Config.GetString("server.port"),
+		Addr:              addr,
 		Handler:           r,
 		ReadHeaderTimeout: 2 * time.Second,
 	}
@@ -58,13 +65,13 @@ func main() {
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			zap.L().Fatal("Server Error Occurred", zap.Error(err))
 		}
-	}()
+	}() // 启动 HTTP 服务
 
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
 		circuitBreaker.Probe.Start(ctx)
-	}()
+	}() // 运行熔断探活
 
 	<-ctx.Done()
 	zap.L().Info("Shutdown Server...")
@@ -78,4 +85,4 @@ func main() {
 	}
 
 	zap.L().Info("Server Closed")
-}
+} // 启动服务并处理优雅关闭

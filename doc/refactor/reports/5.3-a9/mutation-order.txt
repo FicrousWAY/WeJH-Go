@@ -1,0 +1,70 @@
+FAIL NTC-001 / public list
+    $.data.0.content: ref string(内容二) cand string(内容一)
+    $.data.0.id: ref number(2) cand number(1)
+    $.data.0.img1: ref string(https://img.example.invalid/n.jpg) cand string()
+    $.data.0.publish_time: ref string(2025-01-03T08:00:00+08:00) cand string(2025-01-01T08:00:00+08:00)
+    $.data.0.publisher: ref string(Admin) cand string("For You" 工程)
+    $.data.0.title: ref string(通知二) cand string(通知一)
+    $.data.1.content: ref string(内容一) cand string(内容二)
+    $.data.1.id: ref number(1) cand number(2)
+    $.data.1.img1: ref string() cand string(https://img.example.invalid/n.jpg)
+    $.data.1.publish_time: ref string(2025-01-01T08:00:00+08:00) cand string(2025-01-03T08:00:00+08:00)
+    $.data.1.publisher: ref string("For You" 工程) cand string(Admin)
+    $.data.1.title: ref string(通知一) cand string(通知二)
+FAIL NTC-001 / admin list all
+    $.data.0.content: ref string(正文) cand string(内容二)
+    $.data.0.id: ref number(3) cand number(2)
+    $.data.0.img1: ref string(https://img.example.invalid/1.jpg) cand string(https://img.example.invalid/n.jpg)
+    $.data.0.publish_time (time rule): ref "2026-12-09T16:22:39+08:00" cand "2025-01-03T08:00:00+08:00" beyond 5s
+    $.data.0.publisher: ref string("For You" 工程) cand string(Admin)
+    $.data.0.title: ref string(新通知) cand string(通知二)
+    $.data.1.content: ref string(内容二) cand string(正文)
+    $.data.1.id: ref number(2) cand number(3)
+    $.data.1.img1: ref string(https://img.example.invalid/n.jpg) cand string(https://img.example.invalid/1.jpg)
+    $.data.1.publish_time (time rule): ref "2025-01-03T08:00:00+08:00" cand "2026-12-09T16:22:40+08:00" beyond 5s
+    $.data.1.publisher: ref string(Admin) cand string("For You" 工程)
+    $.data.1.title: ref string(通知二) cand string(新通知)
+FAIL NTC-002 / NULL publish time sorts last in the public list
+    $.data.0.content: ref string(内容二) cand string()
+    $.data.0.id: ref number(2) cand number(3)
+    $.data.0.img1: ref string(https://img.example.invalid/n.jpg) cand string()
+    $.data.0.publish_time: ref string(2025-01-03T08:00:00+08:00) cand string(0001-01-01T00:00:00Z)
+    $.data.0.publisher: ref string(Admin) cand string("For You" 工程)
+    $.data.0.title: ref string(通知二) cand string()
+    $.data.2.content: ref string() cand string(内容二)
+    $.data.2.id: ref number(3) cand number(2)
+    $.data.2.img1: ref string() cand string(https://img.example.invalid/n.jpg)
+    $.data.2.publish_time: ref string(0001-01-01T00:00:00Z) cand string(2025-01-03T08:00:00+08:00)
+    $.data.2.publisher: ref string("For You" 工程) cand string(Admin)
+    $.data.2.title: ref string() cand string(通知二)
+FAIL NTC-002 / own list after
+    $.data.0.content: ref string(c) cand string()
+    $.data.0.id: ref number(4) cand number(3)
+    $.data.0.publish_time (time rule): zone offset ref "2026-12-09T16:22:42+08:00" cand "0001-01-01T00:00:00Z"
+    $.data.0.title: ref string(t2) cand string()
+    $.data.2.content: ref string() cand string(c)
+    $.data.2.id: ref number(3) cand number(4)
+    $.data.2.publish_time (time rule): zone offset ref "0001-01-01T00:00:00Z" cand "2026-12-09T16:22:42+08:00"
+    $.data.2.title: ref string() cand string(t2)
+FAIL NTC-002 / restored
+    $.data.0.content: ref string(c) cand string()
+    $.data.0.id: ref number(4) cand number(3)
+    $.data.0.publish_time (time rule): zone offset ref "2026-12-09T16:22:42+08:00" cand "0001-01-01T00:00:00Z"
+    $.data.0.title: ref string(t2) cand string()
+    $.data.1.content: ref string(内容二) cand string(内容一)
+    $.data.1.id: ref number(2) cand number(1)
+    $.data.1.img1: ref string(https://img.example.invalid/n.jpg) cand string()
+    $.data.1.publish_time (time rule): ref "2025-01-03T08:00:00+08:00" cand "2025-01-01T08:00:00+08:00" beyond 5s
+    $.data.1.publisher: ref string(Admin) cand string("For You" 工程)
+    $.data.1.title: ref string(通知二) cand string(通知一)
+    $.data.2.content: ref string(内容一) cand string(内容二)
+    $.data.2.id: ref number(1) cand number(2)
+    $.data.2.img1: ref string() cand string(https://img.example.invalid/n.jpg)
+    $.data.2.publish_time (time rule): ref "2025-01-01T08:00:00+08:00" cand "2025-01-03T08:00:00+08:00" beyond 5s
+    $.data.2.publisher: ref string("For You" 工程) cand string(Admin)
+    $.data.2.title: ref string(通知一) cand string(通知二)
+    $.data.3.content: ref string() cand string(c)
+    $.data.3.id: ref number(3) cand number(4)
+    $.data.3.publish_time (time rule): zone offset ref "0001-01-01T00:00:00Z" cand "2026-12-09T16:22:42+08:00"
+    $.data.3.title: ref string() cand string(t2)
+scenarios=5 steps=82 failed=5 lifecycleDiffs=0 covered=12/103 unknownRouteRefs=0

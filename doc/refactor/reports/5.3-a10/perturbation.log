@@ -1,0 +1,10 @@
+scripts/perturbation_check.sh doc/refactor/reports/5.3-a10/perturbation
+response-msg: DETECTED (harness exit 1, marker '$.msg' present)
+db-write: DETECTED (harness exit 1, marker 'announcements[' present)
+redis-ttl: DETECTED (harness exit 1, marker 'redis[' present)
+external-call: DETECTED (harness exit 1, marker 'external call' present)
+cookie: DETECTED (harness exit 1, marker 'set-cookie' present)
+file: DETECTED (harness exit 1, marker 'files:' present)
+status-code: DETECTED (harness exit 1, marker 'status' present)
+config-key: DETECTED (harness exit 1, marker 'external call' present)
+overall=0

@@ -1,0 +1,2 @@
+{"app":"wejh","body":{},"error":"schema version 2 does not match the version 1 required by this build; run deploy/sql dbmigrate","level":"fatal","msg":"Database schema check failed","time":1795520698144,"ts":"2026-11-24 19:44:58"}
+{"app":"wejh","body":{},"error":"schema version 2 does not match the version 1 required by this build; run deploy/sql dbmigrate","level":"fatal","msg":"Database schema check failed","time":1795661597518,"ts":"2026-11-26 10:53:17"}

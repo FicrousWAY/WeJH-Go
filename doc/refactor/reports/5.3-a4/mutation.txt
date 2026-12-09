@@ -1,0 +1,23 @@
+FAIL THM-020 / dark
+    users[3].theme_preference: ref "dark" cand "darkx"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799614,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799632,880f8bc3)]
+FAIL THM-020 / session login reflects preference
+    $.data.user.themePreference: ref string(dark) cand string(darkx)
+    users[3].theme_preference: ref "dark" cand "darkx"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799937,880f8bc3)]
+FAIL THM-020 / auto
+    users[3].theme_preference: ref "auto" cand "autox"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799818,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799836,880f8bc3)]
+FAIL THM-021 / light
+    users[3].theme_preference: ref "light" cand "lightx"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799523,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799542,880f8bc3)]
+FAIL THM-021 / same value again
+    users[3].theme_preference: ref "light" cand "lightx"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799423,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799442,880f8bc3)]
+FAIL THM-021 / update fails while the session lookup still works
+    users[3].theme_preference: ref "light" cand "lightx"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799321,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799339,880f8bc3)]
+FAIL THM-021 / after the trigger is dropped
+    users[3].theme_preference: ref "auto" cand "autox"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799237,880f8bc3)]
+scenarios=8 steps=89 failed=7 lifecycleDiffs=0 covered=10/103 unknownRouteRefs=0

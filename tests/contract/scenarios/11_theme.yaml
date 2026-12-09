@@ -1,0 +1,206 @@
+suite: theme
+anchors:
+  stub: &stub
+    - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+    - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginAdmin: &loginAdmin {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+  loginStudent: &loginStudent {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginStudent2: &loginStudent2 {name: login student2, actor: student2, login: {username: "202301010102", password: stupass2}, expect: {code: 1}}
+  cfg: &cfg {bar_icon: {home_icon: x}, applist_icon: {}, quickview_icon: {}, background_img: b, background_color: "#123", background_position: c, base_color: {base_500: "1"}, selection_img: s}
+stub: *stub
+
+scenarios:
+  - id: THM-001
+    desc: admin theme CRUD, permission grant and query
+    routes: [POST /api/admin/theme/create, PUT /api/admin/theme/update, GET /api/admin/theme/get, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get]
+    seed: [base, themes]
+    steps:
+      - *loginAdmin
+      - {name: get all, actor: admin, request: {method: GET, path: /api/admin/theme/get}, expect: {code: 1}}
+      - {name: create missing config, actor: admin, request: {method: POST, path: /api/admin/theme/create, json: {theme_name: n, theme_type: all}}, expect: {code: 1}}
+      - {name: create missing name, actor: admin, request: {method: POST, path: /api/admin/theme/create, json: {theme_type: all, theme_config: *cfg}}, expect: {code: 200501}}
+      - {name: create ok, actor: admin, request: {method: POST, path: /api/admin/theme/create, json: {theme_name: 新主题, theme_type: limited, is_dark_mode: true, theme_config: *cfg}}, expect: {code: 1}}
+      - {name: update ok, actor: admin, request: {method: PUT, path: /api/admin/theme/update, json: {theme_id: 3, theme_name: 改名, is_dark_mode: false, theme_config: *cfg}}, expect: {code: 1}}
+      - {name: update missing id, actor: admin, request: {method: PUT, path: /api/admin/theme/update, json: {theme_name: x, theme_config: *cfg}}, expect: {code: 200501}}
+      - {name: update nonexistent, actor: admin, request: {method: PUT, path: /api/admin/theme/update, json: {theme_id: 99, theme_name: x, theme_config: *cfg}}, expect: {code: 1}}
+      - {name: permission missing ids, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3}}, expect: {code: 200501}}
+      - {name: permission empty list, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: []}}, expect: {code: 200500}}
+      - {name: permission unknown theme, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 99, student_id: ["202301010102"]}}, expect: {code: 200500}}
+      - {name: permission on all-type theme is a no-op, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 1, student_id: ["202301010102"]}}, expect: {code: 1}}
+      - {name: permission mixed valid and invalid, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["202301010102", "nobody", "202301010101"]}}, expect: {code: 1}}
+      - {name: permission all invalid, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 4, student_id: ["x", "y"]}}, expect: {code: 1}}
+      - {name: permission repeat is idempotent, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["202301010102"]}}, expect: {code: 1}}
+      - {name: permission get missing param, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get}, expect: {code: 200501}}
+      - {name: permission get existing, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=202301010102"}, expect: {code: 1}}
+      - {name: permission get creates default for unknown, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=202301010103"}, expect: {code: 1}}
+      - {name: get all after, actor: admin, request: {method: GET, path: /api/admin/theme/get}, expect: {code: 1}}
+
+  - id: THM-002
+    desc: delete theme transaction, fallback to default and permission rewrite; failure when no default exists
+    routes: [DELETE /api/admin/theme/delete]
+    seed: [base, themes]
+    steps:
+      - *loginAdmin
+      - {name: delete missing id, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete}, expect: {code: 200501}}
+      - {name: delete unknown, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=99"}, expect: {code: 200500}}
+      - {name: delete limited light used as current, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=3"}, expect: {code: 1}}
+      - {name: delete default dark (rollback because no remaining dark default), actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=2"}, expect: {code: 200500}}
+      - {name: delete limited dark, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=4"}, expect: {code: 1}}
+      - {name: delete corrupt permission json, actor: admin, sql: ["INSERT INTO themes (id,name,type,is_dark_mode,theme_config) VALUES (5,'x','limited',0,'{}')", "INSERT INTO theme_permissions (student_id,current_theme_id,current_theme_dark_id,theme_permission) VALUES ('s9',1,2,'not-json')"], request: {method: DELETE, path: /api/admin/theme/delete, query: "id=5"}, expect: {code: 200500}}
+
+  - id: THM-003
+    desc: theme admin edge cases (Step 5.3 group 3 evidence) - more than 20 permission rows with a missing one (legacy stale-pointer loss, Q-005), duplicate and corrupt permissions, case-insensitive type match, fallback to the lowest default id, database failures
+    routes: [POST /api/admin/theme/create, PUT /api/admin/theme/update, GET /api/admin/theme/get, DELETE /api/admin/theme/delete, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get]
+    seed: [base, themes]
+    steps:
+      - *loginAdmin
+      - name: grant to 21 students where the first has no permission row (rows after it are lost by legacy)
+        actor: admin
+        sql:
+          - "INSERT INTO users (username, student_id) VALUES ('u01','s01'),('u02','s02'),('u03','s03'),('u04','s04'),('u05','s05'),('u06','s06'),('u07','s07'),('u08','s08'),('u09','s09'),('u10','s10'),('u11','s11'),('u12','s12'),('u13','s13'),('u14','s14'),('u15','s15'),('u16','s16'),('u17','s17'),('u18','s18'),('u19','s19'),('u20','s20'),('u21','s21'),('u22','s22')"
+          - "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('s01',1,2,'{\"theme_id\":[]}'),('s02',1,2,'{\"theme_id\":[]}'),('s03',1,2,'{\"theme_id\":[]}'),('s04',1,2,'{\"theme_id\":[]}'),('s05',1,2,'{\"theme_id\":[]}'),('s06',1,2,'{\"theme_id\":[]}'),('s07',1,2,'{\"theme_id\":[]}'),('s08',1,2,'{\"theme_id\":[]}'),('s09',1,2,'{\"theme_id\":[]}'),('s10',1,2,'{\"theme_id\":[]}'),('s11',1,2,'{\"theme_id\":[]}'),('s12',1,2,'{\"theme_id\":[]}'),('s13',1,2,'{\"theme_id\":[]}'),('s14',1,2,'{\"theme_id\":[]}'),('s15',1,2,'{\"theme_id\":[]}'),('s16',1,2,'{\"theme_id\":[]}'),('s17',1,2,'{\"theme_id\":[]}'),('s18',1,2,'{\"theme_id\":[]}'),('s19',1,2,'{\"theme_id\":[]}'),('s20',1,2,'{\"theme_id\":[]}')"
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["s21", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}
+        expect: {code: 1}
+      - {name: grant to the same 20 existing rows (no growth), actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 4, student_id: ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}, expect: {code: 1}}
+      - {name: grant with a repeated student without a row, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: [s22, s22, nobody, nobody]}}, expect: {code: 1}}
+      - name: grant fails on corrupt permission json after creating defaults
+        actor: admin
+        sql: ["INSERT INTO users (username, student_id) VALUES ('c1','c1'), ('c2','c2')", "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('c2',1,2,NULL)"]
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: [c1, c2]}}
+        expect: {code: 200500}
+      - {name: permission get with corrupt json, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=c2"}, expect: {code: 200500}}
+      - {name: permission get with empty student id param, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id="}, expect: {code: 200501}}
+      - name: upper-case ALL type matches in SQL but not in Go comparisons
+        actor: admin
+        sql: ["INSERT INTO themes (id, name, type, is_dark_mode, theme_config) VALUES (6, 'upper', 'ALL', 0, '{}'), (7, 'light2', 'all', 0, '{}')", "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('s01', 6, 2, '{\"theme_id\":[6,3]}'), ('s01', 1, 2, '{\"theme_id\":[6]}')"]
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 6, student_id: [s02]}}
+        expect: {code: 1}
+      - {name: delete upper-case ALL theme rewrites permissions (duplicate student rows), actor: admin, sql: ["UPDATE theme_permissions SET theme_permission = '{\"theme_id\":[3]}' WHERE student_id = 'c2'"], request: {method: DELETE, path: /api/admin/theme/delete, query: "id=6"}, expect: {code: 1}}
+      - {name: delete default light falls back to the lowest remaining default, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=1"}, expect: {code: 1}}
+      - {name: update with zero values writes them, actor: admin, request: {method: PUT, path: /api/admin/theme/update, json: {theme_id: 7, theme_name: z, is_dark_mode: false, theme_config: {bar_icon: {}}}}, expect: {code: 1}}
+      - {name: get all after changes, actor: admin, request: {method: GET, path: /api/admin/theme/get}, expect: {code: 1}}
+      - name: get all fails on a NULL theme config
+        actor: admin
+        sql: ["INSERT INTO themes (id, name, type, is_dark_mode, theme_config) VALUES (8, 'broken', 'limited', 1, NULL)"]
+        request: {method: GET, path: /api/admin/theme/get}
+        expect: {code: 200500}
+      - name: theme table unavailable
+        actor: admin
+        sql: ["RENAME TABLE themes TO themes_off"]
+        request: {method: GET, path: /api/admin/theme/get}
+        expect: {code: 200500}
+      - {name: create fails, actor: admin, request: {method: POST, path: /api/admin/theme/create, json: {theme_name: n, theme_type: all, theme_config: *cfg}}, expect: {code: 200500}}
+      - {name: update fails, actor: admin, request: {method: PUT, path: /api/admin/theme/update, json: {theme_id: 7, theme_name: n, theme_config: *cfg}}, expect: {code: 200500}}
+      - {name: delete fails, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=7"}, expect: {code: 200500}}
+      - name: permission table unavailable
+        actor: admin
+        sql: ["RENAME TABLE themes_off TO themes", "RENAME TABLE theme_permissions TO theme_permissions_off"]
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: [s01]}}
+        expect: {code: 200500}
+      - {name: permission get fails, actor: admin, request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=s01"}, expect: {code: 200500}}
+      - {name: delete fails inside the transaction, actor: admin, request: {method: DELETE, path: /api/admin/theme/delete, query: "id=7"}, expect: {code: 200500}}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE theme_permissions_off TO theme_permissions"]
+        request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=s01"}
+        expect: {code: 1}
+
+  - id: THM-010
+    desc: user theme list and choose
+    routes: [GET /api/func/theme/get, POST /api/func/theme/choose]
+    seed: [base, themes]
+    steps:
+      - {name: anon get, request: {method: GET, path: /api/func/theme/get}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: student with permission, actor: student, request: {method: GET, path: /api/func/theme/get}, expect: {code: 1}}
+      - {name: choose invalid json, actor: student, request: {method: POST, path: /api/func/theme/choose, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: choose nonexistent theme, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: 99, dark_id: 2}}, expect: {code: 200500}}
+      - {name: choose same id twice is rejected by CheckThemeExist, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: 1, dark_id: 1}}, expect: {code: 200500}}
+      - {name: choose ok, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: 3, dark_id: 2}}, expect: {code: 1}}
+      - {name: choose zero ids, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {}}, expect: {code: 200500}}
+      - *loginStudent2
+      - {name: student without row gets default, actor: student2, request: {method: GET, path: /api/func/theme/get}, expect: {code: 1}}
+      - {name: student2 choose not permitted, actor: student2, request: {method: POST, path: /api/func/theme/choose, json: {id: 3, dark_id: 2}}, expect: {code: 200500}}
+      - {name: student2 choose defaults, actor: student2, request: {method: POST, path: /api/func/theme/choose, json: {id: 1, dark_id: 2}}, expect: {code: 1}}
+
+  - id: THM-011
+    desc: user theme list when no default theme exists (permission creation fails)
+    routes: [GET /api/func/theme/get]
+    seed: [base]
+    steps:
+      - *loginStudent2
+      - {name: no default themes, actor: student2, request: {method: GET, path: /api/func/theme/get}, expect: {code: 200500}}
+
+  - id: THM-012
+    desc: user theme list/choose edge cases (Step 5.3 group 3 evidence) - corrupt permission json, NULL theme config, duplicate permission rows, student without student id, database failures
+    routes: [GET /api/func/theme/get, POST /api/func/theme/choose]
+    seed: [base, themes]
+    steps:
+      - *loginStudent
+      - *loginStudent2
+      - name: duplicate permission rows for one student; choose updates all of them
+        actor: student
+        sql: ["INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('202301010101', 1, 2, '{\"theme_id\":[]}')"]
+        request: {method: POST, path: /api/func/theme/choose, json: {id: 3, dark_id: 4}}
+        expect: {code: 1}
+      - {name: list uses the first permission row, actor: student, request: {method: GET, path: /api/func/theme/get}, expect: {code: 1}}
+      - {name: choose only light id, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: 1}}, expect: {code: 200500}}
+      - {name: choose wrong types, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: "1", dark_id: 2}}, expect: {code: 200501}}
+      - name: list fails on a NULL theme config among permitted themes
+        actor: student
+        sql: ["UPDATE themes SET theme_config = NULL WHERE id = 4"]
+        request: {method: GET, path: /api/func/theme/get}
+        expect: {code: 200500}
+      - name: list fails on corrupt permission json
+        actor: student2
+        sql: ["INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('202301010102', 1, 2, 'x')"]
+        request: {method: GET, path: /api/func/theme/get}
+        expect: {code: 200500}
+      - {name: choose fails on corrupt permission json, actor: student2, request: {method: POST, path: /api/func/theme/choose, json: {id: 1, dark_id: 2}}, expect: {code: 200500}}
+      - name: theme table unavailable
+        actor: student
+        sql: ["RENAME TABLE themes TO themes_off"]
+        request: {method: GET, path: /api/func/theme/get}
+        expect: {code: 200500}
+      - {name: choose fails, actor: student, request: {method: POST, path: /api/func/theme/choose, json: {id: 1, dark_id: 2}}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE themes_off TO themes", "UPDATE themes SET theme_config = '{}' WHERE id = 4"]
+        request: {method: GET, path: /api/func/theme/get}
+        expect: {code: 1}
+
+  - id: THM-020
+    desc: user theme preference
+    routes: [POST /api/user/theme, POST /api/user/login/session]
+    seed: [base]
+    steps:
+      - {name: anon, request: {method: POST, path: /api/user/theme, json: {theme: dark}}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: invalid value, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: blue}}, expect: {code: 200501}}
+      - {name: missing value, actor: student, request: {method: POST, path: /api/user/theme, json: {}}, expect: {code: 200501}}
+      - {name: dark, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: dark}}, expect: {code: 1}}
+      - {name: session login reflects preference, actor: student, request: {method: POST, path: /api/user/login/session}, expect: {code: 1}}
+      - {name: auto, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: auto}}, expect: {code: 1}}
+
+  - id: THM-021
+    desc: theme preference edge cases (Step 5.3 group 3 evidence) - session checked before body, all values, wrong types, database failure on the update only
+    routes: [POST /api/user/theme]
+    seed: [base]
+    steps:
+      - {name: anonymous with invalid body is not-login first, request: {method: POST, path: /api/user/theme, raw: "{", contentType: application/json}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: invalid json, actor: student, request: {method: POST, path: /api/user/theme, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: wrong type, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: 5}}, expect: {code: 200501}}
+      - {name: upper case rejected, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: DARK}}, expect: {code: 200501}}
+      - {name: light, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: light}}, expect: {code: 1}}
+      - {name: same value again, actor: student, request: {method: POST, path: /api/user/theme, json: {theme: light}}, expect: {code: 1}}
+      - name: update fails while the session lookup still works
+        actor: student
+        sql: ["CREATE TRIGGER contract_block_user_update BEFORE UPDATE ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        request: {method: POST, path: /api/user/theme, json: {theme: dark}}
+        expect: {code: 200500}
+      - name: after the trigger is dropped
+        actor: student
+        sql: ["DROP TRIGGER contract_block_user_update"]
+        request: {method: POST, path: /api/user/theme, json: {theme: auto}}
+        expect: {code: 1}

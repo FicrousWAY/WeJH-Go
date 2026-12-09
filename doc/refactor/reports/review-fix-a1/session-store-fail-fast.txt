@@ -1,0 +1,1 @@
+{"app":"wejh","body":{},"error":"dial tcp 127.0.0.1:9: connect: connection refused","level":"fatal","msg":"Session store init failed","time":1795661704112,"ts":"2026-11-26 10:55:04"}

@@ -16,18 +16,18 @@ type wechatConfig struct {
 func getConfigs() wechatConfig {
 
 	wc := wechatConfig{}
-	if !config.Config.IsSet("wechat.appid") {
+	if !config.Config.IsSet("biz.wechat.appid") {
 		zap.L().Fatal("Config Error")
 	}
-	if !config.Config.IsSet("wechat.appsecret") {
+	if !config.Config.IsSet("biz.wechat.appsecret") {
 		zap.L().Fatal("Config Error")
 	}
-	wc.AppId = config.Config.GetString("wechat.appid")
-	wc.AppSecret = config.Config.GetString("wechat.appsecret")
+	wc.AppId = config.Config.GetString("biz.wechat.appid")
+	wc.AppSecret = config.Config.GetString("biz.wechat.appsecret")
 
 	wc.Driver = string(Memory)
-	if config.Config.IsSet("wechat.driver") {
-		wc.Driver = strings.ToLower(config.Config.GetString("wechat.driver"))
+	if config.Config.IsSet("biz.wechat.driver") {
+		wc.Driver = strings.ToLower(config.Config.GetString("biz.wechat.driver"))
 	}
 	return wc
-}
+} // 读取 biz.wechat 配置

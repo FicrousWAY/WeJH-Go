@@ -1,0 +1,3 @@
+FAIL LST-011 / admin list of all-type defaults to found items
+    $.data.data: array length ref 1 cand 5
+scenarios=6 steps=105 failed=1 lifecycleDiffs=0 covered=12/103 unknownRouteRefs=0

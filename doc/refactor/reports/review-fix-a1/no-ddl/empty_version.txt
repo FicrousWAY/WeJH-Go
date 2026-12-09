@@ -1,0 +1,1 @@
+{"app":"wejh","body":{},"error":"schema_migrations has no version row: the database was never migrated or adopted; run `dbmigrate up` (new) or `dbmigrate adopt` (existing) in deploy/sql","level":"fatal","msg":"Database schema check failed","time":1795661598387,"ts":"2026-11-26 10:53:18"}

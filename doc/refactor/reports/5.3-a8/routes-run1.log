@@ -1,0 +1,3 @@
+static=103 runtime=103 errors=2
+ERROR handler ('POST', '/api/user/bind/oauth'): runtime wejh-go/config/router.userRouterInit.BindOauthPassword.bindFunnel.func13 static wejh-go/app/compat/legacy.BindOauthPassword
+ERROR handler ('POST', '/api/user/bind/zf'): runtime wejh-go/config/router.userRouterInit.BindZFPassword.bindFunnel.func12 static wejh-go/app/compat/legacy.BindZFPassword

@@ -1,0 +1,9 @@
+routes frozen=103 candidate=103 errors=0 handlerChanges=8
+HANDLER POST /api/admin/announcement/create: wejh-go/app/controllers/adminController.CreateAnnouncement -> wejh-go/app/compat/legacy.CreateAnnouncement
+HANDLER POST /api/admin/announcement/delete: wejh-go/app/controllers/adminController.DeleteAnnouncement -> wejh-go/app/compat/legacy.DeleteAnnouncement
+HANDLER POST /api/admin/announcement/update: wejh-go/app/controllers/adminController.UpdateAnnouncement -> wejh-go/app/compat/legacy.UpdateAnnouncement
+HANDLER POST /api/admin/applist/create: wejh-go/app/controllers/adminController.CreateApplist -> wejh-go/app/compat/legacy.CreateAppList
+HANDLER POST /api/admin/applist/delete: wejh-go/app/controllers/adminController.DeleteApplist -> wejh-go/app/compat/legacy.DeleteAppList
+HANDLER POST /api/admin/applist/update: wejh-go/app/controllers/adminController.UpdateApplist -> wejh-go/app/compat/legacy.UpdateAppList
+HANDLER POST /api/announcement: wejh-go/app/controllers/systemController.GetAnnouncement -> wejh-go/app/compat/legacy.GetAnnouncement
+HANDLER POST /api/applist: wejh-go/app/controllers/systemController.GetAppList -> wejh-go/app/compat/legacy.GetAppList

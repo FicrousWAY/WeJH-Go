@@ -1,0 +1,14 @@
+diff --git a/config/session/redis.go b/config/session/redis.go
+index 034dad9..215f4af 100644
+--- a/config/session/redis.go
++++ b/config/session/redis.go
+@@ -15,6 +15,7 @@ type redisConfig struct {
+ 
+ func setRedis(r *gin.Engine, name string) {
+ 	Info := getRedisConfig()
+-	store, _ := sessionRedis.NewStore(10, "tcp", Info.Host+":"+Info.Port, Info.Password, []byte("secret"))
++	// sessions v1.0.4 起 NewStore 增加 username 参数；旧版不使用 Redis ACL 用户名，传空字符串保持原连接方式。
++	store, _ := sessionRedis.NewStore(10, "tcp", Info.Host+":"+Info.Port, "", Info.Password, []byte("secret"))
+ 	r.Use(sessions.Sessions(name, store))
+-}
++} // 挂载 Redis 会话中间件

@@ -1,0 +1,158 @@
+FAIL NTC-001 / foru own list
+    $.data: array length ref 1 cand 2
+FAIL NTC-001 / insert
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799508,880f8bc3) session_*(604799714,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799528,880f8bc3) session_*(604799730,38866cef)]
+FAIL NTC-001 / insert invalid json
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799408,880f8bc3) session_*(604799614,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799428,880f8bc3) session_*(604799630,38866cef)]
+FAIL NTC-001 / update own
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200502)
+    $.msg: ref string(OK) cand string(该用户无管理员权限)
+    notices[0].title: ref "改" cand "通知一"
+    notices[0].content: ref "" cand "内容一"
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799306,880f8bc3) session_*(604799511,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799324,880f8bc3) session_*(604799526,38866cef)]
+FAIL NTC-001 / update foreign
+    notices[0].title: ref "改" cand "通知一"
+    notices[0].content: ref "" cand "内容一"
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799202,880f8bc3) session_*(604799408,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799221,880f8bc3) session_*(604799423,38866cef)]
+FAIL NTC-001 / update unknown
+    notices[0].title: ref "改" cand "通知一"
+    notices[0].content: ref "" cand "内容一"
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799099,880f8bc3) session_*(604799305,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799118,880f8bc3) session_*(604799320,38866cef)]
+FAIL NTC-001 / delete invalid
+    notices[0].title: ref "改" cand "通知一"
+    notices[0].content: ref "" cand "内容一"
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798998,880f8bc3) session_*(604799203,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799017,880f8bc3) session_*(604799219,38866cef)]
+FAIL NTC-001 / delete foreign
+    notices[0].title: ref "改" cand "通知一"
+    notices[0].content: ref "" cand "内容一"
+    notices[2].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798895,880f8bc3) session_*(604799100,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798912,880f8bc3) session_*(604799115,38866cef)]
+FAIL NTC-001 / delete own
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200502)
+    $.msg: ref string(OK) cand string(该用户无管理员权限)
+    table notices rows ref 2 cand 3
+    redis keys ref 5 cand 4: ref [encryptKey initKey jpgUrlKey session_* session_*] cand [encryptKey initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798787,880f8bc3) session_*(604798994,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798807,880f8bc3) session_*(604799010,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-001 / delete unknown
+    $.code: ref number(200500) cand number(200502)
+    $.msg: ref string(系统异常，请稍后重试!) cand string(该用户无管理员权限)
+    table notices rows ref 2 cand 3
+    redis keys ref 5 cand 4: ref [encryptKey initKey jpgUrlKey session_* session_*] cand [encryptKey initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798684,880f8bc3) session_*(604798891,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798705,880f8bc3) session_*(604798907,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-001 / login admin
+    table notices rows ref 2 cand 3
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799918,3262c150) session_*(604798585,880f8bc3) session_*(604798792,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799933,3262c150) session_*(604798602,880f8bc3) session_*(604798805,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-001 / admin list all
+    $.data: array length ref 2 cand 3
+    table notices rows ref 2 cand 3
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799814,3262c150) session_*(604798480,880f8bc3) session_*(604798687,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799830,3262c150) session_*(604798499,880f8bc3) session_*(604798702,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-001 / admin cannot update ForU notice
+    table notices rows ref 2 cand 3
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799711,3262c150) session_*(604798377,880f8bc3) session_*(604798584,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799728,3262c150) session_*(604798397,880f8bc3) session_*(604798599,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-001 / admin deletes own
+    table notices rows ref 1 cand 2
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799605,3262c150) session_*(604798271,880f8bc3) session_*(604798479,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799622,3262c150) session_*(604798291,880f8bc3) session_*(604798493,38866cef)]
+FAIL NTC-001 / login pfstuac
+    table notices rows ref 1 cand 2
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799505,3262c150) session_*(604798172,880f8bc3) session_*(604798379,38866cef) session_*(604799917,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799521,3262c150) session_*(604798191,880f8bc3) session_*(604798393,38866cef) session_*(604799936,801e8b8a)]
+FAIL NTC-001 / student affairs has empty publisher
+    $.data: array length ref 1 cand 2
+    table notices rows ref 1 cand 2
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799403,3262c150) session_*(604798069,880f8bc3) session_*(604798276,38866cef) session_*(604799815,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799419,3262c150) session_*(604798089,880f8bc3) session_*(604798291,38866cef) session_*(604799833,801e8b8a)]
+FAIL NTC-002 / null images are allowed
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799512,3262c150) session_*(604799608,880f8bc3) session_*(604799414,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799527,3262c150) session_*(604799625,880f8bc3) session_*(604799428,38866cef)]
+FAIL NTC-002 / update id 0 as ForU (first notice matches, update has no WHERE)
+    $.code: ref number(200500) cand number(200502)
+    $.msg: ref string(系统异常，请稍后重试!) cand string(该用户无管理员权限)
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799407,3262c150) session_*(604799503,880f8bc3) session_*(604799309,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799423,3262c150) session_*(604799521,880f8bc3) session_*(604799324,38866cef)]
+FAIL NTC-002 / update id 0 as admin (first notice is ForU)
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799303,3262c150) session_*(604799399,880f8bc3) session_*(604799204,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799318,3262c150) session_*(604799416,880f8bc3) session_*(604799219,38866cef)]
+FAIL NTC-002 / update to empty title and content
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200502)
+    $.msg: ref string(OK) cand string(该用户无管理员权限)
+    notices[2].title: null ref=false cand=true
+    notices[2].content: null ref=false cand=true
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799198,3262c150) session_*(604799294,880f8bc3) session_*(604799099,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799214,3262c150) session_*(604799312,880f8bc3) session_*(604799114,38866cef)]
+FAIL NTC-002 / delete id 0 as ForU ignores the delete error
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200502)
+    $.msg: ref string(OK) cand string(该用户无管理员权限)
+    notices[2].title: null ref=false cand=true
+    notices[2].content: null ref=false cand=true
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799092,3262c150) session_*(604799188,880f8bc3) session_*(604798994,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799109,3262c150) session_*(604799207,880f8bc3) session_*(604799009,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / own list after
+    $.data: array length ref 3 cand 4
+    notices[2].title: null ref=false cand=true
+    notices[2].content: null ref=false cand=true
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798989,3262c150) session_*(604799085,880f8bc3) session_*(604798891,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799006,3262c150) session_*(604799104,880f8bc3) session_*(604798906,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / notices table unavailable
+    notices_off[2].title: null ref=false cand=true
+    notices_off[2].content: null ref=false cand=true
+    notices_off[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798886,3262c150) session_*(604798982,880f8bc3) session_*(604798787,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798901,3262c150) session_*(604798999,880f8bc3) session_*(604798802,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / admin list fails
+    notices_off[2].title: null ref=false cand=true
+    notices_off[2].content: null ref=false cand=true
+    notices_off[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798784,3262c150) session_*(604798880,880f8bc3) session_*(604798685,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798800,3262c150) session_*(604798898,880f8bc3) session_*(604798701,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / insert fails
+    notices_off[2].title: null ref=false cand=true
+    notices_off[2].content: null ref=false cand=true
+    notices_off[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798681,3262c150) session_*(604798777,880f8bc3) session_*(604798582,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798697,3262c150) session_*(604798795,880f8bc3) session_*(604798597,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / update fails
+    notices_off[2].title: null ref=false cand=true
+    notices_off[2].content: null ref=false cand=true
+    notices_off[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798577,3262c150) session_*(604798673,880f8bc3) session_*(604798479,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798594,3262c150) session_*(604798692,880f8bc3) session_*(604798494,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / delete fails
+    notices_off[2].title: null ref=false cand=true
+    notices_off[2].content: null ref=false cand=true
+    notices_off[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798475,3262c150) session_*(604798571,880f8bc3) session_*(604798377,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798492,3262c150) session_*(604798590,880f8bc3) session_*(604798393,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+FAIL NTC-002 / restored
+    $.data.0.publisher: ref string("For You" 工程) cand string()
+    notices[2].title: null ref=false cand=true
+    notices[2].content: null ref=false cand=true
+    notices[3].publisher: ref "\"For You\" 工程" cand ""
+    redis keys ref 6 cand 5: ref [encryptKey initKey jpgUrlKey session_* session_* session_*] cand [encryptKey initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798374,3262c150) session_*(604798470,880f8bc3) session_*(604798276,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798389,3262c150) session_*(604798488,880f8bc3) session_*(604798290,38866cef)]
+    files: ref [] cand [{Name:img/ Size:-1 SHA256:}]
+scenarios=5 steps=82 failed=28 lifecycleDiffs=0 covered=12/103 unknownRouteRefs=0

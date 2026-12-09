@@ -1,0 +1,35 @@
+suite: external-timeouts
+# Slow suite (G-2): every external client in the legacy code uses a 15 s http.Client timeout.
+# Stubs answer after 16 s, so each request below exercises the client-timeout branch.
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: TMO-001
+    desc: user-center timeout during password login maps to RequestError
+    routes: [POST /api/user/login]
+    seed: [base]
+    steps:
+      - {name: user center slower than 15 s, maxSeconds: 45, stub: [{method: POST, path: /uc/api/auth, delayMs: 16000, body: {code: 200}}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200506}}
+
+  - id: TMO-002
+    desc: funnel timeout on class table (counts as a circuit-breaker failure, ZF binding kept)
+    routes: [POST /api/func/zf/classtable]
+    seed: [base]
+    restart: true
+    steps:
+      - *loginStudent
+      - {name: funnel slower than 15 s, actor: student, maxSeconds: 45, stub: [{method: POST, path: /funnel/student/zf/table, delayMs: 16000, body: {code: 200, data: {}}}], request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 200500}}
+      - {name: next request still served, actor: student, request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 1}}
+
+  - id: TMO-003
+    desc: yxy timeout on electricity balance and on card balance
+    routes: [GET /api/func/electricity/balance, GET /api/func/card/balance]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - {name: electricity slower than 15 s, actor: student, maxSeconds: 45, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, delayMs: 16000, body: {code: 0}}], request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200500}}
+      - {name: card slower than 15 s keeps binding, actor: student, maxSeconds: 45, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], stub: [{method: GET, path: /yxy/api/v1/card/balance, delayMs: 16000, body: {code: 0}}], request: {method: GET, path: /api/func/card/balance}, expect: {code: 200500}}

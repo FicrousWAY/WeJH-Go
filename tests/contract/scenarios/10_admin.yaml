@@ -1,0 +1,187 @@
+suite: admin
+anchors:
+  stub: &stub
+    - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+    - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginAdmin: &loginAdmin {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+  loginStudent: &loginStudent {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginForU: &loginForU {name: login foru, actor: foru, login: {username: foru, password: forupass}, expect: {code: 1}}
+  loginStuac: &loginStuac {name: login stuac, actor: stuac, login: {username: stuac, password: stuacpass}, expect: {code: 1}}
+stub: *stub
+
+scenarios:
+  - id: ADM-001
+    desc: CheckAdmin role matrix and /admin/check
+    routes: [GET /api/admin/check]
+    seed: [base]
+    steps:
+      - {name: anon, request: {method: GET, path: /api/admin/check}, expect: {code: 200503, msg: 未登录}}
+      - *loginStudent
+      - {name: student denied, actor: student, request: {method: GET, path: /api/admin/check}, expect: {code: 200502}}
+      - *loginForU
+      - {name: foru denied, actor: foru, request: {method: GET, path: /api/admin/check}, expect: {code: 200502}}
+      - *loginStuac
+      - {name: stuac denied, actor: stuac, request: {method: GET, path: /api/admin/check}, expect: {code: 200502}}
+      - *loginAdmin
+      - {name: admin ok, actor: admin, request: {method: GET, path: /api/admin/check}, expect: {code: 1}}
+      - name: session for deleted user is cleared
+        actor: admin
+        sql: ["DELETE FROM users WHERE id = 1"]
+        request: {method: GET, path: /api/admin/check}
+        expect: {code: 200503}
+      - {name: after clear, actor: admin, request: {method: GET, path: /api/admin/check}, expect: {code: 200503}}
+
+  - id: ADM-010
+    desc: announcement create/update/delete with validation branches
+    routes: [POST /api/admin/announcement/create, POST /api/admin/announcement/update, POST /api/admin/announcement/delete, POST /api/announcement]
+    seed: [base]
+    steps:
+      - {name: anon create, request: {method: POST, path: /api/admin/announcement/create, json: {title: t}}, expect: {code: 200503}}
+      - *loginAdmin
+      - {name: create missing title, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {content: c}}, expect: {code: 200501}}
+      - {name: create empty title, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {title: "", content: c}}, expect: {code: 200501}}
+      - {name: create invalid json, actor: admin, request: {method: POST, path: /api/admin/announcement/create, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: create wrong type, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {title: 5}}, expect: {code: 200501}}
+      - {name: create ok, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {title: 标题, content: 内容}}, expect: {code: 1}}
+      - {name: create ok no content, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {title: t2}}, expect: {code: 1}}
+      - {name: list, request: {method: POST, path: /api/announcement}, expect: {code: 1}, normalize: [{path: $.data.*.publishTime, kind: time}]}
+      - {name: update missing id, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {title: x}}, expect: {code: 200501}}
+      - {name: update missing title, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {id: 1}}, expect: {code: 200501}}
+      - {name: update ok empty content keeps old content, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {id: 1, title: 新标题, content: ""}}, expect: {code: 1}}
+      - {name: update nonexistent id, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {id: 99, title: x}}, expect: {code: 1}}
+      - {name: delete missing id, actor: admin, request: {method: POST, path: /api/admin/announcement/delete, json: {}}, expect: {code: 200501}}
+      - {name: delete id zero, actor: admin, request: {method: POST, path: /api/admin/announcement/delete, json: {id: 0}}, expect: {code: 200501}}
+      - {name: delete ok, actor: admin, request: {method: POST, path: /api/admin/announcement/delete, json: {id: 2}}, expect: {code: 1}}
+      - {name: delete nonexistent, actor: admin, request: {method: POST, path: /api/admin/announcement/delete, json: {id: 2}}, expect: {code: 1}}
+      - {name: list after, request: {method: POST, path: /api/announcement}, expect: {code: 1}, normalize: [{path: $.data.*.publishTime, kind: time}]}
+
+  - id: ADM-011
+    desc: announcement NULL columns and database-failure branches (Step 5.2 slice evidence)
+    routes: [POST /api/admin/announcement/create, POST /api/admin/announcement/update, POST /api/admin/announcement/delete, POST /api/announcement]
+    seed: [base]
+    steps:
+      - name: list rows with NULL title, content and publish_time
+        sql: ["INSERT INTO announcements (title, content, publish_time) VALUES (NULL, NULL, NULL), ('t', NULL, '2024-02-29 12:34:56'), ('', '', '2024-03-01 00:00:00')"]
+        request: {method: POST, path: /api/announcement}
+        expect: {code: 1}
+      - *loginAdmin
+      - {name: update row with NULL columns, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {id: 1, title: filled, content: c}}, expect: {code: 1}}
+      - {name: list after update, request: {method: POST, path: /api/announcement}, expect: {code: 1}}
+      - name: list fails when the table is unavailable
+        sql: ["RENAME TABLE announcements TO announcements_off"]
+        request: {method: POST, path: /api/announcement}
+        expect: {code: 200500}
+      - {name: create fails, actor: admin, request: {method: POST, path: /api/admin/announcement/create, json: {title: t}}, expect: {code: 200500}}
+      - {name: update fails maps to param error, actor: admin, request: {method: POST, path: /api/admin/announcement/update, json: {id: 1, title: t}}, expect: {code: 200501}}
+      - {name: delete fails maps to param error, actor: admin, request: {method: POST, path: /api/admin/announcement/delete, json: {id: 1}}, expect: {code: 200501}}
+      - name: list after the table is restored
+        sql: ["RENAME TABLE announcements_off TO announcements"]
+        request: {method: POST, path: /api/announcement}
+        expect: {code: 1}
+
+  - id: ADM-020
+    desc: applist create/update/delete
+    routes: [POST /api/admin/applist/create, POST /api/admin/applist/update, POST /api/admin/applist/delete, POST /api/applist]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - {name: student denied, actor: student, request: {method: POST, path: /api/admin/applist/create, json: {}}, expect: {code: 200502}}
+      - *loginAdmin
+      - {name: create missing require, actor: admin, request: {method: POST, path: /api/admin/applist/create, json: {title: a, route: /r, backgroundColor: "#fff", icon: i}}, expect: {code: 200501}}
+      - {name: create ok, actor: admin, request: {method: POST, path: /api/admin/applist/create, json: {title: a, route: /r, backgroundColor: "#fff", icon: i, require: zf}}, expect: {code: 1}}
+      - {name: create ok 2, actor: admin, request: {method: POST, path: /api/admin/applist/create, json: {title: b, route: /b, backgroundColor: "#000", icon: j, require: yxy}}, expect: {code: 1}}
+      - {name: update partial (zero values omitted), actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 1, title: a2, require: ""}}, expect: {code: 1}}
+      - {name: update without id (no where clause), actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {title: all}}}
+      - {name: update invalid json, actor: admin, request: {method: POST, path: /api/admin/applist/update, raw: "[]", contentType: application/json}, expect: {code: 200501}}
+      - {name: delete missing id, actor: admin, request: {method: POST, path: /api/admin/applist/delete, json: {}}, expect: {code: 200501}}
+      - {name: delete ok, actor: admin, request: {method: POST, path: /api/admin/applist/delete, json: {id: 2}}, expect: {code: 1}}
+      - {name: list, request: {method: POST, path: /api/applist}, expect: {code: 1}}
+
+  - id: ADM-021
+    desc: applist NULL columns, id-only/unknown/negative updates, wrong types and database-failure branches (Step 5.3 slice evidence)
+    routes: [POST /api/admin/applist/create, POST /api/admin/applist/update, POST /api/admin/applist/delete, POST /api/applist]
+    seed: [base]
+    steps:
+      - name: list rows with NULL columns
+        sql: ["INSERT INTO app_lists (title, route, background_color, icon, `require`) VALUES (NULL, NULL, NULL, NULL, NULL), ('t', '/r', NULL, '', 'zf')"]
+        request: {method: POST, path: /api/applist}
+        expect: {code: 1}
+      - *loginAdmin
+      - {name: update id only, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 2}}, expect: {code: 1}}
+      - {name: update NULL row all fields, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 1, title: x, route: /x, backgroundColor: "#1", icon: ic, require: yxy}}, expect: {code: 1}}
+      - {name: update unknown id, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 99, title: none}}, expect: {code: 1}}
+      - {name: update negative id, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: -1, title: neg}}, expect: {code: 1}}
+      - {name: update wrong id type, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: "1", title: s}}, expect: {code: 200501}}
+      - {name: update unknown field ignored, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 2, extra: 1, icon: i2}}, expect: {code: 1}}
+      - {name: delete unknown id, actor: admin, request: {method: POST, path: /api/admin/applist/delete, json: {id: 99}}, expect: {code: 1}}
+      - {name: delete wrong type, actor: admin, request: {method: POST, path: /api/admin/applist/delete, json: {id: x}}, expect: {code: 200501}}
+      - {name: list after writes, request: {method: POST, path: /api/applist}, expect: {code: 1}}
+      - name: list fails when the table is unavailable
+        sql: ["RENAME TABLE app_lists TO app_lists_off"]
+        request: {method: POST, path: /api/applist}
+        expect: {code: 200500}
+      - {name: create fails maps to server error, actor: admin, request: {method: POST, path: /api/admin/applist/create, json: {title: a, route: /r, backgroundColor: "#f", icon: i, require: zf}}, expect: {code: 200500}}
+      - {name: update fails maps to server error, actor: admin, request: {method: POST, path: /api/admin/applist/update, json: {id: 1, title: t}}, expect: {code: 200500}}
+      - {name: delete fails maps to server error, actor: admin, request: {method: POST, path: /api/admin/applist/delete, json: {id: 1}}, expect: {code: 200500}}
+      - name: list after the table is restored
+        sql: ["RENAME TABLE app_lists_off TO app_lists"]
+        request: {method: POST, path: /api/applist}
+        expect: {code: 1}
+
+  - id: ADM-030
+    desc: school bus create/update/delete and time validation
+    routes: [POST /api/admin/schoolbus/create, POST /api/admin/schoolbus/update, POST /api/admin/schoolbus/delete]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: create missing line, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {departure: a, destination: b, type: 1, startTime: "07:00:00"}}, expect: {code: 200501}}
+      - {name: create bad time, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L1, departure: a, destination: b, type: 1, startTime: "7:00"}}, expect: {code: 200501}}
+      - {name: create ok, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L1, departure: 朝晖, destination: 屏峰, type: 1, startTime: "07:00:00"}}, expect: {code: 1}}
+      - {name: create ok minimal, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L2, startTime: "08:30:00"}}, expect: {code: 1}}
+      - {name: update bad time, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {id: 1, line: L1, startTime: "25:00:00"}}, expect: {code: 200501}}
+      - {name: update missing id, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {line: L1, startTime: "07:00:00"}}, expect: {code: 200501}}
+      - {name: update ok, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {id: 1, line: L1x, departure: "", type: 2, startTime: "09:00:00"}}, expect: {code: 1}}
+      - {name: delete missing id, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 0}}, expect: {code: 200501}}
+      - {name: delete ok, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 2}}, expect: {code: 1}}
+
+  - id: ADM-040
+    desc: system settings, encrypt key and reset (admin group)
+    routes: [POST /api/admin/set/systeminfo, POST /api/admin/set/encrypt, GET /api/admin/set/reset, POST /api/info]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: systeminfo invalid json, actor: admin, request: {method: POST, path: /api/admin/set/systeminfo, raw: "x", contentType: application/json}, expect: {code: 200501}}
+      - name: systeminfo ok
+        actor: admin
+        request: {method: POST, path: /api/admin/set/systeminfo, json: {yearValue: "2026", termValue: 下, termStartDateValue: "2026-02-23", scoreYearValue: "2025", scoreTermValue: 上, schoolBusUrlValue: "https://b.invalid", jpgUrlValue: "https://j.invalid", fileUrlValue: "https://f.invalid", registerTips: tips}}
+        expect: {code: 1}
+      - {name: systeminfo empty body sets empty values, actor: admin, request: {method: POST, path: /api/admin/set/systeminfo, json: {}}, expect: {code: 1}}
+      - {name: info after, request: {method: POST, path: /api/info}, expect: {code: 1}, normalize: [{path: $.data.time, kind: time}]}
+      - {name: encrypt set, actor: admin, request: {method: POST, path: /api/admin/set/encrypt, json: {encryptKey: contractfixture1}}, expect: {code: 1}}
+      - {name: encrypt invalid json, actor: admin, request: {method: POST, path: /api/admin/set/encrypt, raw: "{\"encryptKey\": 1}", contentType: application/json}, expect: {code: 200501}}
+      - {name: reset, actor: admin, request: {method: GET, path: /api/admin/set/reset}, expect: {code: 1}}
+      - {name: admin check after reset is hidden, actor: admin, request: {method: GET, path: /api/admin/check}, expect: {code: 200404}}
+
+  - id: ADM-041
+    desc: reset when encrypt key and term info are only in the database (cache cold)
+    routes: [GET /api/admin/set/reset]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: reset with cold cache, actor: admin, request: {method: GET, path: /api/admin/set/reset}, expect: {code: 1}}
+
+  - id: ADM-050
+    desc: create admin accounts and query bind status
+    routes: [POST /api/admin/user/create, GET /api/admin/user/status]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: create admin, actor: admin, request: {method: POST, path: /api/admin/user/create, json: {username: newadmin, password: pw123456, admintype: 3}}, expect: {code: 1}}
+      - {name: create with empty body, actor: admin, request: {method: POST, path: /api/admin/user/create, json: {}}, expect: {code: 1}}
+      - {name: create invalid json, actor: admin, request: {method: POST, path: /api/admin/user/create, raw: "nope", contentType: application/json}, expect: {code: 200501}}
+      - {name: new admin can log in, actor: newadmin, login: {username: newadmin, password: pw123456}, expect: {code: 1}, normalize: [{path: $.data.user.createTime, kind: time}]}
+      - {name: status zf bound, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=202301010101"}, expect: {code: 1}}
+      - {name: status oauth bound, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=202301010102"}, expect: {code: 1}}
+      - {name: status none bound, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=202301010103"}, expect: {code: 1}}
+      - {name: status unknown student, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=000"}, expect: {code: 200500}}
+      - {name: status empty param matches admin rows, actor: admin, request: {method: GET, path: /api/admin/user/status}}

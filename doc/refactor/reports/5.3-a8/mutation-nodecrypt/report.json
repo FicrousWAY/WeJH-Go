@@ -1,0 +1,267 @@
+{
+  "startedAt": "2026-12-01T14:43:36+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 15,
+  "steps": 119,
+  "failedSteps": 4,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "GET /api/admin/check",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "GET /api/func/home/get",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "USR-007",
+      "step": "yxy login with the same uid and phone",
+      "pass": false,
+      "diffs": [
+        "users[3].zf_password: ref \"83mTWtfH8Qeu5fmGuEJPOnWFMQZNAWCbJ-uImEGCNE59JuPyERb420iZ9eyTZdfoGG6iHwvMEgAisi0C2SEPjfDnkQspOcEzpHILoq0Llbo\" cand \"JeJIClb0bjM3nbG9OuL1zSlY0YXwBftOGd1ubJ2z-T95ulkKn7kYqn8g4Gi13SKfSPSgwQKgQQVt5CGzUFfAOiRtvjI_KQTC67JsBazKalk3-jpeyzVCjqsP8yrmlMP6TfYazjNEL37GXHeoRz52Y7tS2t0p_ibtpcs0fwtcZIfBP1hozpgU8HEKyG4Db9fDSYvZs6s0kxek0c2S1wm5PZSPgN4_v0r-vGAptkVlZJc\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799476,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799495,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/yxy/api/v1/login/code",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"code\":\"1\",\"device_id\":\"\\u003crand:2\\u003e\",\"phone_num\":\"13800000000\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/yxy/api/v1/login/code",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"code\":\"1\",\"device_id\":\"\\u003crand:2\\u003e\",\"phone_num\":\"13800000000\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-007",
+      "step": "info after binds",
+      "pass": false,
+      "diffs": [
+        "users[3].zf_password: ref \"83mTWtfH8Qeu5fmGuEJPOnWFMQZNAWCbJ-uImEGCNE59JuPyERb420iZ9eyTZdfoGG6iHwvMEgAisi0C2SEPjfDnkQspOcEzpHILoq0Llbo\" cand \"JeJIClb0bjM3nbG9OuL1zSlY0YXwBftOGd1ubJ2z-T95ulkKn7kYqn8g4Gi13SKfSPSgwQKgQQVt5CGzUFfAOiRtvjI_KQTC67JsBazKalk3-jpeyzVCjqsP8yrmlMP6TfYazjNEL37GXHeoRz52Y7tS2t0p_ibtpcs0fwtcZIfBP1hozpgU8HEKyG4Db9fDSYvZs6s0kxek0c2S1wm5PZSPgN4_v0r-vGAptkVlZJc\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799378,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799395,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-051",
+      "step": "ok stores device, uid and encrypted phone",
+      "pass": false,
+      "diffs": [
+        "users[4].oauth_password: ref \"JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM\" cand \"xqUdV4Zbu_5m9gkLkF3w6s0r1B9gE53GCaF8gXSg7qRT9Y-FYRnuVp-BX1ErcNzhF-zIXVAeNxuep5UlQ47on1wYnmy-G94CiS6xaf9PMsAU8IBFkP11kzCOxXjcyAt1liidkT8fOGTTSK5yVH5MZ5HtFJTjM0UXl-MCVnIRglNPWZyEgjqXxKsCuNGn5L7EYCRv0d903CtnX5b9Jg32Wx05RenCK9HD5FX7ogmCnVo\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799314,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799333,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/yxy/api/v1/login/code",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"code\":\"123456\",\"device_id\":\"\\u003crand:6\\u003e\",\"phone_num\":\"13911112222\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/yxy/api/v1/login/code",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"code\":\"123456\",\"device_id\":\"\\u003crand:6\\u003e\",\"phone_num\":\"13911112222\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-051",
+      "step": "info",
+      "pass": false,
+      "diffs": [
+        "users[4].oauth_password: ref \"JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM\" cand \"xqUdV4Zbu_5m9gkLkF3w6s0r1B9gE53GCaF8gXSg7qRT9Y-FYRnuVp-BX1ErcNzhF-zIXVAeNxuep5UlQ47on1wYnmy-G94CiS6xaf9PMsAU8IBFkP11kzCOxXjcyAt1liidkT8fOGTTSK5yVH5MZ5HtFJTjM0UXl-MCVnIRglNPWZyEgjqXxKsCuNGn5L7EYCRv0d903CtnX5b9Jg32Wx05RenCK9HD5FX7ogmCnVo\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799216,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799235,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":true,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"13911112222\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":true,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"13911112222\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 115,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

@@ -1,0 +1,2 @@
+GRANT USAGE ON *.* TO `wejh_cand_dml`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `wejh_contract_cand`.* TO `wejh_cand_dml`@`%`

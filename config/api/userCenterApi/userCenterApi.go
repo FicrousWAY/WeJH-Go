@@ -2,7 +2,7 @@ package userCenterApi
 
 import "wejh-go/config/config"
 
-var UserCenterHost = config.Config.GetString("user.host")
+var UserCenterHost = config.Config.GetString("biz.user_center.host")
 
 type UserCenterApi string
 

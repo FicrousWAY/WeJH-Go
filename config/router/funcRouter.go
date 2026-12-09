@@ -1,13 +1,8 @@
 package router
 
 import (
-	"wejh-go/app/controllers/funcControllers/customizeHomeController"
-	"wejh-go/app/controllers/funcControllers/lessonController"
+	"wejh-go/app/compat/legacy"
 	"wejh-go/app/controllers/funcControllers/libraryController"
-	"wejh-go/app/controllers/funcControllers/lostAndFoundRecordController"
-	"wejh-go/app/controllers/funcControllers/noticeController"
-	"wejh-go/app/controllers/funcControllers/suppliesController"
-	"wejh-go/app/controllers/funcControllers/themeController"
 	"wejh-go/app/controllers/funcControllers/zfController"
 	"wejh-go/app/controllers/yxyController/busController"
 	"wejh-go/app/controllers/yxyController/electricityController"
@@ -17,21 +12,21 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func funcRouterInit(r *gin.RouterGroup) {
+func funcRouterInit(r *gin.RouterGroup, deps dependencies) {
 	fun := r.Group("/func")
 	{
 		customizeHome := fun.Group("/home", midwares.CheckLogin)
 		{
-			customizeHome.GET("/get", customizeHomeController.GetCustomizeHome)
-			customizeHome.POST("/update", customizeHomeController.UpdateCustomizeHome)
+			customizeHome.GET("/get", legacy.GetCustomizeHome(deps.customizeHome, deps.user))
+			customizeHome.POST("/update", legacy.UpdateCustomizeHome(deps.customizeHome, deps.user))
 		}
 
 		lesson := fun.Group("/lesson", midwares.CheckLogin)
 		{
-			lesson.POST("/create", lessonController.CreateLesson)
-			lesson.POST("/get", lessonController.GetLesson)
-			lesson.POST("/update", lessonController.UpdateLesson)
-			lesson.POST("/delete", lessonController.DeleteLesson)
+			lesson.POST("/create", legacy.CreateLesson(deps.lesson, deps.user))
+			lesson.POST("/get", legacy.GetLesson(deps.lesson, deps.user))
+			lesson.POST("/update", legacy.UpdateLesson(deps.lesson, deps.user))
+			lesson.POST("/delete", legacy.DeleteLesson(deps.lesson))
 		}
 
 		electricity := fun.Group("/electricity", midwares.CheckLogin)
@@ -73,38 +68,38 @@ func funcRouterInit(r *gin.RouterGroup) {
 
 		lost := fun.Group("/lost", midwares.CheckLogin)
 		{
-			lost.GET("", lostAndFoundRecordController.GetRecords)
-			lost.GET("/kind_list", lostAndFoundRecordController.GetKindList)
+			lost.GET("", legacy.GetLostRecords(deps.lostfound))
+			lost.GET("/kind_list", legacy.GetLostKindList(deps.lostfound))
 		}
 
 		notice := fun.Group("/information", midwares.CheckLogin)
 		{
-			notice.GET("", noticeController.GetNotice)
+			notice.GET("", legacy.GetNotice(deps.notice))
 		}
 
 		// 正装借用
 		suppliesBorrow := fun.Group("/supplies-borrow", midwares.CheckLogin)
 		{
-			suppliesBorrow.GET("/qa", suppliesController.GetQAList)
-			suppliesBorrow.GET("/supplies", suppliesController.GetSuppliesList)
+			suppliesBorrow.GET("/qa", legacy.GetQAList(deps.qa))
+			suppliesBorrow.GET("/supplies", legacy.GetSuppliesList(deps.supply))
 			info := suppliesBorrow.Group("/info")
 			{
-				info.GET("", suppliesController.GetPersonalInfo)
-				info.POST("", suppliesController.SavePersonalInfo)
+				info.GET("", legacy.GetPersonalInfo(deps.personalInfo, deps.user))
+				info.POST("", legacy.SavePersonalInfo(deps.personalInfo, deps.user))
 			}
 			borrow := suppliesBorrow.Group("/borrow")
 			{
-				borrow.POST("", suppliesController.ApplyBorrow)
-				borrow.GET("", suppliesController.GetBorrowRecord)
-				borrow.DELETE("", suppliesController.CancelBorrow)
+				borrow.POST("", legacy.ApplyBorrow(deps.borrow, deps.user))
+				borrow.GET("", legacy.GetBorrowRecord(deps.borrow, deps.user))
+				borrow.DELETE("", legacy.CancelBorrow(deps.borrow, deps.user))
 			}
 		}
 
 		// 主题色
 		theme := fun.Group("/theme", midwares.CheckLogin)
 		{
-			theme.GET("/get", themeController.GetThemeList)
-			theme.POST("/choose", themeController.ChooseCurrentTheme)
+			theme.GET("/get", legacy.GetThemeList(deps.theme, deps.user))
+			theme.POST("/choose", legacy.ChooseCurrentTheme(deps.theme, deps.user))
 		}
 	}
-}
+} // 注册功能路由

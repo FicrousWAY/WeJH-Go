@@ -1,0 +1,23 @@
+FAIL SUP-024 / formal ok creates personal info
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799705,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799725,17617653)]
+FAIL SUP-024 / formal stock not enough
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799604,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799623,17617653)]
+FAIL SUP-024 / formal unknown supplies
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799504,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799524,17617653)]
+FAIL SUP-024 / non-formal creates supplies
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799399,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799418,17617653)]
+FAIL SUP-024 / non-formal existing supplies reused
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799291,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799310,17617653)]
+FAIL SUP-024 / login admin
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,3262c150) session_*(604799191,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799935,3262c150) session_*(604799211,17617653)]
+FAIL SUP-024 / admin import against Admin organization
+    supplies[0].stock: ref "4" cand "6"
+    supplies[2].stock: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799808,3262c150) session_*(604799080,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799823,3262c150) session_*(604799099,17617653)]
+scenarios=17 steps=225 failed=7 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

@@ -1,0 +1,300 @@
+suite: user
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginStudent2: &loginStudent2 {name: login student2, actor: student2, login: {username: "202301010102", password: stupass2}, expect: {code: 1}}
+  loginAdmin6: &loginAdmin6 {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+  loginGrad: &loginGrad {name: login grad, actor: grad, login: {username: "202301010103", password: stupass3}, expect: {code: 1}}
+  regBody: &regBody {username: "202399990001", password: newpass1, studentID: "202399990001", idCardNumber: "33010119990101001x", email: a@b.invalid}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: USR-001
+    desc: password login variants, unknown user, local admin password and user-center outcomes
+    routes: [POST /api/user/login]
+    seed: [base]
+    steps:
+      - {name: missing password, request: {method: POST, path: /api/user/login, json: {username: admin}}, expect: {code: 200501}}
+      - {name: unknown user, request: {method: POST, path: /api/user/login, json: {username: ghost, password: x}}, expect: {code: 200503, msg: 该用户不存在}}
+      - {name: admin wrong password, request: {method: POST, path: /api/user/login, json: {username: admin, password: bad}}, expect: {code: 200504}}
+      - {name: foru ok, actor: foru, login: {username: foru, password: forupass}, expect: {code: 1}}
+      - {name: student ok via user center, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+      - {name: grad ok via user center, actor: grad, login: {username: "202301010103", password: stupass3}, expect: {code: 1}}
+      - {name: user center 409, stub: [{method: POST, path: /uc/api/auth, body: {code: 409, msg: wrong}}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200504}}
+      - {name: user center 404, stub: [{method: POST, path: /uc/api/auth, body: {code: 404, msg: none}}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200503}}
+      - {name: user center 500, stub: [{method: POST, path: /uc/api/auth, body: {code: 500, msg: boom}}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200500}}
+      - {name: user center invalid body, stub: [{method: POST, path: /uc/api/auth, raw: "<html>"}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200506}}
+
+  - id: USR-002
+    desc: session login, info and session renewal
+    routes: [POST /api/user/login/session, POST /api/user/info]
+    seed: [base]
+    steps:
+      - {name: session login without cookie, request: {method: POST, path: /api/user/login/session}, expect: {code: 200500}}
+      - {name: info without cookie, request: {method: POST, path: /api/user/info}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: info, actor: student, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+      - {name: session login renews cookie, actor: student, request: {method: POST, path: /api/user/login/session}, expect: {code: 1}}
+      - *loginStudent2
+      - {name: info oauth-bound user, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+      - {name: forged cookie, request: {method: POST, path: /api/user/info, headers: {Cookie: "wejh-session=forged"}}, expect: {code: 200503}}
+
+  - id: USR-003
+    desc: WeChat login and WeChat registration (Code2Session is unreachable in the harness, so only failure branches are exercised)
+    routes: [POST /api/user/login/wechat, POST /api/user/create/student/wechat]
+    seed: [base]
+    steps:
+      - {name: wechat login missing code, request: {method: POST, path: /api/user/login/wechat, json: {}}, expect: {code: 200501}}
+      - {name: wechat login code2session failure, request: {method: POST, path: /api/user/login/wechat, json: {code: c}}, expect: {code: 200500}}
+      - {name: wechat create missing code, request: {method: POST, path: /api/user/create/student/wechat, json: *regBody}, expect: {code: 200501}}
+      - {name: wechat create code2session failure, request: {method: POST, path: /api/user/create/student/wechat, json: {username: u, password: p, studentID: s, idCardNumber: i, email: e, code: c}}, expect: {code: 200500}}
+
+  - id: USR-004
+    desc: user info with NULL columns and a migrated route reading the session (Step 5.3 group 4 evidence)
+    routes: [POST /api/user/info, GET /api/func/home/get]
+    seed: [base]
+    steps:
+      - *loginStudent2
+      - name: NULL type, create time and theme preference
+        actor: student2
+        sql: ["UPDATE users SET type = NULL, create_time = NULL, theme_preference = NULL, wechat_open_id = NULL WHERE id = 5"]
+        request: {method: POST, path: /api/user/info}
+        expect: {code: 1}
+      - {name: migrated adapter reads the same session, actor: student2, request: {method: GET, path: /api/func/home/get}, expect: {code: 200500}}
+      - name: users table unavailable
+        actor: student2
+        sql: ["RENAME TABLE users TO users_off"]
+        request: {method: POST, path: /api/user/info}
+        expect: {code: 200503}
+      - name: restored, session was cleared by the failed lookup
+        actor: student2
+        sql: ["RENAME TABLE users_off TO users"]
+        request: {method: POST, path: /api/user/info}
+        expect: {code: 200503}
+
+  - id: USR-005
+    desc: login branches for local-password types, NULL type, duplicate usernames and database failure (Step 5.3 group 4 evidence)
+    routes: [POST /api/user/login, POST /api/user/login/session, POST /api/user/login/wechat]
+    seed: [base]
+    steps:
+      - {name: foru local password, actor: foru, request: {method: POST, path: /api/user/login, json: {username: foru, password: forupass}}, expect: {code: 1}}
+      - {name: session login for foru, actor: foru, request: {method: POST, path: /api/user/login/session}, expect: {code: 1}}
+      - {name: stuac wrong password, request: {method: POST, path: /api/user/login, json: {username: stuac, password: x}}, expect: {code: 200504}}
+      - name: NULL type is treated as undergraduate (user center)
+        sql: ["UPDATE users SET type = NULL WHERE id = 6"]
+        request: {method: POST, path: /api/user/login, json: {username: "202301010103", password: anything}}
+        expect: {code: 1}
+      - name: duplicate username uses the lowest id
+        sql: ["INSERT INTO users (id, username, type, student_id, jh_password) VALUES (50, 'admin', 0, 'dup', 'x')"]
+        actor: admin
+        request: {method: POST, path: /api/user/login, json: {username: admin, password: adminpass}}
+        expect: {code: 1}
+      - {name: session login reflects admin, actor: admin, request: {method: POST, path: /api/user/login/session}, expect: {code: 1}}
+      - {name: wechat login wrong type, request: {method: POST, path: /api/user/login/wechat, json: {code: 5}}, expect: {code: 200501}}
+      - name: users table unavailable
+        sql: ["RENAME TABLE users TO users_off"]
+        request: {method: POST, path: /api/user/login, json: {username: admin, password: adminpass}}
+        expect: {code: 200500}
+      - {name: session login fails, actor: admin, request: {method: POST, path: /api/user/login/session}, expect: {code: 200500}}
+      - name: restored
+        sql: ["RENAME TABLE users_off TO users"]
+        actor: admin
+        request: {method: POST, path: /api/user/login/session}
+        expect: {code: 200500}
+
+  - id: USR-006
+    desc: account lifecycle database failures and edge cases (Step 5.3 group 4 evidence) - insert/update/delete blocked by triggers, duplicate student id, existing theme permission, repass of a user with type 0 and NULL create time
+    routes: [POST /api/user/create/student, POST /api/user/repass, POST /api/user/del, POST /api/admin/user/create, GET /api/admin/user/status, GET /api/admin/check]
+    seed: [base, themes]
+    steps:
+      - name: registration insert fails after the user center accepted it
+        sql: ["CREATE TRIGGER contract_block_user_insert BEFORE INSERT ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 200}}]
+        request: {method: POST, path: /api/user/create/student, json: {username: "202399990009", password: p9, studentID: "202399990009", idCardNumber: x, email: e}}
+        expect: {code: 200500}
+      - *loginAdmin6
+      - {name: admin create fails, actor: admin, request: {method: POST, path: /api/admin/user/create, json: {username: a2, password: p, admintype: 2}}, expect: {code: 200500}}
+      - name: registration with an existing permission row and a duplicate student id
+        actor: newuser
+        sql: ["DROP TRIGGER contract_block_user_insert", "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('202301010101', 3, 4, '{\"theme_id\":[3]}')"]
+        stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 200}}]
+        request: {method: POST, path: /api/user/create/student, json: {username: "202399990010", password: p10, studentID: "202301010101", idCardNumber: x, email: e, type: 1}}
+        expect: {code: 1}
+      - {name: new user info, actor: newuser, request: {method: POST, path: /api/user/info}, expect: {code: 1}, normalize: [{path: $.data.user.createTime, kind: time}]}
+      - {name: bind status with duplicate student id uses the lowest id, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=202301010101"}, expect: {code: 1}}
+      - *loginStudent
+      - name: repass of a user with type 0 and NULL create time
+        actor: student
+        sql: ["UPDATE users SET create_time = NULL WHERE id = 4"]
+        stub: [{method: POST, path: /uc/api/repass, body: {code: 200}}]
+        request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: changed}}
+        expect: {code: 1}
+      - name: repass update fails
+        actor: student
+        sql: ["CREATE TRIGGER contract_block_user_update BEFORE UPDATE ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        stub: [{method: POST, path: /uc/api/repass, body: {code: 200}}]
+        request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: again}}
+        expect: {code: 200500}
+      - name: delete fails locally after the user center deleted it
+        actor: student
+        sql: ["DROP TRIGGER contract_block_user_update", "CREATE TRIGGER contract_block_user_delete BEFORE DELETE ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        stub: [{method: POST, path: /uc/api/del, body: {code: 200}}]
+        request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010101"}}
+        expect: {code: 200500}
+      - name: users table unavailable for admin routes
+        actor: admin
+        sql: ["DROP TRIGGER contract_block_user_delete", "RENAME TABLE users TO users_off"]
+        request: {method: GET, path: /api/admin/user/status, query: "student_id=x"}
+        expect: {code: 200503}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE users_off TO users"]
+        request: {method: GET, path: /api/admin/check}
+        expect: {code: 200503}
+
+  - id: USR-007
+    desc: binding write-back errors are ignored (Step 5.3 group 4 evidence) - zf/oauth/yxy succeed while an UPDATE trigger blocks the row write; yxy login repeated with identical values (Save upsert fallback)
+    routes: [POST /api/user/bind/zf, POST /api/user/bind/oauth, POST /api/user/bind/yxy/login]
+    seed: [base]
+    random: [device_id, users.device_id]
+    stub:
+      - *probe
+      - *ucok
+      - {method: POST, path: /yxy/api/v1/login/code, body: {code: 0, msg: ok, data: {uid: yxy-uid-1, bind_card_status: 1}}}
+    steps:
+      - *loginStudent
+      - name: zf bind succeeds but the row write is blocked
+        actor: student
+        sql: ["CREATE TRIGGER contract_block_user_update BEFORE UPDATE ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        request: {method: POST, path: /api/user/bind/zf, json: {password: newzf}}
+        expect: {code: 1}
+      - {name: oauth bind succeeds but the row write is blocked, actor: student, request: {method: POST, path: /api/user/bind/oauth, json: {password: newoa}}, expect: {code: 1}}
+      - {name: yxy login succeeds but the row writes are blocked, actor: student, request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "13800000000", code: "1"}}, expect: {code: 1}}
+      - name: yxy login with the same uid and phone
+        actor: student
+        sql: ["DROP TRIGGER contract_block_user_update"]
+        request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "13800000000", code: "1"}}
+        expect: {code: 1}
+      - {name: info after binds, actor: student, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+
+  - id: USR-010
+    desc: student registration outcomes from the user center
+    routes: [POST /api/user/create/student]
+    seed: [base, themes]
+    steps:
+      - {name: missing email, request: {method: POST, path: /api/user/create/student, json: {username: u, password: p, studentID: s, idCardNumber: i}}, expect: {code: 200501}}
+      - {name: existing username, request: {method: POST, path: /api/user/create/student, json: {username: "202301010101", password: p, studentID: "202301010101", idCardNumber: i, email: e}}, expect: {code: 200508}}
+      - {name: uc 400, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 400}}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 200510}}
+      - {name: uc 402, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 402}}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 200510}}
+      - {name: uc 401, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 401}}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 200511}}
+      - {name: uc unreachable body, stub: [{method: POST, path: /uc/api/activation/notVerify, raw: "x"}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 200506}}
+      - {name: "uc 403 reactivation still creates user", actor: newuser, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 403}}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 1}}
+      - {name: new user is logged in, actor: newuser, request: {method: POST, path: /api/user/info}, expect: {code: 1}, normalize: [{path: $.data.user.createTime, kind: time}]}
+      - {name: lower-case input is upper-cased, actor: newuser2, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 200}}], request: {method: POST, path: /api/user/create/student, json: {username: "2023x1", password: pw, studentID: "2023x1", idCardNumber: "abc", email: e, type: 1}}, expect: {code: 1}}
+
+  - id: USR-011
+    desc: registration succeeds at the user center but default theme permission fails (no themes)
+    routes: [POST /api/user/create/student]
+    seed: [base]
+    steps:
+      - {name: user created then theme failure, stub: [{method: POST, path: /uc/api/activation/notVerify, body: {code: 200}}], request: {method: POST, path: /api/user/create/student, json: *regBody}, expect: {code: 200500}}
+
+  - id: USR-020
+    desc: reset password
+    routes: [POST /api/user/repass]
+    seed: [base]
+    steps:
+      - {name: anon, request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: s, password: p}}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: missing fields, actor: student, request: {method: POST, path: /api/user/repass, json: {iid: i}}, expect: {code: 200501}}
+      - {name: student id mismatch, actor: student, request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: other, password: p}}, expect: {code: 200513}}
+      - {name: uc 400, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 400}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200510}}
+      - {name: uc 401, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 401}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200511}}
+      - {name: uc 413 same password, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 413}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200529}}
+      - {name: uc 500, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 500}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200500}}
+      - {name: ok re-encrypts bound secrets, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 200}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: newpass}}, expect: {code: 1}}
+      - {name: info after repass, actor: student, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+
+  - id: USR-030
+    desc: delete account
+    routes: [POST /api/user/del]
+    seed: [base]
+    steps:
+      - *loginStudent2
+      - {name: missing fields, actor: student2, request: {method: POST, path: /api/user/del, json: {}}, expect: {code: 200501}}
+      - {name: mismatch, actor: student2, request: {method: POST, path: /api/user/del, json: {iid: i, stuid: x}}, expect: {code: 200513}}
+      - {name: uc 400, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 400}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 200510}}
+      - {name: uc 500, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 500}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 200500}}
+      - {name: uc 401 still deletes locally, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 401}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 1}}
+      - {name: session of deleted user, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 200503}}
+      - *loginGrad
+      - {name: uc 200 deletes, actor: grad, stub: [{method: POST, path: /uc/api/del, body: {code: 200}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010103"}}, expect: {code: 1}}
+
+  - id: USR-040
+    desc: bind ZF and OAuth passwords through the circuit-breaker selected funnel host
+    routes: [POST /api/user/bind/zf, POST /api/user/bind/oauth]
+    seed: [base]
+    restart: true
+    steps:
+      - {name: anon zf, request: {method: POST, path: /api/user/bind/zf, json: {password: x}}, expect: {code: 200503}}
+      - *loginStudent2
+      - {name: zf invalid json, actor: student2, request: {method: POST, path: /api/user/bind/zf, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: zf wrong password 412, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 412, message: wrong}}], request: {method: POST, path: /api/user/bind/zf, json: {password: bad}}, expect: {code: 200504}}
+      - {name: zf 416, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 416, message: oauth}}], request: {method: POST, path: /api/user/bind/zf, json: {password: bad}}, expect: {code: 200526}}
+      - {name: zf 413 retried five times, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 413, message: busy}}], request: {method: POST, path: /api/user/bind/zf, json: {password: p}}, expect: {code: 200500}}
+      - {name: zf ok, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: oauth ok, actor: student2, request: {method: POST, path: /api/user/bind/oauth, json: {password: oapw}}, expect: {code: 1}}
+      - {name: oauth invalid funnel body, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, raw: "oops"}], request: {method: POST, path: /api/user/bind/oauth, json: {password: oapw}}, expect: {code: 200500}}
+      - {name: info, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
+
+  - id: USR-041
+    desc: repeated funnel failures (legacy breaker opens only after more than 50 errors, so the API stays available)
+    routes: [POST /api/user/bind/zf]
+    seed: [base]
+    restart: true
+    steps:
+      - *loginStudent2
+      - {name: fail 1, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 500}}], request: {method: POST, path: /api/user/bind/zf, json: {password: p}}, expect: {code: 200500}}
+      - {name: fail 2, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 3, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 4, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 5, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 6, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 7, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+      - {name: fail 8, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}}
+
+  - id: USR-050
+    desc: yxy verification code
+    routes: [POST /api/user/bind/yxy/send/code]
+    seed: [base]
+    random: [device_id]
+    stub:
+      - {method: GET, path: /yxy/api/v1/login/security-token, body: {code: 0, msg: ok, data: {level: 0, security_token: tok}}}
+      - {method: POST, path: /yxy/api/v1/login/send-code, body: {code: 0, msg: ok, data: {user_exists: true}}}
+    steps:
+      - *loginStudent2
+      - {name: invalid json, actor: student2, request: {method: POST, path: /api/user/bind/yxy/send/code, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: ok, actor: student2, request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "13900000000"}}, expect: {code: 1}}
+      - {name: not bound yxy, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 0, data: {user_exists: false}}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200507}}
+      - {name: wrong phone, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 110005}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200517}}
+      - {name: rate limited, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 110006}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200524}}
+      - {name: other code, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 7}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200500}}
+      - {name: token endpoint broken, actor: student2, stub: [{method: GET, path: /yxy/api/v1/login/security-token, raw: "x"}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200500}}
+
+  - id: USR-051
+    desc: yxy login by code
+    routes: [POST /api/user/bind/yxy/login]
+    seed: [base]
+    random: [device_id, users.device_id]
+    stub:
+      - {method: POST, path: /yxy/api/v1/login/code, body: {code: 0, msg: ok, data: {uid: new-uid, bind_card_status: 1}}}
+    steps:
+      - *loginStudent2
+      - {name: wrong code 110007, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 110007}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200509}}
+      - {name: wrong code 110008, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 110008}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200509}}
+      - {name: wrong phone, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 110005}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200517}}
+      - {name: card not bound, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 0, data: {uid: u, bind_card_status: 0}}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200528}}
+      - {name: other error, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 3}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200500}}
+      - {name: "ok stores device, uid and encrypted phone", actor: student2, request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "13911112222", code: "123456"}}, expect: {code: 1}}
+      - {name: info, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 1}}

@@ -1,0 +1,14 @@
+FAIL SUP-004 / three borrowing records ordered by borrow_time (NULL first) then apply_time desc
+    $.data.1.apply_time: ref string(2025-02-05T09:00:00+08:00) cand string(2025-03-01T00:00:00+08:00)
+    $.data.1.borrow_time: ref string(2025-02-05T10:00:00+08:00) cand string(2025-03-02T00:00:00+08:00)
+    $.data.1.id: ref number(5) cand number(20)
+    $.data.1.kind: ref string(其他) cand string(正装)
+    $.data.1.name: ref string(雨伞) cand string(衬衫)
+    $.data.1.spec: ref string(默认) cand string(L)
+    $.data.2.apply_time: ref string(2025-03-01T00:00:00+08:00) cand string(2025-02-05T09:00:00+08:00)
+    $.data.2.borrow_time: ref string(2025-03-02T00:00:00+08:00) cand string(2025-02-05T10:00:00+08:00)
+    $.data.2.id: ref number(20) cand number(5)
+    $.data.2.kind: ref string(正装) cand string(其他)
+    $.data.2.name: ref string(衬衫) cand string(雨伞)
+    $.data.2.spec: ref string(L) cand string(默认)
+scenarios=15 steps=202 failed=1 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

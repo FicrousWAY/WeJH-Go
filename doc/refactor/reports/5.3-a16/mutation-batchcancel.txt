@@ -1,0 +1,5 @@
+FAIL SUP-022 / batch cancel lend mixed kinds
+    supplies[3].stock: ref "2" cand "1"
+    supplies[3].borrowed: ref "0" cand "1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798464,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798483,3262c150)]
+scenarios=16 steps=217 failed=1 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

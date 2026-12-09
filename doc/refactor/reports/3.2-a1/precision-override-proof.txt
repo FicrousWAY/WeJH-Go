@@ -1,0 +1,3 @@
+scenarios=2 steps=14 failed=0 lifecycleDiffs=2 covered=4/103 unknownRouteRefs=0
+LIFECYCLE schema supplies.deleted_at: ref "10|datetime(3)|YES|<NULL>|MUL|||" cand "10|datetime|YES|<NULL>|MUL|||"
+LIFECYCLE schema users.create_time: ref "14|datetime(3)|YES|<NULL>||||" cand "14|datetime|YES|<NULL>||||"

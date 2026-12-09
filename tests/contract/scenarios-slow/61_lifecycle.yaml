@@ -1,0 +1,47 @@
+suite: lifecycle
+# Slow suite. Run with -probe-duration 10s (make verify-legacy-slow does this).
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student (zf bound), actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  ct: &ct {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: LIF-001
+    desc: "G-3: circuit breaker opens after more than 50 funnel errors and the periodic liveness probe restores the API"
+    routes: [POST /api/func/zf/classtable]
+    seed: [base]
+    restart: true
+    steps:
+      - *loginStudent
+      - {name: funnel error, actor: student, repeat: 51, skipSideEffects: true, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 500, message: x}}], request: *ct, expect: {code: 200500}}
+      - {name: breaker open (no API available), actor: student, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 500, message: x}}], request: *ct, expect: {code: 200527}}
+      - {name: probe tick restores API, actor: student, parallel: true, sleepMs: 11000, maxSeconds: 40, request: *ct, expect: {code: 1}}
+
+  - id: LIF-002
+    desc: "G-2: transport errors (connection closed without a response) on user center and funnel"
+    routes: [POST /api/user/login, POST /api/func/zf/classtable]
+    seed: [base]
+    restart: true
+    steps:
+      - {name: user center drops connection, stub: [{method: POST, path: /uc/api/auth, drop: true}], request: {method: POST, path: /api/user/login, json: {username: "202301010102", password: x}}, expect: {code: 200506}}
+      - *loginStudent
+      - {name: funnel drops connection, actor: student, stub: [{method: POST, path: /funnel/student/zf/table, drop: true}], request: *ct, expect: {code: 200500}}
+      - {name: next request served, actor: student, request: *ct, expect: {code: 1}}
+
+  - id: LIF-003
+    desc: "G-4: SIGTERM during an in-flight request that finishes within the 5 s shutdown grace"
+    routes: [POST /api/user/login]
+    seed: [base]
+    restart: true
+    steps:
+      - {name: request completes during graceful shutdown, actor: student, maxSeconds: 30, shutdownAfterMs: 1000, stub: [{method: POST, path: /uc/api/auth, delayMs: 3000, body: {code: 200}}], login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+
+  - id: LIF-004
+    desc: "G-4: SIGTERM during an in-flight request that outlives the 5 s shutdown grace"
+    routes: [POST /api/user/login]
+    seed: [base]
+    restart: true
+    steps:
+      - {name: request cut off after shutdown timeout, actor: student, maxSeconds: 40, shutdownAfterMs: 1000, stub: [{method: POST, path: /uc/api/auth, delayMs: 8000, body: {code: 200}}], login: {username: "202301010101", password: stupass}}

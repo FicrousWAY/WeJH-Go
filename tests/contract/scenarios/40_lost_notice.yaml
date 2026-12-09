@@ -1,0 +1,184 @@
+suite: lost-and-found-and-notice
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginAdmin: &loginAdmin {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+  loginPfForU: &loginPfForU {name: login pfforu, actor: pfforu, login: {username: pfforu, password: forupass}, expect: {code: 1}}
+  loginZhForU: &loginZhForU {name: login zhforu, actor: zhforu, login: {username: zhforu, password: forupass}, expect: {code: 1}}
+  loginPfStuac: &loginPfStuac {name: login pfstuac, actor: pfstuac, login: {username: pfstuac, password: stuacpass}, expect: {code: 1}}
+  loginForU: &loginForU {name: login unnamed foru, actor: foru, login: {username: foru, password: forupass}, expect: {code: 1}}
+  pt: &pt [{path: $.data.data.*.publish_time, kind: time}]
+  item: &item {type: true, campus: 屏峰, kind: 证件, img1: "https://img.example.invalid/x.jpg", item_name: 校园卡, lost_or_found_place: 路上, lost_or_found_time: 今天, pickup_place: 大厅, contact: "", introduction: 黑色}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: LST-001
+    desc: public lost-and-found listing, filters, paging and kinds
+    routes: [GET /api/func/lost, GET /api/func/lost/kind_list]
+    seed: [base, lostfound]
+    steps:
+      - {name: anon, request: {method: GET, path: /api/func/lost}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: all types page 1 size 10, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: lost only on campus, actor: student, request: {method: GET, path: /api/func/lost, query: "lost_or_found=%E5%A4%B1%E7%89%A9&campus=%E5%B1%8F%E5%B3%B0&page_num=1&page_size=2"}, expect: {code: 1}}
+      - {name: found only with kind, actor: student, request: {method: GET, path: /api/func/lost, query: "lost_or_found=%E5%AF%BB%E7%89%A9&kind=%E7%94%B5%E5%AD%90%E4%BA%A7%E5%93%81&page_num=1&page_size=5"}, expect: {code: 1}}
+      - {name: double-encoded campus is unescaped twice, actor: student, request: {method: GET, path: /api/func/lost, query: "campus=%25E5%25B1%258F%25E5%25B3%25B0&page_num=1&page_size=5"}, expect: {code: 1}}
+      - {name: unknown lost_or_found value treated as found, actor: student, request: {method: GET, path: /api/func/lost, query: "lost_or_found=x&page_num=1&page_size=5"}, expect: {code: 1}}
+      - {name: page 2, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=2&page_size=2"}, expect: {code: 1}}
+      - {name: page_size zero encodes NaN or Inf, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1"}}
+      - {name: invalid page_num, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=a&page_size=1"}, expect: {code: 200501}}
+      - {name: kind list, actor: student, request: {method: GET, path: /api/func/lost/kind_list}, expect: {code: 1}}
+
+  - id: LST-010
+    desc: ForU admin record listing by publisher, insert, update ownership, delete (mark processed)
+    routes: [GET /api/foru/lost, POST /api/foru/lost, PUT /api/foru/lost, DELETE /api/foru/lost]
+    seed: [base, lostfound]
+    steps:
+      - {name: anon, request: {method: GET, path: /api/foru/lost}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: student denied, actor: student, request: {method: GET, path: /api/foru/lost, query: "page_num=1&page_size=5"}, expect: {code: 200502}}
+      - *loginPfForU
+      - {name: pfforu own list, actor: pfforu, request: {method: GET, path: /api/foru/lost, query: "lost_or_found=%E5%A4%B1%E7%89%A9&page_num=1&page_size=5"}, expect: {code: 1}}
+      - {name: pfforu insert, actor: pfforu, request: {method: POST, path: /api/foru/lost, json: *item}, expect: {code: 1}}
+      - {name: pfforu insert without images, actor: pfforu, request: {method: POST, path: /api/foru/lost, json: {type: false, campus: 朝晖, kind: 其他, item_name: 伞}}, expect: {code: 1}}
+      - {name: insert invalid json, actor: pfforu, request: {method: POST, path: /api/foru/lost, raw: "{\"type\": \"yes\"}", contentType: application/json}, expect: {code: 200501}}
+      - {name: insert non-string image panics, actor: pfforu, request: {method: POST, path: /api/foru/lost, json: {img1: 5}}}
+      - {name: pfforu list after inserts, actor: pfforu, request: {method: GET, path: /api/foru/lost, query: "lost_or_found=%E5%A4%B1%E7%89%A9&page_num=1&page_size=10"}, expect: {code: 1}, normalize: *pt}
+      - {name: update unknown id, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 99}}, expect: {code: 200500}}
+      - *loginZhForU
+      - {name: zhforu cannot update pf record, actor: zhforu, request: {method: PUT, path: /api/foru/lost, json: {id: 1, item_name: x}}, expect: {code: 200502}}
+      - {name: pfforu update own record keeps img2 pattern bug, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 1, campus: 朝晖, kind: 证件, img1: "https://img.example.invalid/b.jpg", item_name: 改名}}, expect: {code: 1}}
+      - {name: delete invalid id, actor: pfforu, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=abc"}, expect: {code: 200501}}
+      - {name: delete unknown, actor: pfforu, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=99"}, expect: {code: 200500}}
+      - {name: zhforu cannot delete pf record, actor: zhforu, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=1"}, expect: {code: 200502}}
+      - {name: pfforu delete own (mark processed), actor: pfforu, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=1"}, expect: {code: 1}}
+      - *loginAdmin
+      - {name: admin list all found, actor: admin, request: {method: GET, path: /api/foru/lost, query: "lost_or_found=%E5%AF%BB%E7%89%A9&page_num=1&page_size=10"}, expect: {code: 1}, normalize: *pt}
+      - {name: admin updates any record, actor: admin, request: {method: PUT, path: /api/foru/lost, json: {id: 3, item_name: 管理员改}}, expect: {code: 1}}
+      - {name: admin deletes any record, actor: admin, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=5"}, expect: {code: 1}}
+      - *loginPfStuac
+      - {name: student affairs list, actor: pfstuac, request: {method: GET, path: /api/foru/lost, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - *loginForU
+      - {name: unnamed foru publisher is empty, actor: foru, request: {method: POST, path: /api/foru/lost, json: {type: true, item_name: 无名}}, expect: {code: 1}}
+      - {name: admin list with page size zero, actor: admin, request: {method: GET, path: /api/foru/lost}}
+
+  - id: LST-011
+    desc: lost-and-found edge cases (Step 5.3 group 5 evidence) - unknown type value, NULL is_processed, negative page, page size zero with rows, double-encoded campus, id 0, non-string image after authorization, database failures
+    routes: [GET /api/func/lost, GET /api/func/lost/kind_list, GET /api/foru/lost, POST /api/foru/lost, PUT /api/foru/lost, DELETE /api/foru/lost]
+    seed: [base, lostfound]
+    steps:
+      - *loginStudent
+      - *loginPfForU
+      - *loginAdmin
+      - name: unknown lost_or_found value counts as 寻物; NULL is_processed is excluded
+        actor: student
+        sql: ["INSERT INTO lost_and_found_records (id, type, campus, kind, publish_time, is_processed, publisher, item_name) VALUES (6, 0, '屏峰', '证件', '2025-02-01 00:00:00', NULL, 'x', 'nullproc'), (7, NULL, '屏峰', '证件', NULL, 0, 'x', 'nulltype')"]
+        request: {method: GET, path: /api/func/lost, query: "lost_or_found=abc&page_num=1&page_size=10"}
+        expect: {code: 1}
+      - {name: no type filter includes NULL type and NULL time, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: negative page number, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=-1&page_size=2"}, expect: {code: 1}}
+      - {name: page 2 of size 2, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=2&page_size=2"}, expect: {code: 1}}
+      - {name: page size zero with rows, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1&page_size=0"}}
+      - {name: double-encoded campus, actor: student, request: {method: GET, path: /api/func/lost, query: "campus=%25E5%25B1%258F%25E5%25B3%25B0&page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: non-integer page size, actor: student, request: {method: GET, path: /api/func/lost, query: "page_size=x"}, expect: {code: 200501}}
+      - {name: admin list of all-type defaults to found items, actor: admin, request: {method: GET, path: /api/foru/lost, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: update id 0 as admin reaches the update without WHERE, actor: admin, request: {method: PUT, path: /api/foru/lost, json: {item_name: all}}, expect: {code: 200500}}
+      - {name: update non-string image panics after authorization, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 1, img2: 7}}, expect: {status: 500}}
+      - {name: update non-string image denied before assertion, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 2, img2: 7}}, expect: {code: 200502}}
+      - {name: delete id 0 as admin fails at the update, actor: admin, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=0"}, expect: {code: 200500}}
+      - {name: update with all images cleared, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 1, img1: null, img2: "", img3: ""}}, expect: {code: 1}}
+      - name: tables unavailable
+        actor: student
+        sql: ["RENAME TABLE lost_and_found_records TO lost_off", "RENAME TABLE lost_kinds TO kinds_off"]
+        request: {method: GET, path: /api/func/lost, query: "page_num=1&page_size=10"}
+        expect: {code: 200500}
+      - {name: kinds fail, actor: student, request: {method: GET, path: /api/func/lost/kind_list}, expect: {code: 200500}}
+      - {name: admin list fails, actor: admin, request: {method: GET, path: /api/foru/lost, query: "page_num=1&page_size=10"}, expect: {code: 200500}}
+      - {name: insert fails, actor: pfforu, request: {method: POST, path: /api/foru/lost, json: {item_name: x}}, expect: {code: 200500}}
+      - {name: update fails, actor: pfforu, request: {method: PUT, path: /api/foru/lost, json: {id: 1}}, expect: {code: 200500}}
+      - {name: delete fails, actor: pfforu, request: {method: DELETE, path: /api/foru/lost, query: "lost_id=1"}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE lost_off TO lost_and_found_records", "RENAME TABLE kinds_off TO lost_kinds"]
+        request: {method: GET, path: /api/func/lost/kind_list}
+        expect: {code: 1}
+
+  - id: LST-020
+    desc: image upload (jpeg, png conversion, invalid content, missing file)
+    routes: [POST /api/foru/upload_img]
+    seed: [base, lostfound]
+    steps:
+      - *loginPfForU
+      - {name: upload jpeg, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: photo.jpg, fixture: tiny.jpg}]}}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: upload png converted, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: pic.png, fixture: tiny.png}]}}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: upload png without extension, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: noext, fixture: tiny.png}]}}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: upload text, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: a.txt, fixture: not-image.txt}]}}, expect: {code: 200518}}
+      - {name: upload broken png, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: b.png, fixture: fake.png}]}}, expect: {code: 200518}}
+      - {name: upload without file panics, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {fields: {x: y}}}}
+      - {name: upload non-multipart panics, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, json: {}}}
+      - {name: jpeg content named .png, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: real.png, fixture: tiny.jpg}]}}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: png content named .jpg reuses the original temp name, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: img, filename: same.jpg, fixture: tiny.png}]}}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: upload with another field name panics, actor: pfforu, request: {method: POST, path: /api/foru/upload_img, multipart: {files: [{field: image, filename: a.jpg, fixture: tiny.jpg}]}}}
+
+  - id: NTC-001
+    desc: notices (public list, ForU admin CRUD with publisher ownership)
+    routes: [GET /api/func/information, GET /api/foru/information, POST /api/foru/information, PUT /api/foru/information, DELETE /api/foru/information]
+    seed: [base, lostfound]
+    steps:
+      - *loginStudent
+      - {name: public list, actor: student, request: {method: GET, path: /api/func/information}, expect: {code: 1}}
+      - *loginZhForU
+      - {name: foru own list, actor: zhforu, request: {method: GET, path: /api/foru/information}, expect: {code: 1}}
+      - {name: insert, actor: zhforu, request: {method: POST, path: /api/foru/information, json: {title: 新通知, content: 正文, img1: "https://img.example.invalid/1.jpg"}}, expect: {code: 1}}
+      - {name: insert invalid json, actor: zhforu, request: {method: POST, path: /api/foru/information, raw: "{\"id\": \"x\"}", contentType: application/json}, expect: {code: 200501}}
+      - {name: update own, actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 1, title: 改, content: ""}}, expect: {code: 1}}
+      - {name: update foreign, actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 2, title: x}}, expect: {code: 200502}}
+      - {name: update unknown, actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 99}}, expect: {code: 200500}}
+      - {name: delete invalid, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id="}, expect: {code: 200501}}
+      - {name: delete foreign, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id=2"}, expect: {code: 200502}}
+      - {name: delete own, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id=1"}, expect: {code: 1}}
+      - {name: delete unknown, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id=1"}, expect: {code: 200500}}
+      - *loginAdmin
+      - {name: admin list all, actor: admin, request: {method: GET, path: /api/foru/information}, expect: {code: 1}, normalize: [{path: $.data.*.publish_time, kind: time}]}
+      - {name: admin cannot update ForU notice, actor: admin, request: {method: PUT, path: /api/foru/information, json: {id: 3, title: x}}, expect: {code: 200502}}
+      - {name: admin deletes own, actor: admin, request: {method: DELETE, path: /api/foru/information, query: "notice_id=2"}, expect: {code: 1}}
+      - *loginPfStuac
+      - {name: student affairs has empty publisher, actor: pfstuac, request: {method: GET, path: /api/foru/information}, expect: {code: 1}, normalize: [{path: $.data.*.publish_time, kind: time}]}
+
+  - id: NTC-002
+    desc: notice edge cases (Step 5.3 group 5 evidence) - NULL publish time, non-string image (panic), id 0 lookups without a WHERE, delete of id 0 ignoring the delete error, database failures
+    routes: [GET /api/func/information, GET /api/foru/information, POST /api/foru/information, PUT /api/foru/information, DELETE /api/foru/information]
+    seed: [base, lostfound]
+    steps:
+      - *loginZhForU
+      - *loginAdmin
+      - *loginStudent
+      - name: NULL publish time sorts last in the public list
+        actor: student
+        sql: ["INSERT INTO notices (id, title, publish_time, img1, img2, img3, publisher, content) VALUES (3, NULL, NULL, NULL, NULL, NULL, '\"For You\" 工程', NULL)"]
+        request: {method: GET, path: /api/func/information}
+        expect: {code: 1}
+      - {name: non-string image panics, actor: zhforu, request: {method: POST, path: /api/foru/information, json: {title: t, img1: 5}}, expect: {status: 500}}
+      - {name: null images are allowed, actor: zhforu, request: {method: POST, path: /api/foru/information, json: {title: t2, img1: null, img2: "", content: c}}, expect: {code: 1}}
+      - {name: "update id 0 as ForU (first notice matches, update has no WHERE)", actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 0, title: all}}, expect: {code: 200500}}
+      - {name: update id 0 as admin (first notice is ForU), actor: admin, request: {method: PUT, path: /api/foru/information, json: {title: all}}, expect: {code: 200502}}
+      - {name: update to empty title and content, actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 3}}, expect: {code: 1}}
+      - {name: delete id 0 as ForU ignores the delete error, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id=0"}, expect: {code: 1}}
+      - {name: own list after, actor: zhforu, request: {method: GET, path: /api/foru/information}, expect: {code: 1}, normalize: [{path: $.data.*.publish_time, kind: time}]}
+      - name: notices table unavailable
+        actor: student
+        sql: ["RENAME TABLE notices TO notices_off"]
+        request: {method: GET, path: /api/func/information}
+        expect: {code: 200500}
+      - {name: admin list fails, actor: admin, request: {method: GET, path: /api/foru/information}, expect: {code: 200500}}
+      - {name: insert fails, actor: zhforu, request: {method: POST, path: /api/foru/information, json: {title: t}}, expect: {code: 200500}}
+      - {name: update fails, actor: zhforu, request: {method: PUT, path: /api/foru/information, json: {id: 1, title: t}}, expect: {code: 200500}}
+      - {name: delete fails, actor: zhforu, request: {method: DELETE, path: /api/foru/information, query: "notice_id=1"}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE notices_off TO notices"]
+        request: {method: GET, path: /api/func/information}
+        expect: {code: 1}
+        normalize: [{path: $.data.*.publish_time, kind: time}]
+

@@ -9,14 +9,13 @@
 在项目根目录下执行
 
 ```bash
-go build -tags=jsoniter
+go build
 ```
 
-然后直接运行编辑出来的程序就行了
+然后直接运行编译出来的程序就行了
 
-> 这个 tag 的意思就是我们的代码用第三方库解析json，这样速度更快
-> 程序能识别的变量类型更多（原生 json 解析库部分复杂的嵌套数据类型
-> 没法解析成 json 格式)
+> 自重构起发布构建不再带 `-tags=jsoniter`，使用标准库 `encoding/json`（与 gbc 模板一致）。
+> 两种编码在等价校验中输出完全一致，见 doc/refactor/decisions.md D-008。
 
 ## 风格规范说明
 
@@ -44,7 +43,7 @@ y.SetDefault("ContentDir", "foobar")
 //...
 ```
 
-其中 config.yaml 是程序的配置文件，采用 yaml 格式。
+其中 conf/config.yaml 是程序的配置文件，采用 yaml 格式（mygo 配置格式）。
 
 > 为什么不把所有配置信息写在不同的go程序呢？
 > 因为这样就能采用 yaml 之类的通用配置文件格式，
@@ -54,8 +53,11 @@ y.SetDefault("ContentDir", "foobar")
 通过在项目根目录下执行以下命令来生成配置文件
 
 ```bash
-cp config.example.yaml config.yaml
+cp conf/config.example.yaml conf/config.yaml
 ```
+
+> 配置已改为 mygo 格式，从 `conf/config.yaml` 读取（旧版为根目录 `config.yaml`）。
+> 旧键与新键的对应关系见 doc/refactor/decisions.md D-009。
 
 yaml 的格式就自己百度/Google吧，建议学会了以后在看下面的内容
 

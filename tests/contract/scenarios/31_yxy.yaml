@@ -1,0 +1,151 @@
+suite: yxy
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student (yxy bound), actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginStudent2: &loginStudent2 {name: login student2 (no yxy), actor: student2, login: {username: "202301010102", password: stupass2}, expect: {code: 1}}
+  elecBalance: &elecBalance {method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 0, msg: ok, data: {display_room_name: 屏峰1-101, room_str_concat: "R-101", surplus: 12.5}}}
+stub: [*probe, *ucok, *elecBalance]
+
+scenarios:
+  - id: YXY-001
+    desc: electricity balance branches and campus normalization
+    routes: [GET /api/func/electricity/balance]
+    seed: [base]
+    steps:
+      - {name: anon, request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200503}}
+      - *loginStudent2
+      - {name: not bound, actor: student2, request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200507}}
+      - *loginStudent
+      - {name: default campus zhpf, actor: student, request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 1}}
+      - {name: mgs campus, actor: student, request: {method: GET, path: /api/func/electricity/balance, query: "campus=mgs"}, expect: {code: 1}}
+      - {name: unknown campus becomes zhpf, actor: student, request: {method: GET, path: /api/func/electricity/balance, query: "campus=xx"}, expect: {code: 1}}
+      - {name: campus mismatch, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 110102}}], request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200525}}
+      - {name: other code, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 9}}], request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200500}}
+      - {name: invalid body, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, raw: "x"}], request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200500}}
+      - {name: card not bound unbinds yxy, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 100103}}], request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200528}}
+      - {name: after unbind, actor: student, request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200507}}
+
+  - id: YXY-002
+    desc: recharge and consumption records with room cache and daily consumption cache
+    routes: [POST /api/func/electricity/record, GET /api/func/electricity/consumption]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - *elecBalance
+      - {method: GET, path: /yxy/api/v1/electricity/recharge-records, body: {code: 0, data: {list: [{money: "10", datetime: "2025-01-01 10:00:00"}]}}}
+      - {method: GET, path: /yxy/api/v1/electricity/usage-records, body: {code: 0, data: {list: [{usage: "1.5", datetime: "2025-01-01"}]}}}
+    steps:
+      - *loginStudent
+      - {name: record invalid json, actor: student, request: {method: POST, path: /api/func/electricity/record, raw: "{\"page\": 1}", contentType: application/json}, expect: {code: 200501}}
+      - {name: record miss room cache, actor: student, request: {method: POST, path: /api/func/electricity/record, json: {page: "1"}}, expect: {code: 1}}
+      - {name: record room cache hit, actor: student, request: {method: POST, path: /api/func/electricity/record, json: {page: "2", campus: zhpf}}, expect: {code: 1}}
+      - {name: record campus mismatch, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/recharge-records, body: {code: 110103}}], request: {method: POST, path: /api/func/electricity/record, json: {page: "1"}}, expect: {code: 200525}}
+      - {name: record mgs room lookup mismatch, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 110102}}], request: {method: POST, path: /api/func/electricity/record, json: {page: "1", campus: mgs}}, expect: {code: 200525}}
+      - {name: record server error, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/recharge-records, body: {code: 1}}], request: {method: POST, path: /api/func/electricity/record, json: {page: "1"}}, expect: {code: 200500}}
+      - {name: consumption miss cache, actor: student, request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 1}}
+      - {name: consumption cache hit, actor: student, request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 1}}
+      - {name: consumption mgs mismatch, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 110102}}], request: {method: GET, path: /api/func/electricity/consumption, query: "campus=mgs"}, expect: {code: 200525}}
+      - {name: consumption mgs records error, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/usage-records, body: {code: 110103}}], request: {method: GET, path: /api/func/electricity/consumption, query: "campus=mgs"}, expect: {code: 1}}
+
+  - id: YXY-005
+    desc: uncached room lookup failures for records and consumption
+    routes: [POST /api/func/electricity/record, GET /api/func/electricity/consumption]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - {name: consumption records campus mismatch (cold cache), actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/usage-records, body: {code: 110103}}], request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200525}}
+      - {name: consumption records server error, actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/usage-records, body: {code: 2}}], request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200500}}
+      - {name: record card not bound (cold mgs cache), actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 100103}}], request: {method: POST, path: /api/func/electricity/record, json: {page: "1", campus: mgs}}, expect: {code: 200528}}
+      - {name: consumption after unbind, actor: student, request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200507}}
+
+  - id: YXY-003
+    desc: low battery alert subscription get/create and subscribe counter
+    routes: [GET /api/func/electricity/subscription, POST /api/func/electricity/subscription]
+    seed: [base]
+    steps:
+      - {name: anon get, request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 200503}}
+      - *loginStudent2
+      - {name: not bound get, actor: student2, request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 200507}}
+      - {name: not bound post, actor: student2, request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 200507}}
+      - *loginStudent
+      - {name: get creates default, actor: student, request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 1}}
+      - {name: get mgs creates second, actor: student, request: {method: GET, path: /api/func/electricity/subscription, query: "campus=mgs"}, expect: {code: 1}}
+      - {name: subscribe body ignored, actor: student, request: {method: POST, path: /api/func/electricity/subscription, json: {campus: mgs, threshold: 5}}, expect: {code: 1}}
+      - {name: subscribe again increments count, actor: student, request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 1}}
+      - {name: get after, actor: student, request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 1}}
+
+  - id: YXY-004
+    desc: subscribe creates a row when none exists
+    routes: [POST /api/func/electricity/subscription]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - {name: subscribe first time, actor: student, request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 1}}
+
+  - id: YXY-010
+    desc: campus card balance and records with silent login and unbinding
+    routes: [GET /api/func/card/balance, POST /api/func/card/record]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - {method: GET, path: /yxy/api/v1/card/balance, body: {code: 0, data: {balance: "88.80"}}}
+      - {method: GET, path: /yxy/api/v1/card/consumption-records, body: {code: 0, data: {list: [{address: 食堂, money: "-5", time: "2025-01-01 12:00"}]}}}
+      - {method: POST, path: /yxy/api/v1/login/silent, body: {code: 0, data: {uid: yxy-uid-1}}}
+    steps:
+      - {name: anon, request: {method: GET, path: /api/func/card/balance}, expect: {code: 200503}}
+      - *loginStudent2
+      - {name: not bound, actor: student2, request: {method: GET, path: /api/func/card/balance}, expect: {code: 200507}}
+      - *loginStudent
+      - {name: no device id, actor: student, request: {method: GET, path: /api/func/card/balance}, expect: {code: 200514}}
+      - {name: balance ok then silent login, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], request: {method: GET, path: /api/func/card/balance}, expect: {code: 1}}
+      - {name: balance ok with failing silent login, actor: student, stub: [{method: POST, path: /yxy/api/v1/login/silent, body: {code: 100101}}], request: {method: GET, path: /api/func/card/balance}, expect: {code: 1}}
+      - {name: record invalid json, actor: student, request: {method: POST, path: /api/func/card/record, raw: "{\"queryTime\": 1}", contentType: application/json}, expect: {code: 200501}}
+      - {name: record ok, actor: student, request: {method: POST, path: /api/func/card/record, json: {queryTime: "2025-01"}}, expect: {code: 1}}
+      - {name: record param error from yxy, actor: student, stub: [{method: GET, path: /yxy/api/v1/card/consumption-records, body: {code: 100002}}], request: {method: POST, path: /api/func/card/record, json: {queryTime: bad}}, expect: {code: 200501}}
+      - {name: record server error, actor: student, stub: [{method: GET, path: /yxy/api/v1/card/consumption-records, body: {code: 5}}], request: {method: POST, path: /api/func/card/record, json: {}}, expect: {code: 200500}}
+      - {name: balance server error, actor: student, stub: [{method: GET, path: /yxy/api/v1/card/balance, body: {code: 5}}], request: {method: GET, path: /api/func/card/balance}, expect: {code: 200500}}
+      - {name: record session expired clears device only, actor: student, stub: [{method: GET, path: /yxy/api/v1/card/consumption-records, body: {code: 100102}}], request: {method: POST, path: /api/func/card/record, json: {queryTime: "2025-01"}}, expect: {code: 200514}}
+      - {name: balance after expiry, actor: student, request: {method: GET, path: /api/func/card/balance}, expect: {code: 200514}}
+      - {name: balance card not bound unbinds uid, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-2' WHERE id = 4"], stub: [{method: GET, path: /yxy/api/v1/card/balance, body: {code: 100103}}], request: {method: GET, path: /api/func/card/balance}, expect: {code: 200528}}
+      - {name: record after unbind, actor: student, request: {method: POST, path: /api/func/card/record, json: {}}, expect: {code: 200507}}
+
+  - id: YXY-011
+    desc: campus card balance session expiry and record card-not-bound
+    routes: [GET /api/func/card/balance, POST /api/func/card/record]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - {method: GET, path: /yxy/api/v1/card/balance, body: {code: 100101}}
+      - {method: GET, path: /yxy/api/v1/card/consumption-records, body: {code: 100103}}
+    steps:
+      - *loginStudent
+      - {name: balance session expired, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], request: {method: GET, path: /api/func/card/balance}, expect: {code: 200514}}
+      - {name: record card not bound, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], request: {method: POST, path: /api/func/card/record, json: {}}, expect: {code: 200528}}
+
+  - id: YXY-020
+    desc: bus info, announcements paging bounds and bus config redirect
+    routes: [GET /api/func/bus/info, GET /api/func/bus/announcement, GET /api/func/bus/config]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - {method: GET, path: /yxy/api/v1/bus/info, body: {code: 0, data: {updated_at: "2025-01-01", list: [{name: 1号线, price: 2, stations: [a, b], bus_time: [{departure_time: "07:00", remain_seats: 3, ordered_seats: 1}]}]}}}
+      - {method: GET, path: /yxy/api/v1/bus/announcement, body: {code: 0, data: {updated_at: "x", total: 1, list: [{title: t, author: a, published_at: p, abstract: s, content: [c]}]}}}
+    steps:
+      - {name: anon, request: {method: GET, path: /api/func/bus/info}, expect: {code: 200503}}
+      - *loginStudent2
+      - {name: info no search, actor: student2, request: {method: GET, path: /api/func/bus/info}, expect: {code: 1}}
+      - {name: info search, actor: student2, request: {method: GET, path: /api/func/bus/info, query: "search=%E5%B1%8F%E5%B3%B0"}, expect: {code: 1}}
+      - {name: info error, actor: student2, stub: [{method: GET, path: /yxy/api/v1/bus/info, body: {code: 3}}], request: {method: GET, path: /api/func/bus/info}, expect: {code: 200500}}
+      - {name: info unexpected shape, actor: student2, stub: [{method: GET, path: /yxy/api/v1/bus/info, body: {code: 0, data: {list: "x"}}}], request: {method: GET, path: /api/func/bus/info}, expect: {code: 200500}}
+      - {name: announcement defaults, actor: student2, request: {method: GET, path: /api/func/bus/announcement}, expect: {code: 1}}
+      - {name: announcement bounds, actor: student2, request: {method: GET, path: /api/func/bus/announcement, query: "page=0&page_size=50"}, expect: {code: 1}}
+      - {name: announcement page 3 size 5, actor: student2, request: {method: GET, path: /api/func/bus/announcement, query: "page=3&page_size=5"}, expect: {code: 1}}
+      - {name: announcement invalid int, actor: student2, request: {method: GET, path: /api/func/bus/announcement, query: "page=abc"}, expect: {code: 200501}}
+      - {name: announcement error, actor: student2, stub: [{method: GET, path: /yxy/api/v1/bus/announcement, body: {code: 3}}], request: {method: GET, path: /api/func/bus/announcement}, expect: {code: 200500}}
+      - {name: config redirect, actor: student2, request: {method: GET, path: /api/func/bus/config}, expect: {status: 302}}
+      - {name: config missing url, actor: student2, sql: ["DELETE FROM configs WHERE `key` = 'busConfigUrlKey'"], request: {method: GET, path: /api/func/bus/config}}

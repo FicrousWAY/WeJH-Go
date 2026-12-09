@@ -1,0 +1,69 @@
+diff --git a/config/database/database.go b/config/database/database.go
+index 448c175..c48cebc 100644
+--- a/config/database/database.go
++++ b/config/database/database.go
+@@ -1,35 +1,50 @@
+ package database
+ 
+ import (
+-	"fmt"
+ 	"wejh-go/config/config"
+ 
++	"github.com/zjutjh/mygo/ndb"
+ 	"go.uber.org/zap"
+-	"gorm.io/driver/mysql"
+ 	"gorm.io/gorm"
+ )
+ 
+ var DB *gorm.DB
+ 
+-func Init() { // 初始化数据库
+-	user := config.Config.GetString("database.user")
+-	pass := config.Config.GetString("database.pass")
+-	port := config.Config.GetString("database.port")
+-	host := config.Config.GetString("database.host")
+-	name := config.Config.GetString("database.name")
+-
+-	dsn := fmt.Sprintf("%v:%v@tcp(%v:%v)/%v?charset=utf8mb4&parseTime=True&loc=Local", user, pass, host, port, name)
+-	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{
+-		DisableForeignKeyConstraintWhenMigrating: true, // 关闭外键约束 提升数据库速度
+-	})
++// legacyNdbConfig 把旧版 database.* 配置映射为 mygo ndb 配置，并把与旧版不同的 ndb 默认值改回旧行为：
++// DSN 仍为 charset=utf8mb4&parseTime=True&loc=Local；日期精度 3（旧版 mysql.Open 的驱动默认值，
++// 同时决定 NowFunc 舍入与 AutoMigrate 的 datetime 精度）；不翻译错误；迁移时不建外键；
++// 不挂 ndb 日志（gorm 回退到 logger.Default，与旧版相同）；连接池使用 database/sql 默认值。
++func legacyNdbConfig() ndb.Config {
++	conf := ndb.DefaultConfig
++	conf.Username = config.Config.GetString("database.user")
++	conf.Password = config.Config.GetString("database.pass")
++	conf.Host = config.Config.GetString("database.host")
++	conf.Port = config.Config.GetInt("database.port")
++	conf.Database = config.Config.GetString("database.name")
++	conf.Charset = "utf8mb4"
++	conf.ParseTime = "True"
++	conf.Loc = "Local"
++	conf.DefaultDatetimePrecision = 3
++	conf.TranslateError = false
++	conf.DisableForeignKeyConstraintWhenMigrating = true // 关闭外键约束 提升数据库速度
++	conf.OpenLogger = false
++	conf.MaxIdleConns = 2 // database/sql 默认空闲连接数
++	conf.MaxOpenConns = 0
++	conf.ConnMaxLifetime = 0
++	conf.ConnMaxIdleTime = 0
++	return conf
++} // 构造与旧版等价的 ndb 配置
+ 
++func Init() { // 初始化数据库
++	db, err := ndb.New(legacyNdbConfig())
+ 	if err != nil {
+ 		zap.L().Fatal("Database connect failed", zap.Error(err))
+ 	}
+ 
++	// AutoMigrate 保留到 Step 4.2（由评审过的 SQL 接管表结构后移除）。
+ 	err = autoMigrate(db)
+ 	if err != nil {
+ 		zap.L().Fatal("Database migrate failed", zap.Error(err))
+ 	}
+ 	DB = db
+-}
++} // 通过 mygo ndb 建立连接并执行旧版迁移

@@ -1,0 +1,61 @@
+# WeJH-Go 配置（mygo 格式，读取 conf/config.yaml）
+# 复制为 conf/config.yaml 后填写；conf/config.yaml 已被 .gitignore 忽略，切勿提交密钥。
+
+# 应用基础配置
+app:
+  name: "wejh"
+  env: "prod" # dev|test|prod
+
+# HTTP 服务（旧版 server.port）
+http_server:
+  addr: ":8080"
+
+# 数据库（mygo ndb 键名；旧版 database.*）
+db:
+  host: "127.0.0.1"
+  port: 3306
+  username: "root"
+  password: ""
+  database: "wejh_db"
+
+# Redis（mygo nedis 键名；旧版 redis.host/port/db/pass）
+redis:
+  addrs:
+    - "127.0.0.1:6379"
+  db: 0
+  password: ""
+
+# 会话（键名不变）
+session:
+  name: wejh-session
+  driver: redis # redis|memory（旧版 memory 驱动无法完成登录，生产请用 redis）
+
+# 业务私有配置（旧版 wechat / funnel / zfCircuit / user / yxy）
+biz:
+  wechat: # 微信小程序相关配置（切记不能泄漏）
+    appid:
+    appsecret:
+  funnel:
+    host:
+  zf_circuit:
+    student_id:
+    oauth_password:
+    zf_password:
+    duration:
+    apis:
+      -
+  user_center:
+    host:
+  yxy:
+    host:
+
+# 日志（mygo nlog 格式：logrus JSON 输出；旧代码的 zap 日志经桥接写入同一实例）
+# 注意：nlog 只写 filename 指定的位置，不再同时输出到控制台。
+# 容器部署若通过 stdout（docker logs 等）收集日志，请设为 filename: "/dev/stdout"。
+log:
+  filename: "./logs/app.log"
+  max_size: 10 # MB
+  max_age: 7 # 天
+  max_backups: 14
+  compress: false
+  level: 4 # 0 panic 1 fatal 2 error 3 warn 4 info 5 debug 6 trace

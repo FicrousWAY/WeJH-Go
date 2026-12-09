@@ -1,0 +1,2353 @@
+{
+  "startedAt": "2026-12-01T14:21:08+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 16,
+  "steps": 176,
+  "failedSteps": 70,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/user/login/session",
+    "POST /api/user/theme"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/information",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "THM-010",
+      "step": "student with permission",
+      "pass": false,
+      "diffs": [
+        "$.data.current_theme_dark_id: ref number(4) cand number(2)",
+        "$.data.current_theme_id: ref number(3) cand number(1)",
+        "$.data.theme_list: array length ref 4 cand 2",
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799817,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799834,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose invalid json",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799718,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799735,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose nonexistent theme",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799618,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799636,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose same id twice is rejected by CheckThemeExist",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799520,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799537,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose ok",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)",
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799419,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799431,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "choose zero ids",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799312,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799329,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "login student2",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 1 cand 2",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799213,880f8bc3) session_*(604799919,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799229,880f8bc3) session_*(604799934,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:16Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:16Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student without row gets default",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799106,880f8bc3) session_*(604799812,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799122,880f8bc3) session_*(604799828,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student2 choose not permitted",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799003,880f8bc3) session_*(604799710,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799020,880f8bc3) session_*(604799726,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-010",
+      "step": "student2 choose defaults",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798901,880f8bc3) session_*(604799607,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798918,880f8bc3) session_*(604799624,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "duplicate permission rows for one student; choose updates all of them",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)",
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799711,880f8bc3) session_*(604799813,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799730,880f8bc3) session_*(604799830,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list uses the first permission row",
+      "pass": false,
+      "diffs": [
+        "$.data.current_theme_dark_id: ref number(4) cand number(2)",
+        "$.data.current_theme_id: ref number(3) cand number(1)",
+        "$.data.theme_list: array length ref 4 cand 2",
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799609,880f8bc3) session_*(604799711,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799627,880f8bc3) session_*(604799728,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose only light id",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799507,880f8bc3) session_*(604799610,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799526,880f8bc3) session_*(604799627,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose wrong types",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799410,880f8bc3) session_*(604799512,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799429,880f8bc3) session_*(604799530,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list fails on a NULL theme config among permitted themes",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"application/json; charset=utf-8\"",
+        "$.code: ref number(200500) cand number(1)",
+        "$.data: ref null(\u003cnil\u003e) cand object(map[current_theme_dark_id:2 current_theme_id:1 theme_list:[map[is_dark_mode:false name:默认浅色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#fff background_img: background_position: bar_icon:map[function_icon: home_icon:h my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500:#1 base_600:#2 base_700:#3] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:1] map[is_dark_mode:true name:默认深色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#000 background_img: background_position: bar_icon:map[function_icon: home_icon: my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500: base_600: base_700:] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:2]]])",
+        "$.msg: ref string(系统异常，请稍后重试!) cand string(OK)",
+        "table theme_permissions rows ref 2 cand 3",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799309,880f8bc3) session_*(604799411,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799326,880f8bc3) session_*(604799427,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "list fails on corrupt permission json",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"application/json; charset=utf-8\"",
+        "$.code: ref number(200500) cand number(1)",
+        "$.data: ref null(\u003cnil\u003e) cand object(map[current_theme_dark_id:2 current_theme_id:1 theme_list:[map[is_dark_mode:false name:默认浅色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#fff background_img: background_position: bar_icon:map[function_icon: home_icon:h my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500:#1 base_600:#2 base_700:#3] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:1] map[is_dark_mode:true name:默认深色 theme_config:map[applist_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] background_color:#000 background_img: background_position: bar_icon:map[function_icon: home_icon: my_icon: selected_function_icon: selected_home_icon: selected_my_icon:] base_color:map[base_500: base_600: base_700:] quickview_icon:map[class_icon: cloth_icon: electricity_icon: exam_icon: free_classroom_icon: grade_icon: lend_icon: schoolbus_icon: schoolcard_icon:] selection_img:] theme_id:2]]])",
+        "$.msg: ref string(系统异常，请稍后重试!) cand string(OK)",
+        "table theme_permissions rows ref 3 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799202,880f8bc3) session_*(604799304,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799221,880f8bc3) session_*(604799322,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose fails on corrupt permission json",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"text/plain; charset=utf-8\" cand \"application/json; charset=utf-8\"",
+        "$.code: ref number(200500) cand number(1)",
+        "$.msg: ref string(系统异常，请稍后重试!) cand string(OK)",
+        "table theme_permissions rows ref 3 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799099,880f8bc3) session_*(604799202,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799119,880f8bc3) session_*(604799219,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "theme table unavailable",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 3 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798992,880f8bc3) session_*(604799094,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799010,880f8bc3) session_*(604799110,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "choose fails",
+      "pass": false,
+      "diffs": [
+        "table theme_permissions rows ref 3 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798890,880f8bc3) session_*(604798992,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798909,880f8bc3) session_*(604799010,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-012",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "$.data.current_theme_dark_id: ref number(4) cand number(2)",
+        "$.data.current_theme_id: ref number(3) cand number(1)",
+        "$.data.theme_list: array length ref 4 cand 2",
+        "table theme_permissions rows ref 3 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798786,880f8bc3) session_*(604798889,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798806,880f8bc3) session_*(604798906,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":4,\"current_theme_id\":3,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"current_theme_dark_id\":2,\"current_theme_id\":1,\"theme_list\":[{\"theme_id\":1,\"name\":\"默认浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"h\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#fff\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"#1\",\"base_600\":\"#2\",\"base_700\":\"#3\"},\"selection_img\":\"\"}},{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-020",
+      "step": "dark",
+      "pass": false,
+      "diffs": [
+        "users[3].theme_preference: ref \"dark\" cand \"light\"",
+        "users[4].theme_preference: ref \"auto\" cand \"dark\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799624,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799643,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"dark\"},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"dark\"},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-020",
+      "step": "session login reflects preference",
+      "pass": false,
+      "diffs": [
+        "$.data.user.themePreference: ref string(dark) cand string(light)",
+        "users[3].theme_preference: ref \"dark\" cand \"light\"",
+        "users[4].theme_preference: ref \"auto\" cand \"dark\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799921,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799939,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:18Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"dark\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:18Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-020",
+      "step": "auto",
+      "pass": false,
+      "diffs": [
+        "users[3].theme_preference: ref \"auto\" cand \"light\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799822,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799840,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"auto\"},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"auto\"},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-021",
+      "step": "light",
+      "pass": false,
+      "diffs": [
+        "users[4].theme_preference: ref \"auto\" cand \"light\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799518,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799537,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"light\"},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"light\"},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-021",
+      "step": "same value again",
+      "pass": false,
+      "diffs": [
+        "users[4].theme_preference: ref \"auto\" cand \"light\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799418,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799437,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"light\"},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"light\"},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-021",
+      "step": "update fails while the session lookup still works",
+      "pass": false,
+      "diffs": [
+        "users[4].theme_preference: ref \"auto\" cand \"light\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799316,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799335,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-021",
+      "step": "after the trigger is dropped",
+      "pass": false,
+      "diffs": [
+        "users[3].theme_preference: ref \"auto\" cand \"light\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799213,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799232,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"auto\"},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"themePreference\":\"auto\"},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "create via update",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799623,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799637,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "get",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799520,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799538,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"a\",\"b\",\"c\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"a\",\"b\",\"c\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "update to empty list keeps content (zero value omitted)",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799420,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799437,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "update missing content",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799319,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799336,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "update new content",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799218,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799235,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-001",
+      "step": "get again",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799117,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799135,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"x\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"x\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home rows with NULL content, duplicates and another user",
+      "pass": false,
+      "diffs": [
+        "$.data: array length ref 2 cand 1"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"first\",\"one\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home NULL content reads as one empty item",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200500)",
+        "$.data: type ref array cand null",
+        "$.msg: ref string(OK) cand string(系统异常，请稍后重试!)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update writes the first duplicate only",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: null ref=true cand=false",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799414,880f8bc3) session_*(604799517,ceaac3ae) session_*(604799617,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799431,880f8bc3) session_*(604799533,ceaac3ae) session_*(604799632,c34d21ed)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update of NULL content",
+      "pass": false,
+      "diffs": [
+        "table customize_homes rows ref 4 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799310,880f8bc3) session_*(604799412,ceaac3ae) session_*(604799513,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,880f8bc3) session_*(604799429,ceaac3ae) session_*(604799528,c34d21ed)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update with empty strings",
+      "pass": false,
+      "diffs": [
+        "table customize_homes rows ref 4 cand 5",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799207,880f8bc3) session_*(604799309,ceaac3ae) session_*(604799410,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799224,880f8bc3) session_*(604799327,ceaac3ae) session_*(604799425,c34d21ed)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home null content",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "set-cookie count: ref 0 cand 1",
+        "$.code: ref number(1) cand number(200503)",
+        "$.msg: ref string(OK) cand string(未登录)",
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799106} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999936}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799208} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799123}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799309} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799225}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799106,880f8bc3) session_*(604799208,ceaac3ae) session_*(604799309,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999936,721db28d) session_*(604799123,880f8bc3) session_*(604799225,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/",
+            "domain": "",
+            "maxAge": 2592000,
+            "expires": "2026-12-31T06:21:21Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home get after empty create",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200503)",
+        "$.data: type ref array cand null",
+        "$.msg: ref string(OK) cand string(未登录)",
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799006} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999836}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799109} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799023}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799209} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799126}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799006,880f8bc3) session_*(604799109,ceaac3ae) session_*(604799209,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999836,721db28d) session_*(604799023,880f8bc3) session_*(604799126,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lessons with NULL columns and other users in the same term",
+      "pass": false,
+      "diffs": [
+        "$.data: array length ref 2 cand 1",
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798904} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999734}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799007} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798921}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799108} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799024}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798904,880f8bc3) session_*(604799007,ceaac3ae) session_*(604799108,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999734,721db28d) session_*(604798921,880f8bc3) session_*(604799024,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"\",\"lessonName\":\"n\",\"lessonPlace\":\"\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":3,\"username\":\"202301010102\",\"campus\":\"c\",\"lessonName\":\"other\",\"lessonPlace\":\"p\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update unknown id",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798802} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999631}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798904} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798818}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799005} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798921}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798802,880f8bc3) session_*(604798904,ceaac3ae) session_*(604799005,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999631,721db28d) session_*(604798818,880f8bc3) session_*(604798921,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update negative id",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798699} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999529}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798801} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798716}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798902} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798818}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798699,880f8bc3) session_*(604798801,ceaac3ae) session_*(604798902,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999529,721db28d) session_*(604798716,880f8bc3) session_*(604798818,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update wrong id type",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798601} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999430}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798703} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798617}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798804} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798720}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798601,880f8bc3) session_*(604798703,ceaac3ae) session_*(604798804,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999430,721db28d) session_*(604798617,880f8bc3) session_*(604798720,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update lowercase id key",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798499} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999328}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798601} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798515}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798702} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798618}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798499,880f8bc3) session_*(604798601,ceaac3ae) session_*(604798702,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999328,721db28d) session_*(604798515,880f8bc3) session_*(604798618,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update NULL row",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798397} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999226}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798499} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798413}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798600} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798516}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798397,880f8bc3) session_*(604798499,ceaac3ae) session_*(604798600,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999226,721db28d) session_*(604798413,880f8bc3) session_*(604798516,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete unknown id",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798296} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999126}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798399} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798312}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798499} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798415}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798296,880f8bc3) session_*(604798399,ceaac3ae) session_*(604798499,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999126,721db28d) session_*(604798312,880f8bc3) session_*(604798415,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete anonymous",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798195} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999025}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798298} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798212}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798398} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798314}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798195,880f8bc3) session_*(604798298,ceaac3ae) session_*(604798398,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999025,721db28d) session_*(604798212,880f8bc3) session_*(604798314,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get after writes",
+      "pass": false,
+      "diffs": [
+        "$.data.0.username: ref string(202301010101) cand string(202301010102)",
+        "$.data.1.ID: ref number(2) cand number(3)",
+        "$.data.1.campus: ref string(c2) cand string(c)",
+        "$.data.1.lessonName: ref string(second) cand string(other)",
+        "$.data.1.lessonPlace: ref string(p2) cand string(p)",
+        "$.data.1.sections: ref string(2) cand string(1)",
+        "$.data.1.username: ref string(202301010101) cand string(202301010102)",
+        "$.data.1.week: ref string(2) cand string(1)",
+        "$.data.1.weekday: ref string(2) cand string(1)",
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798093} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998923}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798196} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798110}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798297} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798213}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798093,880f8bc3) session_*(604798196,ceaac3ae) session_*(604798297,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998923,721db28d) session_*(604798110,880f8bc3) session_*(604798213,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010102\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":3,\"username\":\"202301010102\",\"campus\":\"c\",\"lessonName\":\"other\",\"lessonPlace\":\"p\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home get fails when the table is unavailable",
+      "pass": false,
+      "diffs": [
+        "customize_homes_off[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes_off[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes_off[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797990} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998820}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798093} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798007}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798194} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798110}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797990,880f8bc3) session_*(604798093,ceaac3ae) session_*(604798194,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998820,721db28d) session_*(604798007,880f8bc3) session_*(604798110,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update fails",
+      "pass": false,
+      "diffs": [
+        "customize_homes_off[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes_off[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes_off[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797886} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998716}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797988} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797903}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604798089} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604798005}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797886,880f8bc3) session_*(604797988,ceaac3ae) session_*(604798089,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998716,721db28d) session_*(604797903,880f8bc3) session_*(604798005,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get fails when the table is unavailable",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons_off[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797782} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998612}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797885} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797799}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604797985} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797902}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797782,880f8bc3) session_*(604797885,ceaac3ae) session_*(604797985,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998612,721db28d) session_*(604797799,880f8bc3) session_*(604797902,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson create fails",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons_off[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797681} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998511}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797783} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797698}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604797884} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797800}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797681,880f8bc3) session_*(604797783,ceaac3ae) session_*(604797884,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998511,721db28d) session_*(604797698,880f8bc3) session_*(604797800,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update fails",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons_off[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797580} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998410}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797682} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797597}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604797783} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797699}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797580,880f8bc3) session_*(604797682,ceaac3ae) session_*(604797783,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998410,721db28d) session_*(604797597,880f8bc3) session_*(604797699,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete fails",
+      "pass": false,
+      "diffs": [
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons_off[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797480} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998310}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797582} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797497}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604797683} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797599}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797480,880f8bc3) session_*(604797582,ceaac3ae) session_*(604797683,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998310,721db28d) session_*(604797497,880f8bc3) session_*(604797599,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get after restore",
+      "pass": false,
+      "diffs": [
+        "$.data.0.username: ref string(202301010101) cand string(202301010102)",
+        "$.data.1.ID: ref number(2) cand number(3)",
+        "$.data.1.campus: ref string(c2) cand string(c)",
+        "$.data.1.lessonName: ref string(second) cand string(other)",
+        "$.data.1.lessonPlace: ref string(p2) cand string(p)",
+        "$.data.1.sections: ref string(2) cand string(1)",
+        "$.data.1.username: ref string(202301010101) cand string(202301010102)",
+        "$.data.1.week: ref string(2) cand string(1)",
+        "$.data.1.weekday: ref string(2) cand string(1)",
+        "customize_homes[0].content: ref \";\" cand \"n1;n2\"",
+        "customize_homes[1].content: ref \"n1;n2\" cand \"first;one\"",
+        "customize_homes[4].content: ref \"\" cand \";\"",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797377} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591998207}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797479} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604797394}",
+        "redis[4]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604797580} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604797496}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797377,880f8bc3) session_*(604797479,ceaac3ae) session_*(604797580,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591998207,721db28d) session_*(604797394,880f8bc3) session_*(604797496,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010102\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":3,\"username\":\"202301010102\",\"campus\":\"c\",\"lessonName\":\"other\",\"lessonPlace\":\"p\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "create ok",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799723,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799741,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "create ok 2",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799624,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799641,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get missing term",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799526,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799543,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get term 上",
+      "pass": false,
+      "diffs": [
+        "$.data.0.username: ref string(202301010101) cand string(202301010102)",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799427,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799444,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"屏峰\",\"lessonName\":\"课\",\"lessonPlace\":\"教A\",\"sections\":\"1-2\",\"week\":\"1-16\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010102\",\"campus\":\"屏峰\",\"lessonName\":\"课\",\"lessonPlace\":\"教A\",\"sections\":\"1-2\",\"week\":\"1-16\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get none",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799327,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799343,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update id zero",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799227,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799245,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update missing field with id",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799130,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799148,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update ok",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799030,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799047,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "login grad (nothing bound)",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010101\" cand \"202301010102\"",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798931,880f8bc3) session_*(604799917,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798948,880f8bc3) session_*(604799935,c34d21ed)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:24Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-08T06:21:24Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "other user updates foreign lesson",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "set-cookie count: ref 0 cand 1",
+        "$.code: ref number(1) cand number(200503)",
+        "$.msg: ref string(OK) cand string(未登录)",
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010103\" cand \"202301010102\"",
+        "lessons[1].campus: ref \"x\" cand \"朝晖\"",
+        "lessons[1].lesson_name: ref \"x\" cand \"二\"",
+        "lessons[1].lesson_place: ref \"x\" cand \"楼\"",
+        "lessons[1].sections: ref \"x\" cand \"3\"",
+        "lessons[1].week: ref \"x\" cand \"2\"",
+        "lessons[1].weekday: ref \"x\" cand \"2\"",
+        "lessons[1].term: ref \"x\" cand \"下\"",
+        "lessons[1].year: ref \"x\" cand \"2025\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798830} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999936}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799817} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798847}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798830,880f8bc3) session_*(604799817,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999936,721db28d) session_*(604798847,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/",
+            "domain": "",
+            "maxAge": 2592000,
+            "expires": "2026-12-31T06:21:24Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "delete missing id",
+      "pass": false,
+      "diffs": [
+        "lessons[0].username: ref \"202301010101\" cand \"202301010102\"",
+        "lessons[1].username: ref \"202301010103\" cand \"202301010102\"",
+        "lessons[1].campus: ref \"x\" cand \"朝晖\"",
+        "lessons[1].lesson_name: ref \"x\" cand \"二\"",
+        "lessons[1].lesson_place: ref \"x\" cand \"楼\"",
+        "lessons[1].sections: ref \"x\" cand \"3\"",
+        "lessons[1].week: ref \"x\" cand \"2\"",
+        "lessons[1].weekday: ref \"x\" cand \"2\"",
+        "lessons[1].term: ref \"x\" cand \"下\"",
+        "lessons[1].year: ref \"x\" cand \"2025\"",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798733} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999838}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799719} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798749}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798733,880f8bc3) session_*(604799719,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999838,721db28d) session_*(604798749,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "other user deletes foreign lesson",
+      "pass": false,
+      "diffs": [
+        "header Content-Type: ref \"application/json; charset=utf-8\" cand \"text/plain; charset=utf-8\"",
+        "$.code: ref number(1) cand number(200503)",
+        "$.msg: ref string(OK) cand string(未登录)",
+        "table lessons rows ref 1 cand 2",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798634} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999738}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799620} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798650}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798634,880f8bc3) session_*(604799620,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999738,721db28d) session_*(604798650,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get after",
+      "pass": false,
+      "diffs": [
+        "$.data: array length ref 0 cand 1",
+        "table lessons rows ref 1 cand 2",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798533} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0004\ufffd\ufffd\u0000\u0000 PTTL:2591999638}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\f PTTL:604799519} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604798549}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798533,880f8bc3) session_*(604799519,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999638,721db28d) session_*(604798549,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010102\",\"campus\":\"莫干山\",\"lessonName\":\"改\",\"lessonPlace\":\"B\",\"sections\":\"5\",\"week\":\"1\",\"weekday\":\"3\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-023",
+      "step": "info shows zf unbound",
+      "pass": false,
+      "diffs": [
+        "$.data.user.bind.oauth: ref bool(false) cand bool(true)",
+        "$.data.user.bind.yxy: ref bool(true) cand bool(false)",
+        "$.data.user.id: ref number(4) cand number(5)",
+        "$.data.user.phoneNum: ref string(13800000000) cand string()",
+        "$.data.user.studentID: ref string(202301010101) cand string(202301010102)",
+        "$.data.user.themePreference: ref string(light) cand string(auto)",
+        "$.data.user.username: ref string(202301010101) cand string(202301010102)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 106,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

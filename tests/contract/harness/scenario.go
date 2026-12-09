@@ -1,0 +1,157 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Suite 是一个场景文件，包含共享的桩配置与若干场景。
+type Suite struct {
+	Suite     string     `yaml:"suite"`
+	Anchors   any        `yaml:"anchors"` // 仅用于定义 YAML 锚点，运行时忽略
+	Stub      []StubRule `yaml:"stub"`
+	Scenarios []Scenario `yaml:"scenarios"`
+	File      string     `yaml:"-"`
+}
+
+// Scenario 是在全新夹具上执行的一组有序步骤。
+type Scenario struct {
+	ID      string     `yaml:"id"`
+	Desc    string     `yaml:"desc"`
+	Routes  []string   `yaml:"routes"`
+	Seed    []string   `yaml:"seed"`
+	Restart bool       `yaml:"restart"`
+	Random  []string   `yaml:"random"` // 随机令牌字段名或 表.列
+	Stub    []StubRule `yaml:"stub"`
+	Steps   []Step     `yaml:"steps"`
+}
+
+// Step 是一次 HTTP 请求及其比较规则。
+type Step struct {
+	Name      string     `yaml:"name"`
+	Actor     string     `yaml:"actor"`
+	Login     *LoginSpec `yaml:"login"`
+	Request   Request    `yaml:"request"`
+	Expect    *Expect    `yaml:"expect"`
+	Normalize []NormRule `yaml:"normalize"`
+	StubOrder string     `yaml:"stubOrder"`
+	SQL       []string   `yaml:"sql"`
+	Stub      []StubRule `yaml:"stub"`
+	SkipSide  bool       `yaml:"skipSideEffects"`
+	// MaxSeconds 覆盖默认的单步停顿上限（如外部服务超时场景）；0 表示使用默认值。
+	MaxSeconds int `yaml:"maxSeconds"`
+	// Repeat 把同一步骤连续执行 N 次（每次都比较）；SleepMs 在设置桩规则后、发请求前等待（用于定时探活）。
+	Repeat  int `yaml:"repeat"`
+	SleepMs int `yaml:"sleepMs"`
+	// ShutdownAfterMs>0 时，请求发出后经过该毫秒数向进程发送 SIGTERM，比较响应、退出状态与关停耗时；
+	// 该步骤之后两侧进程已停止，因此它必须是场景的最后一步。
+	ShutdownAfterMs int `yaml:"shutdownAfterMs"`
+	// Parallel 让两侧同时设置规则、同时等待并并发发请求，用于依赖后台定时器（探活）的步骤。
+	Parallel bool `yaml:"parallel"`
+}
+
+// LoginSpec 以密码登录方式为 actor 建立会话。
+type LoginSpec struct {
+	Username string `yaml:"username"`
+	Password string `yaml:"password"`
+}
+
+// Request 描述发送给两侧进程的请求。
+type Request struct {
+	Method      string            `yaml:"method"`
+	Path        string            `yaml:"path"`
+	Query       string            `yaml:"query"`
+	JSON        any               `yaml:"json"`
+	Raw         *string           `yaml:"raw"`
+	ContentType string            `yaml:"contentType"`
+	Headers     map[string]string `yaml:"headers"`
+	Multipart   *Multipart        `yaml:"multipart"`
+}
+
+// Multipart 描述 multipart/form-data 请求体。
+type Multipart struct {
+	Fields map[string]string `yaml:"fields"`
+	Files  []FilePart        `yaml:"files"`
+}
+
+// FilePart 是 multipart 中的一个文件。
+type FilePart struct {
+	Field    string `yaml:"field"`
+	Filename string `yaml:"filename"`
+	Content  string `yaml:"content"`
+	Fixture  string `yaml:"fixture"`
+}
+
+// Expect 是对参考侧结果的健全性断言，用于确认场景到达了预期分支。
+type Expect struct {
+	Status *int    `yaml:"status"`
+	Code   *int    `yaml:"code"`
+	Msg    *string `yaml:"msg"`
+}
+
+// NormRule 是针对具名字段的规范化规则。
+type NormRule struct {
+	Path string `yaml:"path"`
+	Kind string `yaml:"kind"`
+}
+
+// StubRule 定义外部服务桩对某个请求的响应。
+type StubRule struct {
+	Method  string            `yaml:"method"`
+	Path    string            `yaml:"path"`
+	Status  int               `yaml:"status"`
+	Body    any               `yaml:"body"`
+	Raw     string            `yaml:"raw"`
+	DelayMs int               `yaml:"delayMs"`
+	Drop    bool              `yaml:"drop"` // 不返回响应，直接关闭连接（传输层错误分支）
+	Headers map[string]string `yaml:"headers"`
+}
+
+func loadSuites(patterns []string) ([]*Suite, error) {
+	var files []string
+	for _, p := range patterns {
+		m, err := filepath.Glob(p)
+		if err != nil {
+			return nil, err
+		}
+		files = append(files, m...)
+	}
+	sort.Strings(files)
+	var suites []*Suite
+	ids := map[string]string{}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return nil, err
+		}
+		s := &Suite{File: f}
+		dec := yaml.NewDecoder(bytesReader(b))
+		dec.KnownFields(true)
+		if err := dec.Decode(s); err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		for _, sc := range s.Scenarios {
+			if prev, ok := ids[sc.ID]; ok {
+				return nil, fmt.Errorf("duplicate scenario id %s in %s and %s", sc.ID, prev, f)
+			}
+			ids[sc.ID] = f
+			if len(sc.Routes) == 0 {
+				return nil, fmt.Errorf("%s: scenario %s lists no routes", f, sc.ID)
+			}
+		}
+		suites = append(suites, s)
+	}
+	if len(suites) == 0 {
+		return nil, fmt.Errorf("no scenario files matched %v", patterns)
+	}
+	return suites, nil
+} // 加载并校验场景文件
+
+func bytesReader(b []byte) *bytes.Reader {
+	return bytes.NewReader(b)
+} // 包装字节读取器

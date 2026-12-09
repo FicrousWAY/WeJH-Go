@@ -1,0 +1,20 @@
+48a49,50
+> github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9
+> github.com/golang-sql/sqlexp v0.1.0
+64a67,70
+> github.com/jackc/pgpassfile v1.0.0
+> github.com/jackc/pgservicefile v0.0.0-20231201235250-de7065d80cb9
+> github.com/jackc/pgx/v5 v5.5.5
+> github.com/jackc/puddle/v2 v2.2.1
+80a87
+> github.com/microsoft/go-mssqldb v1.7.2
+164a172
+> gorm.io/datatypes v1.2.7
+165a174
+> gorm.io/driver/postgres v1.5.0
+166a176,177
+> gorm.io/driver/sqlserver v1.6.0
+> gorm.io/gen v0.3.26
+167a179,180
+> gorm.io/hints v1.1.2
+> gorm.io/plugin/dbresolver v1.6.2

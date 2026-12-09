@@ -1,0 +1,1 @@
+dbmigrate: database already has a migration version table; adopt is only for unversioned legacy databases

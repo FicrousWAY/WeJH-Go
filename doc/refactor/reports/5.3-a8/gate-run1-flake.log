@@ -1,0 +1,6 @@
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/5.3-a8/equivalence -require-full-coverage
+contract fixtures ready
+FAIL NTC-001 / student affairs has empty publisher
+    $.data.0.publish_time: ref string(2026-12-01T14:43:16+08:00) cand string(2026-12-01T14:43:17+08:00)
+scenarios=68 steps=703 failed=1 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0
+make: *** [verify-legacy-equivalence] Error 1

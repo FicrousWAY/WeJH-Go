@@ -1,0 +1,87 @@
+FAIL FUN-002 / home rows with NULL content, duplicates and another user
+    $.data: array length ref 2 cand 1
+FAIL FUN-002 / home update writes the first duplicate only
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799409,880f8bc3) session_*(604799512,ceaac3ae) session_*(604799613,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799426,880f8bc3) session_*(604799528,ceaac3ae) session_*(604799628,c34d21ed)]
+FAIL FUN-002 / home update of NULL content
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799306,880f8bc3) session_*(604799410,ceaac3ae) session_*(604799510,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799324,880f8bc3) session_*(604799425,ceaac3ae) session_*(604799526,c34d21ed)]
+FAIL FUN-002 / home update with empty strings
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799204,880f8bc3) session_*(604799307,ceaac3ae) session_*(604799408,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,880f8bc3) session_*(604799321,ceaac3ae) session_*(604799422,c34d21ed)]
+FAIL FUN-002 / home null content
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799098,880f8bc3) session_*(604799202,ceaac3ae) session_*(604799302,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,880f8bc3) session_*(604799217,ceaac3ae) session_*(604799318,c34d21ed)]
+FAIL FUN-002 / home get after empty create
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798997,880f8bc3) session_*(604799100,ceaac3ae) session_*(604799201,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799015,880f8bc3) session_*(604799116,ceaac3ae) session_*(604799217,c34d21ed)]
+FAIL FUN-002 / lessons with NULL columns and other users in the same term
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798896,880f8bc3) session_*(604799000,ceaac3ae) session_*(604799100,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798914,880f8bc3) session_*(604799016,ceaac3ae) session_*(604799116,c34d21ed)]
+FAIL FUN-002 / lesson update unknown id
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798795,880f8bc3) session_*(604798898,ceaac3ae) session_*(604798999,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798812,880f8bc3) session_*(604798914,ceaac3ae) session_*(604799014,c34d21ed)]
+FAIL FUN-002 / lesson update negative id
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798692,880f8bc3) session_*(604798796,ceaac3ae) session_*(604798897,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798710,880f8bc3) session_*(604798812,ceaac3ae) session_*(604798912,c34d21ed)]
+FAIL FUN-002 / lesson update wrong id type
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798593,880f8bc3) session_*(604798697,ceaac3ae) session_*(604798797,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798608,880f8bc3) session_*(604798710,ceaac3ae) session_*(604798810,c34d21ed)]
+FAIL FUN-002 / lesson update lowercase id key
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798488,880f8bc3) session_*(604798591,ceaac3ae) session_*(604798692,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798505,880f8bc3) session_*(604798607,ceaac3ae) session_*(604798707,c34d21ed)]
+FAIL FUN-002 / lesson update NULL row
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798385,880f8bc3) session_*(604798489,ceaac3ae) session_*(604798589,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798403,880f8bc3) session_*(604798504,ceaac3ae) session_*(604798605,c34d21ed)]
+FAIL FUN-002 / lesson delete unknown id
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798283,880f8bc3) session_*(604798387,ceaac3ae) session_*(604798488,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798301,880f8bc3) session_*(604798403,ceaac3ae) session_*(604798503,c34d21ed)]
+FAIL FUN-002 / lesson delete anonymous
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798185,880f8bc3) session_*(604798288,ceaac3ae) session_*(604798389,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798202,880f8bc3) session_*(604798304,ceaac3ae) session_*(604798404,c34d21ed)]
+FAIL FUN-002 / lesson get after writes
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798083,880f8bc3) session_*(604798187,ceaac3ae) session_*(604798288,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798100,880f8bc3) session_*(604798201,ceaac3ae) session_*(604798302,c34d21ed)]
+FAIL FUN-002 / home get fails when the table is unavailable
+    customize_homes_off[1].content: ref "n1;n2" cand "first;one"
+    customize_homes_off[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797978,880f8bc3) session_*(604798082,ceaac3ae) session_*(604798182,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797995,880f8bc3) session_*(604798097,ceaac3ae) session_*(604798197,c34d21ed)]
+FAIL FUN-002 / home update fails
+    customize_homes_off[1].content: ref "n1;n2" cand "first;one"
+    customize_homes_off[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797876,880f8bc3) session_*(604797979,ceaac3ae) session_*(604798080,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797894,880f8bc3) session_*(604797996,ceaac3ae) session_*(604798096,c34d21ed)]
+FAIL FUN-002 / lesson get fails when the table is unavailable
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797772,880f8bc3) session_*(604797875,ceaac3ae) session_*(604797976,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797789,880f8bc3) session_*(604797891,ceaac3ae) session_*(604797991,c34d21ed)]
+FAIL FUN-002 / lesson create fails
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797670,880f8bc3) session_*(604797773,ceaac3ae) session_*(604797874,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797687,880f8bc3) session_*(604797789,ceaac3ae) session_*(604797890,c34d21ed)]
+FAIL FUN-002 / lesson update fails
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797567,880f8bc3) session_*(604797671,ceaac3ae) session_*(604797772,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797585,880f8bc3) session_*(604797687,ceaac3ae) session_*(604797787,c34d21ed)]
+FAIL FUN-002 / lesson delete fails
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797465,880f8bc3) session_*(604797569,ceaac3ae) session_*(604797669,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797483,880f8bc3) session_*(604797585,ceaac3ae) session_*(604797685,c34d21ed)]
+FAIL FUN-002 / lesson get after restore
+    customize_homes[1].content: ref "n1;n2" cand "first;one"
+    customize_homes[2].content: ref "second" cand "n1;n2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797361,880f8bc3) session_*(604797465,ceaac3ae) session_*(604797565,c34d21ed)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797379,880f8bc3) session_*(604797480,ceaac3ae) session_*(604797581,c34d21ed)]
+scenarios=8 steps=87 failed=22 lifecycleDiffs=0 covered=13/103 unknownRouteRefs=0

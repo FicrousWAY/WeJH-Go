@@ -1,0 +1,38 @@
+FAIL YXY-001 / default campus zhpf
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.data: type ref object cand <nil>
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / mgs campus
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.data: type ref object cand <nil>
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=mgs&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / unknown campus becomes zhpf
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.data: type ref object cand <nil>
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / campus mismatch
+    $.code: ref number(200525) cand number(200500)
+    $.msg: ref string(暂无该校区绑定信息) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / other code
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / invalid body
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+FAIL YXY-001 / card not bound unbinds yxy
+    $.code: ref number(200528) cand number(200500)
+    $.msg: ref string(请先在易校园APP绑定浙工大校园卡) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/electricity/surplus Query:campus=zhpf&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+    users[3].yxy_uid: ref "" cand "yxy-uid-1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,880f8bc3) session_*(604799018,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799236,880f8bc3) session_*(604799037,ceaac3ae)]
+FAIL YXY-001 / after unbind
+    $.code: ref number(200507) cand number(200500)
+    $.msg: ref string(该手机号或用户未绑定或未注册易校园) cand string(系统异常，请稍后重试!)
+    users[3].yxy_uid: ref "" cand "yxy-uid-1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799114,880f8bc3) session_*(604798912,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799130,880f8bc3) session_*(604798931,ceaac3ae)]
+scenarios=1 steps=12 failed=8 lifecycleDiffs=0 covered=1/103 unknownRouteRefs=0

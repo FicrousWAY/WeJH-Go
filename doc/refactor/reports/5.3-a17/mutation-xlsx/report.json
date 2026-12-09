@@ -1,0 +1,381 @@
+{
+  "startedAt": "2026-12-09T17:12:24+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 17,
+  "steps": 225,
+  "failedSteps": 9,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SUP-025",
+      "step": "export campus 2",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:2b9544c2c26e8580db94043966ae6ee5ea6b22c1e1abe2a81af077e1223197c3} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:02fcf81e00b439d37fe6c5a3e92de695b02cfe4fa7c437d6231f757bcd0b1dee} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/c340e8a9-b7f0-4091-887e-544e63d3e02d.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/21f4dc82-936a-44c5-848b-32711b06ea53.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-025",
+      "step": "export campus without data",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:2b9544c2c26e8580db94043966ae6ee5ea6b22c1e1abe2a81af077e1223197c3} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:02fcf81e00b439d37fe6c5a3e92de695b02cfe4fa7c437d6231f757bcd0b1dee} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/d96f5b3c-886a-489a-ac83-3e3c5f9891e0.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/d36d2be9-46d3-48e4-a755-71dca8eb1736.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-025",
+      "step": "login admin",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:2b9544c2c26e8580db94043966ae6ee5ea6b22c1e1abe2a81af077e1223197c3} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:02fcf81e00b439d37fe6c5a3e92de695b02cfe4fa7c437d6231f757bcd0b1dee} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T09:12:47Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T09:12:47Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-025",
+      "step": "admin export",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:2b9544c2c26e8580db94043966ae6ee5ea6b22c1e1abe2a81af077e1223197c3} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:2b9544c2c26e8580db94043966ae6ee5ea6b22c1e1abe2a81af077e1223197c3} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:02fcf81e00b439d37fe6c5a3e92de695b02cfe4fa7c437d6231f757bcd0b1dee} {Name:files/\u003cuuid\u003e.xlsx Size:25660 SHA256:02fcf81e00b439d37fe6c5a3e92de695b02cfe4fa7c437d6231f757bcd0b1dee} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/5168f861-8d1d-4a22-a2e2-480d9c3ff247.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/0f331bf7-2290-4f10-8d55-4da844d44821.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-027",
+      "step": "export with NULL times",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:c7e5f5b42aae2f045d432fdcd28b51b4da7779969f94d27296072db80ca15a29} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:5d0a7489c33b07b8d7aa6c341a6826cd10094269b8a7f990d14794db2dbbed0b} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/4afd7cee-b985-414f-982e-db016336524c.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/0088dab2-88f6-4b50-a3af-bb02d6302a03.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-027",
+      "step": "export fails when a record's supply was hard-deleted",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:c7e5f5b42aae2f045d432fdcd28b51b4da7779969f94d27296072db80ca15a29} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:5d0a7489c33b07b8d7aa6c341a6826cd10094269b8a7f990d14794db2dbbed0b} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-027",
+      "step": "borrow_records unavailable",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:c7e5f5b42aae2f045d432fdcd28b51b4da7779969f94d27296072db80ca15a29} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:5d0a7489c33b07b8d7aa6c341a6826cd10094269b8a7f990d14794db2dbbed0b} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-027",
+      "step": "import fails at the record insert",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:c7e5f5b42aae2f045d432fdcd28b51b4da7779969f94d27296072db80ca15a29} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:5d0a7489c33b07b8d7aa6c341a6826cd10094269b8a7f990d14794db2dbbed0b} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SUP-027",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:c7e5f5b42aae2f045d432fdcd28b51b4da7779969f94d27296072db80ca15a29} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}] cand [{Name:files/ Size:-1 SHA256:} {Name:files/\u003cuuid\u003e.xlsx Size:26379 SHA256:5d0a7489c33b07b8d7aa6c341a6826cd10094269b8a7f990d14794db2dbbed0b} {Name:files/\u003cuuid\u003e.xlsx Size:23261 SHA256:dc3c38f99b75e54b0f8a161ddb81801ebd7804cc9b261125bcc3940dd8f06468} {Name:img/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/58bf1e55-a901-46e7-86c7-d74c0bc1dffd.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://file.example.invalid/36c0d741-ff25-4de6-b62e-41e18400c620.xlsx\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 216,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

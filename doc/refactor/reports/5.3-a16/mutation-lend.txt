@@ -1,0 +1,86 @@
+FAIL SUP-021 / approve record 1
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799408,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799427,17617653)]
+FAIL SUP-021 / reject record 6
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799305,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799323,17617653)]
+FAIL SUP-021 / cancel reject non-rejected
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799202,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799221,17617653)]
+FAIL SUP-021 / cancel reject missing id
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799104,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799123,17617653)]
+FAIL SUP-021 / cancel reject 6
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798999,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799017,17617653)]
+FAIL SUP-021 / cancel reject 3
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798894,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798913,17617653)]
+FAIL SUP-021 / batch missing ids
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798793,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798812,17617653)]
+FAIL SUP-021 / batch with unknown id
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798691,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798709,17617653)]
+FAIL SUP-021 / batch with borrowing record
+    supplies[0].stock: ref "4" cand "6"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798589,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798607,17617653)]
+FAIL SUP-021 / batch approve
+    supplies[0].stock: ref "3" cand "7"
+    supplies[3].stock: ref "1" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798377,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798395,17617653)]
+FAIL SUP-021 / batch on approved now fails
+    supplies[0].stock: ref "3" cand "7"
+    supplies[3].stock: ref "1" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798275,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798293,17617653)]
+FAIL SUP-021 / single approve stock insufficient
+    supplies[0].stock: ref "3" cand "7"
+    supplies[3].stock: ref "1" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798173,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798190,17617653)]
+FAIL SUP-021 / duplicate ids counted once by IN
+    supplies[0].stock: ref "3" cand "7"
+    supplies[3].stock: ref "1" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798070,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798086,17617653)]
+FAIL SUP-022 / cancel return formal
+    supplies[1].stock: ref "1" cand "3"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799300,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799318,3262c150)]
+FAIL SUP-022 / cancel lend formal
+    supplies[1].stock: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799194,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799212,3262c150)]
+FAIL SUP-022 / cancel lend non-formal deletes record
+    supplies[1].stock: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799092,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799112,3262c150)]
+FAIL SUP-022 / cancel return underflows unsigned stock after status already changed (partial write)
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200500) cand number(1)
+    $.msg: ref string(系统异常，请稍后重试!) cand string(OK)
+    supplies[1].stock: ref "2" cand "4"
+    supplies[4].stock: ref "0" cand "2"
+    supplies[4].borrowed: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798989,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799008,3262c150)]
+FAIL SUP-022 / batch return with non-borrowing
+    supplies[1].stock: ref "2" cand "4"
+    supplies[4].stock: ref "0" cand "2"
+    supplies[4].borrowed: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798886,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798904,3262c150)]
+FAIL SUP-022 / batch confirm return ok
+    supplies[1].stock: ref "3" cand "5"
+    supplies[4].stock: ref "0" cand "2"
+    supplies[4].borrowed: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798779,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798797,3262c150)]
+FAIL SUP-022 / batch return unknown id
+    supplies[1].stock: ref "3" cand "5"
+    supplies[4].stock: ref "0" cand "2"
+    supplies[4].borrowed: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798676,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798694,3262c150)]
+FAIL SUP-022 / batch confirm return underflows borrowed of supplies 4 after statuses changed (partial write)
+    supplies[1].stock: ref "3" cand "5"
+    supplies[4].stock: ref "2" cand "4"
+    supplies[4].borrowed: ref "0" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798566,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798584,3262c150)]
+FAIL SUP-022 / batch cancel lend mixed kinds
+    supplies[1].stock: ref "3" cand "5"
+    supplies[4].stock: ref "2" cand "4"
+    supplies[4].borrowed: ref "0" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798454,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798471,3262c150)]
+scenarios=16 steps=217 failed=22 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

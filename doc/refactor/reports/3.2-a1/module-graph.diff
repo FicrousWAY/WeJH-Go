@@ -1,0 +1,12 @@
+66d65
+< github.com/hashicorp/hcl v1.0.0
+82d80
+< github.com/magiconair/properties v1.8.7
+117d114
+< github.com/sagikazarmark/slog-shim v0.1.0
+158d154
+< golang.org/x/exp v0.0.0-20230905200255-921286631fa9
+166a163
+> golang.org/x/time v0.6.0
+175d171
+< gopkg.in/ini.v1 v1.67.0

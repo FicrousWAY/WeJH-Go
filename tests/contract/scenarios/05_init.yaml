@@ -1,0 +1,29 @@
+suite: init
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: INI-001
+    desc: uninitialized system setup sequence (CheckUninit group), then the gate flips
+    routes: [GET /api/init, POST /api/encrypt, POST /api/systeminfo]
+    seed: [uninit]
+    steps:
+      - {name: encrypt invalid json, request: {method: POST, path: /api/encrypt, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: encrypt set, request: {method: POST, path: /api/encrypt, json: {encryptKey: contractfixture1}}, expect: {code: 1}}
+      - {name: systeminfo invalid json, request: {method: POST, path: /api/systeminfo, raw: "[]", contentType: application/json}, expect: {code: 200501}}
+      - {name: systeminfo set, request: {method: POST, path: /api/systeminfo, json: {yearValue: "2025", termValue: 上, termStartDateValue: "2025-09-08", scoreYearValue: "2024", scoreTermValue: 下, schoolBusUrlValue: b, jpgUrlValue: j, fileUrlValue: f, registerTips: r}}, expect: {code: 1}}
+      - {name: init, request: {method: GET, path: /api/init}, expect: {code: 1}}
+      - {name: init again is hidden, request: {method: GET, path: /api/init}, expect: {code: 200404}}
+      - {name: encrypt hidden after init, request: {method: POST, path: /api/encrypt, json: {encryptKey: x}}, expect: {code: 200404}}
+      - {name: business route now open, request: {method: POST, path: /api/announcement}, expect: {code: 1}}
+
+  - id: INI-002
+    desc: init with an empty database (no config rows at all) and cache-first config reads
+    routes: [GET /api/init]
+    seed: []
+    steps:
+      - {name: info hidden before init, request: {method: POST, path: /api/info}, expect: {code: 200404}}
+      - {name: init on empty config table, request: {method: GET, path: /api/init}, expect: {code: 1}}
+      - {name: info after init with missing keys, request: {method: POST, path: /api/info}, expect: {code: 1}, normalize: [{path: $.data.time, kind: time}]}

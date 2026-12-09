@@ -1,0 +1,312 @@
+{
+  "startedAt": "2026-12-09T16:22:32+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 5,
+  "steps": 82,
+  "failedSteps": 5,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/information",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "NTC-001",
+      "step": "public list",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(内容二) cand string(内容一)",
+        "$.data.0.id: ref number(2) cand number(1)",
+        "$.data.0.img1: ref string(https://img.example.invalid/n.jpg) cand string()",
+        "$.data.0.publish_time: ref string(2025-01-03T08:00:00+08:00) cand string(2025-01-01T08:00:00+08:00)",
+        "$.data.0.publisher: ref string(Admin) cand string(\"For You\" 工程)",
+        "$.data.0.title: ref string(通知二) cand string(通知一)",
+        "$.data.1.content: ref string(内容一) cand string(内容二)",
+        "$.data.1.id: ref number(1) cand number(2)",
+        "$.data.1.img1: ref string() cand string(https://img.example.invalid/n.jpg)",
+        "$.data.1.publish_time: ref string(2025-01-01T08:00:00+08:00) cand string(2025-01-03T08:00:00+08:00)",
+        "$.data.1.publisher: ref string(\"For You\" 工程) cand string(Admin)",
+        "$.data.1.title: ref string(通知一) cand string(通知二)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "NTC-001",
+      "step": "admin list all",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(正文) cand string(内容二)",
+        "$.data.0.id: ref number(3) cand number(2)",
+        "$.data.0.img1: ref string(https://img.example.invalid/1.jpg) cand string(https://img.example.invalid/n.jpg)",
+        "$.data.0.publish_time (time rule): ref \"2026-12-09T16:22:39+08:00\" cand \"2025-01-03T08:00:00+08:00\" beyond 5s",
+        "$.data.0.publisher: ref string(\"For You\" 工程) cand string(Admin)",
+        "$.data.0.title: ref string(新通知) cand string(通知二)",
+        "$.data.1.content: ref string(内容二) cand string(正文)",
+        "$.data.1.id: ref number(2) cand number(3)",
+        "$.data.1.img1: ref string(https://img.example.invalid/n.jpg) cand string(https://img.example.invalid/1.jpg)",
+        "$.data.1.publish_time (time rule): ref \"2025-01-03T08:00:00+08:00\" cand \"2026-12-09T16:22:40+08:00\" beyond 5s",
+        "$.data.1.publisher: ref string(Admin) cand string(\"For You\" 工程)",
+        "$.data.1.title: ref string(通知二) cand string(新通知)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"新通知\",\"publish_time\":\"2026-12-09T16:22:39+08:00\",\"img1\":\"https://img.example.invalid/1.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"正文\"},{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"},{\"id\":3,\"title\":\"新通知\",\"publish_time\":\"2026-12-09T16:22:40+08:00\",\"img1\":\"https://img.example.invalid/1.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"正文\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "NTC-002",
+      "step": "NULL publish time sorts last in the public list",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(内容二) cand string()",
+        "$.data.0.id: ref number(2) cand number(3)",
+        "$.data.0.img1: ref string(https://img.example.invalid/n.jpg) cand string()",
+        "$.data.0.publish_time: ref string(2025-01-03T08:00:00+08:00) cand string(0001-01-01T00:00:00Z)",
+        "$.data.0.publisher: ref string(Admin) cand string(\"For You\" 工程)",
+        "$.data.0.title: ref string(通知二) cand string()",
+        "$.data.2.content: ref string() cand string(内容二)",
+        "$.data.2.id: ref number(3) cand number(2)",
+        "$.data.2.img1: ref string() cand string(https://img.example.invalid/n.jpg)",
+        "$.data.2.publish_time: ref string(0001-01-01T00:00:00Z) cand string(2025-01-03T08:00:00+08:00)",
+        "$.data.2.publisher: ref string(\"For You\" 工程) cand string(Admin)",
+        "$.data.2.title: ref string() cand string(通知二)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "NTC-002",
+      "step": "own list after",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(c) cand string()",
+        "$.data.0.id: ref number(4) cand number(3)",
+        "$.data.0.publish_time (time rule): zone offset ref \"2026-12-09T16:22:42+08:00\" cand \"0001-01-01T00:00:00Z\"",
+        "$.data.0.title: ref string(t2) cand string()",
+        "$.data.2.content: ref string() cand string(c)",
+        "$.data.2.id: ref number(3) cand number(4)",
+        "$.data.2.publish_time (time rule): zone offset ref \"0001-01-01T00:00:00Z\" cand \"2026-12-09T16:22:42+08:00\"",
+        "$.data.2.title: ref string() cand string(t2)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":4,\"title\":\"t2\",\"publish_time\":\"2026-12-09T16:22:42+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"c\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":4,\"title\":\"t2\",\"publish_time\":\"2026-12-09T16:22:42+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"c\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "NTC-002",
+      "step": "restored",
+      "pass": false,
+      "diffs": [
+        "$.data.0.content: ref string(c) cand string()",
+        "$.data.0.id: ref number(4) cand number(3)",
+        "$.data.0.publish_time (time rule): zone offset ref \"2026-12-09T16:22:42+08:00\" cand \"0001-01-01T00:00:00Z\"",
+        "$.data.0.title: ref string(t2) cand string()",
+        "$.data.1.content: ref string(内容二) cand string(内容一)",
+        "$.data.1.id: ref number(2) cand number(1)",
+        "$.data.1.img1: ref string(https://img.example.invalid/n.jpg) cand string()",
+        "$.data.1.publish_time (time rule): ref \"2025-01-03T08:00:00+08:00\" cand \"2025-01-01T08:00:00+08:00\" beyond 5s",
+        "$.data.1.publisher: ref string(Admin) cand string(\"For You\" 工程)",
+        "$.data.1.title: ref string(通知二) cand string(通知一)",
+        "$.data.2.content: ref string(内容一) cand string(内容二)",
+        "$.data.2.id: ref number(1) cand number(2)",
+        "$.data.2.img1: ref string() cand string(https://img.example.invalid/n.jpg)",
+        "$.data.2.publish_time (time rule): ref \"2025-01-01T08:00:00+08:00\" cand \"2025-01-03T08:00:00+08:00\" beyond 5s",
+        "$.data.2.publisher: ref string(\"For You\" 工程) cand string(Admin)",
+        "$.data.2.title: ref string(通知一) cand string(通知二)",
+        "$.data.3.content: ref string() cand string(c)",
+        "$.data.3.id: ref number(3) cand number(4)",
+        "$.data.3.publish_time (time rule): zone offset ref \"0001-01-01T00:00:00Z\" cand \"2026-12-09T16:22:42+08:00\"",
+        "$.data.3.title: ref string() cand string(t2)"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":4,\"title\":\"t2\",\"publish_time\":\"2026-12-09T16:22:42+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"c\"},{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"id\":3,\"title\":\"\",\"publish_time\":\"0001-01-01T00:00:00Z\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"\"},{\"id\":1,\"title\":\"通知一\",\"publish_time\":\"2025-01-01T08:00:00+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"内容一\"},{\"id\":2,\"title\":\"通知二\",\"publish_time\":\"2025-01-03T08:00:00+08:00\",\"img1\":\"https://img.example.invalid/n.jpg\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"Admin\",\"content\":\"内容二\"},{\"id\":4,\"title\":\"t2\",\"publish_time\":\"2026-12-09T16:22:42+08:00\",\"img1\":\"\",\"img2\":\"\",\"img3\":\"\",\"publisher\":\"\\\"For You\\\" 工程\",\"content\":\"c\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 77,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

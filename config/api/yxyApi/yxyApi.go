@@ -2,7 +2,7 @@ package yxyApi
 
 import "wejh-go/config/config"
 
-var YxyHost = config.Config.GetString("yxy.host")
+var YxyHost = config.Config.GetString("biz.yxy.host")
 
 type YxyApi string
 

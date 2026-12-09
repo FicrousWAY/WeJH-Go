@@ -1,0 +1,7 @@
+Cross-binary session check (shared Redis 16379 / schema wejh_contract_ref, fixture state from the last gate scenario)
+legacy.bin  sha256 f3298604bef21ce267500865c659f7b15650e9b294f4db6f436c2d8c727dec44 (gin-contrib/sessions 1.0.2, snowdreamtech/redistore)
+candidate   built from 3.1-a4 tree (gin-contrib/sessions 1.0.4, boj/redistore 1.4.1, redigo 1.9.2)
+1. legacy:    POST /api/user/login admin            -> {"code":1,...}  (cookie jar1)
+2. candidate: POST /api/user/info with jar1 cookie   -> {"code":1,"data":{"user":...}}   PASS (legacy session readable by candidate)
+3. candidate: POST /api/user/login admin             -> cookie jar2
+4. legacy:    POST /api/user/info with jar2 cookie   -> {"code":1,"data":{"user":...}}   PASS (candidate session readable by legacy = rollback-safe)

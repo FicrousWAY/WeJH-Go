@@ -14,12 +14,12 @@ type LiveNessProbeConfig struct {
 
 func GetLiveNessConfig() LiveNessProbeConfig {
 	return LiveNessProbeConfig{
-		StudentId:     config.Config.GetString("zfCircuit.studentId"),
-		OauthPassword: config.Config.GetString("zfCircuit.oauthPassword"),
-		ZFPassword:    config.Config.GetString("zfCircuit.zfPassword"),
-		Duration:      config.Config.GetDuration("zfCircuit.duration"),
+		StudentId:     config.Config.GetString("biz.zf_circuit.student_id"),
+		OauthPassword: config.Config.GetString("biz.zf_circuit.oauth_password"),
+		ZFPassword:    config.Config.GetString("biz.zf_circuit.zf_password"),
+		Duration:      config.Config.GetDuration("biz.zf_circuit.duration"),
 	}
-}
+} // 读取 biz.zf_circuit 探活配置
 
 type LoadBalanceConfig struct {
 	Apis []string
@@ -27,6 +27,6 @@ type LoadBalanceConfig struct {
 
 func GetLoadBalanceConfig() LoadBalanceConfig {
 	return LoadBalanceConfig{
-		Apis: config.Config.GetStringSlice("zfCircuit.apis"),
+		Apis: config.Config.GetStringSlice("biz.zf_circuit.apis"),
 	}
-}
+} // 读取 biz.zf_circuit 接口列表

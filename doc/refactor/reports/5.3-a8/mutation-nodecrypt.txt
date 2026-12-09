@@ -1,0 +1,13 @@
+FAIL USR-007 / yxy login with the same uid and phone
+    users[3].zf_password: ref "83mTWtfH8Qeu5fmGuEJPOnWFMQZNAWCbJ-uImEGCNE59JuPyERb420iZ9eyTZdfoGG6iHwvMEgAisi0C2SEPjfDnkQspOcEzpHILoq0Llbo" cand "JeJIClb0bjM3nbG9OuL1zSlY0YXwBftOGd1ubJ2z-T95ulkKn7kYqn8g4Gi13SKfSPSgwQKgQQVt5CGzUFfAOiRtvjI_KQTC67JsBazKalk3-jpeyzVCjqsP8yrmlMP6TfYazjNEL37GXHeoRz52Y7tS2t0p_ibtpcs0fwtcZIfBP1hozpgU8HEKyG4Db9fDSYvZs6s0kxek0c2S1wm5PZSPgN4_v0r-vGAptkVlZJc"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799476,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799495,880f8bc3)]
+FAIL USR-007 / info after binds
+    users[3].zf_password: ref "83mTWtfH8Qeu5fmGuEJPOnWFMQZNAWCbJ-uImEGCNE59JuPyERb420iZ9eyTZdfoGG6iHwvMEgAisi0C2SEPjfDnkQspOcEzpHILoq0Llbo" cand "JeJIClb0bjM3nbG9OuL1zSlY0YXwBftOGd1ubJ2z-T95ulkKn7kYqn8g4Gi13SKfSPSgwQKgQQVt5CGzUFfAOiRtvjI_KQTC67JsBazKalk3-jpeyzVCjqsP8yrmlMP6TfYazjNEL37GXHeoRz52Y7tS2t0p_ibtpcs0fwtcZIfBP1hozpgU8HEKyG4Db9fDSYvZs6s0kxek0c2S1wm5PZSPgN4_v0r-vGAptkVlZJc"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799378,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799395,880f8bc3)]
+FAIL USR-051 / ok stores device, uid and encrypted phone
+    users[4].oauth_password: ref "JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM" cand "xqUdV4Zbu_5m9gkLkF3w6s0r1B9gE53GCaF8gXSg7qRT9Y-FYRnuVp-BX1ErcNzhF-zIXVAeNxuep5UlQ47on1wYnmy-G94CiS6xaf9PMsAU8IBFkP11kzCOxXjcyAt1liidkT8fOGTTSK5yVH5MZ5HtFJTjM0UXl-MCVnIRglNPWZyEgjqXxKsCuNGn5L7EYCRv0d903CtnX5b9Jg32Wx05RenCK9HD5FX7ogmCnVo"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799314,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799333,ceaac3ae)]
+FAIL USR-051 / info
+    users[4].oauth_password: ref "JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM" cand "xqUdV4Zbu_5m9gkLkF3w6s0r1B9gE53GCaF8gXSg7qRT9Y-FYRnuVp-BX1ErcNzhF-zIXVAeNxuep5UlQ47on1wYnmy-G94CiS6xaf9PMsAU8IBFkP11kzCOxXjcyAt1liidkT8fOGTTSK5yVH5MZ5HtFJTjM0UXl-MCVnIRglNPWZyEgjqXxKsCuNGn5L7EYCRv0d903CtnX5b9Jg32Wx05RenCK9HD5FX7ogmCnVo"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799216,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799235,ceaac3ae)]
+scenarios=15 steps=119 failed=4 lifecycleDiffs=0 covered=16/103 unknownRouteRefs=0

@@ -1,0 +1,70 @@
+FAIL THM-003 / upper-case ALL type matches in SQL but not in Go comparisons
+    theme_permissions[2].theme_permission: ref "{\"theme_id\":[4,6]}" cand "{\"theme_id\":[4]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799187,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,3262c150)]
+FAIL THM-003 / delete upper-case ALL theme rewrites permissions (duplicate student rows)
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799082,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799102,3262c150)]
+FAIL THM-003 / delete default light falls back to the lowest remaining default
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798980,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799000,3262c150)]
+FAIL THM-003 / update with zero values writes them
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798881,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798897,3262c150)]
+FAIL THM-003 / get all after changes
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798779,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798798,3262c150)]
+FAIL THM-003 / get all fails on a NULL theme config
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798679,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798698,3262c150)]
+FAIL THM-003 / theme table unavailable
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798577,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798596,3262c150)]
+FAIL THM-003 / create fails
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798478,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798496,3262c150)]
+FAIL THM-003 / update fails
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798377,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798396,3262c150)]
+FAIL THM-003 / delete fails
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798277,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798296,3262c150)]
+FAIL THM-003 / permission table unavailable
+    theme_permissions_off[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions_off[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions_off[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798171,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798190,3262c150)]
+FAIL THM-003 / permission get fails
+    theme_permissions_off[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions_off[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions_off[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798072,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798091,3262c150)]
+FAIL THM-003 / delete fails inside the transaction
+    theme_permissions_off[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions_off[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions_off[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797969,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797988,3262c150)]
+FAIL THM-003 / restored
+    $.data.theme_name: array length ref 2 cand 3
+    theme_permissions[1].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[4]}"
+    theme_permissions[25].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6,3]}"
+    theme_permissions[26].theme_permission: ref "{\"theme_id\":[]}" cand "{\"theme_id\":[6]}"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797866,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604797886,3262c150)]
+scenarios=7 steps=80 failed=14 lifecycleDiffs=0 covered=10/103 unknownRouteRefs=0

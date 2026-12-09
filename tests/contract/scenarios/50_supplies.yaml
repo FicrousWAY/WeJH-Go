@@ -1,0 +1,449 @@
+suite: supplies
+anchors:
+  probe: &probe {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {}}}
+  ucok: &ucok {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+  loginStudent: &loginStudent {name: login student (has personal info), actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+  loginStudent2: &loginStudent2 {name: login student2 (no personal info), actor: student2, login: {username: "202301010102", password: stupass2}, expect: {code: 1}}
+  loginStuac: &loginStuac {name: login stuac, actor: stuac, login: {username: stuac, password: stuacpass}, expect: {code: 1}}
+  loginAdmin: &loginAdmin {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+  loginForU: &loginForU {name: login foru, actor: foru, login: {username: foru, password: forupass}, expect: {code: 1}}
+  unordered: &unordered [{path: $.data, kind: unordered}]
+  times: &times [{path: $.data.data.*.apply_time, kind: time}, {path: $.data.data.*.borrow_time, kind: time}, {path: $.data.data.*.return_time, kind: time}]
+  importBody: &importBody {student_id: "202399990009", name: 新生, gender: 男, college: 学院, dormitory: "1-1", contact: "13600000000", kind: 正装, supplies_name: 西装, spec: S, campus: 2, count: 1}
+stub: [*probe, *ucok]
+
+scenarios:
+  - id: SUP-001
+    desc: student QA list, supplies list (map-ordered groups) and personal info
+    routes: [GET /api/func/supplies-borrow/qa, GET /api/func/supplies-borrow/supplies, GET /api/func/supplies-borrow/info, POST /api/func/supplies-borrow/info]
+    seed: [base, supplies]
+    steps:
+      - {name: anon qa, request: {method: GET, path: /api/func/supplies-borrow/qa, query: "publisher=x"}, expect: {code: 200503}}
+      - *loginStudent
+      - {name: qa missing publisher, actor: student, request: {method: GET, path: /api/func/supplies-borrow/qa}, expect: {code: 200501}}
+      - {name: qa by publisher, actor: student, request: {method: GET, path: /api/func/supplies-borrow/qa, query: "publisher=%E5%AD%A6%E7%94%9F%E4%BA%8B%E5%8A%A1%E5%A4%A7%E5%8E%85"}, expect: {code: 1}}
+      - {name: qa unknown publisher, actor: student, request: {method: GET, path: /api/func/supplies-borrow/qa, query: "publisher=none"}, expect: {code: 1}}
+      - {name: supplies missing campus, actor: student, request: {method: GET, path: /api/func/supplies-borrow/supplies}, expect: {code: 200501}}
+      - {name: supplies campus 2, actor: student, request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 1}, normalize: *unordered}
+      - {name: supplies campus 3 empty (null data), actor: student, request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=3"}, expect: {code: 1}}
+      - {name: supplies campus overflow, actor: student, request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=300"}, expect: {code: 200501}}
+      - {name: info existing (decrypted contact), actor: student, request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 1}}
+      - {name: info save missing field, actor: student, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: a}}, expect: {code: 200501}}
+      - {name: info save update, actor: student, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: 张三丰, gender: 男, college: 新学院, dormitory: "7-7", contact: "13811112222"}}, expect: {code: 1}}
+      - *loginStudent2
+      - {name: info none returns empty struct with student id, actor: student2, request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 1}}
+      - {name: info save create, actor: student2, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: 李四, gender: 女, college: 理学院, dormitory: "3-202", contact: "13900000000"}}, expect: {code: 1}}
+      - {name: info after create, actor: student2, request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 1}}
+
+  - id: SUP-002
+    desc: student borrow apply, list and cancel
+    routes: [POST /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/borrow, DELETE /api/func/supplies-borrow/borrow]
+    seed: [base, supplies]
+    steps:
+      - *loginStudent2
+      - {name: apply without personal info, actor: student2, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 7, count: 1}}, expect: {code: 200519}}
+      - *loginStudent
+      - {name: apply missing count, actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 7}}, expect: {code: 200501}}
+      - {name: apply unknown supplies, actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 99, count: 1}}, expect: {code: 200500}}
+      - {name: apply stock not enough, actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 7, count: 9}}, expect: {code: 200520}}
+      - {name: apply duplicate pending, actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 1, count: 1}}, expect: {code: 200521}}
+      - {name: "apply soft-deleted supplies (Unscoped lookup, zero stock)", actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 5, count: 1}}, expect: {code: 200520}}
+      - {name: apply ok, actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 7, count: 2}}, expect: {code: 1}}
+      - {name: list missing status, actor: student, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2"}, expect: {code: 200501}}
+      - {name: list pending and rejected, actor: student, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=1"}, expect: {code: 1}, normalize: [{path: $.data.*.apply_time, kind: time}]}
+      - {name: list borrowing, actor: student, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=3"}, expect: {code: 1}}
+      - {name: list returned none, actor: student, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=4"}, expect: {code: 1}}
+      - {name: cancel missing id, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow}, expect: {code: 200501}}
+      - {name: cancel unknown, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow, query: "borrow_id=99"}, expect: {code: 200500}}
+      - {name: cancel foreign record, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow, query: "borrow_id=3"}, expect: {code: 200500}}
+      - {name: cancel non-pending, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow, query: "borrow_id=5"}, expect: {code: 200500}}
+      - {name: cancel ok, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow, query: "borrow_id=1"}, expect: {code: 1}}
+      - *loginStudent2
+      - {name: other student sees rejected and borrowing records, actor: student2, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=1"}, expect: {code: 1}}
+
+  - id: SUP-003
+    desc: personal info edge cases (Step 5.3 group 6 evidence) - identical re-save (Save upsert fallback), empty student id INSERT and duplicate, empty contact panics on read, database failures
+    routes: [GET /api/func/supplies-borrow/info, POST /api/func/supplies-borrow/info, GET /api/stuac/supplies-borrow/student-info]
+    seed: [base, supplies]
+    steps:
+      - *loginStudent2
+      - *loginAdmin
+      - *loginStuac
+      - {name: create, actor: student2, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: a, gender: b, college: c, dormitory: d, contact: e}}, expect: {code: 1}}
+      - {name: identical re-save, actor: student2, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: a, gender: b, college: c, dormitory: d, contact: e}}, expect: {code: 1}}
+      - {name: admin with empty student id inserts, actor: admin, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: a, gender: b, college: c, dormitory: d, contact: e}}, expect: {code: 1}}
+      - {name: admin second save hits the duplicate key, actor: admin, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: z, gender: b, college: c, dormitory: d, contact: e}}, expect: {code: 200500}}
+      - {name: admin reads the empty-id row, actor: admin, request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 1}}
+      - name: stored empty contact panics on read
+        actor: stuac
+        sql: ["INSERT INTO personal_infos (name, gender, student_id, college, dormitory, contact) VALUES ('n', 'g', 'empty-contact', 'c', 'd', '')"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/student-info, query: "student_id=empty-contact"}
+        expect: {status: 500}
+      - name: personal_infos table unavailable
+        actor: student2
+        sql: ["RENAME TABLE personal_infos TO pi_off"]
+        request: {method: GET, path: /api/func/supplies-borrow/info}
+        expect: {code: 200500}
+      - {name: save fails, actor: student2, request: {method: POST, path: /api/func/supplies-borrow/info, json: {name: a, gender: b, college: c, dormitory: d, contact: e}}, expect: {code: 200500}}
+      - {name: admin read fails, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/student-info, query: "student_id=x"}, expect: {code: 200500}}
+      - name: restored
+        actor: student2
+        sql: ["RENAME TABLE pi_off TO personal_infos"]
+        request: {method: GET, path: /api/func/supplies-borrow/info}
+        expect: {code: 1}
+
+  - id: SUP-004
+    desc: user borrowing edge cases (Step 5.3 group 6 evidence) - borrow_time ordering with NULL, missing supply fails the list, borrowed record blocks a new application, empty stored contact panics, database failures
+    routes: [POST /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/borrow, DELETE /api/func/supplies-borrow/borrow]
+    seed: [base, supplies]
+    steps:
+      - *loginStudent
+      - name: three borrowing records ordered by borrow_time (NULL first) then apply_time desc
+        actor: student
+        sql: ["INSERT INTO borrow_records (id, student_id, contact, campus, supplies_id, count, status, apply_time, borrow_time) VALUES (20, '202301010101', 'x', 2, 3, 1, 3, '2025-03-01 00:00:00', '2025-03-02 00:00:00'), (21, '202301010101', 'x', 2, 7, 1, 3, '2025-03-03 00:00:00', NULL)"]
+        request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=3"}
+        expect: {code: 1}
+      - {name: existing borrowed record is decrypted before the duplicate check (invalid contact panics), actor: student, request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 3, count: 1}}, expect: {status: 500}}
+      - name: a record whose supply was hard-deleted fails the list
+        actor: student
+        sql: ["DELETE FROM supplies WHERE id = 3"]
+        request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=3"}
+        expect: {code: 200500}
+      - name: empty stored personal contact panics on apply
+        actor: student
+        sql: ["UPDATE personal_infos SET contact = '' WHERE student_id = '202301010101'"]
+        request: {method: POST, path: /api/func/supplies-borrow/borrow, json: {supplies_id: 7, count: 1}}
+        expect: {status: 500}
+      - name: borrow_records unavailable
+        actor: student
+        sql: ["UPDATE personal_infos SET contact = 'Zm9v' WHERE student_id = 'nobody'", "RENAME TABLE borrow_records TO br_off"]
+        request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=1"}
+        expect: {code: 200500}
+      - {name: cancel fails, actor: student, request: {method: DELETE, path: /api/func/supplies-borrow/borrow, query: "borrow_id=1"}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE br_off TO borrow_records"]
+        request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=4"}
+        expect: {code: 1}
+
+  - id: SUP-010
+    desc: student affairs QA CRUD, identity and ownership
+    routes: [GET /api/stuac/supplies-borrow/qa, POST /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/qa, DELETE /api/stuac/supplies-borrow/qa]
+    seed: [base, supplies]
+    steps:
+      - {name: anon, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200503}}
+      - *loginForU
+      - {name: foru denied, actor: foru, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200502}}
+      - *loginStuac
+      - {name: stuac list own, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 1}}
+      - {name: create missing content, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/qa, json: {title: t}}, expect: {code: 200501}}
+      - {name: create, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/qa, json: {title: 新问题, content: 新答案}}, expect: {code: 1}}
+      - {name: update foreign (admin's) rejected, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 2, title: x, content: y}}, expect: {code: 200500}}
+      - {name: update unknown, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 99, title: x, content: y}}, expect: {code: 200500}}
+      - {name: update own, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 1, title: 改, content: 改内容}}, expect: {code: 1}}
+      - {name: delete missing id, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200501}}
+      - {name: delete foreign rejected, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=2"}, expect: {code: 200500}}
+      - *loginAdmin
+      - {name: admin list all ordered by publisher, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 1}, normalize: [{path: $.data.*.publish_time, kind: time}]}
+      - {name: admin updates any, actor: admin, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 3, title: a, content: b}}, expect: {code: 1}}
+      - {name: admin deletes any, actor: admin, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=1"}, expect: {code: 1}}
+      - {name: delete unknown, actor: admin, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=1"}, expect: {code: 200500}}
+
+  - id: SUP-011
+    desc: supplies insert/update/list by admin and student affairs
+    routes: [POST /api/stuac/supplies-borrow/supplies, PUT /api/stuac/supplies-borrow/supplies, GET /api/stuac/supplies-borrow/supplies]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: list missing campus, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200501}}
+      - {name: list own campus 2, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 1}, normalize: *unordered}
+      - {name: insert missing specs, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 外套, campus: 2, img: i}}, expect: {code: 200501}}
+      - {name: "insert spec missing stock is accepted (no dive validation, stock 0)", actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 外套, campus: 2, img: i, specs: [{spec: S}]}}, expect: {code: 1}}
+      - {name: insert ok two specs, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 外套, campus: 2, img: "https://img.example.invalid/coat.jpg", specs: [{spec: S, stock: 2}, {spec: M, stock: 3}]}}, expect: {code: 1}}
+      - {name: insert empty specs is a no-op, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 空, campus: 2, img: i, specs: []}}, expect: {code: 1}}
+      - {name: update existing spec by id (img changed), actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 西装, campus: 2, img: "https://img.example.invalid/suit2.jpg", specs: [{id: 1, spec: S, stock: 6}]}}, expect: {code: 1}}
+      - {name: update adds new spec, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 西装, campus: 2, img: "https://img.example.invalid/suit2.jpg", specs: [{spec: L, stock: 1}]}}, expect: {code: 1}}
+      - {name: update existing spec without id adds stock, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 西装, campus: 2, img: "x", specs: [{spec: M, stock: 2}]}}, expect: {code: 1}}
+      - {name: update unknown id, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 西装, campus: 2, img: "x", specs: [{id: 99, spec: M, stock: 2}]}}, expect: {code: 200500}}
+      - {name: list after, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 1}, normalize: *unordered}
+      - *loginAdmin
+      - {name: admin list includes soft-deleted, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 1}, normalize: *unordered}
+      - {name: admin insert, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 皮鞋, campus: 1, img: "", specs: [{spec: "42", stock: 1}]}}, expect: {code: 1}}
+      - {name: admin list campus 3 empty, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=3"}, expect: {code: 1}}
+
+  - id: SUP-012
+    desc: delete supplies (hard delete without records, soft delete with borrowing history, pending records removed)
+    routes: [DELETE /api/stuac/supplies-borrow/supplies]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: invalid id, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=x"}, expect: {code: 200501}}
+      - {name: unknown, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=99"}, expect: {code: 200500}}
+      - {name: no records hard delete, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=7"}, expect: {code: 1}}
+      - {name: borrowing history soft delete and pending removal, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=1"}, expect: {code: 1}}
+      - {name: only pending records hard delete, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=4"}, expect: {code: 1}}
+      - {name: soft-deleted is not found, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=5"}, expect: {code: 200500}}
+
+  - id: SUP-013
+    desc: Q&A edge cases (Step 5.3 group 6 evidence) - NULL columns, empty publisher rows, update keeps the publisher and refreshes the time, database failures
+    routes: [GET /api/func/supplies-borrow/qa, GET /api/stuac/supplies-borrow/qa, POST /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/qa, DELETE /api/stuac/supplies-borrow/qa]
+    seed: [base, supplies]
+    steps:
+      - *loginStudent
+      - *loginStuac
+      - *loginAdmin
+      - name: NULL columns and an empty publisher
+        actor: admin
+        sql: ["INSERT INTO qas (id, title, content, publish_time, publisher) VALUES (10, NULL, NULL, NULL, '学生事务大厅'), (11, 't', 'c', '2025-01-01 00:00:00', NULL), (12, 'e', 'c', '2025-01-01 00:00:00', '')"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/qa}
+        expect: {code: 1}
+        normalize: [{path: $.data.*.publish_time, kind: time}]
+      - {name: user list for an empty publisher param is rejected, actor: student, request: {method: GET, path: /api/func/supplies-borrow/qa, query: "publisher="}, expect: {code: 200501}}
+      - {name: stuac updates a NULL-column row, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 10, title: t10, content: c10}}, expect: {code: 1}}
+      - {name: stuac own list, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 1}, normalize: [{path: $.data, kind: unordered}, {path: $.data.*.publish_time, kind: time}]}
+      - {name: stuac cannot delete a NULL-publisher row, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=11"}, expect: {code: 200500}}
+      - {name: delete with non-integer id, actor: admin, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=x"}, expect: {code: 200501}}
+      - name: qas table unavailable
+        actor: student
+        sql: ["RENAME TABLE qas TO qas_off"]
+        request: {method: GET, path: /api/func/supplies-borrow/qa, query: "publisher=x"}
+        expect: {code: 200500}
+      - {name: admin list fails, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200500}}
+      - {name: create fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/qa, json: {title: t, content: c}}, expect: {code: 200500}}
+      - {name: update fails, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, json: {id: 10, title: t, content: c}}, expect: {code: 200500}}
+      - {name: delete fails, actor: admin, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=10"}, expect: {code: 200500}}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE qas_off TO qas"]
+        request: {method: DELETE, path: /api/stuac/supplies-borrow/qa, query: "id=12"}
+        expect: {code: 1}
+
+  - id: SUP-014
+    desc: supplies edge cases (Step 5.3 group 6 evidence) - partial update then panic on a non-string image, update of a soft-deleted id, delete id 0 (no WHERE on any lookup), empty borrow contact panics during delete, database failures
+    routes: [GET /api/func/supplies-borrow/supplies, GET /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies, PUT /api/stuac/supplies-borrow/supplies, DELETE /api/stuac/supplies-borrow/supplies]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - *loginAdmin
+      - *loginStudent
+      - {name: update adds stock to an existing spec then panics on the new spec image, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 西装, campus: 2, img: 5, specs: [{spec: S, stock: 2}, {spec: XXL, stock: 1}]}}, expect: {status: 500}}
+      - {name: update of a soft-deleted id, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 旧西装, campus: 2, img: "", specs: [{id: 5, spec: XL, stock: 1}]}}, expect: {code: 200500}}
+      - {name: update existing id with null image, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: 裙子, campus: 2, img: "x", specs: [{id: 7, spec: S, stock: 0}]}}, expect: {code: 1}}
+      - {name: insert with null image and two specs, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: 外套, campus: 3, img: "", specs: [{spec: A, stock: 1}, {spec: B}]}}, expect: {code: 1}}
+      - {name: user list campus 2 after, actor: student, request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 1}, normalize: [{path: $.data, kind: unordered}]}
+      - {name: admin list campus 3, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=3"}, expect: {code: 1}, normalize: [{path: $.data, kind: unordered}]}
+      - {name: delete id 0 uses the first supply and the first borrow record, actor: admin, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=0"}, expect: {code: 1}}
+      - name: empty borrow contact panics during delete
+        actor: stuac
+        sql: ["UPDATE borrow_records SET contact = '' WHERE supplies_id = 2"]
+        request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=2"}
+        expect: {status: 500}
+      - name: supplies table unavailable
+        actor: student
+        sql: ["RENAME TABLE supplies TO supplies_off"]
+        request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=2"}
+        expect: {code: 200500}
+      - {name: admin list fails, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/supplies, query: "campus=2"}, expect: {code: 200500}}
+      - {name: insert fails, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies, json: {name: n, campus: 2, img: "", specs: [{spec: s, stock: 1}]}}, expect: {code: 200500}}
+      - {name: update fails, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, json: {name: n, campus: 2, img: "", specs: [{spec: s, stock: 1}]}}, expect: {code: 200500}}
+      - {name: delete fails, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=7"}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE supplies_off TO supplies"]
+        request: {method: GET, path: /api/func/supplies-borrow/supplies, query: "campus=1"}
+        expect: {code: 1}
+
+  - id: SUP-020
+    desc: admin record listing filters, choice/status validation, paging, join and student info
+    routes: [GET /api/stuac/supplies-borrow/record, GET /api/stuac/supplies-borrow/student-info]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: missing paging, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record}, expect: {code: 200501}}
+      - {name: invalid status, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&status=7"}, expect: {code: 200501}}
+      - {name: choice/status mismatch, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&choice=1&status=3"}, expect: {code: 200500}}
+      - {name: all records, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: approval view, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=2&choice=1"}, expect: {code: 1}}
+      - {name: return view orders by NOW-relative due date, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&choice=2"}, expect: {code: 1}}
+      - {name: status filter, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&status=3"}, expect: {code: 1}}
+      - {name: name and spec filter, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&supplies_name=%E8%A5%BF%E8%A3%85&spec=S"}, expect: {code: 1}}
+      - {name: id and student filter, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&id=2&student_id=202301010102&campus=2"}, expect: {code: 1}}
+      - {name: page 2, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=2&page_size=4"}, expect: {code: 1}}
+      - {name: student info missing param, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/student-info}, expect: {code: 200501}}
+      - {name: student info existing, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/student-info, query: "student_id=202301010101"}, expect: {code: 1}}
+      - {name: student info unknown, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/student-info, query: "student_id=000"}, expect: {code: 1}}
+
+  - id: SUP-021
+    desc: approve, reject, batch approve/reject and cancel reject
+    routes: [POST /api/stuac/supplies-borrow/supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/cancel-reject]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: check invalid choice, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 3, id: 1}}, expect: {code: 200501}}
+      - {name: check unknown record, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 99}}, expect: {code: 200500}}
+      - {name: check rejected record, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 3}}, expect: {code: 200522}}
+      - {name: check borrowing record, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 2}}, expect: {code: 200500}}
+      - {name: approve record 1, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 1}}, expect: {code: 1}}
+      - {name: reject record 6, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 2, id: 6}}, expect: {code: 1}}
+      - {name: cancel reject non-rejected, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject, json: {id: 1}}, expect: {code: 200500}}
+      - {name: cancel reject missing id, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject, json: {}}, expect: {code: 200501}}
+      - {name: cancel reject 6, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject, json: {id: 6}}, expect: {code: 1}}
+      - {name: cancel reject 3, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject, json: {id: 3}}, expect: {code: 1}}
+      - {name: batch missing ids, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1}}, expect: {code: 200501}}
+      - {name: batch with unknown id, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [3, 99]}}, expect: {code: 200500}}
+      - {name: batch with borrowing record, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 2, ids: [3, 2]}}, expect: {code: 200500}}
+      - {name: batch stock insufficient (record 3 wants 2 of S), actor: stuac, sql: ["UPDATE supplies SET stock = 1 WHERE id = 1"], request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [3, 6]}}, expect: {code: 200520}}
+      - {name: batch approve, actor: stuac, sql: ["UPDATE supplies SET stock = 5 WHERE id = 1"], request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [3, 6]}}, expect: {code: 1}}
+      - {name: batch on approved now fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 2, ids: [3]}}, expect: {code: 200500}}
+      - name: single approve stock insufficient
+        actor: stuac
+        sql:
+          - >-
+            INSERT INTO borrow_records (name,gender,student_id,college,dormitory,contact,campus,supplies_id,count,organization,apply_time,status)
+            VALUES ('x','x','s','c','d','{{aes "x" ""}}',2,2,5,'学生事务大厅','2025-03-01 00:00:00',1)
+        request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 7}}
+        expect: {code: 200520}
+      - {name: duplicate ids counted once by IN, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 2, ids: [7, 7]}}, expect: {code: 200500}}
+
+  - id: SUP-022
+    desc: return, cancel lend, batch return/cancel and cancel return (formal and non-formal kinds)
+    routes: [POST /api/stuac/supplies-borrow/supplies-return, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/supplies-cancel]
+    seed: [base, supplies]
+    steps:
+      - *loginAdmin
+      - {name: return invalid option, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 2, supplies_return: 3}}, expect: {code: 200501}}
+      - {name: return non-borrowing, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 1, supplies_return: 1}}, expect: {code: 200523}}
+      - {name: return unknown, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 99, supplies_return: 1}}, expect: {code: 200500}}
+      - {name: confirm return formal, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 2, supplies_return: 1}}, expect: {code: 1}}
+      - {name: cancel return of non-returned, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, json: {id: 1}}, expect: {code: 200500}}
+      - {name: cancel return formal, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, json: {id: 2}}, expect: {code: 1}}
+      - {name: cancel lend formal, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 2, supplies_return: 2}}, expect: {code: 1}}
+      - {name: cancel lend non-formal deletes record, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 5, supplies_return: 2}}, expect: {code: 1}}
+      - {name: "cancel return underflows unsigned stock after status already changed (partial write)", actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, json: {id: 4}}, expect: {code: 200500}}
+      - {name: batch return with non-borrowing, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {ids: [4, 1], supplies_return: 1}}, expect: {code: 200523}}
+      - {name: batch confirm return ok, actor: admin, sql: ["UPDATE borrow_records SET status = 3, borrow_time = '2025-02-02 10:00:00' WHERE id = 2", "UPDATE supplies SET borrowed = 1 WHERE id = 2"], request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {ids: [2], supplies_return: 1}}, expect: {code: 1}}
+      - {name: batch return unknown id, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {ids: [4, 99], supplies_return: 1}}, expect: {code: 200500}}
+      - {name: "batch confirm return underflows borrowed of supplies 4 after statuses changed (partial write)", actor: admin, sql: ["UPDATE borrow_records SET status = 3, borrow_time = '2025-02-02 10:00:00' WHERE id = 6"], request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {ids: [4, 6], supplies_return: 1}}, expect: {code: 200500}}
+      - name: batch cancel lend mixed kinds
+        actor: admin
+        sql:
+          - UPDATE borrow_records SET status = 3 WHERE id IN (4, 6)
+          - >-
+            INSERT INTO borrow_records (id,name,gender,student_id,college,dormitory,contact,campus,supplies_id,count,organization,apply_time,borrow_time,status)
+            VALUES (8,'y','y','s2','c','d','{{aes "1" ""}}',2,6,1,'学生事务大厅','2025-03-02 00:00:00','2025-03-02 01:00:00',3)
+        request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {ids: [8, 6], supplies_return: 2}}
+        expect: {code: 1}
+
+  - id: SUP-023
+    desc: admin edits a pending record
+    routes: [PUT /api/stuac/supplies-borrow/supplies-update]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: missing fields, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1}}, expect: {code: 200501}}
+      - {name: unknown record, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 99, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 1, count: 1}}, expect: {code: 200500}}
+      - {name: non-pending record, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 2, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 1, count: 1}}, expect: {code: 200500}}
+      - {name: same supplies skips duplicate check, actor: stuac, sql: ["UPDATE borrow_records SET status = 1 WHERE id = 3"], request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 3, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 1, count: 1}}, expect: {code: 1}}
+      - {name: switch to supplies without an existing record, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 2, count: 1}}, expect: {code: 1}}
+      - {name: switch to supplies the student is already borrowing, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 3, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 2, count: 1}}, expect: {code: 200521}}
+      - {name: stock not enough, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 1, count: 9}}, expect: {code: 200520}}
+      - {name: unknown target supplies, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1, name: n, gender: g, college: c, dormitory: d, contact: x, supplies_id: 99, count: 1}}, expect: {code: 200500}}
+      - {name: ok re-encrypts contact, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1, name: 张三改, gender: 男, college: 新, dormitory: "9-9", contact: "13000000000", supplies_id: 7, count: 2}}, expect: {code: 1}}
+
+  - id: SUP-024
+    desc: import borrow records (formal stock check, non-formal auto-create, personal info creation)
+    routes: [POST /api/stuac/supplies-borrow/supplies-import]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: missing field, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: s}}, expect: {code: 200501}}
+      - {name: formal ok creates personal info, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: *importBody}, expect: {code: 1}}
+      - {name: formal stock not enough, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: "202301010101", name: n, gender: g, college: c, dormitory: d, contact: x, kind: 正装, supplies_name: 西装, spec: M, campus: 2, count: 5}}, expect: {code: 200520}}
+      - {name: formal unknown supplies, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: "202301010101", name: n, gender: g, college: c, dormitory: d, contact: x, kind: 正装, supplies_name: 不存在, spec: M, campus: 2, count: 1}}, expect: {code: 200500}}
+      - {name: non-formal creates supplies, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: "202301010101", name: n, gender: g, college: c, dormitory: d, contact: x, kind: 其他, supplies_name: 帐篷, spec: 大, campus: 2, count: 1}}, expect: {code: 1}}
+      - {name: non-formal existing supplies reused, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: "202301010102", name: n, gender: g, college: c, dormitory: d, contact: x, kind: 其他, supplies_name: 帐篷, spec: 大, campus: 2, count: 3}}, expect: {code: 1}}
+      - *loginAdmin
+      - {name: admin import against Admin organization, actor: admin, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: "202301010103", name: n, gender: g, college: c, dormitory: d, contact: x, kind: 正装, supplies_name: 衬衫, spec: L, campus: 2, count: 1}}, expect: {code: 1}}
+
+  - id: SUP-025
+    desc: export borrow records to xlsx (student affairs organization vs admin all)
+    routes: [GET /api/stuac/supplies-borrow/supplies-export]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: missing campus, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export}, expect: {code: 200501}}
+      - {name: export campus 2, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=2"}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - {name: export campus without data, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=3"}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - *loginAdmin
+      - {name: admin export, actor: admin, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=2"}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+
+  - id: SUP-027
+    desc: import/export edge cases (Step 5.3 group 6 evidence) - empty stored contact panics on import, soft-deleted formal supply, NULL times in the export, export fails on a hard-deleted supply, database failures
+    routes: [POST /api/stuac/supplies-borrow/supplies-import, GET /api/stuac/supplies-borrow/supplies-export]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - name: import for a student whose stored contact is empty panics
+        actor: stuac
+        sql: ["INSERT INTO personal_infos (student_id, name, gender, college, dormitory, contact) VALUES ('e1', 'n', 'g', 'c', 'd', '')"]
+        request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: e1, name: n, gender: g, college: c, dormitory: d, contact: x, kind: 帐篷, supplies_name: 帐, spec: 大, campus: 2, count: 1}}
+        expect: {status: 500}
+      - {name: import formal against a soft-deleted supply, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: s2, name: n, gender: g, college: c, dormitory: d, contact: x, kind: 正装, supplies_name: 旧西装, spec: XL, campus: 2, count: 1}}, expect: {code: 200500}}
+      - name: export with NULL times
+        actor: stuac
+        sql: ["INSERT INTO borrow_records (id, student_id, contact, campus, supplies_id, count, organization, status) VALUES (30, 's3', '{{aes \"13800000000\" \"\"}}', 2, 7, 1, '学生事务大厅', 4)"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=2"}
+        expect: {code: 1}
+        normalize: [{path: $.data, kind: uuid}]
+      - name: export fails when a record's supply was hard-deleted
+        actor: stuac
+        sql: ["DELETE FROM supplies WHERE id = 7"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=2"}
+        expect: {code: 200500}
+      - name: borrow_records unavailable
+        actor: stuac
+        sql: ["RENAME TABLE borrow_records TO br_off"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=1"}
+        expect: {code: 200500}
+      - {name: import fails at the record insert, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import, json: {student_id: s4, name: n, gender: g, college: c, dormitory: d, contact: x, kind: 帐篷, supplies_name: 帐, spec: 小, campus: 2, count: 1}}, expect: {code: 200500}}
+      - name: restored
+        actor: stuac
+        sql: ["RENAME TABLE br_off TO borrow_records"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=1"}
+        expect: {code: 1}
+        normalize: [{path: $.data, kind: uuid}]
+
+  - id: SUP-026
+    desc: admin borrow records - empty id lists, non-admin type and database failures on every route (Step 5.3 group 6 evidence)
+    routes: [GET /api/stuac/supplies-borrow/record, POST /api/stuac/supplies-borrow/supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/cancel-reject, POST /api/stuac/supplies-borrow/supplies-return, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/supplies-cancel, PUT /api/stuac/supplies-borrow/supplies-update]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: batch approve with an empty id list is a no-op, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: []}}, expect: {code: 1}}
+      - {name: batch cancel lend with an empty id list, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {supplies_return: 2, ids: []}}, expect: {code: 1}}
+      - {name: record list with a large page, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=50&choice=1"}, expect: {code: 1}, normalize: *times}
+      - name: borrow_records unavailable
+        actor: stuac
+        sql: ["RENAME TABLE borrow_records TO br_off"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10"}
+        expect: {code: 200500}
+      - {name: check fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 1}}, expect: {code: 200500}}
+      - {name: batch check fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 2, ids: [1]}}, expect: {code: 200500}}
+      - {name: cancel reject fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject, json: {id: 3}}, expect: {code: 200500}}
+      - {name: return fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {id: 2, supplies_return: 1}}, expect: {code: 200500}}
+      - {name: batch return fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {supplies_return: 1, ids: [2]}}, expect: {code: 200500}}
+      - {name: cancel return fails, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, json: {id: 4}}, expect: {code: 200500}}
+      - {name: update fails, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update, json: {id: 1, name: a, gender: b, college: c, dormitory: d, contact: e, supplies_id: 1, count: 1}}, expect: {code: 200500}}
+      - name: supplies unavailable while borrow records exist
+        actor: stuac
+        sql: ["RENAME TABLE br_off TO borrow_records", "RENAME TABLE supplies TO supplies_off"]
+        request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 1}}
+        expect: {code: 200500}
+      - {name: record list fails on the join, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10"}, expect: {code: 200500}}
+      - name: restored
+        actor: stuac
+        sql: ["RENAME TABLE supplies_off TO supplies"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=10&choice=2"}
+        expect: {code: 1}
+        normalize: *times
+

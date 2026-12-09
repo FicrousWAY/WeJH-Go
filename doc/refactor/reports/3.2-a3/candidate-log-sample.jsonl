@@ -1,0 +1,3 @@
+{"app":"wejh","body":{},"level":"info","msg":"Logger initialized","time":1795519932037,"ts":"2026-11-24 19:32:12"}
+{"app":"wejh","body":{"error_code":200501,"ip":"127.0.0.1","method":"POST","path":"/api/func/zf/room"},"error":"Key: 'roomForm.Week' Error:Field validation for 'Week' failed on the 'required' tag","level":"info","msg":"参数错误","time":1795519932734,"ts":"2026-11-24 19:32:12"}
+{"app":"wejh","body":{"error_code":200500,"ip":"127.0.0.1","method":"POST","path":"/api/func/zf/room"},"error":"json: cannot unmarshal object into Go value of type []map[string]interface {}","level":"error","msg":"系统异常，请稍后重试!","time":1795519933241,"ts":"2026-11-24 19:32:13"}

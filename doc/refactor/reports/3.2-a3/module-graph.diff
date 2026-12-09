@@ -1,0 +1,21 @@
+6d5
+< github.com/PuerkitoBio/goquery v1.9.3
+9d7
+< github.com/andybalholm/cascadia v1.3.3
+26d23
+< github.com/dustin/go-humanize v1.0.1
+39d35
+< github.com/go-ini/ini v1.67.0
+85,86d80
+< github.com/minio/md5-simd v1.1.2
+< github.com/minio/minio-go/v7 v7.0.85
+113d106
+< github.com/rs/xid v1.6.0
+118d110
+< github.com/snowdreamtech/redistore v0.0.0-20231007100540-6364ca2c97b4
+143d134
+< github.com/zjutjh/WeJH-SDK v0.2.2
+167d157
+< gopkg.in/alexcesaro/quotedprintable.v3 v3.0.0-20150716171945-2caba252f4dc
+170d159
+< gopkg.in/gomail.v2 v2.0.0-20160411212932-81ebce5c23df

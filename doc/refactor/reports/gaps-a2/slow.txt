@@ -1,0 +1,9 @@
+scripts/contract_env.sh up
+contract fixtures ready
+scripts/build_contract_bins.sh >/dev/null
+cd tests/contract/harness && go build -o ../../../.refactor/bin/harness .
+.refactor/bin/harness -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out doc/refactor/reports/gaps-a2/slow -probe-duration 10s -scenarios 'tests/contract/scenarios-slow/*.yaml'
+FAIL LIF-001 / probe tick restores API
+    external calls: ref 2 cand 3: ref [{Method:POST Path:/funnel/student/zf/table Query: ContentType:application/x-www-form-urlencoded Body:password=probe-zf&term=%E4%B8%8A&type=ZF&username=probe-student&year=2025 Matched:true} {Method:POST Path:/funnel/student/zf/table Query: ContentType:application/x-www-form-urlencoded Body:password=zf-secret&term=%E4%B8%8A&type=ZF&username=202301010101&year=2025 Matched:true}] cand [{Method:POST Path:/funnel/student/zf/table Query: ContentType:application/x-www-form-urlencoded Body:password=probe-zf&term=%E4%B8%8A&type=ZF&username=probe-student&year=2025 Matched:true} {Method:POST Path:/funnel/student/zf/table Query: ContentType:application/x-www-form-urlencoded Body:password=probe-zf&term=%E4%B8%8A&type=ZF&username=probe-student&year=2025 Matched:true} {Method:POST Path:/funnel/student/zf/table Query: ContentType:application/x-www-form-urlencoded Body:password=zf-secret&term=%E4%B8%8A&type=ZF&username=202301010101&year=2025 Matched:true}]
+scenarios=7 steps=67 failed=1 lifecycleDiffs=0 covered=4/103 unknownRouteRefs=0
+make: *** [verify-legacy-slow] Error 1

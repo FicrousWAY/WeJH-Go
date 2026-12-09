@@ -1,0 +1,37 @@
+FAIL LST-010 / pfforu delete own (mark processed)
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798293,880f8bc3) session_*(604799299,38866cef) session_*(604798489,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604798310,880f8bc3) session_*(604799317,38866cef) session_*(604798507,a32f5194)]
+FAIL LST-010 / login admin
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799918,3262c150) session_*(604798193,880f8bc3) session_*(604799199,38866cef) session_*(604798388,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799933,3262c150) session_*(604798210,880f8bc3) session_*(604799216,38866cef) session_*(604798407,a32f5194)]
+FAIL LST-010 / admin list all found
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799813,3262c150) session_*(604798088,880f8bc3) session_*(604799094,38866cef) session_*(604798283,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799828,3262c150) session_*(604798105,880f8bc3) session_*(604799111,38866cef) session_*(604798302,a32f5194)]
+FAIL LST-010 / admin updates any record
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799708,3262c150) session_*(604797983,880f8bc3) session_*(604798989,38866cef) session_*(604798178,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799724,3262c150) session_*(604798000,880f8bc3) session_*(604799006,38866cef) session_*(604798197,a32f5194)]
+FAIL LST-010 / admin deletes any record
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799603,3262c150) session_*(604797878,880f8bc3) session_*(604798884,38866cef) session_*(604798073,a32f5194)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799617,3262c150) session_*(604797895,880f8bc3) session_*(604798901,38866cef) session_*(604798092,a32f5194)]
+FAIL LST-010 / login pfstuac
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799498,3262c150) session_*(604797773,880f8bc3) session_*(604798783,38866cef) session_*(604797972,a32f5194) session_*(604799915,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799514,3262c150) session_*(604797790,880f8bc3) session_*(604798797,38866cef) session_*(604797986,a32f5194) session_*(604799933,801e8b8a)]
+FAIL LST-010 / student affairs list
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799395,3262c150) session_*(604797670,880f8bc3) session_*(604798679,38866cef) session_*(604797869,a32f5194) session_*(604799812,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799410,3262c150) session_*(604797686,880f8bc3) session_*(604798694,38866cef) session_*(604797883,a32f5194) session_*(604799829,801e8b8a)]
+FAIL LST-010 / login unnamed foru
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799293,3262c150) session_*(604799921,acad5299) session_*(604797568,880f8bc3) session_*(604798577,38866cef) session_*(604797766,a32f5194) session_*(604799709,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799309,3262c150) session_*(604799937,acad5299) session_*(604797585,880f8bc3) session_*(604798593,38866cef) session_*(604797782,a32f5194) session_*(604799728,801e8b8a)]
+FAIL LST-010 / unnamed foru publisher is empty
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799188,3262c150) session_*(604799817,acad5299) session_*(604797463,880f8bc3) session_*(604798472,38866cef) session_*(604797662,a32f5194) session_*(604799605,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799203,3262c150) session_*(604799831,acad5299) session_*(604797480,880f8bc3) session_*(604798488,38866cef) session_*(604797676,a32f5194) session_*(604799623,801e8b8a)]
+FAIL LST-010 / admin list with page size zero
+    lost_and_found_records[0].is_processed: ref "1" cand "0"
+    lost_and_found_records[4].is_processed: ref "1" cand "0"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799082,3262c150) session_*(604799711,acad5299) session_*(604797357,880f8bc3) session_*(604798367,38866cef) session_*(604797556,a32f5194) session_*(604799499,801e8b8a)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799097,3262c150) session_*(604799725,acad5299) session_*(604797374,880f8bc3) session_*(604798382,38866cef) session_*(604797570,a32f5194) session_*(604799517,801e8b8a)]
+scenarios=6 steps=105 failed=10 lifecycleDiffs=0 covered=12/103 unknownRouteRefs=0

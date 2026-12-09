@@ -1,0 +1,34 @@
+FAIL SUP-010 / admin list all ordered by publisher
+    $.data.0.content: ref string(内容) cand string(改内容)
+    $.data.0.id: ref number(2) cand number(1)
+    $.data.0.publish_time (time rule): ref "2025-01-02T00:00:00+08:00" cand "2026-12-09T16:38:32+08:00" beyond 5s
+    $.data.0.publisher: ref string(Admin) cand string(学生事务大厅)
+    $.data.0.title: ref string(管理员说明) cand string(改)
+    $.data.1.content: ref string(改内容) cand string(新答案)
+    $.data.1.id: ref number(1) cand number(3)
+    $.data.1.title: ref string(改) cand string(新问题)
+    $.data.2.content: ref string(新答案) cand string(内容)
+    $.data.2.id: ref number(3) cand number(2)
+    $.data.2.publish_time (time rule): ref "2026-12-09T16:38:31+08:00" cand "2025-01-02T00:00:00+08:00" beyond 5s
+    $.data.2.publisher: ref string(学生事务大厅) cand string(Admin)
+    $.data.2.title: ref string(新问题) cand string(管理员说明)
+FAIL SUP-013 / NULL columns and an empty publisher
+    $.data.0.content: ref string(c) cand string(先填写信息)
+    $.data.0.id: ref number(11) cand number(1)
+    $.data.0.publisher: ref string() cand string(学生事务大厅)
+    $.data.0.title: ref string(t) cand string(如何借用)
+    $.data.1.content: ref string(c) cand string()
+    $.data.1.id: ref number(12) cand number(10)
+    $.data.1.publish_time (time rule): zone offset ref "2025-01-01T00:00:00+08:00" cand "0001-01-01T00:00:00Z"
+    $.data.1.publisher: ref string() cand string(学生事务大厅)
+    $.data.1.title: ref string(e) cand string()
+    $.data.3.content: ref string(先填写信息) cand string(c)
+    $.data.3.id: ref number(1) cand number(12)
+    $.data.3.publisher: ref string(学生事务大厅) cand string()
+    $.data.3.title: ref string(如何借用) cand string(e)
+    $.data.4.content: ref string() cand string(c)
+    $.data.4.id: ref number(10) cand number(11)
+    $.data.4.publish_time (time rule): zone offset ref "0001-01-01T00:00:00Z" cand "2025-01-01T00:00:00+08:00"
+    $.data.4.publisher: ref string(学生事务大厅) cand string()
+    $.data.4.title: ref string() cand string(t)
+scenarios=12 steps=164 failed=2 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

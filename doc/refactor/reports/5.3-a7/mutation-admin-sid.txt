@@ -1,0 +1,29 @@
+FAIL ADM-050 / create admin
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799815,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799833,3262c150)]
+FAIL ADM-050 / create with empty body
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799715,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799733,3262c150)]
+FAIL ADM-050 / create invalid json
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799617,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799636,3262c150)]
+FAIL ADM-050 / new admin can log in
+    $.data.user.studentID: ref string(newadmin) cand string()
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799513,3262c150) session_*(604799915,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799532,3262c150) session_*(604799931,38866cef)]
+FAIL ADM-050 / status zf bound
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799413,3262c150) session_*(604799815,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799432,3262c150) session_*(604799830,38866cef)]
+FAIL ADM-050 / status oauth bound
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799312,3262c150) session_*(604799714,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799331,3262c150) session_*(604799729,38866cef)]
+FAIL ADM-050 / status none bound
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799211,3262c150) session_*(604799613,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799230,3262c150) session_*(604799628,38866cef)]
+FAIL ADM-050 / status unknown student
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799110,3262c150) session_*(604799512,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799127,3262c150) session_*(604799525,38866cef)]
+FAIL ADM-050 / status empty param matches admin rows
+    users[6].student_id: ref "newadmin" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799006,3262c150) session_*(604799408,38866cef)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799025,3262c150) session_*(604799423,38866cef)]
+scenarios=23 steps=210 failed=9 lifecycleDiffs=0 covered=31/103 unknownRouteRefs=0

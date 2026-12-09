@@ -1,0 +1,16 @@
+FAIL SUP-002 / cancel non-pending
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200500) cand number(1)
+    $.msg: ref string(系统异常，请稍后重试!) cand string(OK)
+    table borrow_records rows ref 7 cand 6
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798491,880f8bc3) session_*(604798287,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798508,880f8bc3) session_*(604798305,ceaac3ae)]
+FAIL SUP-002 / cancel ok
+    table borrow_records rows ref 6 cand 5
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798388,880f8bc3) session_*(604798184,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798405,880f8bc3) session_*(604798202,ceaac3ae)]
+FAIL SUP-002 / login student2 (no personal info)
+    table borrow_records rows ref 6 cand 5
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798287,880f8bc3) session_*(604799917,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798305,880f8bc3) session_*(604799935,ceaac3ae)]
+FAIL SUP-002 / other student sees rejected and borrowing records
+    table borrow_records rows ref 6 cand 5
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798186,880f8bc3) session_*(604799816,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798203,880f8bc3) session_*(604799834,ceaac3ae)]
+scenarios=15 steps=202 failed=4 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0

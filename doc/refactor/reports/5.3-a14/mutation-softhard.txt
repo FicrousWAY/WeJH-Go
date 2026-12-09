@@ -1,0 +1,34 @@
+FAIL SUP-012 / borrowing history soft delete and pending removal
+    table supplies rows ref 5 cand 6
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799502,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799520,17617653)]
+FAIL SUP-012 / only pending records hard delete
+    table supplies rows ref 4 cand 6
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799395,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799414,17617653)]
+FAIL SUP-012 / soft-deleted is not found
+    table supplies rows ref 4 cand 6
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799295,17617653)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) session_*(604799314,17617653)]
+FAIL SUP-014 / delete id 0 uses the first supply and the first borrow record
+    table supplies rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799091,3262c150) session_*(604798989,17617653) session_*(604799189,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799108,3262c150) session_*(604799008,17617653) session_*(604799207,880f8bc3)]
+FAIL SUP-014 / empty borrow contact panics during delete
+    table supplies rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798986,3262c150) session_*(604798884,17617653) session_*(604799083,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799003,3262c150) session_*(604798903,17617653) session_*(604799102,880f8bc3)]
+FAIL SUP-014 / supplies table unavailable
+    table supplies_off rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798884,3262c150) session_*(604798782,17617653) session_*(604798982,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798900,3262c150) session_*(604798800,17617653) session_*(604798999,880f8bc3)]
+FAIL SUP-014 / admin list fails
+    table supplies_off rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798782,3262c150) session_*(604798680,17617653) session_*(604798879,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798798,3262c150) session_*(604798698,17617653) session_*(604798897,880f8bc3)]
+FAIL SUP-014 / insert fails
+    table supplies_off rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798679,3262c150) session_*(604798577,17617653) session_*(604798777,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798696,3262c150) session_*(604798596,17617653) session_*(604798795,880f8bc3)]
+FAIL SUP-014 / update fails
+    table supplies_off rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798577,3262c150) session_*(604798475,17617653) session_*(604798675,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798594,3262c150) session_*(604798493,17617653) session_*(604798693,880f8bc3)]
+FAIL SUP-014 / delete fails
+    table supplies_off rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798475,3262c150) session_*(604798373,17617653) session_*(604798573,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798492,3262c150) session_*(604798392,17617653) session_*(604798591,880f8bc3)]
+FAIL SUP-014 / restored
+    table supplies rows ref 9 cand 8
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798373,3262c150) session_*(604798271,17617653) session_*(604798470,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798389,3262c150) session_*(604798290,17617653) session_*(604798488,880f8bc3)]
+scenarios=14 steps=194 failed=11 lifecycleDiffs=0 covered=26/103 unknownRouteRefs=0
