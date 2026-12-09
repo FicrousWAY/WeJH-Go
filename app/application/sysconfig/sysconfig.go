@@ -127,6 +127,9 @@ func (s *Store) FileURL() string { return s.get(keyFileURL) } // 读取文件 UR
 // BusConfigURL 返回校车配置跳转地址。
 func (s *Store) BusConfigURL() string { return s.get(keyBusConfigURL) } // 读取校车配置地址
 
+// Initialized 与旧版 config.GetInit 一致：配置值为 "True" 才算已初始化（缓存未命中时回源并回写）。
+func (s *Store) Initialized() bool { return s.get(keyInit) == "True" } // 是否已初始化
+
 // SetInit 标记系统已初始化。
 func (s *Store) SetInit() error { return s.set(keyInit, "True") } // 标记已初始化
 

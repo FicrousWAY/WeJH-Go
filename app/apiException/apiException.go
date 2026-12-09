@@ -52,7 +52,7 @@ var (
 
 func (e *Error) Error() string {
 	return e.Msg
-}
+} // 实现 error 接口，返回错误信息
 
 func NewError(Code int, level logger.Level, msg string) *Error {
 	return &Error{
@@ -60,13 +60,13 @@ func NewError(Code int, level logger.Level, msg string) *Error {
 		Msg:   msg,
 		Level: level,
 	}
-}
+} // 创建业务错误
 
 // AbortWithException 用于返回自定义错误信息
 func AbortWithException(c *gin.Context, apiError *Error, err error) {
 	logError(c, apiError, err)
 	_ = c.AbortWithError(200, apiError)
-}
+} // 记录日志并以业务错误中止请求
 
 // AbortWithError 用于兼容原始错误返回
 func AbortWithError(c *gin.Context, err error) {
@@ -78,7 +78,7 @@ func AbortWithError(c *gin.Context, err error) {
 		logError(c, ServerError, err)
 		_ = c.AbortWithError(200, ServerError)
 	}
-}
+} // 以错误中止请求：业务错误原样返回，其余按服务端错误返回
 
 // logError 记录错误日志
 func logError(c *gin.Context, apiErr *Error, err error) {
@@ -91,4 +91,4 @@ func logError(c *gin.Context, apiErr *Error, err error) {
 		zap.Error(err), // 记录原始错误信息
 	}
 	logger.GetLogFunc(apiErr.Level)(apiErr.Msg, logFields...)
-}
+} // 按级别记录错误日志

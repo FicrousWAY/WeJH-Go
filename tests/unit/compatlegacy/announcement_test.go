@@ -13,7 +13,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/announcement"
 	"wejh-go/app/compat/legacy"
-	"wejh-go/app/midwares"
 
 	"github.com/gin-gonic/gin"
 )
@@ -54,7 +53,7 @@ func (f *fakeService) Delete(_ context.Context, id int) error {
 func serve(h gin.HandlerFunc, body string) *httptest.ResponseRecorder {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
-	r.Use(midwares.ErrHandler())
+	r.Use(legacy.ErrHandler())
 	r.POST("/x", h)
 	w := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodPost, "/x", strings.NewReader(body))

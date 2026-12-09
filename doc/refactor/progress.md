@@ -40,17 +40,23 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | Skeleton S2 Entry via command.Execute, register.Boot/Server/Command | PASS (D-035) | S2 | reports/S2 |
 | Skeleton S3 Routes and dependencies in register/ | PASS (D-036) | S3 | reports/S3 |
 | Skeleton S4 Cron registration, startup notes (gbc-template skeleton complete) | PASS (D-037) | S4 | reports/S4 |
-| 5.4 – 7.2 | PENDING | — | — |
+| 5.4 batch a1 Middlewares in compat layer | PASS (D-038) | 5.4-a1 | reports/5.4-a1 |
+| 5.4 batch a2 Unreachable legacy code removed (30 packages) | PASS (D-039) | 5.4-a2 | reports/5.4-a2 |
+| 5.4 batch a3 HTTP clients in app/infrastructure | PASS (D-040) | 5.4-a3 | reports/5.4-a3 |
+| 5.4 batch a4 Trailing comments complete (0 missing) | PASS (D-041) | 5.4-a4 | reports/5.4-a4 |
+| 5.4 batch a5 app/models retired | PASS (D-042) | 5.4-a5 | reports/5.4-a5 |
+| Step 5.4 complete | PASS (D-043) | 5.4 | reports/5.4-a1…a5 |
+| 6.1 – 7.2 | PENDING | — | — |
 
-- Last passing gate: S4 (cumulative gate 80/852/103; slow suite 7/67; perturbation 8/8; route inventory 103/103; generated code unchanged).
+- Last passing gate: 5.4-a5 (cumulative gate 80/852/103; slow suite 7/67; perturbation 8/8; route inventory 103/103; generated code unchanged).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none.
-- Exact next action: Step 5.4 on the gbc-template skeleton (middlewares, client relocation, legacy removal, comment sweep); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
+- Exact next action: Phase 6 Step 6.1 (DTO-backed Swagger documentation); open harness item H-1 (sleep not flagged as environment-invalid); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
 - Open coverage gaps: G-1 (WeChat success path), G-5 (concurrency), G-6 (logs), G-8 (production schema). G-2, G-3, G-4, G-7 closed (reports/gaps-a1, gaps-a2).
 
-## Resume here (updated 2026-12-09 after skeleton S4)
+## Resume here (updated 2026-12-09 after Step 5.4)
 
-Working tree = commit a022ec1 (branch refactor/gbc-mygo-gen, pushed) plus the uncommitted batches 5.3-a18 to 5.3-a21 and skeleton S1–S4.
+Working tree = commit 6c15b64 (pushed) plus uncommitted Step 5.4 batches a1–a5.
 
 1. Read this file, the tail of doc/refactorChangeLog.md and `git status`; confirm `go build ./...`.
 2. Start Docker Desktop; run `make verify-legacy-equivalence` (exit 3 = environment invalid, rerun), then `make verify-no-runtime-ddl` and `make verify-schema-baseline`.

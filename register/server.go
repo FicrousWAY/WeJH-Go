@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"wejh-go/app/midwares"
+	"wejh-go/app/compat/legacy"
 	"wejh-go/app/utils/circuitBreaker"
 	"wejh-go/config/config"
 	"wejh-go/config/session"
@@ -29,9 +29,9 @@ import (
 func Server(_ *cobra.Command, _ []string) error {
 	r := gin.Default()
 	r.Use(cors.Default())
-	r.Use(midwares.ErrHandler())
-	r.NoMethod(midwares.HandleNotFound)
-	r.NoRoute(midwares.HandleNotFound)
+	r.Use(legacy.ErrHandler())
+	r.NoMethod(legacy.HandleNotFound)
+	r.NoRoute(legacy.HandleNotFound)
 	session.Init(r)
 	Route(r)
 

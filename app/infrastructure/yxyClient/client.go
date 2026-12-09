@@ -5,7 +5,6 @@ import (
 	"context"
 
 	"wejh-go/app/application/yxy"
-	"wejh-go/app/services/yxyServices"
 
 	"github.com/go-redis/redis/v8"
 )
@@ -17,22 +16,22 @@ var _ yxy.Client = Client{}
 
 // BusInfo 查询校车信息。
 func (Client) BusInfo(search string) (interface{}, error) {
-	return yxyServices.GetBusInfo(search)
+	return GetBusInfo(search)
 } // 校车信息
 
 // BusAnnouncement 查询校车公告。
 func (Client) BusAnnouncement(page, pageSize int) (interface{}, error) {
-	return yxyServices.GetAnnouncement(page, pageSize)
+	return GetAnnouncement(page, pageSize)
 } // 校车公告
 
 // CardBalance 查询校园卡余额（*string）。
 func (Client) CardBalance(deviceID, uid, phoneNum string) (interface{}, error) {
-	return yxyServices.GetCardBalance(deviceID, uid, phoneNum)
+	return GetCardBalance(deviceID, uid, phoneNum)
 } // 校园卡余额
 
 // CardRecords 查询校园卡消费记录，返回旧版响应中的 List。
 func (Client) CardRecords(deviceID, uid, phoneNum, queryTime string) (interface{}, error) {
-	records, err := yxyServices.GetCardConsumptionRecord(deviceID, uid, phoneNum, queryTime)
+	records, err := GetCardConsumptionRecord(deviceID, uid, phoneNum, queryTime)
 	if err != nil {
 		return nil, err
 	}
@@ -41,12 +40,12 @@ func (Client) CardRecords(deviceID, uid, phoneNum, queryTime string) (interface{
 
 // ElecBalance 查询电费余额。
 func (Client) ElecBalance(uid, campus string) (interface{}, error) {
-	return yxyServices.ElectricityBalance(uid, campus)
+	return ElectricityBalance(uid, campus)
 } // 电费余额
 
 // ElecRoomStrConcat 取房间号（Redis 缓存 7 天）。
 func (Client) ElecRoomStrConcat(uid, campus string) (string, error) {
-	room, err := yxyServices.GetElecRoomStrConcat(uid, campus)
+	room, err := GetElecRoomStrConcat(uid, campus)
 	if err != nil {
 		return "", err
 	}
@@ -55,7 +54,7 @@ func (Client) ElecRoomStrConcat(uid, campus string) (string, error) {
 
 // ElecRechargeRecords 查询充值记录，返回 List。
 func (Client) ElecRechargeRecords(uid, campus, page, room string) (interface{}, error) {
-	records, err := yxyServices.ElectricityRechargeRecords(uid, campus, page, room)
+	records, err := ElectricityRechargeRecords(uid, campus, page, room)
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +63,7 @@ func (Client) ElecRechargeRecords(uid, campus, page, room string) (interface{}, 
 
 // ElecConsumptionRecords 查询用电记录（Redis 缓存到当天午夜），返回 List。
 func (Client) ElecConsumptionRecords(uid, campus, room string) (interface{}, error) {
-	records, err := yxyServices.GetElecConsumptionRecords(uid, campus, room)
+	records, err := GetElecConsumptionRecords(uid, campus, room)
 	if err != nil {
 		return nil, err
 	}

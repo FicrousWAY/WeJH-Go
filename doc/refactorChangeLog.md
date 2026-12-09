@@ -547,3 +547,54 @@ Append execution records using the template in `doc/claudeCodeRefactor.en.md`. P
 - Evidence paths: doc/refactor/reports/S4/.
 - Rollback procedure for this batch: delete register/cron.go, remove the cron registration and the companion-cron lines, revert README and the go.mod/go.sum robfig lines.
 - Next action: Step 5.4 (rewire the middlewares to the compat session helper and sysconfig; relocate the external HTTP clients; remove unreachable legacy controllers/services after reachability checks; sweep Chinese trailing comments).
+
+### 2026-12-09 SGT — Step 5.4 batch a1 (middlewares in the compatibility layer) — PASS
+- Objective and reason: retire the legacy middleware path through sessionServices/userServices/app/config (D-038).
+- Baseline before changes: gate (reports/5.4-a1/baseline) exit 0, 80/852/0, 103/103; bins equal S4's.
+- Changed files and functions: new `app/compat/legacy/middleware.go` (RequireInit, RequireUninit, RequireLogin, checkUserType, RequireAdmin, RequireLostAndFoundAdmin, RequireSuppliesAdmin, ErrHandler, HandleNotFound); `app/application/sysconfig` (Store.Initialized); `register/{route,route_admin,route_func,route_user,server}.go`; `scripts/compare_route_inventories.py` (middleware map); new `doc/refactor/middlewareMapping.csv`; `tests/contract/tools/routedump/main.go` and `scripts/route_inventory.sh` (compat middlewares; legacy-tree rewrite back to app/midwares); `tests/unit/compatlegacy/announcement_test.go` (legacy.ErrHandler).
+- Correction (retained): the first build failed because `CheckAdmin` clashed with the existing `/admin/check` adapter, so the guards were renamed `Require*`. A first rename attempt used BSD sed with `\b`, which does nothing; it was redone in Python.
+- Commands executed and exit codes: build/vet 0; unit tests 0. Gate (reports/5.4-a1/equivalence) exit 0: 80 scenarios, 852 steps, 0 failed, 103/103. Mutation (ForU allowed into RequireSuppliesAdmin): exit 1, SUP-010 "foru denied" fails; restored, bins equal the gated ones. Frozen route inventory regenerated with the new rewrite: byte-identical to S3's. Compare: errors=0, middlewareRenames=6. Negative map check: 19 errors.
+- Evidence paths: doc/refactor/reports/5.4-a1/.
+- Rollback procedure for this batch: restore the midwares references in register and the tools, delete middleware.go, Initialized and the map.
+- Next action: batch a2.
+
+### 2026-12-09 SGT — Step 5.4 batch a2 (unreachable legacy business code removed) — PASS
+- Objective and reason: remove old controllers/services once nothing reaches them (D-039).
+- Baseline before changes: the a1 gate (same tree).
+- Changed files and functions: `git rm -r` of the 30 package directories listed in D-039.
+- Commands executed and exit codes: build/vet 0; `go mod tidy -diff` empty; unit tests 0. Gate (reports/5.4-a2/equivalence) exit 0: 80/852/0, 103/103; candidate bins.sha256 identical to a1's. Route inventory: static inventory byte-identical to a1's, compare errors=0. Slow suite exit 0 (7/67). Perturbation 8/8. verify_generated ALL PASS.
+- Evidence paths: doc/refactor/reports/5.4-a2/.
+- Rollback procedure for this batch: `git checkout 6c15b64 -- <deleted directories>`.
+- Next action: batch a3 (relocate the remaining legacy HTTP clients).
+
+### 2026-12-09 SGT — Step 5.4 batch a3 (HTTP clients moved to app/infrastructure) — PASS
+- Objective and reason: no live code under app/services; remove the last legacy database writes (D-040).
+- Baseline before changes: reports/5.4-a3/baseline-invalid-sleep, which is environment-invalid because of host sleep (see D-040). The a2 gate on byte-identical binaries stands as the baseline.
+- Changed files and functions: git mv of app/services/{funnelServices,yxyServices,userCenterServices}/*.go into app/infrastructure/{funnelClient,yxyClient,userCenterClient}/ (package clauses renamed); deleted yxyServices/lowBatteryAlertSubscription.go and userCenterServices/old.go; removed Unbind (bindService.go) and the user-center FetchHandleOfGet; funnelClient/client.go and yxyClient/client.go call the functions package-locally; register/deps.go; scripts/perturbation_check.sh.
+- Correction (retained): the first build failed on the now-unused app/models import in bindService.go.
+- Commands executed and exit codes: build/vet 0; tidy diff empty; unit tests 0. Gate (reports/5.4-a3/equivalence) exit 0: 80/852/0, 103/103. Mutation (user-center login password suffixed): exit 1, 19 failing steps (USR-001 …); restored, bins equal. Route inventory: static inventory byte-identical to a2's, compare errors=0. Slow 7/67. Perturbation 8/8 (external-call detected at the new path). verify_generated ALL PASS.
+- Evidence paths: doc/refactor/reports/5.4-a3/.
+- Rollback procedure for this batch: move the files back to app/services and restore the deleted files and functions from 6c15b64.
+- Next action: batch a4.
+
+### 2026-12-09 SGT — Step 5.4 batch a4 (trailing comments on remaining functions) — PASS
+- Objective and reason: finish function annotation (D-041).
+- Changed files and functions: 87 closing-brace lines in app/apiException, app/utils (aestools, jsonResponse, yxy, circuitBreaker/*, fetch), app/infrastructure/*, config/{session,wechat,logger}. Applied from a reviewed map, refusing any line that already had a comment or had no `}`.
+- Commands executed and exit codes: gofmt clean; funccomment over all first-party packages: files=367 functions=2922 missing=0. Candidate binary identical to a3's gated binary (reports/5.4-a4/bins-before.sha256 vs bins-after.sha256), so the a3 gate result applies unchanged.
+- Evidence paths: doc/refactor/reports/5.4-a4/.
+- Rollback procedure for this batch: strip the appended comments (git diff on those lines).
+- Next action: batch a5 (retire app/models).
+
+### 2026-12-09 SGT — Step 5.4 batch a5 (app/models retired) — PASS (mutation completed in the follow-up entry)
+- Changed files and functions: funnelClient/{client,libraryService,zfService}.go (Credentials parameters; legacyUser removed), utils/circuitBreaker/liveNessProbe.go (probeAccount), register/deps.go; git rm app/models.
+- Commands executed and exit codes: build/vet 0, tidy diff empty, unit tests 0, gofmt clean; funccomment files=329 functions=2920 missing=0. Gate (reports/5.4-a5/equivalence) exit 0: 80/852/0, 103/103. Route compare errors=0 (6 mapped middleware renames). Slow exit 0. Perturbation overall 0. verify_generated exit 0.
+- INVALID mutation (retained): the intended funnel-username mutation used the GNU-only `sed '0,/re/'` form, which on macOS changed nothing (mutation-applied.txt = 0), so the harness run (mut=0) proves nothing. Restore and binary equality confirmed. OPEN: rerun an applied, observable mutation in funnelClient before marking Step 5.4 complete.
+- Evidence paths: doc/refactor/reports/5.4-a5/.
+- Rollback procedure for this batch: `git checkout 6c15b64 -- app/models` and revert the four files.
+- Next action: valid a5 mutation, then Step 5.4 completion record (remaining: H-1 harness sleep detection follow-up).
+
+### 2026-12-09 SGT — Step 5.4 batch a5 mutation rerun; Step 5.4 complete — PASS
+- The a5 mutation was rerun with a Python edit and confirmed applied: genTermForm username suffixed with "x" (zfService.go:19). Harness on 30_func_basic.yaml exit 1: 15 failing steps (FUN-020 classtable ok, score ok, midterm null data, …). Restored (cmp), and the rebuilt bins equal reports/5.4-a5/equivalence/bins.sha256.
+- Evidence: doc/refactor/reports/5.4-a5/mutation2*.
+- Step 5.4 completion recorded as D-043. Open: H-1.
+- Next action: Phase 6 Step 6.1 (DTO-backed Swagger operation documentation).

@@ -2,7 +2,6 @@ package register
 
 import (
 	"wejh-go/app/compat/legacy"
-	"wejh-go/app/midwares"
 
 	"github.com/gin-gonic/gin"
 )
@@ -17,13 +16,13 @@ func userRouterInit(r *gin.RouterGroup, deps dependencies) {
 		user.POST("/login", legacy.AuthByPassword(deps.user))
 		user.POST("/login/session", legacy.AuthBySession(deps.user))
 
-		user.POST("/info", midwares.CheckLogin, legacy.GetUserInfo(deps.user))
+		user.POST("/info", legacy.RequireLogin, legacy.GetUserInfo(deps.user))
 
-		user.POST("/del", midwares.CheckLogin, legacy.DelAccount(deps.user))
-		user.POST("/repass", midwares.CheckLogin, legacy.ResetPass(deps.user))
-		user.POST("/theme", midwares.CheckLogin, legacy.SetThemePreference(deps.themePref, deps.user))
+		user.POST("/del", legacy.RequireLogin, legacy.DelAccount(deps.user))
+		user.POST("/repass", legacy.RequireLogin, legacy.ResetPass(deps.user))
+		user.POST("/theme", legacy.RequireLogin, legacy.SetThemePreference(deps.themePref, deps.user))
 
-		bind := user.Group("/bind", midwares.CheckLogin)
+		bind := user.Group("/bind", legacy.RequireLogin)
 		{
 			bind.POST("/zf", legacy.BindZFPassword(deps.user))
 			bind.POST("/yxy/send/code", legacy.SendVerificationCode(deps.user))

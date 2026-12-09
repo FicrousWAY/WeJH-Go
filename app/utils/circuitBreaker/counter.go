@@ -16,12 +16,12 @@ type atomicCounter struct {
 
 func (c *atomicCounter) Add(i int64) {
 	atomic.AddInt64(&c.x, i)
-}
+} // 计数加一
 
 func (c *atomicCounter) Get() int64 {
 	return atomic.LoadInt64(&c.x)
-}
+} // 读取计数
 
 func (c *atomicCounter) Zero() {
 	atomic.StoreInt64(&c.x, 0)
-}
+} // 计数清零

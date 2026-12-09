@@ -1,0 +1,4 @@
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/5.4-a3/equivalence -require-full-coverage
+contract fixtures ready
+scenarios=80 steps=852 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0
+gate=0

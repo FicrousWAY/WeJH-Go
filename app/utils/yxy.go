@@ -12,4 +12,4 @@ func GenerateRandomDeviceID() string {
 		result[i] = letters[rand.Intn(len(letters))]
 	}
 	return string(result)
-}
+} // 生成随机易校园设备号

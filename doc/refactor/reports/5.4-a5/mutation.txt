@@ -1,0 +1,4 @@
+scenarios=9 steps=92 failed=0 lifecycleDiffs=0 covered=13/103 unknownRouteRefs=0
+mut=0
+RESTORED
+SAME_BINARIES

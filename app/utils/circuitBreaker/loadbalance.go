@@ -38,7 +38,7 @@ func (lb *LoadBalance) Pick(zfFlag, oauthFlag bool) (string, funnelApi.LoginType
 	}
 
 	return "", funnelApi.Unknown, apiException.NoApiAvailable
-}
+} // 按登录方式挑选可用地址
 
 func (lb *LoadBalance) Add(api string, loginType funnelApi.LoginType) {
 	if loginType == funnelApi.Oauth {
@@ -46,7 +46,7 @@ func (lb *LoadBalance) Add(api string, loginType funnelApi.LoginType) {
 	} else {
 		lb.zfLB.Add(api)
 	}
-}
+} // 加入可用地址
 
 func (lb *LoadBalance) Remove(api string, loginType funnelApi.LoginType) {
 	if loginType == funnelApi.Oauth {
@@ -54,7 +54,7 @@ func (lb *LoadBalance) Remove(api string, loginType funnelApi.LoginType) {
 	} else {
 		lb.zfLB.Remove(api)
 	}
-}
+} // 移除可用地址
 
 type loadBalance interface {
 	LoadBalance() LoadBalanceType
@@ -73,11 +73,11 @@ type randomLB struct {
 
 func newRandomLB(apis []string) loadBalance {
 	return &randomLB{Api: apis, Size: len(apis)}
-}
+} // 创建随机负载均衡器
 
 func (b *randomLB) LoadBalance() LoadBalanceType {
 	return Random
-}
+} // 返回负载均衡类型（随机）
 
 func (b *randomLB) Pick() string {
 	b.Lock()
@@ -87,20 +87,20 @@ func (b *randomLB) Pick() string {
 	}
 	idx := fastrand.Intn(b.Size)
 	return b.Api[idx]
-}
+} // 随机挑选一个地址
 
 func (b *randomLB) ReBalance(apis []string) {
 	b.Lock()
 	defer b.Unlock()
 	b.Api, b.Size = apis, len(apis)
-}
+} // 替换地址列表
 
 func (b *randomLB) Add(api ...string) {
 	b.Lock()
 	defer b.Unlock()
 	b.Api = append(b.Api, api...)
 	b.Size = len(b.Api)
-}
+} // 追加地址
 
 func (b *randomLB) Remove(api string) {
 	b.Lock()
@@ -112,10 +112,10 @@ func (b *randomLB) Remove(api string) {
 		}
 	}
 	b.Size = len(b.Api)
-}
+} // 移除地址
 
 func (b *randomLB) isAvailable() bool {
 	b.Lock()
 	defer b.Unlock()
 	return b.Size != 0
-}
+} // 是否还有可用地址

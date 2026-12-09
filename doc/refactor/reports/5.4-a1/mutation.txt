@@ -1,0 +1,4 @@
+FAIL SUP-010 / foru denied
+    header Content-Type: ref "text/plain; charset=utf-8" cand ""
+    body (non-JSON or JSON mismatch): ref "{\"code\":200502,\"data\":null,\"msg\":\"该用户无管理员权限\"}" cand ""
+scenarios=28 steps=339 failed=1 lifecycleDiffs=0 covered=44/103 unknownRouteRefs=0

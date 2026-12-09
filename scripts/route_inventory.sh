@@ -17,9 +17,12 @@ mkdir -p "$out"
 work="$(mktemp -d "$repo/.refactor/tmp.routedump.XXXXXX")"
 trap 'command rm -rf "$work"' EXIT
 cp "$repo/tests/contract/tools/routedump/main.go" "$work/main.go"
-# Trees without register/route.go (the frozen legacy tree) register routes through config/router.Init.
+# Trees without register/route.go (the frozen legacy tree) register routes through config/router.Init
+# and use the app/midwares global middlewares.
 if [ ! -f "$tree/register/route.go" ]; then
-  sed -i.bak -e 's#"wejh-go/register"#"wejh-go/config/router"#' -e 's#register\.Route(r)#router.Init(r)#' "$work/main.go" && command rm -f "$work/main.go.bak"
+  sed -i.bak -e 's#"wejh-go/register"#"wejh-go/config/router"#' -e 's#register\.Route(r)#router.Init(r)#' \
+    -e 's#"wejh-go/app/compat/legacy"#"wejh-go/app/midwares"#' -e 's#legacy\.ErrHandler#midwares.ErrHandler#' \
+    -e 's#legacy\.HandleNotFound#midwares.HandleNotFound#g' "$work/main.go" && command rm -f "$work/main.go.bak"
 fi
 cp "$tree/go.sum" "$work/go.sum"
 cat > "$work/go.mod" <<EOF

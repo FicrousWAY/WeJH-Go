@@ -9,7 +9,6 @@ import (
 	"sync"
 	"time"
 	"wejh-go/app/apiException"
-	"wejh-go/app/models"
 	"wejh-go/app/utils/fetch"
 
 	"wejh-go/config/api/funnelApi"
@@ -18,15 +17,22 @@ import (
 
 var Probe *LiveNessProbe
 
+// probeAccount 是探活使用的账号（旧版沿用 models.User，只读取这三个字段）。
+type probeAccount struct {
+	StudentID     string
+	ZFPassword    string
+	OauthPassword string
+}
+
 type LiveNessProbe struct {
 	sync.Mutex
 	ApiMap   map[string]funnelApi.LoginType
 	Duration time.Duration
-	User     *models.User
+	User     *probeAccount
 }
 
 func NewLiveNessProbe(config cbConfig.LiveNessProbeConfig) *LiveNessProbe {
-	user := &models.User{
+	user := &probeAccount{
 		StudentID:     config.StudentId,
 		OauthPassword: config.OauthPassword,
 		ZFPassword:    config.ZFPassword,
@@ -36,19 +42,19 @@ func NewLiveNessProbe(config cbConfig.LiveNessProbeConfig) *LiveNessProbe {
 		Duration: config.Duration,
 		User:     user,
 	}
-}
+} // 创建探活器
 
 func (l *LiveNessProbe) Add(api string, loginType funnelApi.LoginType) {
 	l.Lock()
 	defer l.Unlock()
 	l.ApiMap[api+string(loginType)] = loginType
-}
+} // 加入待探活接口
 
 func (l *LiveNessProbe) Remove(key string) {
 	l.Lock()
 	defer l.Unlock()
 	delete(l.ApiMap, key)
-}
+} // 移除待探活接口
 
 func (l *LiveNessProbe) probeTogether() {
 	l.Lock()
@@ -68,10 +74,10 @@ func (l *LiveNessProbe) probeTogether() {
 				CB.Success(api, lt)
 				l.Remove(apikey)
 			}
-		}(apiKey, loginType)
+		}(apiKey, loginType) // 探活单个接口，恢复后重新加入负载均衡
 	}
 	wg.Wait()
-}
+} // 并发探活全部待恢复接口
 func (l *LiveNessProbe) Start(ctx context.Context) {
 	l.probeTogether()
 	ticker := time.NewTicker(l.Duration)
@@ -84,9 +90,9 @@ func (l *LiveNessProbe) Start(ctx context.Context) {
 			return
 		}
 	}
-}
+} // 定时探活直到 context 结束
 
-func liveNess(u *models.User, api string, loginType funnelApi.LoginType) error {
+func liveNess(u *probeAccount, api string, loginType funnelApi.LoginType) error {
 	var password string
 	if loginType == funnelApi.Oauth {
 		password = u.OauthPassword
@@ -122,4 +128,4 @@ func liveNess(u *models.User, api string, loginType funnelApi.LoginType) error {
 		return nil
 	}
 	return apiException.ServerError
-}
+} // 以探活账号请求课表接口判断地址是否恢复（413 时最多重试 5 次）

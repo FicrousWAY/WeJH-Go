@@ -38,4 +38,4 @@ func Init() {
 	}
 
 	MiniProgram = wc.GetMiniProgram(cfg)
-}
+} // 初始化微信小程序客户端

@@ -21,8 +21,8 @@ import (
 	"wejh-go/app/application/user"
 	"wejh-go/app/application/yxy"
 	"wejh-go/app/infrastructure/funnelClient"
+	"wejh-go/app/infrastructure/userCenterClient"
 	"wejh-go/app/infrastructure/yxyClient"
-	"wejh-go/app/models"
 	"wejh-go/app/repositories/announcementRepository"
 	"wejh-go/app/repositories/applistRepository"
 	"wejh-go/app/repositories/customizeHomeRepository"
@@ -36,9 +36,6 @@ import (
 	"wejh-go/app/repositories/themeRepository"
 	"wejh-go/app/repositories/userRepository"
 	"wejh-go/app/repositories/yxyRepository"
-	"wejh-go/app/services/funnelServices"
-	"wejh-go/app/services/userCenterServices"
-	"wejh-go/app/services/yxyServices"
 	"wejh-go/app/utils"
 	"wejh-go/app/utils/circuitBreaker"
 	"wejh-go/config/api/funnelApi"
@@ -107,10 +104,10 @@ func newDependencies() dependencies {
 // accountPorts 把账户用例用到的外部调用接到旧版客户端（B-003，在外部集成迁移时替换）。
 func accountPorts() user.Ports {
 	return user.Ports{
-		Login:         userCenterServices.Login,
-		Register:      userCenterServices.RegWithoutVerify,
-		DeleteAccount: userCenterServices.DelAccount,
-		ResetPass:     userCenterServices.ResetPass,
+		Login:         userCenterClient.Login,
+		Register:      userCenterClient.RegWithoutVerify,
+		DeleteAccount: userCenterClient.DelAccount,
+		ResetPass:     userCenterClient.ResetPass,
 		ReactiveErr:   apiException.ReactiveError,
 		InvalidCredential: func(err error) bool {
 			return err == apiException.NoThatPasswordOrWrong || err == apiException.OAuthNotUpdate
@@ -120,21 +117,21 @@ func accountPorts() user.Ports {
 			return host, err
 		}, // 熔断器选择 funnel 地址
 		BindFunnel: func(studentID, password, year, term, host, loginType string) error {
-			u := &models.User{StudentID: studentID, ZFPassword: password, OauthPassword: password}
-			_, err := funnelServices.BindPassword(u, year, term, host, funnelApi.LoginType(loginType))
+			u := academic.Credentials{StudentID: studentID, ZFPassword: password, OauthPassword: password}
+			_, err := funnelClient.BindPassword(u, year, term, host, funnelApi.LoginType(loginType))
 			return err
 		}, // 旧版 funnel 只读取学号与对应类型的密码
 		NewDeviceID: utils.GenerateRandomDeviceID,
 		YxySecurityToken: func(deviceID string) (string, error) {
-			data, err := yxyServices.GetSecurityToken(deviceID)
+			data, err := yxyClient.GetSecurityToken(deviceID)
 			if err != nil {
 				return "", err
 			}
 			return data.SecurityToken, nil
 		}, // 易校园安全令牌
-		YxySendCode: yxyServices.SendVerificationCode,
+		YxySendCode: yxyClient.SendVerificationCode,
 		YxyLoginByCode: func(code, deviceID, phoneNum string) (string, error) {
-			info, err := yxyServices.LoginByCode(code, deviceID, phoneNum)
+			info, err := yxyClient.LoginByCode(code, deviceID, phoneNum)
 			if err != nil {
 				return "", err
 			}

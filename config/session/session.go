@@ -17,4 +17,4 @@ func Init(r *gin.Engine) {
 	default:
 		zap.L().Fatal("Config Error")
 	}
-}
+} // 按配置初始化会话中间件

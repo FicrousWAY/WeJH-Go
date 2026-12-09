@@ -16,7 +16,7 @@ perturbations=(
   "response-msg|app/utils/jsonResponse.go|s/stateCode.OK, \"OK\"/stateCode.OK, \"Ok\"/|^SYS-001$|\$.msg"
   "db-write|app/application/announcement/service_impl.go|s/Record{Title: cmd.Title,/Record{Title: cmd.Title + \"!\",/|^ADM-010$|announcements["
   "redis-ttl|app/application/academic/academic.go|s/string(raw), time.Hour)/string(raw), 2*time.Hour)/|^FUN-022$|redis["
-  "external-call|app/services/yxyServices/electricityService.go|s/params.Set(\"campus\", campus)/params.Set(\"campus\", campus+\"_\")/|^YXY-001$|external call"
+  "external-call|app/infrastructure/yxyClient/electricityService.go|s/params.Set(\"campus\", campus)/params.Set(\"campus\", campus+\"_\")/|^YXY-001$|external call"
   "cookie|app/compat/legacy/login.go|s/MaxAge: 3600 \* 24 \* 7/MaxAge: 3600 * 24 * 6/|^USR-002$|set-cookie"
   "file|app/application/imageupload/imageupload.go|s/Quality: 40/Quality: 41/|^LST-020$|files:"
   "status-code|app/apiException/apiException.go|s/_ = c.AbortWithError(200, apiError)/_ = c.AbortWithError(400, apiError)/|^ADM-001$|status"

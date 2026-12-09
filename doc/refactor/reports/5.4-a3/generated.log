@@ -1,0 +1,8 @@
+scripts/verify_generated.sh doc/refactor/reports/5.4-a3/generated
+PASS: dao/ equals a fresh generation (37 files)
+PASS: two consecutive generations are byte-identical
+PASS: generation did not change the schema
+PASS: generated metadata equals the schema: tables=18 columns=130 diffs=0
+PASS: build, vet, gofmt and Chinese comments: files=39 functions=1069 missing=0
+ALL PASS
+gen=0

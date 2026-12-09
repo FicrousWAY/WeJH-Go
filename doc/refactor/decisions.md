@@ -356,3 +356,37 @@ The other fixes do not change any verified behavior: dbmigrate `up` refuses unve
 - github.com/robfig/cron/v3 v3.0.1 (the version mygo requires; already in the module graph) becomes a direct requirement and is linked into the binary.
 - Startup notes in README.md: the default command, `server`, `--config`, `cron`, `help`, the `register/` file roles, the `gbc cron` workflow, cron.log, and `command.output`. The CI workflow (go get / build / test) needs no change; its commands pass locally. The repository `dockerfile` is a legacy placeholder whose CMD only runs `go build .` and never starts the service. It is not changed here: the deployable Dockerfile, using the gbc-template Dockerfile as reference, is Phase 7 work.
 - With S1–S4 the startup and directory skeleton follow gbc-template (plan doc/refactor/plan-gbc-skeleton.md): `main.go` → `command.Execute`, `kernel.Bootstrap` configuration loading, and `register/` {boot, server, cmd, route*, deps, cron}. Kept as documented deviations: the compatible HTTP launcher instead of mygo httpserver, no template default routes (/api/health, /api/swagger.json; owner decision pending), and the conditional companion cron.
+
+## D-038 (2026-12-09) Middlewares in the compatibility layer (Step 5.4, batch a1)
+
+- The legacy guard middlewares are reimplemented in `app/compat/legacy/middleware.go` on the new application APIs: `RequireInit`/`RequireUninit` (`sysconfig.Store.Initialized`, same "True" comparison and cache fallback as `config.GetInit`), `RequireLogin` (session id presence only, no database read, as `CheckLogin`), and `RequireAdmin`/`RequireLostAndFoundAdmin`/`RequireSuppliesAdmin`, which share `checkUserType` built on `currentUser`: NotLogin with the error when there is no user, NotAdmin when the type is not allowed, and the same allowed type sets. `ErrHandler` and `HandleNotFound` moved unchanged. The `Require*` prefix avoids a clash with the existing `/admin/check` adapter `CheckAdmin`.
+- The route comparator accepts middleware renames only through the reviewed one-to-one map `doc/refactor/middlewareMapping.csv`. Positions and counts are still compared exactly; a non-bijective map is an error, and each applied rename is printed. Negative check: a map with one wrong target produces 19 errors.
+- Persistence audit: after this batch no route reaches `app/config`, `sessionServices` or `userServices`.
+
+## D-039 (2026-12-09) Removal of unreachable legacy business code (Step 5.4, batch a2)
+
+- 30 packages (~6,900 lines) deleted: every `app/controllers` package, `app/midwares`, `app/config`, and `app/services/{admin,announcement,applist,customizeHome,lesson,lostAndFoundRecord,notice,schoolBusSearchRecord,schoolBus,session,supplies,theme,user}Services`. Reachability was established with `go list -deps .`, plus a check that no package (tests and tools included) outside the deleted set imports them. The candidate binary after deletion is byte-identical to a1's (bins.sha256), which proves the deletion changed nothing that is linked. The frozen reference is untouched.
+- Kept as the permanent transport boundary: `app/apiException`, `app/utils` (JSON envelope, AES helpers), `app/compat/legacy`.
+
+## D-040 (2026-12-09) External HTTP clients relocated to app/infrastructure (Step 5.4, batch a3)
+
+- `app/services/funnelServices`, `yxyServices` and `userCenterServices` move (git mv) into `app/infrastructure/funnelClient`, `yxyClient` and the new `userCenterClient`, next to the port adapters that already wrapped them. The request and response handling, retries, circuit-breaker accounting and Redis caches are unchanged. `app/services` no longer exists.
+- Dead code dropped during the move: `yxyServices.Unbind` and `lowBatteryAlertSubscription.go`, the last first-party database writes outside the Gen repositories (already replaced by yxyRepository, D-033), plus `userCenterServices/old.go` and the user-center `FetchHandleOfGet` (no callers). Persistence audit result: no `database.DB` use remains outside `register/deps.go` (the Gen query entry) and `config/database`. `app/infrastructure` touches Redis only for the yxy caches and the room cache.
+- The `external-call` perturbation now targets `app/infrastructure/yxyClient/electricityService.go`.
+- Environment incident (not behavioral): the first a3 baseline failed one step (FUN-020, session PTTL 604798986 vs 603472878 ms) because the host entered Maintenance Sleep 20:19:14–20:31:47 mid-run (pmset log). Those binaries were byte-identical to a2's passing gate. The harness clock-jump detector did not flag the run as environment-invalid (exit 2, not 3); kept as an open harness item (H-1). Evidence: reports/5.4-a3/baseline-invalid-sleep. Subsequent runs hold a keep-awake assertion.
+
+## D-041 (2026-12-09) Trailing comments on the remaining project functions (Step 5.4, batch a4)
+
+- 87 functions and closures that were still uncommented get a trailing Chinese purpose comment on their closing-brace line: circuit breaker, fetch, the relocated clients, apiException, utils, and config/session, wechat, logger. Each text was checked against the function body. Comments are appended to existing lines only, so no line moves; the candidate binary is byte-identical to a3's gated binary, which is the batch's behavioral check. Generated `dao/` code is excluded (handled by the generator).
+- Audit over every first-party package except generated `dao/` and the harness: 367 files, 2,922 functions, 0 missing.
+
+## D-042 (2026-12-09) app/models retired (Step 5.4, batch a5)
+
+- The legacy GORM model package duplicated `dao/model` and was only used as a credentials holder. The funnel client now takes `academic.Credentials` (same three fields), the liveness probe uses a local `probeAccount`, and `register/deps.go` builds `academic.Credentials`. `app/models` is deleted; no first-party package imports it.
+
+## D-043 (2026-12-09) Step 5.4 complete
+
+- Check results. No route reaches an old controller or service: app/controllers, app/services, app/midwares, app/config and app/models are gone. Routes run compat adapter → application service → Gen repository or infrastructure client. No duplicated business implementation remains. Every first-party package except generated dao/ passes the function-comment audit (0 missing). Regeneration is stable (verify_generated). The cumulative suite passed after each cleanup batch (a1–a5).
+- Database access: Gen repositories only, plus the one justified raw query (D-028). Redis is used directly only by the sysconfig cache, the yxy client caches, the room cache and sessions.
+- Kept on purpose as the permanent legacy transport boundary: app/compat/legacy, app/apiException, app/utils (JSON envelope, AES), config/api hosts, app/utils/circuitBreaker and fetch (used by the funnel client).
+- Open: H-1 (the harness clock-jump detector missed a host Maintenance Sleep, D-040).

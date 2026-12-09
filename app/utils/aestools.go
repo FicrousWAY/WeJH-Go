@@ -32,7 +32,7 @@ func AesEncrypt(orig string, key string) string {
 	//不要使用StdEncoding  放在url参数中回导致错误
 	return base64.RawURLEncoding.EncodeToString(cryted)
 
-}
+} // AES 加密并 Base64 编码
 
 func AesDecrypt(cryted string, key string) string {
 	//使用RawURLEncoding 不要使用StdEncoding
@@ -56,16 +56,16 @@ func AesDecrypt(cryted string, key string) string {
 	// 去补全码
 	orig = PKCS7UnPadding(orig)
 	return string(orig)
-}
+} // Base64 解码并 AES 解密
 
 func PKCS7Padding(ciphertext []byte, blocksize int) []byte {
 	padding := blocksize - len(ciphertext)%blocksize
 	padtext := bytes.Repeat([]byte{byte(padding)}, padding)
 	return append(ciphertext, padtext...)
-}
+} // PKCS7 填充
 
 func PKCS7UnPadding(origData []byte) []byte {
 	length := len(origData)
 	unpadding := int(origData[length-1])
 	return origData[:(length - unpadding)]
-}
+} // 去除 PKCS7 填充

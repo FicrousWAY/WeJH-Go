@@ -2,7 +2,6 @@ package register
 
 import (
 	"wejh-go/app/compat/legacy"
-	"wejh-go/app/midwares"
 
 	"github.com/gin-gonic/gin"
 )
@@ -10,7 +9,7 @@ import (
 // 注册杂项路由
 func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 
-	admin := r.Group("/admin", midwares.CheckAdmin)
+	admin := r.Group("/admin", legacy.RequireAdmin(deps.user))
 	{
 		admin.GET("/check", legacy.CheckAdmin(deps.user))
 		announcement := admin.Group("/announcement")
@@ -53,7 +52,7 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 		}
 	}
 
-	forU := r.Group("/foru", midwares.CheckLostAndFoundAdmin)
+	forU := r.Group("/foru", legacy.RequireLostAndFoundAdmin(deps.user))
 	{
 		forU.POST("/upload_img", legacy.UploadImg(deps.imageUpload, deps.sysconfig.WebpURL))
 		lost := forU.Group("/lost")
@@ -73,7 +72,7 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 	}
 
 	// 物资借用
-	stuAC := r.Group("/stuac", midwares.CheckSuppliesAdmin)
+	stuAC := r.Group("/stuac", legacy.RequireSuppliesAdmin(deps.user))
 	{
 		suppliesBorrow := stuAC.Group("/supplies-borrow")
 		{

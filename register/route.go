@@ -1,7 +1,7 @@
 package register
 
 import (
-	"wejh-go/app/midwares"
+	"wejh-go/app/compat/legacy"
 
 	"github.com/gin-gonic/gin"
 )
@@ -12,14 +12,14 @@ func Route(r *gin.Engine) {
 	const pre = "/api"
 	deps := newDependencies()
 
-	api := r.Group(pre, midwares.CheckInit)
+	api := r.Group(pre, legacy.RequireInit(deps.sysconfig))
 	{
 		systemRouterInit(api, deps)
 		userRouterInit(api, deps)
 		funcRouterInit(api, deps)
 		adminRouterInit(api, deps)
 	}
-	init := r.Group(pre, midwares.CheckUninit)
+	init := r.Group(pre, legacy.RequireUninit(deps.sysconfig))
 	{
 		initRouterInit(init, deps)
 	}

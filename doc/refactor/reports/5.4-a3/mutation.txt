@@ -1,0 +1,39 @@
+FAIL USR-001 / student ok via user center
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass","stu_id":"202301010101"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass_","stu_id":"202301010101"} Matched:true}
+FAIL USR-001 / grad ok via user center
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass3","stu_id":"202301010103"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass3_","stu_id":"202301010103"} Matched:true}
+FAIL USR-001 / user center 409
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x_","stu_id":"202301010102"} Matched:true}
+FAIL USR-001 / user center 404
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x_","stu_id":"202301010102"} Matched:true}
+FAIL USR-001 / user center 500
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x_","stu_id":"202301010102"} Matched:true}
+FAIL USR-001 / user center invalid body
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"x_","stu_id":"202301010102"} Matched:true}
+FAIL USR-002 / login student
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass","stu_id":"202301010101"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass_","stu_id":"202301010101"} Matched:true}
+FAIL USR-002 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-004 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-005 / NULL type is treated as undergraduate (user center)
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"anything","stu_id":"202301010103"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"anything_","stu_id":"202301010103"} Matched:true}
+FAIL USR-006 / login student
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass","stu_id":"202301010101"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass_","stu_id":"202301010101"} Matched:true}
+FAIL USR-007 / login student
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass","stu_id":"202301010101"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass_","stu_id":"202301010101"} Matched:true}
+FAIL USR-020 / login student
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass","stu_id":"202301010101"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass_","stu_id":"202301010101"} Matched:true}
+FAIL USR-030 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-030 / login grad
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass3","stu_id":"202301010103"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass3_","stu_id":"202301010103"} Matched:true}
+FAIL USR-040 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-041 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-050 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+FAIL USR-051 / login student2
+    external call[0]: ref {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2","stu_id":"202301010102"} Matched:true} cand {Method:POST Path:/uc/api/auth Query: ContentType:application/json Body:{"password":"stupass2_","stu_id":"202301010102"} Matched:true}
+scenarios=15 steps=119 failed=19 lifecycleDiffs=0 covered=16/103 unknownRouteRefs=0

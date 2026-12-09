@@ -9,4 +9,4 @@ import (
 func setMemory(r *gin.Engine, name string) {
 	store := memstore.NewStore()
 	r.Use(sessions.Sessions(name, store))
-}
+} // 使用内存会话存储

@@ -34,4 +34,4 @@ func GetLogFunc(level Level) func(string, ...zap.Field) {
 		return logFunc
 	}
 	return zap.L().Info
-}
+} // 按日志级别返回对应的记录函数

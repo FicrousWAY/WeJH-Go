@@ -1,0 +1,7 @@
+frozen,candidate,decision
+wejh-go/app/midwares.CheckInit,wejh-go/app/compat/legacy.RequireInit,D-038
+wejh-go/app/midwares.CheckUninit,wejh-go/app/compat/legacy.RequireUninit,D-038
+wejh-go/app/midwares.CheckLogin,wejh-go/app/compat/legacy.RequireLogin,D-038
+wejh-go/app/midwares.CheckAdmin,wejh-go/app/compat/legacy.RequireAdmin,D-038
+wejh-go/app/midwares.CheckLostAndFoundAdmin,wejh-go/app/compat/legacy.RequireLostAndFoundAdmin,D-038
+wejh-go/app/midwares.CheckSuppliesAdmin,wejh-go/app/compat/legacy.RequireSuppliesAdmin,D-038
