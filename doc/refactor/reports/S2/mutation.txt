@@ -1,0 +1,9 @@
+FAIL ENG-001 / CORS preflight
+    status: ref 204 cand 200
+    header Access-Control-Allow-Headers: ref "Origin,Content-Length,Content-Type" cand ""
+    header Access-Control-Allow-Methods: ref "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS" cand ""
+    header Access-Control-Allow-Origin: ref "*" cand ""
+    header Access-Control-Max-Age: ref "43200" cand ""
+    header Content-Type: ref "" cand "application/json; charset=utf-8"
+    body (non-JSON or JSON mismatch): ref "" cand "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}"
+scenarios=3 steps=14 failed=1 lifecycleDiffs=0 covered=3/103 unknownRouteRefs=0

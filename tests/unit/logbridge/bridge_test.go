@@ -1,4 +1,4 @@
-// 本测试包目录内的 conf/config.yaml 是测试夹具：config/config 在 init() 中读取工作目录下的 conf/config.yaml，
+// 本测试包目录内的 conf/config.yaml 是测试夹具：TestMain 通过 config.Boot 读取工作目录下的 conf/config.yaml，
 // nlog 通过它取得应用名。
 package logbridge
 
@@ -10,13 +10,19 @@ import (
 	"path/filepath"
 	"testing"
 
-	_ "wejh-go/config/config"
+	"wejh-go/config/config"
 	"wejh-go/config/logger"
 
 	"github.com/sirupsen/logrus"
 	"github.com/zjutjh/mygo/nlog"
 	"go.uber.org/zap"
 )
+
+// TestMain 在运行测试前加载配置（应用由 kernel 引导，测试不经过 kernel，需要显式加载）。
+func TestMain(m *testing.M) {
+	config.Boot()
+	os.Exit(m.Run())
+} // 加载配置后运行测试
 
 func readLines(t *testing.T, path string) []map[string]any {
 	t.Helper()

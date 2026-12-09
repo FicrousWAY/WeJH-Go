@@ -1,0 +1,7 @@
+scripts/contract_env.sh up
+contract fixtures ready
+scripts/build_contract_bins.sh >/dev/null
+cd tests/contract/harness && go build -o ../../../.refactor/bin/harness .
+cd deploy/sql && go build -o ../../.refactor/bin/dbmigrate ./cmd/dbmigrate
+.refactor/bin/harness -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out doc/refactor/reports/S2/slow -probe-duration 10s -scenarios 'tests/contract/scenarios-slow/*.yaml'
+scenarios=7 steps=67 failed=0 lifecycleDiffs=0 covered=4/103 unknownRouteRefs=0

@@ -1,4 +1,4 @@
-// Command routeast 静态解析 config/router 与控制器源码，输出路由分组、中间件顺序和请求契约清单。
+// Command routeast 静态解析路由注册（register.Route，旧树为 config/router.Init）与控制器源码，输出路由分组、中间件顺序和请求契约清单。
 //
 // 用法: go run ./tests/contract/tools/routeast <源码树根目录>
 // 运行时路由集合由 routedump 产生，两者在 scripts/route_inventory.sh 中互相核对。
@@ -82,12 +82,16 @@ func main() {
 	module = strings.TrimSpace(strings.TrimPrefix(strings.SplitN(string(modBytes), "\n", 2)[0], "module"))
 	must(loadPackages())
 
-	routerPkg := pkgs[module+"/config/router"]
+	// gbc-template 布局（register.Route）优先；冻结旧版仍是 config/router.Init。
+	routerPkg, entry := pkgs[module+"/register"], "Route"
+	if routerPkg == nil || findFunc(routerPkg, "Route") == nil {
+		routerPkg, entry = pkgs[module+"/config/router"], "Init"
+	}
 	if routerPkg == nil {
 		must(fmt.Errorf("router package not found"))
 	}
 	var routes []route
-	initFn := findFunc(routerPkg, "Init")
+	initFn := findFunc(routerPkg, entry)
 	interp(routerPkg, initFn.Body.List, map[string]group{}, map[string]string{}, &routes)
 	for i := range routes {
 		routes[i].Contract = extractContract(routes[i].Handler)

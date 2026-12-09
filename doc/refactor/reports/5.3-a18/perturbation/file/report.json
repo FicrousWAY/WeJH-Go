@@ -1,0 +1,371 @@
+{
+  "startedAt": "2026-12-09T17:31:52+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": "/Users/ficrousway/GitHub/WeJH-Go/.refactor/perturb/file/candidate.bin",
+  "scenarios": 1,
+  "steps": 11,
+  "failedSteps": 10,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/foru/upload_img"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "LST-020",
+      "step": "upload jpeg",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:tmp/ Size:-1 SHA256:}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:tmp/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/53c4acc3-da0e-4237-813f-5cdb6b83ba60.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/ff01e12e-7faf-44a9-ab0f-6e729c6d91c8.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload png converted",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/21f5d1db-768c-448e-9ccd-32ee1fc25f6b.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/bac1f730-4247-46f9-8f1a-971585c46e45.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload png without extension",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/a93b3448-a00d-4631-99ce-740f0b0c1e2b.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/5f9c0cc1-0e88-461a-9375-cf671e72e448.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload text",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200518,\"data\":null,\"msg\":\"图片类型有误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200518,\"data\":null,\"msg\":\"图片类型有误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload broken png",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200518,\"data\":null,\"msg\":\"图片类型有误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200518,\"data\":null,\"msg\":\"图片类型有误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload without file panics",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload non-multipart panics",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "jpeg content named .png",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/e480eb22-8b1e-460b-8e68-4a01ad89a20c.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/ba5e6434-e3d0-4cf3-ad1e-ddd171a785fc.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "png content named .jpg reuses the original temp name",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/3fb57faa-9b4b-4e09-bf14-8f3f805dbc29.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":\"https://img.example.invalid/85715139-aabb-4170-8871-84e516bf77f8.jpg\",\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LST-020",
+      "step": "upload with another field name panics",
+      "pass": false,
+      "diffs": [
+        "files: ref [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:617 SHA256:6f819064824b3881d4bd8cca8c6a798cb0761e5ef7d65f5836f31a51a7503292} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:74538a8c5b1101b47718a9fd6e4c36ad19839edc72b0e0129abae39b63ddb5ea} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}] cand [{Name:img/ Size:-1 SHA256:} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:104aca7782002924e2881d2c54a7bacfedeb3c5c294ad2b7873b23d682c70d3e} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:img/\u003cuuid\u003e.jpg Size:618 SHA256:122b20341bdaf18a8a4615c4da19d5121dfbae429360eee09ce1d5d8b7a32f14} {Name:tmp/ Size:-1 SHA256:} {Name:tmp/a.txt Size:25 SHA256:97fe11cb4eeeaf9fe85f60d1382ff1e280e758e630e56dd369fa7095694d85f4} {Name:tmp/b.png Size:17 SHA256:29b978c62617c817f5b0c06542f3e4dc7fcfef1aae90aa2736c674b4f5171c9b}]"
+      ],
+      "ref": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      },
+      "cand": {
+        "status": 500,
+        "headers": {},
+        "cookies": null,
+        "body": "",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 1,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

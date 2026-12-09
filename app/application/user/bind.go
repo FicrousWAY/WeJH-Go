@@ -68,3 +68,21 @@ func (s *service) LoginYxy(ctx context.Context, u *User, code, phoneNum string) 
 	save(func() { u.PhoneNum = phoneNum }) // 写手机号
 	return nil
 } // 绑定易校园账号
+
+// ForgetPassword 与旧版 userServices.DelPassword 一致：仅当 ports.InvalidCredential(err) 为真时，
+// 按类型清除正方（ZF）、统一认证（OAUTH）或图书馆（Library）密码，加密后整行写回（忽略写回错误）。
+func (s *service) ForgetPassword(ctx context.Context, u *User, err error, passwordType string) {
+	if s.ports.InvalidCredential == nil || !s.ports.InvalidCredential(err) {
+		return
+	}
+	switch passwordType {
+	case LoginTypeZF:
+		u.ZFPassword = ""
+	case LoginTypeOauth:
+		u.OauthPassword = ""
+	case "Library":
+		u.LibPassword = ""
+	}
+	s.encrypt(u)
+	_ = s.repo.SaveAllColumns(ctx, *u)
+} // 清除失效的密码

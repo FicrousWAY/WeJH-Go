@@ -1,0 +1,25 @@
+FAIL ADM-030 / update ok
+    school_buses[0].line: ref "L1x" cand "L1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799196,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799214,3262c150)]
+FAIL ADM-030 / delete missing id
+    school_buses[0].line: ref "L1x" cand "L1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799097,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799116,3262c150)]
+FAIL ADM-030 / delete ok
+    school_buses[0].line: ref "L1x" cand "L1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798996,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799016,3262c150)]
+FAIL ADM-031 / update with zero type keeps the old type
+    school_buses[0].line: ref "L9b" cand "L9"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799511,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799529,3262c150)]
+FAIL ADM-031 / delete unknown id
+    school_buses[0].line: ref "L9b" cand "L9"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799410,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799428,3262c150)]
+FAIL ADM-031 / school_buses unavailable
+    sb_off[0].line: ref "L9b" cand "L9"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799307,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799324,3262c150)]
+FAIL ADM-031 / update fails
+    sb_off[0].line: ref "L9b" cand "L9"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799206,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799225,3262c150)]
+FAIL ADM-031 / delete fails
+    sb_off[0].line: ref "L9b" cand "L9"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799107,3262c150)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799125,3262c150)]
+scenarios=10 steps=107 failed=8 lifecycleDiffs=0 covered=18/103 unknownRouteRefs=0

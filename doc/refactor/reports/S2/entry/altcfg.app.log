@@ -1,0 +1,5 @@
+{"app":"wejh","body":{},"level":"info","msg":"Logger initialized","time":1796815745290,"ts":"2026-12-09 19:29:05"}
+{"app":"wejh","body":{"args":[]},"level":"info","msg":"命令[app]开始执行","time":1796815745299,"ts":"2026-12-09 19:29:05"}
+{"app":"wejh","body":{},"level":"info","msg":"Shutdown Server...","time":1796815751386,"ts":"2026-12-09 19:29:11"}
+{"app":"wejh","body":{},"level":"info","msg":"Server Closed","time":1796815751387,"ts":"2026-12-09 19:29:11"}
+{"app":"wejh","body":{},"level":"info","msg":"命令[app]执行成功, 耗时[6.087939708s]","time":1796815751387,"ts":"2026-12-09 19:29:11"}

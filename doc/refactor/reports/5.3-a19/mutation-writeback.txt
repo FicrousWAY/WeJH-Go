@@ -1,0 +1,359 @@
+FAIL INI-002 / info after init with missing keys
+    redis keys ref 10 cand 1: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey] cand [initKey]
+    redis keys/pttl ref [fileUrlKey(-1,e3b0c442) initKey(-1,3cbc87c7) jpgUrlKey(-1,e3b0c442) registerTipsKey(-1,e3b0c442) schoolBusUrlKey(-1,e3b0c442) scoreTermKey(-1,e3b0c442) scoreTermYearKey(-1,e3b0c442) termKey(-1,e3b0c442) termStartDate(-1,e3b0c442) termYearKey(-1,e3b0c442)] cand [initKey(-1,3cbc87c7)]
+FAIL ADM-001 / login student
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799935,880f8bc3)]
+FAIL ADM-010 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799921,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799938,3262c150)]
+FAIL ADM-011 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799920,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799937,3262c150)]
+FAIL ADM-020 / login student
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799915,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799933,880f8bc3)]
+FAIL ADM-021 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799937,3262c150)]
+FAIL ADM-030 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799936,3262c150)]
+FAIL ADM-031 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799916,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799933,3262c150)]
+FAIL ADM-040 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799936,3262c150)]
+FAIL ADM-041 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799913,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799932,3262c150)]
+FAIL ADM-042 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799916,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799935,3262c150)]
+FAIL ADM-042 / info warms the cache
+    redis keys ref 12 cand 2: ref [encryptKey fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_* termKey termStartDate termYearKey] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799802,3262c150) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)] cand [initKey(-1,3cbc87c7) session_*(604799821,3262c150)]
+FAIL ADM-042 / encrypt key set fails after Redis was written
+    redis keys ref 12 cand 3: ref [encryptKey fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_* termKey termStartDate termYearKey] cand [encryptKey initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,f88b86fa) fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799695,3262c150) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)] cand [encryptKey(-1,f88b86fa) initKey(-1,3cbc87c7) session_*(604799714,3262c150)]
+FAIL ADM-042 / systeminfo fails at the first key
+    redis keys ref 12 cand 4: ref [encryptKey fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_* termKey termStartDate termYearKey] cand [encryptKey initKey session_* termYearKey]
+    redis keys/pttl ref [encryptKey(-1,f88b86fa) fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799592,3262c150) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,8e1f192f)] cand [encryptKey(-1,f88b86fa) initKey(-1,3cbc87c7) session_*(604799611,3262c150) termYearKey(-1,8e1f192f)]
+FAIL ADM-042 / reset fails after deleting cached keys
+    redis keys ref 11 cand 3: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_* termKey termStartDate termYearKey] cand [initKey session_* termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799488,3262c150) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,8e1f192f)] cand [initKey(-1,3cbc87c7) session_*(604799507,3262c150) termYearKey(-1,8e1f192f)]
+FAIL ADM-042 / info still served from Redis
+    $.data.fileUrl: ref string(https://file.example.invalid/) cand string()
+    $.data.jpgUrl: ref string(https://img.example.invalid/) cand string()
+    $.data.registerTips: ref string(注册提示) cand string()
+    $.data.schoolBusUrl: ref string(https://bus.example.invalid/) cand string()
+    $.data.scoreTerm: ref string(下) cand string()
+    $.data.scoreYear: ref string(2024) cand string()
+    $.data.term: ref string(上) cand string()
+    $.data.termStartDate: ref string(2025-09-08) cand string()
+    $.data.week: ref number(66) cand number(15251)
+    redis keys ref 11 cand 3: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_* termKey termStartDate termYearKey] cand [initKey session_* termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799384,3262c150) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,8e1f192f)] cand [initKey(-1,3cbc87c7) session_*(604799402,3262c150) termYearKey(-1,8e1f192f)]
+FAIL ADM-042 / restored
+    table configs rows ref 8 cand 11
+    redis keys ref 8 cand 3: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey session_*] cand [initKey session_* termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,60a33e6c) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) session_*(604799272,3262c150)] cand [initKey(-1,60a33e6c) session_*(604799289,3262c150) termYearKey(-1,8e1f192f)]
+FAIL ADM-050 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799916,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799934,3262c150)]
+FAIL USR-001 / admin wrong password
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-001 / foru ok
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,acad5299)] cand [initKey(-1,3cbc87c7) session_*(604799938,acad5299)]
+FAIL USR-001 / student ok via user center
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799821,acad5299) session_*(604799919,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799839,acad5299) session_*(604799938,880f8bc3)]
+FAIL USR-001 / grad ok via user center
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799720,acad5299) session_*(604799817,880f8bc3) session_*(604799915,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799737,acad5299) session_*(604799836,880f8bc3) session_*(604799935,c34d21ed)]
+FAIL USR-001 / user center 409
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799620,acad5299) session_*(604799717,880f8bc3) session_*(604799815,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799637,acad5299) session_*(604799736,880f8bc3) session_*(604799835,c34d21ed)]
+FAIL USR-001 / user center 404
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799520,acad5299) session_*(604799617,880f8bc3) session_*(604799715,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799537,acad5299) session_*(604799636,880f8bc3) session_*(604799735,c34d21ed)]
+FAIL USR-001 / user center 500
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799421,acad5299) session_*(604799517,880f8bc3) session_*(604799616,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799438,acad5299) session_*(604799537,880f8bc3) session_*(604799636,c34d21ed)]
+FAIL USR-001 / user center invalid body
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799320,acad5299) session_*(604799417,880f8bc3) session_*(604799515,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799337,acad5299) session_*(604799436,880f8bc3) session_*(604799535,c34d21ed)]
+FAIL USR-002 / login student
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799937,880f8bc3)]
+FAIL USR-002 / info
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799822,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799840,880f8bc3)]
+FAIL USR-002 / session login renews cookie
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799938,880f8bc3)]
+FAIL USR-002 / login student2
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799819,880f8bc3) session_*(604799917,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799837,880f8bc3) session_*(604799936,ceaac3ae)]
+FAIL USR-002 / info oauth-bound user
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799719,880f8bc3) session_*(604799818,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799737,880f8bc3) session_*(604799836,ceaac3ae)]
+FAIL USR-002 / forged cookie
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799622,880f8bc3) session_*(604799720,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799639,880f8bc3) session_*(604799738,ceaac3ae)]
+FAIL USR-004 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799935,ceaac3ae)]
+FAIL USR-004 / NULL type, create time and theme preference
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799818,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799837,ceaac3ae)]
+FAIL USR-004 / migrated adapter reads the same session
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799718,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799736,ceaac3ae)]
+FAIL USR-004 / users table unavailable
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999918,721db28d)] cand [initKey(-1,3cbc87c7) session_*(2591999937,721db28d)]
+FAIL USR-004 / restored, session was cleared by the failed lookup
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999819,721db28d)] cand [initKey(-1,3cbc87c7) session_*(2591999838,721db28d)]
+FAIL USR-005 / foru local password
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799915,acad5299)] cand [initKey(-1,3cbc87c7) session_*(604799933,acad5299)]
+FAIL USR-005 / session login for foru
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799920,acad5299)] cand [initKey(-1,3cbc87c7) session_*(604799938,acad5299)]
+FAIL USR-005 / stuac wrong password
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799822,acad5299)] cand [initKey(-1,3cbc87c7) session_*(604799840,acad5299)]
+FAIL USR-005 / NULL type is treated as undergraduate (user center)
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799723,acad5299) session_*(604799919,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799740,acad5299) session_*(604799937,c34d21ed)]
+FAIL USR-005 / duplicate username uses the lowest id
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,3262c150) session_*(604799623,acad5299) session_*(604799819,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799937,3262c150) session_*(604799640,acad5299) session_*(604799838,c34d21ed)]
+FAIL USR-005 / session login reflects admin
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,3262c150) session_*(604799524,acad5299) session_*(604799719,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799937,3262c150) session_*(604799540,acad5299) session_*(604799738,c34d21ed)]
+FAIL USR-005 / wechat login wrong type
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799819,3262c150) session_*(604799426,acad5299) session_*(604799621,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799839,3262c150) session_*(604799442,acad5299) session_*(604799640,c34d21ed)]
+FAIL USR-005 / users table unavailable
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799718,3262c150) session_*(604799325,acad5299) session_*(604799520,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(604799737,3262c150) session_*(604799340,acad5299) session_*(604799538,c34d21ed)]
+FAIL USR-005 / session login fails
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999917,721db28d) session_*(604799224,acad5299) session_*(604799419,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(2591999935,721db28d) session_*(604799239,acad5299) session_*(604799436,c34d21ed)]
+FAIL USR-005 / restored
+    redis keys ref 5 cand 4: ref [encryptKey initKey session_* session_* session_*] cand [initKey session_* session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999815,721db28d) session_*(604799121,acad5299) session_*(604799317,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(2591999834,721db28d) session_*(604799138,acad5299) session_*(604799335,c34d21ed)]
+FAIL USR-006 / registration insert fails after the user center accepted it
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-006 / login admin
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799919,3262c150)] cand [initKey(-1,3cbc87c7) session_*(604799938,3262c150)]
+FAIL USR-007 / login student
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799935,880f8bc3)]
+FAIL USR-007 / zf bind succeeds but the row write is blocked
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799814,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799835,880f8bc3)]
+FAIL USR-007 / oauth bind succeeds but the row write is blocked
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799714,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799731,880f8bc3)]
+FAIL USR-007 / yxy login succeeds but the row writes are blocked
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799601,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799621,880f8bc3)]
+FAIL USR-007 / yxy login with the same uid and phone
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799488,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799508,880f8bc3)]
+FAIL USR-007 / info after binds
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799390,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799410,880f8bc3)]
+FAIL USR-010 / existing username
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-010 / uc 400
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-010 / uc 402
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-010 / uc 401
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-010 / uc unreachable body
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-010 / uc 403 reactivation still creates user
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799913,38866cef)] cand [initKey(-1,3cbc87c7) session_*(604799936,38866cef)]
+FAIL USR-010 / new user is logged in
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799816,38866cef)] cand [initKey(-1,3cbc87c7) session_*(604799839,38866cef)]
+FAIL USR-010 / lower-case input is upper-cased
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799712,38866cef) session_*(604799916,a32f5194)] cand [initKey(-1,3cbc87c7) session_*(604799735,38866cef) session_*(604799936,a32f5194)]
+FAIL USR-011 / user created then theme failure
+    redis keys ref 2 cand 1: ref [encryptKey initKey] cand [initKey]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7)] cand [initKey(-1,3cbc87c7)]
+FAIL USR-020 / login student
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799937,880f8bc3)]
+FAIL USR-020 / missing fields
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799822,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799841,880f8bc3)]
+FAIL USR-020 / student id mismatch
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799724,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799743,880f8bc3)]
+FAIL USR-020 / uc 400
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799625,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799645,880f8bc3)]
+FAIL USR-020 / uc 401
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799527,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799547,880f8bc3)]
+FAIL USR-020 / uc 413 same password
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799428,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799448,880f8bc3)]
+FAIL USR-020 / uc 500
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799329,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799346,880f8bc3)]
+FAIL USR-020 / ok re-encrypts bound secrets
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799226,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799246,880f8bc3)]
+FAIL USR-020 / info after repass
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799128,880f8bc3)] cand [initKey(-1,3cbc87c7) session_*(604799148,880f8bc3)]
+FAIL USR-030 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799918,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799935,ceaac3ae)]
+FAIL USR-030 / missing fields
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799819,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799838,ceaac3ae)]
+FAIL USR-030 / mismatch
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799722,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799739,ceaac3ae)]
+FAIL USR-030 / uc 400
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799623,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799641,ceaac3ae)]
+FAIL USR-030 / uc 500
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799525,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799543,ceaac3ae)]
+FAIL USR-030 / uc 401 still deletes locally
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799425,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799443,ceaac3ae)]
+FAIL USR-030 / session of deleted user
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999919,721db28d)] cand [initKey(-1,3cbc87c7) session_*(2591999935,721db28d)]
+FAIL USR-030 / login grad
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999818,721db28d) session_*(604799919,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(2591999835,721db28d) session_*(604799936,c34d21ed)]
+FAIL USR-030 / uc 200 deletes
+    redis keys ref 4 cand 3: ref [encryptKey initKey session_* session_*] cand [initKey session_* session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(2591999716,721db28d) session_*(604799817,c34d21ed)] cand [initKey(-1,3cbc87c7) session_*(2591999732,721db28d) session_*(604799833,c34d21ed)]
+FAIL USR-040 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799936,ceaac3ae)]
+FAIL USR-040 / zf invalid json
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799814,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799834,ceaac3ae)]
+FAIL USR-040 / zf wrong password 412
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799718,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799738,ceaac3ae)]
+FAIL USR-040 / zf 416
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799623,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799642,ceaac3ae)]
+FAIL USR-040 / zf 413 retried five times
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799526,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799545,ceaac3ae)]
+FAIL USR-040 / zf ok
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799425,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799444,ceaac3ae)]
+FAIL USR-040 / oauth ok
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799322,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799341,ceaac3ae)]
+FAIL USR-040 / oauth invalid funnel body
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799222,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799239,ceaac3ae)]
+FAIL USR-040 / info
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799121,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799140,ceaac3ae)]
+FAIL USR-041 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799910,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799930,ceaac3ae)]
+FAIL USR-041 / fail 1
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799809,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799831,ceaac3ae)]
+FAIL USR-041 / fail 2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799708,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799729,ceaac3ae)]
+FAIL USR-041 / fail 3
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799603,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799625,ceaac3ae)]
+FAIL USR-041 / fail 4
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799501,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799522,ceaac3ae)]
+FAIL USR-041 / fail 5
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799397,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799418,ceaac3ae)]
+FAIL USR-041 / fail 6
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799293,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799315,ceaac3ae)]
+FAIL USR-041 / fail 7
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799188,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799209,ceaac3ae)]
+FAIL USR-041 / fail 8
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799084,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799105,ceaac3ae)]
+FAIL USR-050 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799935,ceaac3ae)]
+FAIL USR-050 / invalid json
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799820,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799840,ceaac3ae)]
+FAIL USR-050 / ok
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799723,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799742,ceaac3ae)]
+FAIL USR-050 / not bound yxy
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799626,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799645,ceaac3ae)]
+FAIL USR-050 / wrong phone
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799527,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799546,ceaac3ae)]
+FAIL USR-050 / rate limited
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799429,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799448,ceaac3ae)]
+FAIL USR-050 / other code
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799330,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799349,ceaac3ae)]
+FAIL USR-050 / token endpoint broken
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799231,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799250,ceaac3ae)]
+FAIL USR-051 / login student2
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799916,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799934,ceaac3ae)]
+FAIL USR-051 / wrong code 110007
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799815,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799836,ceaac3ae)]
+FAIL USR-051 / wrong code 110008
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799718,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799738,ceaac3ae)]
+FAIL USR-051 / wrong phone
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799619,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799639,ceaac3ae)]
+FAIL USR-051 / card not bound
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799520,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799540,ceaac3ae)]
+FAIL USR-051 / other error
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799421,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799441,ceaac3ae)]
+FAIL USR-051 / ok stores device, uid and encrypted phone
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799317,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799338,ceaac3ae)]
+FAIL USR-051 / info
+    redis keys ref 3 cand 2: ref [encryptKey initKey session_*] cand [initKey session_*]
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799219,ceaac3ae)] cand [initKey(-1,3cbc87c7) session_*(604799240,ceaac3ae)]
+scenarios=28 steps=244 failed=116 lifecycleDiffs=0 covered=34/103 unknownRouteRefs=0

@@ -12,10 +12,35 @@
 go build
 ```
 
-然后直接运行编译出来的程序就行了
+然后直接运行编译出来的程序就行了（不带参数即启动 HTTP 服务）
 
 > 自重构起发布构建不再带 `-tags=jsoniter`，使用标准库 `encoding/json`（与 gbc 模板一致）。
 > 两种编码在等价校验中输出完全一致，见 doc/refactor/decisions.md D-008。
+
+### 启动参数与命令（gbc-template 约定）
+
+入口按 [gbc-template](https://github.com/zjutjh/gbc-template) 的方式启动：`main.go` 调用 mygo 的 `command.Execute`，
+引导器、路由、命令与定时任务集中在 `register/` 目录。
+
+```bash
+./wejh-go                         # 启动 HTTP 服务（默认命令）
+./wejh-go server                  # 同上
+./wejh-go --config ./conf/        # 指定配置目录（默认 conf/，读取其中的 config.yaml）
+./wejh-go cron                    # 独立运行 register/cron.go 中 Cron 登记的定时任务
+./wejh-go help                    # 查看全部命令
+```
+
+| 文件 | 作用 |
+| --- | --- |
+| `register/boot.go` | 引导器：配置、外部服务地址、日志、Redis、数据库（含表结构版本检查）、熔断器、微信 |
+| `register/server.go` | HTTP 服务（兼容旧版的中间件顺序、2 秒读头超时、5 秒优雅关停） |
+| `register/route*.go`、`register/deps.go` | 路由注册与依赖组装 |
+| `register/cmd.go` | 命令注册（`server`、`cron`，业务命令用 `command.Add` 添加） |
+| `register/cron.go` | 定时任务：`CronWithHTTPServer` 随 HTTP 服务运行（有任务时才启动），`Cron` 由 `cron` 命令运行 |
+
+新增定时任务可以用 `gbc cron <名称>` 生成，再到 `register/cron.go` 中登记。
+运行 `cron` 命令或登记了伴生任务时，mygo 会写入 `./logs/cron.log`（配置 `cron.log.error_filename` 可修改）。
+启动时程序会在标准输出打印“命令[app]开始执行”，不需要时在 config.yaml 中设置 `command.output: false`。
 
 ## 风格规范说明
 

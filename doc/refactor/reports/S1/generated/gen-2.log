@@ -1,0 +1,57 @@
+2026/12/09 19:15:58 got 4 columns from table <announcements>
+2026/12/09 19:15:58 got 6 columns from table <app_lists>
+2026/12/09 19:15:58 got 15 columns from table <borrow_records>
+2026/12/09 19:15:58 got 4 columns from table <configs>
+2026/12/09 19:15:58 got 3 columns from table <customize_homes>
+2026/12/09 19:15:58 got 10 columns from table <lessons>
+2026/12/09 19:15:58 got 16 columns from table <lost_and_found_records>
+2026/12/09 19:15:58 got 2 columns from table <lost_kinds>
+2026/12/09 19:15:58 got 5 columns from table <low_battery_alert_subscriptions>
+2026/12/09 19:15:58 got 8 columns from table <notices>
+2026/12/09 19:15:58 got 6 columns from table <personal_infos>
+2026/12/09 19:15:58 got 5 columns from table <qas>
+2026/12/09 19:15:58 got 4 columns from table <school_bus_search_records>
+2026/12/09 19:15:58 got 7 columns from table <school_buses>
+2026/12/09 19:15:58 got 10 columns from table <supplies>
+2026/12/09 19:15:58 got 5 columns from table <theme_permissions>
+2026/12/09 19:15:58 got 5 columns from table <themes>
+2026/12/09 19:15:58 got 15 columns from table <users>
+2026/12/09 19:15:58 Start generating code.
+2026/12/09 19:15:58 generate model file(table <lost_kinds> -> {model.LostKind}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/lost_kinds.gen.go
+2026/12/09 19:15:58 generate model file(table <personal_infos> -> {model.PersonalInfo}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/personal_infos.gen.go
+2026/12/09 19:15:58 generate model file(table <announcements> -> {model.Announcement}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/announcements.gen.go
+2026/12/09 19:15:58 generate model file(table <notices> -> {model.Notice}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/notices.gen.go
+2026/12/09 19:15:58 generate model file(table <school_bus_search_records> -> {model.SchoolBusSearchRecord}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/school_bus_search_records.gen.go
+2026/12/09 19:15:58 generate model file(table <lost_and_found_records> -> {model.LostAndFoundRecord}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/lost_and_found_records.gen.go
+2026/12/09 19:15:58 generate model file(table <configs> -> {model.Config}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/configs.gen.go
+2026/12/09 19:15:58 generate model file(table <app_lists> -> {model.AppList}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/app_lists.gen.go
+2026/12/09 19:15:58 generate model file(table <low_battery_alert_subscriptions> -> {model.LowBatteryAlertSubscription}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/low_battery_alert_subscriptions.gen.go
+2026/12/09 19:15:58 generate model file(table <school_buses> -> {model.SchoolBus}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/school_buses.gen.go
+2026/12/09 19:15:58 generate model file(table <theme_permissions> -> {model.ThemePermission}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/theme_permissions.gen.go
+2026/12/09 19:15:58 generate model file(table <supplies> -> {model.Supply}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/supplies.gen.go
+2026/12/09 19:15:58 generate model file(table <qas> -> {model.Qa}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/qas.gen.go
+2026/12/09 19:15:58 generate model file(table <lessons> -> {model.Lesson}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/lessons.gen.go
+2026/12/09 19:15:58 generate model file(table <themes> -> {model.Theme}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/themes.gen.go
+2026/12/09 19:15:58 generate model file(table <customize_homes> -> {model.CustomizeHome}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/customize_homes.gen.go
+2026/12/09 19:15:58 generate model file(table <users> -> {model.User}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/users.gen.go
+2026/12/09 19:15:58 generate model file(table <borrow_records> -> {model.BorrowRecord}): /Users/ficrousway/GitHub/WeJH-Go/dao/model/borrow_records.gen.go
+2026/12/09 19:15:58 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/lessons.gen.go
+2026/12/09 19:15:58 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/borrow_records.gen.go
+2026/12/09 19:15:58 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/school_buses.gen.go
+2026/12/09 19:15:58 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/lost_kinds.gen.go
+2026/12/09 19:15:58 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/personal_infos.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/app_lists.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/users.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/supplies.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/configs.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/announcements.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/school_bus_search_records.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/themes.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/customize_homes.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/lost_and_found_records.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/low_battery_alert_subscriptions.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/theme_permissions.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/qas.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/notices.gen.go
+2026/12/09 19:15:59 generate query file: /Users/ficrousway/GitHub/WeJH-Go/dao/query/gen.go
+2026/12/09 19:15:59 Generate code done.

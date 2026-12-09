@@ -1,0 +1,27 @@
+FAIL YXY-010 / record session expired clears device only
+    users[3].yxy_uid: ref "yxy-uid-1" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799018,880f8bc3) session_*(604798820,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799036,880f8bc3) session_*(604798838,ceaac3ae)]
+FAIL YXY-010 / balance after expiry
+    $.code: ref number(200514) cand number(200507)
+    $.msg: ref string(一卡通登陆过期，请重新登陆) cand string(该手机号或用户未绑定或未注册易校园)
+    users[3].yxy_uid: ref "yxy-uid-1" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798919,880f8bc3) session_*(604798720,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798936,880f8bc3) session_*(604798739,ceaac3ae)]
+FAIL YXY-010 / balance card not bound unbinds uid
+    $.code: ref number(200528) cand number(200507)
+    $.msg: ref string(请先在易校园APP绑定浙工大校园卡) cand string(该手机号或用户未绑定或未注册易校园)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/card/balance Query:device_id=dev-fixed-2&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+    users[3].device_id: ref "" cand "dev-fixed-2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798819,880f8bc3) session_*(604798620,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798836,880f8bc3) session_*(604798638,ceaac3ae)]
+FAIL YXY-010 / record after unbind
+    users[3].device_id: ref "" cand "dev-fixed-2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798719,880f8bc3) session_*(604798521,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604798737,880f8bc3) session_*(604798539,ceaac3ae)]
+FAIL YXY-011 / balance session expired
+    users[3].yxy_uid: ref "yxy-uid-1" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799813,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799834,880f8bc3)]
+FAIL YXY-011 / record card not bound
+    $.code: ref number(200528) cand number(200507)
+    $.msg: ref string(请先在易校园APP绑定浙工大校园卡) cand string(该手机号或用户未绑定或未注册易校园)
+    external calls: ref 1 cand 0: ref [{Method:GET Path:/yxy/api/v1/card/consumption-records Query:device_id=dev-fixed-1&query_time=&uid=yxy-uid-1 ContentType: Body: Matched:true}] cand []
+    users[3].device_id: ref "" cand "dev-fixed-1"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799714,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,880f8bc3)]
+scenarios=9 steps=80 failed=6 lifecycleDiffs=0 covered=10/103 unknownRouteRefs=0

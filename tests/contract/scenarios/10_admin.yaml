@@ -144,6 +144,30 @@ scenarios:
       - {name: delete missing id, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 0}}, expect: {code: 200501}}
       - {name: delete ok, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 2}}, expect: {code: 1}}
 
+  - id: ADM-031
+    desc: school bus edge cases (Step 5.3 group 7 evidence) - unknown ids, wrong types, unvalidated fields, database failures
+    routes: [POST /api/admin/schoolbus/create, POST /api/admin/schoolbus/update, POST /api/admin/schoolbus/delete]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: create with wrong type value, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L, type: "1", startTime: "08:00:00"}}, expect: {code: 200501}}
+      - {name: create with only line and time, actor: admin, request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L9, startTime: "23:59:59"}}, expect: {code: 1}}
+      - {name: update unknown id, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {id: 99, line: X, startTime: "07:00:00"}}, expect: {code: 1}}
+      - {name: update with zero type keeps the old type, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {id: 1, line: L9b, type: 0, startTime: "07:00:00"}}, expect: {code: 1}}
+      - {name: delete unknown id, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 99}}, expect: {code: 1}}
+      - name: school_buses unavailable
+        actor: admin
+        sql: ["RENAME TABLE school_buses TO sb_off"]
+        request: {method: POST, path: /api/admin/schoolbus/create, json: {line: L, startTime: "08:00:00"}}
+        expect: {code: 200500}
+      - {name: update fails, actor: admin, request: {method: POST, path: /api/admin/schoolbus/update, json: {id: 1, line: L, startTime: "08:00:00"}}, expect: {code: 200500}}
+      - {name: delete fails, actor: admin, request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 1}}, expect: {code: 200500}}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE sb_off TO school_buses"]
+        request: {method: POST, path: /api/admin/schoolbus/delete, json: {id: 1}}
+        expect: {code: 1}
+
   - id: ADM-040
     desc: system settings, encrypt key and reset (admin group)
     routes: [POST /api/admin/set/systeminfo, POST /api/admin/set/encrypt, GET /api/admin/set/reset, POST /api/info]
@@ -169,6 +193,27 @@ scenarios:
     steps:
       - *loginAdmin
       - {name: reset with cold cache, actor: admin, request: {method: GET, path: /api/admin/set/reset}, expect: {code: 1}}
+
+  - id: ADM-042
+    desc: system configuration with the configs table unavailable (Step 5.3 group 7 evidence) - Redis is written before the database fails; reset deletes cached keys first
+    routes: [POST /api/admin/set/encrypt, POST /api/admin/set/systeminfo, GET /api/admin/set/reset, POST /api/info]
+    seed: [base]
+    steps:
+      - *loginAdmin
+      - {name: info warms the cache, actor: admin, request: {method: POST, path: /api/info}, expect: {code: 1}, normalize: [{path: $.data.time, kind: time}]}
+      - name: encrypt key set fails after Redis was written
+        actor: admin
+        sql: ["RENAME TABLE configs TO configs_off"]
+        request: {method: POST, path: /api/admin/set/encrypt, json: {encryptKey: newkey000000000x}}
+        expect: {code: 200500}
+      - {name: systeminfo fails at the first key, actor: admin, request: {method: POST, path: /api/admin/set/systeminfo, json: {yearValue: "2030"}}, expect: {code: 200500}}
+      - {name: reset fails after deleting cached keys, actor: admin, request: {method: GET, path: /api/admin/set/reset}, expect: {code: 200500}}
+      - {name: info still served from Redis, actor: admin, request: {method: POST, path: /api/info}, expect: {code: 1}, normalize: [{path: $.data.time, kind: time}]}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE configs_off TO configs"]
+        request: {method: GET, path: /api/admin/set/reset}
+        expect: {code: 1}
 
   - id: ADM-050
     desc: create admin accounts and query bind status

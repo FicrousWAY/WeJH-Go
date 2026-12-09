@@ -32,18 +32,26 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 5.3 group 6 batch a15 User borrowing on Gen | PASS (D-027) | 5.3-a15 | reports/5.3-a15 |
 | 5.3 group 6 batch a16 Admin borrow records on Gen | PASS (D-028) | 5.3-a16 | reports/5.3-a16 |
 | 5.3 group 6 batch a17 Import/export (group 6 complete) | PASS (D-029) | 5.3-a17 | reports/5.3-a17 |
-| 5.3 group 7 – 7.2 | PENDING | — | — |
+| 5.3 group 7 batch a18 School bus admin on Gen (+ -buildvcs=false) | PASS (D-030) | 5.3-a18 | reports/5.3-a18 |
+| 5.3 group 7 batch a19 System configuration (B-002 retired) | PASS (D-031) | 5.3-a19 | reports/5.3-a19 |
+| 5.3 group 7 batch a20 Academic system + library | PASS (D-032) | 5.3-a20 | reports/5.3-a20 |
+| 5.3 group 7 batch a21 yxy integrations (Step 5.3 complete: 103/103 routes migrated) | PASS (D-033) | 5.3-a21 | reports/5.3-a21 |
+| Skeleton S1 External service hosts loaded explicitly (gbc-template plan) | PASS (D-034) | S1 | reports/S1 |
+| Skeleton S2 Entry via command.Execute, register.Boot/Server/Command | PASS (D-035) | S2 | reports/S2 |
+| Skeleton S3 Routes and dependencies in register/ | PASS (D-036) | S3 | reports/S3 |
+| Skeleton S4 Cron registration, startup notes (gbc-template skeleton complete) | PASS (D-037) | S4 | reports/S4 |
+| 5.4 – 7.2 | PENDING | — | — |
 
-- Last passing gate: 5.3-a17 (cumulative gate 76/822/103; perturbation 8/8; route inventory 103/103; generated code unchanged).
-- Runtime changes made so far: 76 routes (the whole supplies family,  lost-and-found incl. upload, notices, all /api/user routes, admin user/check, announcement, app list, custom home, lessons, themes, theme permissions, theme preference) on new services + Gen repositories (D-014–D-016); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
+- Last passing gate: S4 (cumulative gate 80/852/103; slow suite 7/67; perturbation 8/8; route inventory 103/103; generated code unchanged).
+- Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none.
-- Exact next action: Step 5.3 group 7 (external integrations; 27 legacy routes remain), replacing bridges B-002/B-003; migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
+- Exact next action: Step 5.4 on the gbc-template skeleton (middlewares, client relocation, legacy removal, comment sweep); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
 - Open coverage gaps: G-1 (WeChat success path), G-5 (concurrency), G-6 (logs), G-8 (production schema). G-2, G-3, G-4, G-7 closed (reports/gaps-a1, gaps-a2).
 
-## Resume here (updated 2026-12-09 after 5.3-a17)
+## Resume here (updated 2026-12-09 after skeleton S4)
 
-Working tree = last passing gate 5.3-a17 plus documentation. Nothing is committed.
+Working tree = commit a022ec1 (branch refactor/gbc-mygo-gen, pushed) plus the uncommitted batches 5.3-a18 to 5.3-a21 and skeleton S1–S4.
 
 1. Read this file, the tail of doc/refactorChangeLog.md and `git status`; confirm `go build ./...`.
 2. Start Docker Desktop; run `make verify-legacy-equivalence` (exit 3 = environment invalid, rerun), then `make verify-no-runtime-ddl` and `make verify-schema-baseline`.
-3. Next: Step 5.3 group 7 (external integrations), following D-014–D-020 (session via compat currentUser; external calls via injected ports wired to legacy clients, B-003). Every reachability mutation must be observable: make sure a scenario returns at least two rows before relying on an ordering mutation. Also run `make verify-route-inventory` in every batch. `make gen` regenerates dao/ (never edit *.gen.go by hand); `make verify-generated` checks it. Runtime config is now conf/config.yaml (D-009); the schema is owned by deploy/sql (D-011, run tools from that module directory).
+3. Next: Step 5.4, building on D-014–D-020 (session via compat currentUser; external calls via injected ports wired to legacy clients, B-003). Every reachability mutation must be observable: make sure a scenario returns at least two rows before relying on an ordering mutation. Also run `make verify-route-inventory` in every batch. `make gen` regenerates dao/ (never edit *.gen.go by hand); `make verify-generated` checks it. Runtime config is now conf/config.yaml (D-009); the schema is owned by deploy/sql (D-011, run tools from that module directory).

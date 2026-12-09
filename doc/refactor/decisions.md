@@ -289,3 +289,70 @@ The other fixes do not change any verified behavior: dbmigrate `up` refuses unve
   - formal kinds require an existing non-deleted supply (otherwise ServerError without the cause), check stock, and deduct it with the soft-delete scope;
   - the record is inserted as borrowed (status 3), with apply and borrow time taken from two separate clock reads;
   - export filters by campus and organization (admin: all) and `status IN (3,4)` (equivalent to the legacy `status = 3 OR status = 4`), decrypts contacts, and reads each supply Unscoped.
+
+## D-030 (2026-12-09) School bus admin and reproducible contract builds (Step 5.3 group 7, batch a18)
+
+- `app/application/schoolbus`, `app/repositories/schoolBusRepository`, `app/compat/legacy/schoolbus.go`. Preserved: the `binging` tag typo leaves every field except line/id unvalidated; startTime must parse as 15:04:05; update writes non-zero fields only (type 0 keeps the old type) and prints the start time to stderr; updated_at is set by GORM's UpdatedAt convention in both the legacy and the generated model. The user-facing schoolBusController is not routed in legacy and is not migrated.
+- Contract binaries are now built with `-buildvcs=false`. After the first commit (a022ec1), both binaries, including the frozen legacy tree that lives under `.refactor/` inside this repository, embedded the repository's VCS revision and `modified` flag. Binary hashes then changed with every commit although the code did not. Evidence bins.sha256 from 5.3-a18 on are not comparable with earlier ones; behavior comparisons are unaffected.
+
+## D-031 (2026-12-09) System configuration and retirement of B-002 (Step 5.3 group 7, batch a19)
+
+- `app/application/sysconfig.Store` reimplements legacy app/config:
+  - **get:** Redis GET; on a miss, print(err), read the database, and write the value back to Redis with no TTL, even when it is empty;
+  - **set:** Redis SET first, then INSERT, or a struct Updates by id (an empty value only refreshes update_time);
+  - **check:** Redis EXISTS;
+  - **delete:** Redis DEL plus the database delete.
+  The configs repository and the Redis cache adapter (background context, errors ignored as in legacy) live in `app/repositories/sysconfigRepository`.
+- Eight routes move to adapters in `app/compat/legacy/sysconfig.go`: /init, /encrypt, /systeminfo, /admin/set/{reset,encrypt,systeminfo}, /info, /func/bus/config. Preserved: /init writes ServerError yet still writes the success body; reset deletes the encrypt key and the three term keys only when cached, and checks the term deletion errors after all three; /info keeps the week calculation and read order.
+- B-002 is retired for all migrated code: the user, personal-info, supplies and admin-borrow key providers, image removal, the upload URL prefix and the export file URL prefix now read through sysconfig.Store. The CheckInit/CheckUninit middlewares still call legacy app/config.GetInit until Step 5.4; both implementations share the same Redis keys and table.
+
+## D-032 (2026-12-09) Academic system and library (Step 5.3 group 7, batch a20)
+
+- `app/application/academic` (Service: Term, Room, LibraryCurrent, LibraryHistory) depends on three ports: Funnel (host selection plus the zf/room/library calls), Cache (Redis for room results) and Users (ForgetPassword). The adapters are in `app/compat/legacy/academic.go`.
+- External HTTP clients are kept as integration adapters, not rewritten. `app/infrastructure/funnelClient` adapts the legacy funnelServices client and the circuit breaker, including their retries and breaker accounting, which the slow suite covers. This is the intended end state for third-party clients: they hold no business rules or persistence. Relocating their source out of `app/services` is a Step 5.4 cleanup.
+- Preserved legacy details:
+  - binding, then session, then host selection (an error passes through), then the call. On failure the service logs the legacy zap message, then clears the password only when the error equals NoThatPasswordOrWrong or OAuthNotUpdate. ZF/OAUTH clear the matching password; library failures clear LibPassword, although the library call uses the OAuth password. The cleared row is re-encrypted and written back, ignoring write errors;
+  - room queries check the Redis cache after host selection: a hit that fails to decode as an array gives ServerError; a non-null result is cached for one hour, and a cache write error gives ServerError.
+- `user.Service.ForgetPassword` and `Ports.InvalidCredential` were added for this batch.
+
+## D-033 (2026-12-09) yxy integrations; Step 5.3 complete (Step 5.3 group 7, batch a21)
+
+- `app/application/yxy` (Service: BusInfo, BusAnnouncement, CardBalance, CardRecords, ElecBalance, ElecRechargeRecords, ElecConsumptionRecords, Subscribe, Subscription) owns the rules:
+  - binding and device-id checks;
+  - campus normalization: anything but "mgs" becomes "zhpf";
+  - page/page-size clamping for bus announcements;
+  - which yxy errors unbind the account (NotBindCard clears device_id and yxy_uid; SessionExpired clears device_id only), and which errors pass through (otherwise ServerError);
+  - the subscription rules: subscribe ignores the body and uses zhpf/20; a missing row is created with count 1, otherwise threshold is set and `count = count + 1` applies to every matching row; the get is FirstOrCreate with threshold 20 and count 0.
+  The yxy error values are injected as `yxy.Errors`; the application layer never imports apiException.
+- `app/repositories/yxyRepository` covers the unbind (users) and the subscriptions on Gen. The token cache is deleted only after a successful unbind (YXY-012). The yxy HTTP client and its own Redis caches (room 7 days, consumption until midnight, card auth token) stay as the integration adapter `app/infrastructure/yxyClient`, the same arrangement as funnel (D-032).
+- With this batch all 103 routes run through `app/compat/legacy` adapters; no router imports a legacy controller. Still legacy: the middlewares (CheckLogin/CheckAdmin/CheckInit/... via sessionServices and app/config), the external HTTP clients' source location (app/services/{funnel,yxy,userCenter}Services), and the now-unreachable controllers/services. These are Step 5.4.
+
+## D-034 (2026-12-09) gbc-template skeleton plan, batch S1: external service hosts loaded explicitly
+
+- The owner asked for startup and layout to move onto the gbc-template skeleton; the plan is doc/refactor/plan-gbc-skeleton.md (batches S1–S4, before Step 5.4).
+- S1 removes the last configuration reads that ran at Go package initialization. `yxyApi.YxyHost`, `funnelApi.FunnelHost` and `userCenterApi.UserCenterHost` stay as exported variables, so no call site changes, but are now set by each package's `Load()`. main.go calls the three `Load()`s first. Semantics are unchanged: read once at startup, so later edits to the watched config.yaml do not apply, as before. This lets S2 move configuration loading into `kernel.Bootstrap` and call `Load()` from `register.Boot`.
+
+## D-035 (2026-12-09) gbc-template entry: command.Execute + register.Boot (skeleton batch S2)
+
+- `main.go` follows the gbc-template entry: `command.Execute(register.Boot, register.Command, register.Server)` (time zone set first, as before). `kernel.Bootstrap` loads the configuration directory (`--config`, default `conf/`, unchanged for deployments started without arguments) and checks `app.name`. It then runs `register.Boot`: attach config, load external hosts, logger, Redis, database (with the schema version check), circuit breaker, WeChat. That is the legacy main.go order. Every boot function wraps the existing Init, so failures keep their legacy messages and exit codes, which the startup checks verify (8/8 no-runtime-DDL, 7/7 schema baseline, session fail-fast).
+- `register.Server` is the compatible HTTP launcher, used as the default runner and as the `server` subcommand (`register.Command`). Middleware order, address validation, 2 s ReadHeaderTimeout, the single liveness probe and the 5 s graceful shutdown are moved unchanged from main.go. mygo `httpserver.StartHTTPServer` is not used (plan section 2).
+- `config/config` no longer loads configuration in `init()`. The application calls `Attach()` after the kernel load; tests and tools that bypass the kernel call `Boot()`, which is equivalent to the old init. The two unit-test packages that relied on the old init now load it in TestMain.
+- Accepted operator-visible changes, not part of the HTTP contract:
+  - with a missing configuration directory, the process still exits 1, but the message is mygo's "引导加载配置错误: …" instead of "Config not found";
+  - `command.Run` prints "命令[app]开始执行" on stdout at startup (and "执行成功" on exit) and writes the same to nlog; `command.output: false` in config.yaml turns the stdout lines off;
+  - the binary gains cobra subcommands (`server`, `help`, `completion`) and the `--config` flag.
+  The stdout banner was listed as an owner decision in the plan; it is implemented with mygo's default (output on) and can be switched off by configuration.
+- Dependencies: github.com/spf13/cobra v1.10.1 (already required by mygo) is now a direct requirement and linked into the binary. The module graph gains cobra's documentation dependencies (go-md2man, blackfriday), which are not linked. `go mod tidy -diff` is empty.
+
+## D-036 (2026-12-09) Routes and dependency assembly in register/ (skeleton batch S3)
+
+- The legacy-route registration and the dependency assembly moved from `config/router` into the `register` package, the gbc-template location. `register.Route(engine)` replaces `router.Init`. The sub-routers are `route_system.go`, `route_user.go`, `route_func.go`, `route_admin.go` and `route_init.go`; the dependencies are in `register/deps.go`. `config/router` no longer exists, and `register.Server` calls `Route`. The `/api` prefix, the CheckInit/CheckUninit groups and every route's handler and middleware chain are unchanged: the static inventory matches S2 route for route.
+- The route-inventory tools serve both layouts. `routeast` uses `register.Route` when present, otherwise `config/router.Init`. The `routedump` source targets this repository's layout, and `scripts/route_inventory.sh` rewrites it to `router.Init` for trees without `register/route.go`, i.e. the frozen legacy tree. Its static inventory is byte-for-byte the same as before the change.
+
+## D-037 (2026-12-09) Cron registration and startup documentation; gbc-template skeleton complete (skeleton batch S4)
+
+- `register/cron.go` provides the template's `CronWithHTTPServer` and `Cron` (both without jobs). `register/cmd.go` registers the `cron` subcommand (`crontab.CommandRegister(Cron)`), so tasks generated with `gbc cron` have their template location.
+- Deviation from the template: `register.Server` starts the companion cron (`crontab.Run(CronWithHTTPServer)`) only when `CronWithHTTPServer` registers at least one job. mygo `crontab.Run` opens `./logs/cron.log` at start and calls `os.Exit(1)` on failure, so starting it unconditionally could crash deployments that log to stdout and have no ./logs directory. With no jobs today the HTTP process behaves exactly as in S3: no cron.log, no extra signal listener.
+- github.com/robfig/cron/v3 v3.0.1 (the version mygo requires; already in the module graph) becomes a direct requirement and is linked into the binary.
+- Startup notes in README.md: the default command, `server`, `--config`, `cron`, `help`, the `register/` file roles, the `gbc cron` workflow, cron.log, and `command.output`. The CI workflow (go get / build / test) needs no change; its commands pass locally. The repository `dockerfile` is a legacy placeholder whose CMD only runs `go build .` and never starts the service. It is not changed here: the deployable Dockerfile, using the gbc-template Dockerfile as reference, is Phase 7 work.
+- With S1–S4 the startup and directory skeleton follow gbc-template (plan doc/refactor/plan-gbc-skeleton.md): `main.go` → `command.Execute`, `kernel.Bootstrap` configuration loading, and `register/` {boot, server, cmd, route*, deps, cron}. Kept as documented deviations: the compatible HTTP launcher instead of mygo httpserver, no template default routes (/api/health, /api/swagger.json; owner decision pending), and the conditional companion cron.

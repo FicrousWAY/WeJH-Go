@@ -1,0 +1,23 @@
+FAIL FUN-025 / library history 412 with the row write blocked
+    $.code: ref number(200504) cand number(200500)
+    $.msg: ref string(密码错误) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/history Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+FAIL FUN-030 / current ok
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.data: type ref array cand null
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+FAIL FUN-030 / history ok
+    header Content-Type: ref "application/json; charset=utf-8" cand "text/plain; charset=utf-8"
+    $.code: ref number(1) cand number(200500)
+    $.data: type ref array cand null
+    $.msg: ref string(OK) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/history Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+FAIL FUN-030 / history wrong password (clears lib password only)
+    $.code: ref number(200504) cand number(200500)
+    $.msg: ref string(密码错误) cand string(系统异常，请稍后重试!)
+    external calls: ref 1 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/history Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+FAIL FUN-030 / current 413 retried
+    external calls: ref 5 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+scenarios=9 steps=92 failed=5 lifecycleDiffs=0 covered=13/103 unknownRouteRefs=0

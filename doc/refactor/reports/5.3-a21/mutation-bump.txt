@@ -1,0 +1,37 @@
+FAIL YXY-003 / subscribe body ignored
+    low_battery_alert_subscriptions[0].count: ref "1" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799612,880f8bc3) session_*(604799322,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799629,880f8bc3) session_*(604799339,ceaac3ae)]
+FAIL YXY-003 / subscribe again increments count
+    low_battery_alert_subscriptions[0].count: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799510,880f8bc3) session_*(604799220,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799527,880f8bc3) session_*(604799237,ceaac3ae)]
+FAIL YXY-003 / get after
+    $.data.count: ref number(2) cand number(4)
+    low_battery_alert_subscriptions[0].count: ref "2" cand "4"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799410,880f8bc3) session_*(604799120,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799426,880f8bc3) session_*(604799136,ceaac3ae)]
+FAIL YXY-012 / duplicate subscriptions are both bumped
+    low_battery_alert_subscriptions[0].count: ref "3" cand "4"
+    low_battery_alert_subscriptions[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799713,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799732,880f8bc3)]
+FAIL YXY-012 / get returns the first duplicate
+    $.data.count: ref number(3) cand number(4)
+    low_battery_alert_subscriptions[0].count: ref "3" cand "4"
+    low_battery_alert_subscriptions[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799614,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799634,880f8bc3)]
+FAIL YXY-012 / get for mgs creates a row
+    low_battery_alert_subscriptions[0].count: ref "3" cand "4"
+    low_battery_alert_subscriptions[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799514,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799533,880f8bc3)]
+FAIL YXY-012 / subscription table unavailable
+    lbas_off[0].count: ref "3" cand "4"
+    lbas_off[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799414,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799433,880f8bc3)]
+FAIL YXY-012 / subscribe fails
+    lbas_off[0].count: ref "3" cand "4"
+    lbas_off[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799316,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799335,880f8bc3)]
+FAIL YXY-012 / restored
+    $.data.count: ref number(3) cand number(4)
+    low_battery_alert_subscriptions[0].count: ref "3" cand "4"
+    low_battery_alert_subscriptions[1].count: ref "4" cand "5"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799217,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799237,880f8bc3)]
+scenarios=9 steps=80 failed=9 lifecycleDiffs=0 covered=10/103 unknownRouteRefs=0

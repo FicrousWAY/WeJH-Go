@@ -1,0 +1,8 @@
+{"app":"wejh","body":{},"level":"info","msg":"Logger initialized","time":1796815739177,"ts":"2026-12-09 19:28:59"}
+{"app":"wejh","body":{"args":[]},"level":"info","msg":"命令[app]开始执行","time":1796815739188,"ts":"2026-12-09 19:28:59"}
+{"app":"wejh","body":{},"level":"info","msg":"Shutdown Server...","time":1796815745236,"ts":"2026-12-09 19:29:05"}
+{"app":"wejh","body":{},"level":"info","msg":"Server Closed","time":1796815745237,"ts":"2026-12-09 19:29:05"}
+{"app":"wejh","body":{},"level":"info","msg":"命令[app]执行成功, 耗时[6.049268792s]","time":1796815745238,"ts":"2026-12-09 19:29:05"}
+{"app":"wejh","body":{},"level":"info","msg":"Logger initialized","time":1796815772434,"ts":"2026-12-09 19:29:32"}
+{"app":"wejh","body":{"args":[]},"level":"info","msg":"命令[app]开始执行","time":1796815772439,"ts":"2026-12-09 19:29:32"}
+{"app":"wejh","body":{},"error":"dial tcp 127.0.0.1:9: connect: connection refused","level":"fatal","msg":"Session store init failed","time":1796815772439,"ts":"2026-12-09 19:29:32"}

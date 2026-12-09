@@ -126,6 +126,40 @@ scenarios:
       - {name: balance session expired, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], request: {method: GET, path: /api/func/card/balance}, expect: {code: 200514}}
       - {name: record card not bound, actor: student, sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4"], request: {method: POST, path: /api/func/card/record, json: {}}, expect: {code: 200528}}
 
+  - id: YXY-012
+    desc: yxy write failures and duplicates (Step 5.3 group 7 evidence) - unbind blocked by an UPDATE trigger keeps the token cache, duplicate subscriptions are bumped together, subscription table unavailable
+    routes: [GET /api/func/card/balance, GET /api/func/electricity/subscription, POST /api/func/electricity/subscription]
+    seed: [base]
+    stub:
+      - *probe
+      - *ucok
+      - {method: GET, path: /yxy/api/v1/card/balance, body: {code: 100101}}
+    steps:
+      - *loginStudent
+      - name: session expired while the users UPDATE is blocked
+        actor: student
+        sql: ["UPDATE users SET device_id = 'dev-fixed-1' WHERE id = 4", "CREATE TRIGGER contract_block_user_update BEFORE UPDATE ON users FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'blocked'"]
+        request: {method: GET, path: /api/func/card/balance}
+        expect: {code: 200514}
+      - name: duplicate subscriptions are both bumped
+        actor: student
+        sql: ["DROP TRIGGER contract_block_user_update", "INSERT INTO low_battery_alert_subscriptions (user_id, campus, threshold, count) VALUES (4, 'zhpf', 5, 2), (4, 'zhpf', 7, 3)"]
+        request: {method: POST, path: /api/func/electricity/subscription}
+        expect: {code: 1}
+      - {name: get returns the first duplicate, actor: student, request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 1}}
+      - {name: get for mgs creates a row, actor: student, request: {method: GET, path: /api/func/electricity/subscription, query: "campus=mgs"}, expect: {code: 1}}
+      - name: subscription table unavailable
+        actor: student
+        sql: ["RENAME TABLE low_battery_alert_subscriptions TO lbas_off"]
+        request: {method: GET, path: /api/func/electricity/subscription}
+        expect: {code: 200500}
+      - {name: subscribe fails, actor: student, request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 200500}}
+      - name: restored
+        actor: student
+        sql: ["RENAME TABLE lbas_off TO low_battery_alert_subscriptions"]
+        request: {method: GET, path: /api/func/electricity/subscription}
+        expect: {code: 1}
+
   - id: YXY-020
     desc: bus info, announcements paging bounds and bus config redirect
     routes: [GET /api/func/bus/info, GET /api/func/bus/announcement, GET /api/func/bus/config]

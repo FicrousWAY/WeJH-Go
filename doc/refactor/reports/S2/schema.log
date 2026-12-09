@@ -1,0 +1,9 @@
+scripts/verify_schema_baseline.sh doc/refactor/reports/S2/schema
+PASS: legacy AutoMigrate created 18 business tables in bl_legacy
+PASS: fresh database migrated to version 1; second up is a no-op
+PASS: legacy AutoMigrate schema equals the migrations (business tables, columns, defaults, comments, indexes, collation)
+PASS: up on an existing unversioned database refused (points to adopt), database left unversioned
+PASS: existing database copy (~10 rows) adopted at version 1 with identical table checksums; re-adopt refused
+PASS: drifted database (users.create_time datetime(3)->datetime) refused and left unversioned
+PASS: edited migration rejected by SHA256SUMS
+ALL PASS

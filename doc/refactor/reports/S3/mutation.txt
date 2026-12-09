@@ -1,0 +1,40 @@
+FAIL SYS-001 / announcements empty
+    redis keys ref 1 cand 0: ref [initKey] cand []
+    redis keys/pttl ref [initKey(-1,3cbc87c7)] cand []
+FAIL SYS-001 / applist empty
+    redis keys ref 1 cand 0: ref [initKey] cand []
+    redis keys/pttl ref [initKey(-1,3cbc87c7)] cand []
+FAIL SYS-001 / info
+    redis keys ref 10 cand 9: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey] cand [fileUrlKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)] cand [fileUrlKey(-1,989c715e) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)]
+FAIL SYS-001 / announcements populated (more than the limit of 20)
+    redis keys ref 10 cand 9: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey] cand [fileUrlKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)] cand [fileUrlKey(-1,989c715e) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)]
+FAIL SYS-001 / applist populated (more than the limit of 10)
+    redis keys ref 10 cand 9: ref [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey] cand [fileUrlKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [fileUrlKey(-1,989c715e) initKey(-1,3cbc87c7) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)] cand [fileUrlKey(-1,989c715e) jpgUrlKey(-1,8aef648f) registerTipsKey(-1,df4a7a88) schoolBusUrlKey(-1,b09b152c) scoreTermKey(-1,13c12b06) scoreTermYearKey(-1,6557739a) termKey(-1,db5ba671) termStartDate(-1,30452b58) termYearKey(-1,b2b2f104)]
+FAIL SYS-002 / announcement before init
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200404) cand number(1)
+    $.data: ref null(<nil>) cand array([])
+    $.msg: ref string(Not Found) cand string(OK)
+    redis keys ref 1 cand 0: ref [initKey] cand []
+    redis keys/pttl ref [initKey(-1,e3b0c442)] cand []
+FAIL SYS-002 / info before init
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200404) cand number(1)
+    $.data: ref null(<nil>) cand object(map[fileUrl: is_begin:true jpgUrl: registerTips: schoolBusUrl: scoreTerm: scoreYear: term: termStartDate: termYear: time:2026-12-09T19:35:46.546771+08:00 week:15251])
+    $.msg: ref string(Not Found) cand string(OK)
+    redis keys ref 1 cand 9: ref [initKey] cand [fileUrlKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [initKey(-1,e3b0c442)] cand [fileUrlKey(-1,e3b0c442) jpgUrlKey(-1,e3b0c442) registerTipsKey(-1,e3b0c442) schoolBusUrlKey(-1,e3b0c442) scoreTermKey(-1,e3b0c442) scoreTermYearKey(-1,e3b0c442) termKey(-1,e3b0c442) termStartDate(-1,e3b0c442) termYearKey(-1,e3b0c442)]
+FAIL INI-002 / info hidden before init
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200404) cand number(1)
+    $.data: ref null(<nil>) cand object(map[fileUrl: is_begin:true jpgUrl: registerTips: schoolBusUrl: scoreTerm: scoreYear: term: termStartDate: termYear: time:2026-12-09T19:35:47.546515+08:00 week:15251])
+    $.msg: ref string(Not Found) cand string(OK)
+    redis keys ref 1 cand 9: ref [initKey] cand [fileUrlKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [initKey(-1,e3b0c442)] cand [fileUrlKey(-1,e3b0c442) jpgUrlKey(-1,e3b0c442) registerTipsKey(-1,e3b0c442) schoolBusUrlKey(-1,e3b0c442) scoreTermKey(-1,e3b0c442) scoreTermYearKey(-1,e3b0c442) termKey(-1,e3b0c442) termStartDate(-1,e3b0c442) termYearKey(-1,e3b0c442)]
+FAIL INI-002 / init on empty config table
+    redis keys ref 1 cand 10: ref [initKey] cand [fileUrlKey initKey jpgUrlKey registerTipsKey schoolBusUrlKey scoreTermKey scoreTermYearKey termKey termStartDate termYearKey]
+    redis keys/pttl ref [initKey(-1,3cbc87c7)] cand [fileUrlKey(-1,e3b0c442) initKey(-1,3cbc87c7) jpgUrlKey(-1,e3b0c442) registerTipsKey(-1,e3b0c442) schoolBusUrlKey(-1,e3b0c442) scoreTermKey(-1,e3b0c442) scoreTermYearKey(-1,e3b0c442) termKey(-1,e3b0c442) termStartDate(-1,e3b0c442) termYearKey(-1,e3b0c442)]
+scenarios=5 steps=25 failed=9 lifecycleDiffs=0 covered=6/103 unknownRouteRefs=0

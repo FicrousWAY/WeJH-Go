@@ -32,6 +32,8 @@ type Ports struct {
 	YxySecurityToken func(deviceID string) (string, error)
 	YxySendCode      func(securityToken, deviceID, phoneNum string) error
 	YxyLoginByCode   func(code, deviceID, phoneNum string) (uid string, err error)
+	// InvalidCredential 判断外部错误是否表示密码失效（旧版：等于 NoThatPasswordOrWrong 或 OAuthNotUpdate）。
+	InvalidCredential func(err error) bool
 }
 
 // FindByUsername 按用户名取用户并解密；用户名为空时与旧版一样不加条件。不存在时返回 ErrNotFound。

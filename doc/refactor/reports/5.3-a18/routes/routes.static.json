@@ -1,0 +1,4507 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/admin/announcement/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateAnnouncement",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createAnnouncementForm",
+          "fields": [
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title",
+              "binding": "required"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/announcement.go:53"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/announcement/delete",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteAnnouncement",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "deleteAnnouncementForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/announcement.go:85"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/announcement/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateAnnouncement",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "updateAnnouncementForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id",
+              "binding": "required"
+            },
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title",
+              "binding": "required"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/announcement.go:69"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/applist/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateAppList",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createAppListForm",
+          "fields": [
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title",
+              "binding": "required"
+            },
+            {
+              "name": "Route",
+              "type": "string",
+              "json": "route",
+              "binding": "required"
+            },
+            {
+              "name": "BackgroundColor",
+              "type": "string",
+              "json": "backgroundColor",
+              "binding": "required"
+            },
+            {
+              "name": "Icon",
+              "type": "string",
+              "json": "icon",
+              "binding": "required"
+            },
+            {
+              "name": "Require",
+              "type": "string",
+              "json": "require",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/applist.go:49"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/applist/delete",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteAppList",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "deleteAppListForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int64",
+              "json": "id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/applist.go:84"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/applist/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateAppList",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "appListDTO",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int64",
+              "json": "id"
+            },
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title"
+            },
+            {
+              "name": "Route",
+              "type": "string",
+              "json": "route"
+            },
+            {
+              "name": "BackgroundColor",
+              "type": "string",
+              "json": "backgroundColor"
+            },
+            {
+              "name": "Icon",
+              "type": "string",
+              "json": "icon"
+            },
+            {
+              "name": "Require",
+              "type": "string",
+              "json": "require"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/applist.go:68"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/check",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CheckAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotAdmin",
+        "NotLogin"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:210"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/schoolbus/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateSchoolBus",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createSchoolBusForm",
+          "fields": [
+            {
+              "name": "Line",
+              "type": "string",
+              "json": "line",
+              "binding": "required"
+            },
+            {
+              "name": "Departure",
+              "type": "string",
+              "json": "departure"
+            },
+            {
+              "name": "Destination",
+              "type": "string",
+              "json": "destination"
+            },
+            {
+              "name": "Type",
+              "type": "int",
+              "json": "type"
+            },
+            {
+              "name": "StartTime",
+              "type": "string",
+              "json": "startTime"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/schoolbus.go:34"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/schoolbus/delete",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteSchoolBus",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "deleteSchoolBusForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/schoolbus.go:79"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/schoolbus/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateSchoolBus",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "updateSchoolBusForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id",
+              "binding": "required"
+            },
+            {
+              "name": "Line",
+              "type": "string",
+              "json": "line",
+              "binding": "required"
+            },
+            {
+              "name": "Departure",
+              "type": "string",
+              "json": "departure"
+            },
+            {
+              "name": "Destination",
+              "type": "string",
+              "json": "destination"
+            },
+            {
+              "name": "Type",
+              "type": "int",
+              "json": "type"
+            },
+            {
+              "name": "StartTime",
+              "type": "string",
+              "json": "startTime"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/schoolbus.go:56"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/set/encrypt",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetEncryptKey",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "encryptForm",
+          "fields": [
+            {
+              "name": "EncryptKey",
+              "type": "string",
+              "json": "encryptKey"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetEncryptKey"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:80"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/set/reset",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.ResetInit",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.DelEncryptKey",
+        "config.DelTermInfo",
+        "config.IsSetEncryptKey",
+        "config.IsSetTermInfo",
+        "config.ResetInit"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:36"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/set/systeminfo",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetSystemInfo",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "SystemInfoForm",
+          "fields": [
+            {
+              "name": "YearValue",
+              "type": "string",
+              "json": "yearValue"
+            },
+            {
+              "name": "TermValue",
+              "type": "string",
+              "json": "termValue"
+            },
+            {
+              "name": "TermStartDateValue",
+              "type": "string",
+              "json": "termStartDateValue"
+            },
+            {
+              "name": "ScoreYearValue",
+              "type": "string",
+              "json": "scoreYearValue"
+            },
+            {
+              "name": "ScoreTermValue",
+              "type": "string",
+              "json": "scoreTermValue"
+            },
+            {
+              "name": "SchoolBusUrlValue",
+              "type": "string",
+              "json": "schoolBusUrlValue"
+            },
+            {
+              "name": "JpgUrlValue",
+              "type": "string",
+              "json": "jpgUrlValue"
+            },
+            {
+              "name": "FileUrlValue",
+              "type": "string",
+              "json": "fileUrlValue"
+            },
+            {
+              "name": "RegisterTips",
+              "type": "string",
+              "json": "registerTips"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetSystemInfo"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:63"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/theme/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateTheme",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createThemeForm",
+          "fields": [
+            {
+              "name": "ThemeName",
+              "type": "string",
+              "json": "theme_name",
+              "binding": "required"
+            },
+            {
+              "name": "ThemeType",
+              "type": "string",
+              "json": "theme_type",
+              "binding": "required"
+            },
+            {
+              "name": "IsDarkMode",
+              "type": "bool",
+              "json": "is_dark_mode"
+            },
+            {
+              "name": "ThemeConfig",
+              "type": "theme.Config",
+              "json": "theme_config",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:50"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/admin/theme/delete",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteTheme",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "deleteThemeQuery",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "form": "id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:94"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/theme/get",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetAllTheme",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:82"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/theme/permission/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.AddThemePermission",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "addThemePermissionForm",
+          "fields": [
+            {
+              "name": "ThemeID",
+              "type": "int",
+              "json": "theme_id",
+              "binding": "required"
+            },
+            {
+              "name": "StudentID",
+              "type": "[]string",
+              "json": "student_id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:110"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/theme/permission/get",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetThemePermission",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "getThemePermissionQuery",
+          "fields": [
+            {
+              "name": "StudentID",
+              "type": "string",
+              "form": "student_id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:127"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/theme/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateTheme",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "updateThemeForm",
+          "fields": [
+            {
+              "name": "ThemeID",
+              "type": "int",
+              "json": "theme_id",
+              "binding": "required"
+            },
+            {
+              "name": "ThemeName",
+              "type": "string",
+              "json": "theme_name",
+              "binding": "required"
+            },
+            {
+              "name": "IsDarkMode",
+              "type": "bool",
+              "json": "is_dark_mode"
+            },
+            {
+              "name": "ThemeConfig",
+              "type": "theme.Config",
+              "json": "theme_config",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:66"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/user/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateAdminAccount",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "adminAccountForm",
+          "fields": [
+            {
+              "name": "UserName",
+              "type": "string",
+              "json": "username"
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "json": "password"
+            },
+            {
+              "name": "AdminType",
+              "type": "int",
+              "json": "admintype"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:177"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/user/status",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetUserBindStatus",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "bindStatusQuery",
+          "fields": [
+            {
+              "name": "StudentID",
+              "type": "string",
+              "form": "student_id"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:193"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/announcement",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetAnnouncement",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/announcement.go:41"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applist",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetAppList",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/applist.go:37"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/encrypt",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckUninit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetEncryptKey",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "encryptForm",
+          "fields": [
+            {
+              "name": "EncryptKey",
+              "type": "string",
+              "json": "encryptKey"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetEncryptKey"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:80"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/foru/information",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteNotice",
+    "contract": {
+      "bindings": null,
+      "queryKeys": [
+        "notice_id"
+      ],
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/notice.go:103"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/foru/information",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetNoticeByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/notice.go:120"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/foru/information",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.InsertNotice",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "noticeForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id"
+            },
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title"
+            },
+            {
+              "name": "Img1",
+              "type": "interface{}",
+              "json": "img1"
+            },
+            {
+              "name": "Img2",
+              "type": "interface{}",
+              "json": "img2"
+            },
+            {
+              "name": "Img3",
+              "type": "interface{}",
+              "json": "img3"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/notice.go:59"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/foru/information",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateNotice",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "noticeForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id"
+            },
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title"
+            },
+            {
+              "name": "Img1",
+              "type": "interface{}",
+              "json": "img1"
+            },
+            {
+              "name": "Img2",
+              "type": "interface{}",
+              "json": "img2"
+            },
+            {
+              "name": "Img3",
+              "type": "interface{}",
+              "json": "img3"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/notice.go:86"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/foru/lost",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteLostRecord",
+    "contract": {
+      "bindings": null,
+      "queryKeys": [
+        "lost_id"
+      ],
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:223"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/foru/lost",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetLostRecordsByAdmin",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "lostListQuery",
+          "fields": [
+            {
+              "name": "LostOrFound",
+              "type": "string",
+              "form": "lost_or_found"
+            },
+            {
+              "name": "PageNum",
+              "type": "int",
+              "form": "page_num"
+            },
+            {
+              "name": "PageSize",
+              "type": "int",
+              "form": "page_size"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:139"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/foru/lost",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.InsertLostRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "lostForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id"
+            },
+            {
+              "name": "Type",
+              "type": "bool",
+              "json": "type"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus"
+            },
+            {
+              "name": "Kind",
+              "type": "string",
+              "json": "kind"
+            },
+            {
+              "name": "Img1",
+              "type": "interface{}",
+              "json": "img1"
+            },
+            {
+              "name": "Img2",
+              "type": "interface{}",
+              "json": "img2"
+            },
+            {
+              "name": "Img3",
+              "type": "interface{}",
+              "json": "img3"
+            },
+            {
+              "name": "ItemName",
+              "type": "string",
+              "json": "item_name"
+            },
+            {
+              "name": "LostOrFoundPlace",
+              "type": "string",
+              "json": "lost_or_found_place"
+            },
+            {
+              "name": "LostOrFoundTime",
+              "type": "string",
+              "json": "lost_or_found_time"
+            },
+            {
+              "name": "PickupPlace",
+              "type": "string",
+              "json": "pickup_place"
+            },
+            {
+              "name": "Contact",
+              "type": "string",
+              "json": "contact"
+            },
+            {
+              "name": "Introduction",
+              "type": "string",
+              "json": "introduction"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:176"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/foru/lost",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateLostRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "lostForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id"
+            },
+            {
+              "name": "Type",
+              "type": "bool",
+              "json": "type"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus"
+            },
+            {
+              "name": "Kind",
+              "type": "string",
+              "json": "kind"
+            },
+            {
+              "name": "Img1",
+              "type": "interface{}",
+              "json": "img1"
+            },
+            {
+              "name": "Img2",
+              "type": "interface{}",
+              "json": "img2"
+            },
+            {
+              "name": "Img3",
+              "type": "interface{}",
+              "json": "img3"
+            },
+            {
+              "name": "ItemName",
+              "type": "string",
+              "json": "item_name"
+            },
+            {
+              "name": "LostOrFoundPlace",
+              "type": "string",
+              "json": "lost_or_found_place"
+            },
+            {
+              "name": "LostOrFoundTime",
+              "type": "string",
+              "json": "lost_or_found_time"
+            },
+            {
+              "name": "PickupPlace",
+              "type": "string",
+              "json": "pickup_place"
+            },
+            {
+              "name": "Contact",
+              "type": "string",
+              "json": "contact"
+            },
+            {
+              "name": "Introduction",
+              "type": "string",
+              "json": "introduction"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:197"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/foru/upload_img",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLostAndFoundAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UploadImg",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": true,
+      "otherWrites": [
+        "SaveUploadedFile"
+      ],
+      "apiExceptions": [
+        "ImgTypeError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/upload.go:13"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/bus/announcement",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/busController.GetBusAnnouncement",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "getBusAnnouncementRequest",
+          "fields": [
+            {
+              "name": "Page",
+              "type": "int",
+              "form": "page"
+            },
+            {
+              "name": "PageSize",
+              "type": "int",
+              "form": "page_size"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetAnnouncement"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/yxyController/busController/busController.go:37"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/bus/config",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/busController.GetBusConfig",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": [
+        "Redirect"
+      ],
+      "apiExceptions": [
+        "NotFound"
+      ],
+      "responses": null,
+      "serviceCalls": [
+        "config.GetBusConfigUrl"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/yxyController/busController/busController.go:60"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/bus/info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/busController.GetBusInfo",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "getBusInfoRequest",
+          "fields": [
+            {
+              "name": "Search",
+              "type": "string",
+              "form": "search"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetBusInfo"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/yxyController/busController/busController.go:17"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/card/balance",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/schoolCardController.GetBalance",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotBindCard",
+        "NotBindYxy",
+        "NotLogin",
+        "ServerError",
+        "YxySessionExpired"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetCardBalance",
+        "yxyServices.Unbind"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/schoolCardController/schoolCardController.go:17"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/card/record",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/schoolCardController.GetConsumptionRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "recordForm",
+          "fields": [
+            {
+              "name": "QueryTime",
+              "type": "string",
+              "json": "queryTime"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotBindCard",
+        "NotBindYxy",
+        "NotLogin",
+        "ParamError",
+        "ServerError",
+        "YxySessionExpired"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetCardConsumptionRecord",
+        "yxyServices.Unbind"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/schoolCardController/schoolCardController.go:47"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/electricity/balance",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/electricityController.GetBalance",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "CampusForm",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "string",
+              "form": "campus"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "CampusMismatch",
+        "NotBindCard",
+        "NotBindYxy",
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.ElectricityBalance",
+        "yxyServices.Unbind"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/electricityController/electricityController.go:29"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/electricity/consumption",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/electricityController.GetConsumptionRecords",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "CampusForm",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "string",
+              "form": "campus"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "CampusMismatch",
+        "NotBindCard",
+        "NotBindYxy",
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetElecConsumptionRecords",
+        "yxyServices.GetElecRoomStrConcat",
+        "yxyServices.Unbind"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/electricityController/electricityController.go:107"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/electricity/record",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/electricityController.GetRechargeRecords",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "recordForm",
+          "fields": [
+            {
+              "name": "Page",
+              "type": "string",
+              "json": "page",
+              "form": "page"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus",
+              "form": "campus"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "CampusMismatch",
+        "NotBindCard",
+        "NotBindYxy",
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.ElectricityRechargeRecords",
+        "yxyServices.GetElecRoomStrConcat",
+        "yxyServices.Unbind"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/electricityController/electricityController.go:64"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/electricity/subscription",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/electricityController.GetLowBatteryAlertSubscription",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "CampusForm",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "string",
+              "form": "campus"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotBindYxy",
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.GetOrCreateLowBatteryAlertSubscription"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/electricityController/electricityController.go:186"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/electricity/subscription",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/yxyController/electricityController.SubscribeLowBatteryAlert",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotBindYxy",
+        "NotLogin",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "yxyServices.SubscribeLowBatteryAlert"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/yxyController/electricityController/electricityController.go:148"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/home/get",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetCustomizeHome",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/customizeHome.go:18"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/home/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateCustomizeHome",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "updateCustomizeHomeForm",
+          "fields": [
+            {
+              "name": "Content",
+              "type": "[]string",
+              "json": "content"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/customizeHome.go:35"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/information",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetNotice",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/notice.go:133"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/lesson/create",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateLesson",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "lessonForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "ID"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "LessonName",
+              "type": "string",
+              "json": "lessonName",
+              "binding": "required"
+            },
+            {
+              "name": "LessonPlace",
+              "type": "string",
+              "json": "lessonPlace",
+              "binding": "required"
+            },
+            {
+              "name": "Sections",
+              "type": "string",
+              "json": "sections",
+              "binding": "required"
+            },
+            {
+              "name": "Week",
+              "type": "string",
+              "json": "week",
+              "binding": "required"
+            },
+            {
+              "name": "Weekday",
+              "type": "string",
+              "json": "weekday",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            },
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lesson.go:47"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/lesson/delete",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteLesson",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "deleteLessonForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "ID",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lesson.go:111"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/lesson/get",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetLesson",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "fetchLessonForm",
+          "fields": [
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            },
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lesson.go:68"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/lesson/update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateLesson",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "lessonForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "ID"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "LessonName",
+              "type": "string",
+              "json": "lessonName",
+              "binding": "required"
+            },
+            {
+              "name": "LessonPlace",
+              "type": "string",
+              "json": "lessonPlace",
+              "binding": "required"
+            },
+            {
+              "name": "Sections",
+              "type": "string",
+              "json": "sections",
+              "binding": "required"
+            },
+            {
+              "name": "Week",
+              "type": "string",
+              "json": "week",
+              "binding": "required"
+            },
+            {
+              "name": "Weekday",
+              "type": "string",
+              "json": "weekday",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            },
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lesson.go:90"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/library/current",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/libraryController.GetCurrent",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetCurrentBorrow",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/libraryController/libraryController.go:13"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/library/history",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/libraryController.GetHistory",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetHistoryBorrow",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/libraryController/libraryController.go:28"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/lost",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetLostRecords",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "lostListQuery",
+          "fields": [
+            {
+              "name": "LostOrFound",
+              "type": "string",
+              "form": "lost_or_found"
+            },
+            {
+              "name": "PageNum",
+              "type": "int",
+              "form": "page_num"
+            },
+            {
+              "name": "PageSize",
+              "type": "int",
+              "form": "page_size"
+            }
+          ]
+        }
+      ],
+      "queryKeys": [
+        "campus",
+        "kind"
+      ],
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:120"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/lost/kind_list",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetLostKindList",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/lostfound.go:157"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/func/supplies-borrow/borrow",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CancelBorrow",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "cancelBorrowQuery",
+          "fields": [
+            {
+              "name": "BorrowID",
+              "type": "int",
+              "form": "borrow_id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/borrow.go:108"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/supplies-borrow/borrow",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetBorrowRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "userBorrowQuery",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "form": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "Status",
+              "type": "int",
+              "form": "status",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/borrow.go:44"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/supplies-borrow/borrow",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.ApplyBorrow",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "applyBorrowForm",
+          "fields": [
+            {
+              "name": "SuppliesID",
+              "type": "int",
+              "json": "supplies_id",
+              "binding": "required"
+            },
+            {
+              "name": "Count",
+              "type": "uint",
+              "json": "count",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "PersonalInfoNotFill",
+        "RecordAlreadyExisted",
+        "ServerError",
+        "StockNotEnough"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/borrow.go:72"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/supplies-borrow/info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetPersonalInfo",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:183"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/supplies-borrow/info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.SavePersonalInfo",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "personalInfoForm",
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string",
+              "json": "name",
+              "binding": "required"
+            },
+            {
+              "name": "Gender",
+              "type": "string",
+              "json": "gender",
+              "binding": "required"
+            },
+            {
+              "name": "College",
+              "type": "string",
+              "json": "college",
+              "binding": "required"
+            },
+            {
+              "name": "Dormitory",
+              "type": "string",
+              "json": "dormitory",
+              "binding": "required"
+            },
+            {
+              "name": "Contact",
+              "type": "string",
+              "json": "contact",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:200"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/supplies-borrow/qa",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetQAList",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "qaListQuery",
+          "fields": [
+            {
+              "name": "Publisher",
+              "type": "string",
+              "form": "publisher",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:86"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/supplies-borrow/supplies",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetSuppliesList",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "supplyCampusQuery",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "form": "campus",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supply.go:82"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/theme/choose",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.ChooseCurrentTheme",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "chooseThemeForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id"
+            },
+            {
+              "name": "DarkID",
+              "type": "int",
+              "json": "dark_id"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:165"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/func/theme/get",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetThemeList",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/theme.go:144"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/zf/classtable",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/zfController.GetClassTable",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "form",
+          "fields": [
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetClassTable",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/zfController/zfController.go:24"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/zf/exam",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/zfController.GetExam",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "form",
+          "fields": [
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetExam",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/zfController/zfController.go:123"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/zf/midtermscore",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/zfController.GetMidTermScore",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "form",
+          "fields": [
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetMidTermScore",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/zfController/zfController.go:90"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/zf/room",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/zfController.GetRoom",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "roomForm",
+          "fields": [
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            },
+            {
+              "name": "Campus",
+              "type": "string",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "Weekday",
+              "type": "string",
+              "json": "weekday",
+              "binding": "required"
+            },
+            {
+              "name": "Sections",
+              "type": "string",
+              "json": "sections",
+              "binding": "required"
+            },
+            {
+              "name": "Week",
+              "type": "string",
+              "json": "week",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetRoom",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/zfController/zfController.go:165"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/func/zf/score",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/funcControllers/zfController.GetScore",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "form",
+          "fields": [
+            {
+              "name": "Year",
+              "type": "string",
+              "json": "year",
+              "binding": "required"
+            },
+            {
+              "name": "Term",
+              "type": "string",
+              "json": "term",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "funnelServices.GetScore",
+        "userServices.DelPassword"
+      ],
+      "sessionCalls": [
+        "GetUserSession"
+      ],
+      "file": "app/controllers/funcControllers/zfController/zfController.go:57"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/systemController.Info",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.GetFileUrlKey",
+        "config.GetRegisterTipsKey",
+        "config.GetSchoolBusUrl",
+        "config.GetTermInfo",
+        "config.GetWebpUrlKey"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/systemController/controlInfo.go:11"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/init",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckUninit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetInit",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetInit"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:27"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/batch-supplies-check",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.BatchCheckRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:171"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/batch-supplies-return",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.BatchReturnRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:201"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/cancel-reject",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CancelRejectRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:181"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/stuac/supplies-borrow/qa",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteQA",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "deleteQAQuery",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "form": "id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:133"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stuac/supplies-borrow/qa",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetQAListByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:103"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/qa",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateQA",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createQAForm",
+          "fields": [
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title",
+              "binding": "required"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:69"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/stuac/supplies-borrow/qa",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateQA",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "updateQAForm",
+          "fields": [
+            {
+              "name": "ID",
+              "type": "int",
+              "json": "id",
+              "binding": "required"
+            },
+            {
+              "name": "Title",
+              "type": "string",
+              "json": "title",
+              "binding": "required"
+            },
+            {
+              "name": "Content",
+              "type": "string",
+              "json": "content",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:116"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stuac/supplies-borrow/record",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetSuppliesRecordByAdmin",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "adminRecordQuery",
+          "fields": [
+            {
+              "name": "PageNum",
+              "type": "int",
+              "form": "page_num",
+              "binding": "required"
+            },
+            {
+              "name": "PageSize",
+              "type": "int",
+              "form": "page_size",
+              "binding": "required"
+            },
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "form": "campus"
+            },
+            {
+              "name": "ID",
+              "type": "int",
+              "form": "id"
+            },
+            {
+              "name": "StudentID",
+              "type": "string",
+              "form": "student_id"
+            },
+            {
+              "name": "SuppliesName",
+              "type": "string",
+              "form": "supplies_name"
+            },
+            {
+              "name": "Spec",
+              "type": "string",
+              "form": "spec"
+            },
+            {
+              "name": "Status",
+              "type": "int",
+              "form": "status",
+              "binding": "oneof=0 1 2 3 4"
+            },
+            {
+              "name": "Choice",
+              "type": "int",
+              "form": "choice",
+              "binding": "oneof=0 1 2"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:130"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stuac/supplies-borrow/student-info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetPersonalInfoByAdmin",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "personalInfoQuery",
+          "fields": [
+            {
+              "name": "StudentID",
+              "type": "string",
+              "form": "student_id",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotAdmin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplies.go:223"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/stuac/supplies-borrow/supplies",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.DeleteSupplies",
+    "contract": {
+      "bindings": null,
+      "queryKeys": [
+        "id"
+      ],
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supply.go:176"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stuac/supplies-borrow/supplies",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.GetSuppliesByAdmin",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "supplyCampusQuery",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "form": "campus",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotAdmin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supply.go:99"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/supplies",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.InsertSupplies",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "suppliesForm",
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string",
+              "json": "name",
+              "binding": "required"
+            },
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "Img",
+              "type": "interface{}",
+              "json": "img",
+              "binding": "required"
+            },
+            {
+              "name": "Specs",
+              "type": "[]specInfoForm",
+              "json": "specs",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supply.go:121"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/stuac/supplies-borrow/supplies",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateSupplies",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "suppliesForm",
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string",
+              "json": "name",
+              "binding": "required"
+            },
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "Img",
+              "type": "interface{}",
+              "json": "img",
+              "binding": "required"
+            },
+            {
+              "name": "Specs",
+              "type": "[]specInfoForm",
+              "json": "specs",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supply.go:147"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/supplies-cancel",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CancelReturnRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:211"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/supplies-check",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CheckRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:161"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stuac/supplies-borrow/supplies-export",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.ExportSuppliesRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindQuery",
+          "type": "excelQuery",
+          "fields": [
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "form": "campus",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotAdmin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplyexcel.go:67"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/supplies-import",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.InsertSuppliesRecord",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "suppliesRecordForm",
+          "fields": [
+            {
+              "name": "StudentID",
+              "type": "string",
+              "json": "student_id",
+              "binding": "required"
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "json": "name",
+              "binding": "required"
+            },
+            {
+              "name": "Gender",
+              "type": "string",
+              "json": "gender",
+              "binding": "required"
+            },
+            {
+              "name": "College",
+              "type": "string",
+              "json": "college",
+              "binding": "required"
+            },
+            {
+              "name": "Dormitory",
+              "type": "string",
+              "json": "dormitory",
+              "binding": "required"
+            },
+            {
+              "name": "Contact",
+              "type": "string",
+              "json": "contact",
+              "binding": "required"
+            },
+            {
+              "name": "Kind",
+              "type": "string",
+              "json": "kind",
+              "binding": "required"
+            },
+            {
+              "name": "SuppliesName",
+              "type": "string",
+              "json": "supplies_name",
+              "binding": "required"
+            },
+            {
+              "name": "Spec",
+              "type": "string",
+              "json": "spec",
+              "binding": "required"
+            },
+            {
+              "name": "Campus",
+              "type": "uint8",
+              "json": "campus",
+              "binding": "required"
+            },
+            {
+              "name": "Count",
+              "type": "uint",
+              "json": "count",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError",
+        "StockNotEnough"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/supplyexcel.go:38"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/stuac/supplies-borrow/supplies-return",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.ReturnRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:191"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/stuac/supplies-borrow/supplies-update",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckSuppliesAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.UpdateRecordByAdmin",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/adminborrow.go:221"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/systeminfo",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckUninit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetSystemInfo",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "SystemInfoForm",
+          "fields": [
+            {
+              "name": "YearValue",
+              "type": "string",
+              "json": "yearValue"
+            },
+            {
+              "name": "TermValue",
+              "type": "string",
+              "json": "termValue"
+            },
+            {
+              "name": "TermStartDateValue",
+              "type": "string",
+              "json": "termStartDateValue"
+            },
+            {
+              "name": "ScoreYearValue",
+              "type": "string",
+              "json": "scoreYearValue"
+            },
+            {
+              "name": "ScoreTermValue",
+              "type": "string",
+              "json": "scoreTermValue"
+            },
+            {
+              "name": "SchoolBusUrlValue",
+              "type": "string",
+              "json": "schoolBusUrlValue"
+            },
+            {
+              "name": "JpgUrlValue",
+              "type": "string",
+              "json": "jpgUrlValue"
+            },
+            {
+              "name": "FileUrlValue",
+              "type": "string",
+              "json": "fileUrlValue"
+            },
+            {
+              "name": "RegisterTips",
+              "type": "string",
+              "json": "registerTips"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetSystemInfo"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:63"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/bind/oauth",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.BindOauthPassword",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/bind.go:50"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/bind/yxy/login",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.LoginYxy",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "yxyLoginForm",
+          "fields": [
+            {
+              "name": "PhoneNum",
+              "type": "string",
+              "json": "phoneNum"
+            },
+            {
+              "name": "Code",
+              "type": "string",
+              "json": "code"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/bind.go:82"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/bind/yxy/send/code",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.SendVerificationCode",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "yxyPhoneForm",
+          "fields": [
+            {
+              "name": "PhoneNum",
+              "type": "string",
+              "json": "phoneNum"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/bind.go:57"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/bind/zf",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.BindZFPassword",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": null,
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/bind.go:43"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/create/student",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.CreateStudentUser",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createStudentUserForm",
+          "fields": [
+            {
+              "name": "Username",
+              "type": "string",
+              "json": "username",
+              "binding": "required"
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "json": "password",
+              "binding": "required"
+            },
+            {
+              "name": "StudentID",
+              "type": "string",
+              "json": "studentID",
+              "binding": "required"
+            },
+            {
+              "name": "IDCardNumber",
+              "type": "string",
+              "json": "idCardNumber",
+              "binding": "required"
+            },
+            {
+              "name": "Email",
+              "type": "string",
+              "json": "email",
+              "binding": "required"
+            },
+            {
+              "name": "Type",
+              "type": "uint",
+              "json": "type"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:76"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/create/student/wechat",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.BindOrCreateStudentUserFromWechat",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "createStudentUserWechatForm",
+          "fields": [
+            {
+              "name": "Username",
+              "type": "string",
+              "json": "username",
+              "binding": "required"
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "json": "password",
+              "binding": "required"
+            },
+            {
+              "name": "StudentID",
+              "type": "string",
+              "json": "studentID",
+              "binding": "required"
+            },
+            {
+              "name": "IDCardNumber",
+              "type": "string",
+              "json": "idCardNumber",
+              "binding": "required"
+            },
+            {
+              "name": "Email",
+              "type": "string",
+              "json": "email",
+              "binding": "required"
+            },
+            {
+              "name": "Code",
+              "type": "string",
+              "json": "code",
+              "binding": "required"
+            },
+            {
+              "name": "Type",
+              "type": "uint",
+              "json": "type"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "OpenIDError",
+        "ParamError"
+      ],
+      "responses": null,
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:97"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/del",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "handler": "wejh-go/app/compat/legacy.DelAccount",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "accountIdentityForm",
+          "fields": [
+            {
+              "name": "IDCard",
+              "type": "string",
+              "json": "iid",
+              "binding": "required"
+            },
+            {
+              "name": "StudentID",
+              "type": "string",
+              "json": "stuid",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:137"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/info",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "handler": "wejh-go/app/compat/legacy.GetUserInfo",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/session.go:56"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/login",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.AuthByPassword",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "passwordLoginForm",
+          "fields": [
+            {
+              "name": "Username",
+              "type": "string",
+              "json": "username",
+              "binding": "required"
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "json": "password",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NoThatPasswordOrWrong",
+        "ParamError",
+        "ServerError",
+        "UserNotFind"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/login.go:32"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/login/session",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.AuthBySession",
+    "contract": {
+      "bindings": null,
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/login.go:64"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/login/wechat",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/compat/legacy.WeChatLogin",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "wechatLoginForm",
+          "fields": [
+            {
+              "name": "Code",
+              "type": "string",
+              "json": "code",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "OpenIDError",
+        "ParamError",
+        "ServerError",
+        "UserNotFind"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/login.go:91"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/repass",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "handler": "wejh-go/app/compat/legacy.ResetPass",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "rePassForm",
+          "fields": [
+            {
+              "name": "IDCard",
+              "type": "string",
+              "json": "iid",
+              "binding": "required"
+            },
+            {
+              "name": "StudentID",
+              "type": "string",
+              "json": "stuid",
+              "binding": "required"
+            },
+            {
+              "name": "Password",
+              "type": "string",
+              "json": "password",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/account.go:157"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/user/theme",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit"
+    ],
+    "routeMiddleware": [
+      "wejh-go/app/midwares.CheckLogin"
+    ],
+    "handler": "wejh-go/app/compat/legacy.SetThemePreference",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "themePreferenceForm",
+          "fields": [
+            {
+              "name": "Theme",
+              "type": "string",
+              "json": "theme",
+              "binding": "required,oneof=light dark auto"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "NotLogin",
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": null,
+      "sessionCalls": null,
+      "file": "app/compat/legacy/themePreference.go:18"
+    }
+  }
+]

@@ -1,0 +1,3 @@
+{"app":"wejh","body":{},"error":"schema version 1 is dirty: a migration failed half-way; repair the database before starting","level":"fatal","msg":"Database schema check failed","time":1795520698604,"ts":"2026-11-24 19:44:58"}
+{"app":"wejh","body":{},"error":"schema version 1 is dirty: a migration failed half-way; repair the database before starting","level":"fatal","msg":"Database schema check failed","time":1795661597945,"ts":"2026-11-26 10:53:17"}
+{"app":"wejh","body":{},"error":"schema version 1 is dirty: a migration failed half-way; repair the database before starting","level":"fatal","msg":"Database schema check failed","time":1796815605293,"ts":"2026-12-09 19:26:45"}

@@ -22,7 +22,7 @@ if [ ! -f "$ref_dir/go.mod" ]; then
   mkdir -p "$ref_dir"
   git -C "$repo" archive "$ref_rev" | tar -x -C "$ref_dir"
 fi
-(cd "$ref_dir" && go build -tags="$ref_tags" -trimpath -o "$repo/.refactor/bin/legacy.bin" .)
-(cd "$cand_dir" && go build -tags="$cand_tags" -trimpath -o "$repo/.refactor/bin/candidate.bin" .)
+(cd "$ref_dir" && go build -buildvcs=false -tags="$ref_tags" -trimpath -o "$repo/.refactor/bin/legacy.bin" .)
+(cd "$cand_dir" && go build -buildvcs=false -tags="$cand_tags" -trimpath -o "$repo/.refactor/bin/candidate.bin" .)
 echo "# ref tags: '$ref_tags'  cand tags: '$cand_tags'"
 shasum -a 256 "$repo/.refactor/bin/legacy.bin" "$repo/.refactor/bin/candidate.bin"

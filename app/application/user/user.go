@@ -78,6 +78,7 @@ type Service interface {
 	BindFunnelPassword(ctx context.Context, u *User, loginType, password string) error
 	SendYxyCode(phoneNum string) (tokenErr, sendErr error)
 	LoginYxy(ctx context.Context, u *User, code, phoneNum string) error
+	ForgetPassword(ctx context.Context, u *User, err error, passwordType string)
 }
 
 // service 是用户 API 的实现。

@@ -1,0 +1,9 @@
+FAIL INI-002 / info after init with missing keys
+    $.data.week: ref number(15251) cand number(15252)
+FAIL ADM-040 / info after
+    $.data.week: ref number(15251) cand number(15252)
+FAIL ADM-042 / info warms the cache
+    $.data.week: ref number(66) cand number(67)
+FAIL ADM-042 / info still served from Redis
+    $.data.week: ref number(66) cand number(67)
+scenarios=28 steps=244 failed=4 lifecycleDiffs=0 covered=34/103 unknownRouteRefs=0

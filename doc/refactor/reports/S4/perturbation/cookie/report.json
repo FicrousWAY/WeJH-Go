@@ -1,0 +1,399 @@
+{
+  "startedAt": "2026-12-09T19:45:51+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": "/Users/ficrousway/GitHub/WeJH-Go/.refactor/perturb/cookie/candidate.bin",
+  "scenarios": 1,
+  "steps": 8,
+  "failedSteps": 6,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/user/info",
+    "POST /api/user/login/session"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/login",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "USR-002",
+      "step": "login student",
+      "pass": false,
+      "diffs": [
+        "set-cookie[0]: ref {Name:wejh-session Empty:false Path:/api Domain: MaxAge:604800 Expires:2026-12-16 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0} cand {Name:wejh-session Empty:false Path:/api Domain: MaxAge:518400 Expires:2026-12-15 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0}",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799917} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399936}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799917,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399936,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 518400,
+            "expires": "2026-12-15T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-002",
+      "step": "info",
+      "pass": false,
+      "diffs": [
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799817} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399837}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799817,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399837,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-002",
+      "step": "session login renews cookie",
+      "pass": false,
+      "diffs": [
+        "set-cookie[0]: ref {Name:wejh-session Empty:false Path:/api Domain: MaxAge:604800 Expires:2026-12-16 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0} cand {Name:wejh-session Empty:false Path:/api Domain: MaxAge:518400 Expires:2026-12-15 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0}",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799920} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399937}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799920,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399937,880f8bc3)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 518400,
+            "expires": "2026-12-15T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-002",
+      "step": "login student2",
+      "pass": false,
+      "diffs": [
+        "set-cookie[0]: ref {Name:wejh-session Empty:false Path:/api Domain: MaxAge:604800 Expires:2026-12-16 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0} cand {Name:wejh-session Empty:false Path:/api Domain: MaxAge:518400 Expires:2026-12-15 11:45:53 +0000 UTC Secure:false HttpOnly:false SameSite:0}",
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799820} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399837}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799918} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:518399937}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799820,880f8bc3) session_*(604799918,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399837,880f8bc3) session_*(518399937,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-16T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 518400,
+            "expires": "2026-12-15T11:45:53Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "USR-002",
+      "step": "info oauth-bound user",
+      "pass": false,
+      "diffs": [
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799721} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399738}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799820} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:518399838}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799721,880f8bc3) session_*(604799820,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399738,880f8bc3) session_*(518399838,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "USR-002",
+      "step": "forged cookie",
+      "pass": false,
+      "diffs": [
+        "redis[2]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:604799625} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\b PTTL:518399640}",
+        "redis[3]: ref {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:604799723} cand {Key:session_* Type:string Value:\r\u0004\u0001\u0002\ufffd\ufffd\u0000\u0001\u0010\u0001\u0010\u0000\u0000\u0019\ufffd\ufffd\u0000\u0001\u0006string\f\u0004\u0000\u0002id\u0003int\u0004\u0002\u0000\n PTTL:518399740}",
+        "redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799625,880f8bc3) session_*(604799723,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(518399640,880f8bc3) session_*(518399740,ceaac3ae)]"
+      ],
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 2,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

@@ -1,0 +1,10 @@
+FAIL FUN-030 / history wrong password (clears lib password only)
+    users[4].oauth_password: ref "JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799415,880f8bc3) session_*(604799618,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799433,880f8bc3) session_*(604799635,ceaac3ae)]
+FAIL FUN-030 / current 413 retried
+    $.code: ref number(200500) cand number(200504)
+    $.msg: ref string(系统异常，请稍后重试!) cand string(密码错误)
+    external calls: ref 5 cand 0: ref [{Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true} {Method:POST Path:/funnel/student/library/borrow/current Query: ContentType:application/x-www-form-urlencoded Body:password=oauth-secret&username=202301010102 Matched:true}] cand []
+    users[4].oauth_password: ref "JHeAh8cod8Cth3Dcxp12fcTRXGmYbqc8o5PIK3dydDezsOuIHYDl2a0Hs-fRtrcUlZyPuFMaOduH-4sBb4MvoZ4c9jdcDKvT3Ntq1vgLbMM" cand ""
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799313,880f8bc3) session_*(604799516,ceaac3ae)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799326,880f8bc3) session_*(604799529,ceaac3ae)]
+scenarios=9 steps=92 failed=2 lifecycleDiffs=0 covered=13/103 unknownRouteRefs=0
