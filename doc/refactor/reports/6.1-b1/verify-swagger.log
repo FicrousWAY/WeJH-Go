@@ -1,0 +1,9 @@
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/6.1-b1/equivalence -require-full-coverage -full-report
+contract fixtures ready
+scenarios=80 steps=853 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0
+go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report doc/refactor/reports/6.1-b1/equivalence/report.json
+OP POST /api/announcement steps=10 successValidated=8 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=8 successValidated=6 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/info steps=7 successValidated=5 nonJSON=0 codesSeen=[200404] unverifiedCodes=[]
+operations=3 matchedSteps=25 errors=0 unverified=0
+vs=0

@@ -42,6 +42,8 @@ const fixtureEncryptKey = "contractfixture1"
 type StepResult struct {
 	Scenario string   `json:"scenario"`
 	Step     string   `json:"step"`
+	Method   string   `json:"method,omitempty"` // 请求方法（仅报告用，供 swaggercheck 匹配文档操作）
+	Path     string   `json:"path,omitempty"`   // 请求路径，不含查询串（仅报告用）
 	Pass     bool     `json:"pass"`
 	Diffs    []string `json:"diffs,omitempty"`
 	Expect   []string `json:"expectFailures,omitempty"`
@@ -321,6 +323,7 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 	if st.Login != nil {
 		req = Request{Method: "POST", Path: "/api/user/login", JSON: map[string]any{"username": st.Login.Username, "password": st.Login.Password}}
 	}
+	res.Method, res.Path = req.Method, strings.SplitN(req.Path, "?", 2)[0]
 	var obs [2]Observed
 	if st.Parallel {
 		if err := runParallel(st, req, ref, cand, &obs); err != nil {

@@ -1,0 +1,33 @@
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/6.1-b2/equivalence -require-full-coverage -full-report
+contract fixtures ready
+scenarios=83 steps=1056 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/6.1-b2/equivalence/slow -scenarios 'tests/contract/scenarios-slow/*.yaml' -probe-duration 10s -full-report
+contract fixtures ready
+scenarios=7 steps=68 failed=0 lifecycleDiffs=0 covered=5/103 unknownRouteRefs=0
+go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report doc/refactor/reports/6.1-b2/equivalence/report.json,doc/refactor/reports/6.1-b2/equivalence/slow/report.json
+OP POST /api/announcement steps=11 successValidated=8 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=9 successValidated=6 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/info steps=8 successValidated=5 nonJSON=0 codesSeen=[200404] unverifiedCodes=[]
+OP POST /api/user/bind/oauth steps=8 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200526] unverifiedCodes=[200527]
+OP POST /api/user/bind/yxy/login steps=12 successValidated=3 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200509 200517 200528] unverifiedCodes=[]
+OP POST /api/user/bind/yxy/send/code steps=10 successValidated=1 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200507 200517 200524] unverifiedCodes=[]
+OP POST /api/user/bind/zf steps=18 successValidated=9 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/user/create/student steps=12 successValidated=3 nonJSON=0 codesSeen=[200404 200500 200501 200506 200508 200510 200511] unverifiedCodes=[]
+OP POST /api/user/create/student/wechat steps=3 successValidated=0 nonJSON=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200506,200508,200510,200511]
+OP POST /api/user/del steps=10 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200510 200513] unverifiedCodes=[]
+OP POST /api/user/info steps=18 successValidated=11 nonJSON=0 codesSeen=[200404 200503] unverifiedCodes=[]
+OP POST /api/user/login steps=139 successValidated=126 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200506] unverifiedCodes=[]
+OP POST /api/user/login/session steps=8 successValidated=4 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/user/login/wechat steps=4 successValidated=0 nonJSON=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200503]
+OP POST /api/user/repass steps=13 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200510 200511 200513 200529] unverifiedCodes=[]
+OP POST /api/user/theme steps=15 successValidated=5 nonJSON=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+UNVERIFIED POST /api/user/bind/oauth: error codes never observed: 200527
+UNVERIFIED POST /api/user/create/student/wechat: success schema never validated
+UNVERIFIED POST /api/user/create/student/wechat: error codes never observed: 200506,200508,200510,200511
+UNVERIFIED POST /api/user/login/wechat: success schema never validated
+UNVERIFIED POST /api/user/login/wechat: error codes never observed: 200503
+ERROR LIF-004 / request cut off after shutdown timeout (POST /api/user/login): HTTP status -1 is not documented
+operations=16 matchedSteps=298 errors=1 unverified=5
+exit status 1
+make: *** [verify-swagger] Error 1
+vs=2

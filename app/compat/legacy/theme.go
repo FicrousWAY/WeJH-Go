@@ -47,6 +47,18 @@ type formatThemeDTO struct {
 }
 
 // CreateTheme 适配 POST /api/admin/theme/create。
+//
+//	@Summary		新增主题
+//	@Description	成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createThemeForm	true	"主题"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/create [post]
 func CreateTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data createThemeForm
@@ -63,6 +75,18 @@ func CreateTheme(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版创建主题
 
 // UpdateTheme 适配 PUT /api/admin/theme/update。
+//
+//	@Summary		修改主题
+//	@Description	成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		updateThemeForm	true	"主题"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/update [put]
 func UpdateTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data updateThemeForm
@@ -79,6 +103,16 @@ func UpdateTheme(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版更新主题
 
 // GetAllTheme 适配 GET /api/admin/theme/get；没有主题时 theme_list 为 null。
+//
+//	@Summary		查询全部主题
+//	@Description	没有主题时 theme_list 为 null。
+//	@Tags			admin
+//	@Produce		json
+//	@Success		200		{object}	Envelope{data=allThemesDTO}
+//	@x-error-codes	[200404,200500,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/get [get]
 func GetAllTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		themes, err := svc.ListAll(c)
@@ -91,6 +125,17 @@ func GetAllTheme(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版主题列表
 
 // DeleteTheme 适配 DELETE /api/admin/theme/delete?id=。
+//
+//	@Summary		删除主题
+//	@Description	成功时 data 为 null。
+//	@Tags			admin
+//	@Produce		json
+//	@Param			id	query		int	true	"主题 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/delete [delete]
 func DeleteTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data deleteThemeQuery
@@ -107,6 +152,18 @@ func DeleteTheme(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版删除主题
 
 // AddThemePermission 适配 POST /api/admin/theme/permission/create。
+//
+//	@Summary		授权主题
+//	@Description	为学号授予主题使用权限；返回不存在的学号。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		addThemePermissionForm	true	"主题与学号"
+//	@Success		200		{object}	Envelope{data=invalidStudentIDsDTO}
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/permission/create [post]
 func AddThemePermission(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data addThemePermissionForm
@@ -124,6 +181,17 @@ func AddThemePermission(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版添加主题权限
 
 // GetThemePermission 适配 GET /api/admin/theme/permission/get?student_id=。
+//
+//	@Summary		查询学号可用主题
+//	@Description	返回该学号可用的全部主题名称（含所有人可用的主题）；没有时为 null。
+//	@Tags			admin
+//	@Produce		json
+//	@Param			student_id	query		string	true	"学号"
+//	@Success		200		{object}	Envelope{data=themeNamesDTO}
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/theme/permission/get [get]
 func GetThemePermission(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data getThemePermissionQuery
@@ -141,6 +209,16 @@ func GetThemePermission(svc theme.Service) gin.HandlerFunc {
 } // 适配旧版查询主题权限
 
 // GetThemeList 适配 GET /api/func/theme/get。
+//
+//	@Summary		查询可用主题
+//	@Description	返回当前用户可用的主题与当前选择。
+//	@Tags			theme
+//	@Produce		json
+//	@Success		200		{object}	Envelope{data=userThemesDTO}
+//	@x-error-codes	[200404,200500,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/theme/get [get]
 func GetThemeList(svc theme.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		user, err := currentUser(c, users)
@@ -162,6 +240,18 @@ func GetThemeList(svc theme.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版用户主题列表
 
 // ChooseCurrentTheme 适配 POST /api/func/theme/choose；先解码请求体，再检查登录。
+//
+//	@Summary		选择主题
+//	@Description	先解码请求体再检查登录。成功时 data 为 null。
+//	@Tags			theme
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		chooseThemeForm	true	"浅色与深色主题 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/theme/choose [post]
 func ChooseCurrentTheme(svc theme.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data chooseThemeForm

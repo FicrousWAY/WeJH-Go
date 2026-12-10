@@ -31,6 +31,18 @@ type deleteSchoolBusForm struct {
 }
 
 // CreateSchoolBus 适配 POST /api/admin/schoolbus/create；startTime 必须是 15:04:05 格式。
+//
+//	@Summary		新增校车班次
+//	@Description	startTime 必须是 15:04:05 格式（否则 200501）；旧版标签拼写错误，除 line 外字段实际不校验。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createSchoolBusForm	true	"班次"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/schoolbus/create [post]
 func CreateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createSchoolBusForm
@@ -53,6 +65,18 @@ func CreateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 } // 适配旧版新增班次
 
 // UpdateSchoolBus 适配 POST /api/admin/schoolbus/update。
+//
+//	@Summary		修改校车班次
+//	@Description	startTime 必须是 15:04:05 格式（否则 200501）。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		updateSchoolBusForm	true	"班次"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/schoolbus/update [post]
 func UpdateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm updateSchoolBusForm
@@ -76,6 +100,18 @@ func UpdateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 } // 适配旧版修改班次
 
 // DeleteSchoolBus 适配 POST /api/admin/schoolbus/delete。
+//
+//	@Summary		删除校车班次
+//	@Description	成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		deleteSchoolBusForm	true	"班次 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/schoolbus/delete [post]
 func DeleteSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteSchoolBusForm

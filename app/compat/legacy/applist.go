@@ -34,6 +34,15 @@ type deleteAppListForm struct {
 const legacyAppListLimit = 10
 
 // GetAppList 适配 POST /api/applist。
+//
+//	@Summary		首页应用列表
+//	@Description	返回至多 10 个首页应用入口；与旧版一样不指定排序。系统初始化后可用，无需登录。
+//	@Tags			system
+//	@Produce		json
+//	@Success		200	{object}	AppListListEnvelope
+//	@x-error-codes	[200404,200500]
+//	@x-init-state	"initialized"
+//	@Router			/applist [post]
 func GetAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		list, err := svc.List(c, legacyAppListLimit)
@@ -46,6 +55,18 @@ func GetAppList(svc applist.Service) gin.HandlerFunc {
 } // 适配旧版应用列表
 
 // CreateAppList 适配 POST /api/admin/applist/create；旧版把服务错误映射为系统异常。
+//
+//	@Summary		新增应用入口
+//	@Description	全部字段必填。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createAppListForm	true	"应用入口"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/applist/create [post]
 func CreateAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createAppListForm
@@ -65,6 +86,18 @@ func CreateAppList(svc applist.Service) gin.HandlerFunc {
 } // 适配旧版创建应用列表项
 
 // UpdateAppList 适配 POST /api/admin/applist/update；旧版不校验字段，服务错误映射为系统异常。
+//
+//	@Summary		修改应用入口
+//	@Description	旧版不校验字段。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		appListDTO	true	"应用入口"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/applist/update [post]
 func UpdateAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm appListDTO
@@ -81,6 +114,18 @@ func UpdateAppList(svc applist.Service) gin.HandlerFunc {
 } // 适配旧版更新应用列表项
 
 // DeleteAppList 适配 POST /api/admin/applist/delete；旧版把服务错误映射为系统异常。
+//
+//	@Summary		删除应用入口
+//	@Description	成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		deleteAppListForm	true	"应用入口 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/applist/delete [post]
 func DeleteAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteAppListForm

@@ -117,6 +117,21 @@ func lostWriteError(c *gin.Context, err error) {
 } // 映射失物招领写入错误
 
 // GetLostRecords 适配 GET /api/func/lost；campus 与 kind 在框架解码后再做一次 QueryUnescape（旧版行为）。
+//
+//	@Summary		查询失物招领列表
+//	@Description	campus 与 kind 会在框架解码后再做一次 URL 解码（旧版行为）。lost_or_found 为"失物"时只查失物、"寻物"时只查寻物，其他值不过滤。page_size 缺失或为 0 时返回 200500。
+//	@Tags			lost
+//	@Produce		json
+//	@Param			campus	query		string	false	"校区"
+//	@Param			kind	query		string	false	"类别"
+//	@Param			lost_or_found	query		string	false	"失物或寻物"
+//	@Param			page_num	query		int	false	"页码"
+//	@Param			page_size	query		int	false	"每页条数"
+//	@Success		200		{object}	Envelope{data=lostPageDTO}
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lost [get]
 func GetLostRecords(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		campus, _ := url.QueryUnescape(c.Query("campus"))
@@ -136,6 +151,19 @@ func GetLostRecords(svc lostfound.Service) gin.HandlerFunc {
 } // 适配旧版失物招领列表
 
 // GetLostRecordsByAdmin 适配 GET /api/foru/lost。
+//
+//	@Summary		管理端失物招领列表
+//	@Description	管理员看到全部发布者的记录，其他账号只看到本发布者的记录。lost_or_found 不是"失物"时按寻物过滤。
+//	@Tags			foru
+//	@Produce		json
+//	@Param			lost_or_found	query		string	false	"失物或寻物"
+//	@Param			page_num	query		int	false	"页码"
+//	@Param			page_size	query		int	false	"每页条数"
+//	@Success		200		{object}	Envelope{data=lostPageDTO}
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/lost [get]
 func GetLostRecordsByAdmin(svc lostfound.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data lostListQuery
@@ -154,6 +182,16 @@ func GetLostRecordsByAdmin(svc lostfound.Service, users user.Service) gin.Handle
 } // 适配旧版管理端失物招领列表
 
 // GetLostKindList 适配 GET /api/func/lost/kind_list。
+//
+//	@Summary		查询失物类别
+//	@Description	没有类别时 data 为 null。
+//	@Tags			lost
+//	@Produce		json
+//	@Success		200		{object}	LostKindListEnvelope
+//	@x-error-codes	[200404,200500,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lost/kind_list [get]
 func GetLostKindList(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		kinds, err := svc.Kinds(c)
@@ -173,6 +211,19 @@ func GetLostKindList(svc lostfound.Service) gin.HandlerFunc {
 } // 适配旧版失物类别列表
 
 // InsertLostRecord 适配 POST /api/foru/lost。
+//
+//	@Summary		发布失物招领
+//	@Description	发布者按当前账号类型确定。图片字段不是字符串时旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			foru
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		lostForm	true	"记录"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/lost [post]
 func InsertLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lostForm
@@ -194,6 +245,19 @@ func InsertLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc
 } // 适配旧版发布失物招领
 
 // UpdateLostRecord 适配 PUT /api/foru/lost；图片在校验发布者之后才断言（旧版顺序）。
+//
+//	@Summary		修改失物招领
+//	@Description	只能修改本发布者的记录（否则 200502）。图片字段在授权之后才检查，不是字符串时旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			foru
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		lostForm	true	"记录"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/lost [put]
 func UpdateLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lostForm
@@ -220,6 +284,17 @@ func UpdateLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc
 } // 适配旧版更新失物招领
 
 // DeleteLostRecord 适配 DELETE /api/foru/lost?lost_id=。
+//
+//	@Summary		删除失物招领
+//	@Description	只能删除本发布者的记录（否则 200502）。成功时 data 为 null。
+//	@Tags			foru
+//	@Produce		json
+//	@Param			lost_id	query		int	true	"记录 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/lost [delete]
 func DeleteLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		lostID, err := strconv.Atoi(c.Query("lost_id"))

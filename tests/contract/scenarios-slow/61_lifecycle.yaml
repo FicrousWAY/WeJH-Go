@@ -10,13 +10,14 @@ stub: [*probe, *ucok]
 scenarios:
   - id: LIF-001
     desc: "G-3: circuit breaker opens after more than 50 funnel errors and the periodic liveness probe restores the API"
-    routes: [POST /api/func/zf/classtable]
+    routes: [POST /api/func/zf/classtable, POST /api/user/bind/zf]
     seed: [base]
     restart: true
     steps:
       - *loginStudent
       - {name: funnel error, actor: student, repeat: 51, skipSideEffects: true, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 500, message: x}}], request: *ct, expect: {code: 200500}}
       - {name: breaker open (no API available), actor: student, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 500, message: x}}], request: *ct, expect: {code: 200527}}
+      - {name: bind zf while the breaker is open, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: p}}, expect: {code: 200527}}
       - {name: probe tick restores API, actor: student, parallel: true, sleepMs: 11000, maxSeconds: 40, request: *ct, expect: {code: 1}}
 
   - id: LIF-002

@@ -1,0 +1,11 @@
+FAIL SYS-001 / announcements empty
+    $.msg: ref string(OK) cand string(Ok)
+FAIL SYS-001 / applist empty
+    $.msg: ref string(OK) cand string(Ok)
+FAIL SYS-001 / info
+    $.msg: ref string(OK) cand string(Ok)
+FAIL SYS-001 / announcements populated (more than the limit of 20)
+    $.msg: ref string(OK) cand string(Ok)
+FAIL SYS-001 / applist populated (more than the limit of 10)
+    $.msg: ref string(OK) cand string(Ok)
+scenarios=1 steps=5 failed=5 lifecycleDiffs=0 covered=3/103 unknownRouteRefs=0

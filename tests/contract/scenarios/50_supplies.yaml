@@ -447,3 +447,14 @@ scenarios:
         expect: {code: 1}
         normalize: *times
 
+  - id: SUP-030
+    desc: "documented error codes for admin batch operations and updates (Step 6.1-b5)"
+    routes: [POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/supplies-cancel, PUT /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/supplies]
+    seed: [base, supplies]
+    steps:
+      - *loginStuac
+      - {name: batch check with a rejected record, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [3]}}, expect: {code: 200522}}
+      - {name: batch return invalid json, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: cancel return invalid json, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: update qa invalid json, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: update supplies invalid json, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, raw: "{", contentType: application/json}, expect: {code: 200501}}

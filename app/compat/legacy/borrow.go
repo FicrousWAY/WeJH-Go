@@ -41,6 +41,18 @@ type userBorrowDTO struct {
 }
 
 // GetBorrowRecord 适配 GET /api/func/supplies-borrow/borrow；先检查登录，再校验参数。
+//
+//	@Summary		查询本人借用记录
+//	@Description	先检查登录再校验参数；campus 与 status 必填（非 0）。未发生的时间为 0001-01-01T00:00:00Z。
+//	@Tags			supplies
+//	@Produce		json
+//	@Param			campus	query		int	true	"校区"
+//	@Param			status	query		int	true	"状态"
+//	@Success		200		{object}	Envelope{data=[]userBorrowDTO}
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/supplies-borrow/borrow [get]
 func GetBorrowRecord(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		u, err := currentUser(c, users)
@@ -69,6 +81,19 @@ func GetBorrowRecord(svc supplies.BorrowService, users user.Service) gin.Handler
 } // 适配旧版借用记录列表
 
 // ApplyBorrow 适配 POST /api/func/supplies-borrow/borrow；与旧版一致，先检查登录与个人信息，再校验请求体。
+//
+//	@Summary		申请借用物资
+//	@Description	先检查登录与个人信息（未填写返回 200519），再校验请求体。库存不足返回 200520；已申请过同一物资返回 200521。已存个人信息中的联系方式无法解密时，旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			supplies
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		applyBorrowForm	true	"物资与数量"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200503,200519,200520,200521]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/supplies-borrow/borrow [post]
 func ApplyBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		u, err := currentUser(c, users)
@@ -105,6 +130,17 @@ func ApplyBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc
 } // 适配旧版申请借用
 
 // CancelBorrow 适配 DELETE /api/func/supplies-borrow/borrow?borrow_id=；非本人或非未审核记录与旧版一样返回系统异常。
+//
+//	@Summary		取消借用申请
+//	@Description	先检查登录再校验参数。记录不属于本人或不在待审核状态时返回 200500（旧版行为）。成功时 data 为 null。
+//	@Tags			supplies
+//	@Produce		json
+//	@Param			borrow_id	query		int	true	"借用记录 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/supplies-borrow/borrow [delete]
 func CancelBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		u, err := currentUser(c, users)

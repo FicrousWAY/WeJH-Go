@@ -230,3 +230,18 @@ scenarios:
       - {name: status none bound, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=202301010103"}, expect: {code: 1}}
       - {name: status unknown student, actor: admin, request: {method: GET, path: /api/admin/user/status, query: "student_id=000"}, expect: {code: 200500}}
       - {name: status empty param matches admin rows, actor: admin, request: {method: GET, path: /api/admin/user/status}}
+
+  - id: ADM-043
+    desc: "init-mount encrypt and systeminfo with the configs table unavailable before initialization (Step 6.1-b5)"
+    routes: [POST /api/encrypt, POST /api/systeminfo]
+    seed: [uninit]
+    steps:
+      - name: encrypt fails before init
+        sql: ["RENAME TABLE configs TO configs_off"]
+        request: {method: POST, path: /api/encrypt, json: {encryptKey: newkey000000000x}}
+        expect: {code: 200500}
+      - {name: systeminfo fails before init, request: {method: POST, path: /api/systeminfo, json: {yearValue: "2030"}}, expect: {code: 200500}}
+      - name: restored
+        sql: ["RENAME TABLE configs_off TO configs"]
+        request: {method: POST, path: /api/systeminfo, json: {yearValue: "2030"}}
+        expect: {code: 1}

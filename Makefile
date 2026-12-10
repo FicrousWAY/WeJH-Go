@@ -61,4 +61,18 @@ verify-function-comments:
 # Aggregate of the gates implemented so far; exits non-zero if any gate fails.
 verify-refactor: verify-route-inventory verify-legacy-equivalence verify-no-runtime-ddl verify-schema-baseline verify-generated verify-function-comments
 
-.PHONY: build build-linux gen verify-generated verify-no-runtime-ddl verify-schema-baseline verify-legacy-slow verify-legacy-equivalence verify-harness-sensitivity verify-route-inventory verify-function-comments verify-refactor
+# ---- Swagger (Phase 6; doc/refactor/plan-swagger.md) ----
+SWAG := go run github.com/swaggo/swag/cmd/swag@v1.16.6
+
+# Regenerate doc/swagger/swagger.{json,yaml} from the annotations (pinned swag; never edit the output by hand).
+swagger:
+	$(SWAG) init -g main.go -d ./,./app/compat/legacy --exclude ./dao,./tests,./.refactor --md doc/swagger/md -o doc/swagger --outputTypes json,yaml
+
+# Gate and slow suite with full per-step observations, then validate every documented operation against the real
+# candidate responses of both runs (the slow suite reaches states such as an open circuit breaker).
+verify-swagger:
+	scripts/verify_legacy_equivalence.sh $(or $(REPORT),.refactor/runs/swagger-$(STAMP)) -require-full-coverage -full-report
+	scripts/verify_legacy_equivalence.sh $(or $(REPORT),.refactor/runs/swagger-$(STAMP))/slow -scenarios 'tests/contract/scenarios-slow/*.yaml' -probe-duration 10s -full-report
+	go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report $(or $(REPORT),.refactor/runs/swagger-$(STAMP))/report.json,$(or $(REPORT),.refactor/runs/swagger-$(STAMP))/slow/report.json
+
+.PHONY: swagger verify-swagger build build-linux gen verify-generated verify-no-runtime-ddl verify-schema-baseline verify-legacy-slow verify-legacy-equivalence verify-harness-sensitivity verify-route-inventory verify-function-comments verify-refactor

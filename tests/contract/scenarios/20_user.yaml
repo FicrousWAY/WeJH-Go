@@ -213,6 +213,7 @@ scenarios:
       - {name: uc 401, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 401}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200511}}
       - {name: uc 413 same password, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 413}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200529}}
       - {name: uc 500, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 500}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200500}}
+      - {name: uc invalid body, actor: student, stub: [{method: POST, path: /uc/api/repass, raw: "<html>"}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: p}}, expect: {code: 200506}}
       - {name: ok re-encrypts bound secrets, actor: student, stub: [{method: POST, path: /uc/api/repass, body: {code: 200}}], request: {method: POST, path: /api/user/repass, json: {iid: i, stuid: "202301010101", password: newpass}}, expect: {code: 1}}
       - {name: info after repass, actor: student, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
 
@@ -226,6 +227,7 @@ scenarios:
       - {name: mismatch, actor: student2, request: {method: POST, path: /api/user/del, json: {iid: i, stuid: x}}, expect: {code: 200513}}
       - {name: uc 400, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 400}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 200510}}
       - {name: uc 500, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 500}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 200500}}
+      - {name: uc invalid body, actor: student2, stub: [{method: POST, path: /uc/api/del, raw: "<html>"}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 200506}}
       - {name: uc 401 still deletes locally, actor: student2, stub: [{method: POST, path: /uc/api/del, body: {code: 401}}], request: {method: POST, path: /api/user/del, json: {iid: i, stuid: "202301010102"}}, expect: {code: 1}}
       - {name: session of deleted user, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 200503}}
       - *loginGrad
@@ -245,6 +247,9 @@ scenarios:
       - {name: zf 413 retried five times, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 413, message: busy}}], request: {method: POST, path: /api/user/bind/zf, json: {password: p}}, expect: {code: 200500}}
       - {name: zf ok, actor: student2, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
       - {name: oauth ok, actor: student2, request: {method: POST, path: /api/user/bind/oauth, json: {password: oapw}}, expect: {code: 1}}
+      - {name: oauth invalid json, actor: student2, request: {method: POST, path: /api/user/bind/oauth, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: oauth wrong password 412, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 412, message: wrong}}], request: {method: POST, path: /api/user/bind/oauth, json: {password: bad}}, expect: {code: 200504}}
+      - {name: oauth 416, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 416, message: oauth}}], request: {method: POST, path: /api/user/bind/oauth, json: {password: bad}}, expect: {code: 200526}}
       - {name: oauth invalid funnel body, actor: student2, stub: [{method: POST, path: /funnel/student/zf/table, raw: "oops"}], request: {method: POST, path: /api/user/bind/oauth, json: {password: oapw}}, expect: {code: 200500}}
       - {name: info, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 1}}
 
@@ -280,6 +285,7 @@ scenarios:
       - {name: wrong phone, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 110005}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200517}}
       - {name: rate limited, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 110006}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200524}}
       - {name: other code, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, body: {code: 7}}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200500}}
+      - {name: send-code invalid body, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/send-code, raw: "x"}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200506}}
       - {name: token endpoint broken, actor: student2, stub: [{method: GET, path: /yxy/api/v1/login/security-token, raw: "x"}], request: {method: POST, path: /api/user/bind/yxy/send/code, json: {phoneNum: "1"}}, expect: {code: 200500}}
 
   - id: USR-051
@@ -296,5 +302,7 @@ scenarios:
       - {name: wrong phone, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 110005}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200517}}
       - {name: card not bound, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 0, data: {uid: u, bind_card_status: 0}}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200528}}
       - {name: other error, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, body: {code: 3}}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200500}}
+      - {name: invalid json, actor: student2, request: {method: POST, path: /api/user/bind/yxy/login, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: login invalid body, actor: student2, stub: [{method: POST, path: /yxy/api/v1/login/code, raw: "x"}], request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "139", code: "1"}}, expect: {code: 200506}}
       - {name: "ok stores device, uid and encrypted phone", actor: student2, request: {method: POST, path: /api/user/bind/yxy/login, json: {phoneNum: "13911112222", code: "123456"}}, expect: {code: 1}}
       - {name: info, actor: student2, request: {method: POST, path: /api/user/info}, expect: {code: 1}}

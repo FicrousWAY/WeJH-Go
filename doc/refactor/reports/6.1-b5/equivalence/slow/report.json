@@ -1,0 +1,3149 @@
+{
+  "startedAt": "2026-12-10T14:03:40+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 7,
+  "steps": 68,
+  "failedSteps": 0,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "GET /api/func/card/balance",
+    "GET /api/func/electricity/balance",
+    "POST /api/func/zf/classtable",
+    "POST /api/user/bind/zf",
+    "POST /api/user/login"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "TMO-001",
+      "step": "user center slower than 15 s",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200506,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"x\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200506,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"x\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-002",
+      "step": "login student",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:04:12Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:04:12Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-002",
+      "step": "funnel slower than 15 s",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-002",
+      "step": "next request still served",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-003",
+      "step": "login student",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:04:43Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:04:43Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-003",
+      "step": "electricity slower than 15 s",
+      "method": "GET",
+      "path": "/api/func/electricity/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "GET",
+            "path": "/yxy/api/v1/electricity/surplus",
+            "query": "campus=zhpf\u0026uid=yxy-uid-1",
+            "contentType": "",
+            "body": "",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "GET",
+            "path": "/yxy/api/v1/electricity/surplus",
+            "query": "campus=zhpf\u0026uid=yxy-uid-1",
+            "contentType": "",
+            "body": "",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "TMO-003",
+      "step": "card slower than 15 s keeps binding",
+      "method": "GET",
+      "path": "/api/func/card/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "GET",
+            "path": "/yxy/api/v1/card/balance",
+            "query": "device_id=dev-fixed-1\u0026uid=yxy-uid-1",
+            "contentType": "",
+            "body": "",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "GET",
+            "path": "/yxy/api/v1/card/balance",
+            "query": "device_id=dev-fixed-1\u0026uid=yxy-uid-1",
+            "contentType": "",
+            "body": "",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "login student (zf bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:05:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:05:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #1",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #2",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #3",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #4",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #5",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #6",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #7",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #8",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #9",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #10",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #11",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #12",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #13",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #14",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #15",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #16",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #17",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #18",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #19",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #20",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #21",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #22",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #23",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #24",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #25",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #26",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #27",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #28",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #29",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #30",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #31",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #32",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #33",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #34",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #35",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #36",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #37",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #38",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #39",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #40",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #41",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #42",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #43",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #44",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #45",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #46",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #47",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #48",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #49",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #50",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "funnel error #51",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "breaker open (no API available)",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200527,\"data\":null,\"msg\":\"正方相关服务暂不可用\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200527,\"data\":null,\"msg\":\"正方相关服务暂不可用\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "bind zf while the breaker is open",
+      "method": "POST",
+      "path": "/api/user/bind/zf",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200527,\"data\":null,\"msg\":\"正方相关服务暂不可用\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200527,\"data\":null,\"msg\":\"正方相关服务暂不可用\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "LIF-001",
+      "step": "probe tick restores API",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"lessonsTable\":[]},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=probe-zf\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=probe-student\u0026year=2025",
+            "matched": true
+          },
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"lessonsTable\":[]},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=probe-zf\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=probe-student\u0026year=2025",
+            "matched": true
+          },
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-002",
+      "step": "user center drops connection",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200506,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"x\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200506,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"x\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-002",
+      "step": "login student (zf bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:06:00Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:06:00Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-002",
+      "step": "funnel drops connection",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-002",
+      "step": "next request served",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"lessonsTable\":[]},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"lessonsTable\":[]},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/funnel/student/zf/table",
+            "query": "",
+            "contentType": "application/x-www-form-urlencoded",
+            "body": "password=zf-secret\u0026term=%E4%B8%8A\u0026type=ZF\u0026username=202301010101\u0026year=2025",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "LIF-003",
+      "step": "request completes during graceful shutdown",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:06:04Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ],
+        "shutdown": "exit:0 after ~2s"
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:06:07Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ],
+        "shutdown": "exit:0 after ~2s"
+      },
+      "stopped": true
+    },
+    {
+      "scenario": "LIF-004",
+      "step": "request cut off after shutdown timeout",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": -1,
+        "headers": null,
+        "cookies": null,
+        "body": "transport-error",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ],
+        "shutdown": "exit:0 after ~5s"
+      },
+      "cand": {
+        "status": -1,
+        "headers": null,
+        "cookies": null,
+        "body": "transport-error",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ],
+        "shutdown": "exit:0 after ~5s"
+      },
+      "stopped": true
+    }
+  ],
+  "passedSteps": 68,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "10s"
+}

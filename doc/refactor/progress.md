@@ -46,17 +46,22 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 5.4 batch a4 Trailing comments complete (0 missing) | PASS (D-041) | 5.4-a4 | reports/5.4-a4 |
 | 5.4 batch a5 app/models retired | PASS (D-042) | 5.4-a5 | reports/5.4-a5 |
 | Step 5.4 complete | PASS (D-043) | 5.4 | reports/5.4-a1…a5 |
-| 6.1 – 7.2 | PENDING | — | — |
+| 6.1 batch b1 Swagger pipeline, swaggercheck, system group (3 ops) | PASS (D-044) | 6.1-b1 | reports/6.1-b1 |
+| 6.1 batch b2 User group (13 ops), guard sweeps, unverified allowlist | PASS (D-045) | 6.1-b2 | reports/6.1-b2 |
+| 6.1 batch b3 Func query group (21 ops) | PASS (D-046) | 6.1-b3 | reports/6.1-b3 |
+| 6.1 batch b4 Func content group (14 ops), nullable list envelopes | PASS (D-047) | 6.1-b4 | reports/6.1-b4 |
+| 6.1 batch b5 Admin/ForU/StuAC/init (52 ops), role sweep; Step 6.1 complete (103/103 documented) | PASS (D-048) | 6.1-b5 | reports/6.1-b5 |
+| 6.2 – 7.2 | PENDING | — | — |
 
-- Last passing gate: 5.4-a5 (cumulative gate 80/852/103; slow suite 7/67; perturbation 8/8; route inventory 103/103; generated code unchanged).
+- Last passing gate: 6.1-b5 (cumulative gate 89/1148/103; slow suite 7/68; swaggercheck 103 ops 0 errors, 8 allowlisted; sensitivity 8/8). Route inventory and verify-generated last ran at 5.4 (no routes or generated code changed since).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none.
-- Exact next action: Phase 6 Step 6.1 (DTO-backed Swagger documentation); open harness item H-1 (sleep not flagged as environment-invalid); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
+- Exact next action: Step 6.2 after owner decisions (Swagger UI mount path/exposure, /api/health, publication target, Q-004/Q-005); plan doc/refactor/plan-swagger.md; check with `make verify-swagger`, which runs gate + slow suite); open harness item H-1 (sleep not flagged as environment-invalid); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
 - Open coverage gaps: G-1 (WeChat success path), G-5 (concurrency), G-6 (logs), G-8 (production schema). G-2, G-3, G-4, G-7 closed (reports/gaps-a1, gaps-a2).
 
 ## Resume here (updated 2026-12-09 after Step 5.4)
 
-Working tree = commit 6c15b64 (pushed) plus uncommitted Step 5.4 batches a1–a5.
+Working tree = commit 8652eb1 (branch refactor/gbc-mygo-gen, pushed): everything through Step 5.4 is committed.
 
 1. Read this file, the tail of doc/refactorChangeLog.md and `git status`; confirm `go build ./...`.
 2. Start Docker Desktop; run `make verify-legacy-equivalence` (exit 3 = environment invalid, rerun), then `make verify-no-runtime-ddl` and `make verify-schema-baseline`.

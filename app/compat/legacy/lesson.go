@@ -44,6 +44,18 @@ type deleteLessonForm struct {
 }
 
 // CreateLesson 适配 POST /api/func/lesson/create。
+//
+//	@Summary		新增自定义课程
+//	@Description	先校验请求体再检查登录（与旧版顺序一致）。成功时 data 为 null。
+//	@Tags			lesson
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		lessonForm	true	"课程（ID 被忽略）"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lesson/create [post]
 func CreateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lessonForm
@@ -65,6 +77,18 @@ func CreateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版创建课程
 
 // GetLesson 适配 POST /api/func/lesson/get。
+//
+//	@Summary		查询自定义课程
+//	@Description	按学年与学期返回当前用户的自定义课程。
+//	@Tags			lesson
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		fetchLessonForm	true	"学年与学期"
+//	@Success		200		{object}	LessonListEnvelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lesson/get [post]
 func GetLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm fetchLessonForm
@@ -87,6 +111,18 @@ func GetLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版查询课程
 
 // UpdateLesson 适配 POST /api/func/lesson/update；ID 为 0 时与旧版一样返回参数错误。
+//
+//	@Summary		修改自定义课程
+//	@Description	ID 为 0 时返回 200501。只更新属于当前用户的课程；成功时 data 为 null。
+//	@Tags			lesson
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		lessonForm	true	"课程"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lesson/update [post]
 func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lessonForm
@@ -108,6 +144,18 @@ func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版更新课程
 
 // DeleteLesson 适配 POST /api/func/lesson/delete；旧版不读取会话、不校验归属。
+//
+//	@Summary		删除自定义课程
+//	@Description	旧版行为：只要求已登录，不校验课程归属。成功时 data 为 null。
+//	@Tags			lesson
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		deleteLessonForm	true	"课程 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/lesson/delete [post]
 func DeleteLesson(svc lesson.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteLessonForm

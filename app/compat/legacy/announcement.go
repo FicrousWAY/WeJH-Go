@@ -38,6 +38,15 @@ type deleteAnnouncementForm struct {
 const legacyAnnouncementLimit = 20
 
 // GetAnnouncement 适配 POST /api/announcement。
+//
+//	@Summary		公告列表
+//	@Description	返回至多 20 条公告；与旧版一样不指定排序（实际顺序由数据库决定）。系统初始化后可用，无需登录。
+//	@Tags			system
+//	@Produce		json
+//	@Success		200	{object}	AnnouncementListEnvelope
+//	@x-error-codes	[200404,200500]
+//	@x-init-state	"initialized"
+//	@Router			/announcement [post]
 func GetAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		list, err := svc.List(c, legacyAnnouncementLimit)
@@ -50,6 +59,18 @@ func GetAnnouncement(svc announcement.Service) gin.HandlerFunc {
 } // 适配旧版公告列表
 
 // CreateAnnouncement 适配 POST /api/admin/announcement/create。
+//
+//	@Summary		发布公告
+//	@Description	title 必填。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createAnnouncementForm	true	"公告"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/announcement/create [post]
 func CreateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createAnnouncementForm
@@ -66,6 +87,18 @@ func CreateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 } // 适配旧版创建公告
 
 // UpdateAnnouncement 适配 POST /api/admin/announcement/update；旧版把服务错误映射为参数错误。
+//
+//	@Summary		修改公告
+//	@Description	旧版把服务错误映射为 200501。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		updateAnnouncementForm	true	"公告"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/announcement/update [post]
 func UpdateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm updateAnnouncementForm
@@ -82,6 +115,18 @@ func UpdateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 } // 适配旧版更新公告
 
 // DeleteAnnouncement 适配 POST /api/admin/announcement/delete；旧版把服务错误映射为参数错误。
+//
+//	@Summary		删除公告
+//	@Description	旧版把服务错误映射为 200501。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		deleteAnnouncementForm	true	"公告 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/announcement/delete [post]
 func DeleteAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteAnnouncementForm

@@ -79,6 +79,17 @@ func checkSuppliesAdmin(c *gin.Context, users user.Service) (string, bool) {
 } // 校验物资管理身份
 
 // GetSuppliesList 适配 GET /api/func/supplies-borrow/supplies?campus=。
+//
+//	@Summary		查询可借物资
+//	@Description	campus 必填（非 0 整数）。按名称分组，组的先后顺序不确定；组内图片取第一条。
+//	@Tags			supplies
+//	@Produce		json
+//	@Param			campus	query		int	true	"校区"
+//	@Success		200		{object}	SupplyGroupListEnvelope
+//	@x-error-codes	[200404,200500,200501,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/supplies-borrow/supplies [get]
 func GetSuppliesList(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data supplyCampusQuery
@@ -96,6 +107,17 @@ func GetSuppliesList(svc supplies.SupplyService) gin.HandlerFunc {
 } // 适配旧版物资列表
 
 // GetSuppliesByAdmin 适配 GET /api/stuac/supplies-borrow/supplies?campus=。
+//
+//	@Summary		管理端物资列表
+//	@Description	按名称分组，组的先后顺序不确定。
+//	@Tags			stuac
+//	@Produce		json
+//	@Param			campus	query		int	true	"校区"
+//	@Success		200		{object}	AdminSupplyGroupListEnvelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies [get]
 func GetSuppliesByAdmin(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data supplyCampusQuery
@@ -118,6 +140,18 @@ func GetSuppliesByAdmin(svc supplies.SupplyService, users user.Service) gin.Hand
 } // 适配旧版管理端物资列表
 
 // InsertSupplies 适配 POST /api/stuac/supplies-borrow/supplies。
+//
+//	@Summary		新增物资
+//	@Description	成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		suppliesForm	true	"物资"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies [post]
 func InsertSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesForm
@@ -144,6 +178,19 @@ func InsertSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerF
 } // 适配旧版新增物资
 
 // UpdateSupplies 适配 PUT /api/stuac/supplies-borrow/supplies。
+//
+//	@Summary		修改物资
+//	@Description	新增规格的图片不是字符串时旧版 panic（前面的修改已写入），返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		suppliesForm	true	"物资"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies [put]
 func UpdateSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesForm
@@ -173,6 +220,18 @@ func UpdateSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerF
 } // 适配旧版修改物资
 
 // DeleteSupplies 适配 DELETE /api/stuac/supplies-borrow/supplies?id=。
+//
+//	@Summary		删除物资
+//	@Description	存在借用记录且其联系方式无法解密时旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			stuac
+//	@Produce		json
+//	@Param			id	query		int	true	"物资 ID"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies [delete]
 func DeleteSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Query("id"))

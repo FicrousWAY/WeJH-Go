@@ -67,7 +67,7 @@ scenarios:
 
   - id: SYS-002
     desc: business routes on an uninitialized system are hidden behind CheckInit
-    routes: [POST /api/announcement]
+    routes: [POST /api/announcement, POST /api/applist, POST /api/info]
     seed: [uninit]
     steps:
       - name: announcement before init
@@ -75,4 +75,7 @@ scenarios:
         expect: {status: 200, code: 200404}
       - name: info before init
         request: {method: POST, path: /api/info}
+        expect: {code: 200404}
+      - name: applist before init
+        request: {method: POST, path: /api/applist}
         expect: {code: 200404}

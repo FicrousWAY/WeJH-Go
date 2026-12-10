@@ -21,6 +21,7 @@ scenarios:
       - {name: anon, request: {method: GET, path: /api/func/lost}, expect: {code: 200503}}
       - *loginStudent
       - {name: all types page 1 size 10, actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1&page_size=10"}, expect: {code: 1}}
+      - {name: "page_size missing (Step 6.1-b4)", actor: student, request: {method: GET, path: /api/func/lost, query: "page_num=1"}, expect: {code: 200500}}
       - {name: lost only on campus, actor: student, request: {method: GET, path: /api/func/lost, query: "lost_or_found=%E5%A4%B1%E7%89%A9&campus=%E5%B1%8F%E5%B3%B0&page_num=1&page_size=2"}, expect: {code: 1}}
       - {name: found only with kind, actor: student, request: {method: GET, path: /api/func/lost, query: "lost_or_found=%E5%AF%BB%E7%89%A9&kind=%E7%94%B5%E5%AD%90%E4%BA%A7%E5%93%81&page_num=1&page_size=5"}, expect: {code: 1}}
       - {name: double-encoded campus is unescaped twice, actor: student, request: {method: GET, path: /api/func/lost, query: "campus=%25E5%25B1%258F%25E5%25B3%25B0&page_num=1&page_size=5"}, expect: {code: 1}}
@@ -182,3 +183,12 @@ scenarios:
         expect: {code: 1}
         normalize: [{path: $.data.*.publish_time, kind: time}]
 
+  - id: LST-030
+    desc: "documented 200501 for the ForU list and updates (Step 6.1-b5)"
+    routes: [GET /api/foru/lost, PUT /api/foru/lost, PUT /api/foru/information]
+    seed: [base]
+    steps:
+      - *loginForU
+      - {name: list with non-integer page, actor: foru, request: {method: GET, path: /api/foru/lost, query: "page_num=x&page_size=10"}, expect: {code: 200501}}
+      - {name: update lost invalid json, actor: foru, request: {method: PUT, path: /api/foru/lost, raw: "{", contentType: application/json}, expect: {code: 200501}}
+      - {name: update notice invalid json, actor: foru, request: {method: PUT, path: /api/foru/information, raw: "{", contentType: application/json}, expect: {code: 200501}}

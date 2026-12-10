@@ -183,3 +183,13 @@ scenarios:
       - {name: announcement error, actor: student2, stub: [{method: GET, path: /yxy/api/v1/bus/announcement, body: {code: 3}}], request: {method: GET, path: /api/func/bus/announcement}, expect: {code: 200500}}
       - {name: config redirect, actor: student2, request: {method: GET, path: /api/func/bus/config}, expect: {status: 302}}
       - {name: config missing url, actor: student2, sql: ["DELETE FROM configs WHERE `key` = 'busConfigUrlKey'"], request: {method: GET, path: /api/func/bus/config}}
+
+  - id: YXY-006
+    desc: "documented error codes for the electricity records (Step 6.1-b3)"
+    routes: [POST /api/func/electricity/record, GET /api/func/electricity/consumption]
+    seed: [base]
+    steps:
+      - *loginStudent2
+      - {name: record without yxy binding, actor: student2, request: {method: POST, path: /api/func/electricity/record, json: {page: "1"}}, expect: {code: 200507}}
+      - *loginStudent
+      - {name: consumption card not bound (cold room cache), actor: student, stub: [{method: GET, path: /yxy/api/v1/electricity/surplus, body: {code: 100103}}], request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200528}}

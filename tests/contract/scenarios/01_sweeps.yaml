@@ -1,0 +1,277 @@
+suite: sweeps
+# Generated from the route inventory (doc/refactor/reports/5.4-a5/routes/routes.static.json) for Step 6.1 (D-045):
+# every route is called in the state where its guard rejects it, so each documented guard error code is observed.
+# The liveness probe calls funnel classtable once per login type at startup.
+stub:
+  - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+
+scenarios:
+  - id: SWP-001
+    desc: every route behind RequireInit returns 200404 before initialization
+    routes: [POST /api/admin/announcement/create, POST /api/admin/announcement/delete, POST /api/admin/announcement/update, POST /api/admin/applist/create, POST /api/admin/applist/delete, POST /api/admin/applist/update, GET /api/admin/check, POST /api/admin/schoolbus/create, POST /api/admin/schoolbus/delete, POST /api/admin/schoolbus/update, POST /api/admin/set/encrypt, GET /api/admin/set/reset, POST /api/admin/set/systeminfo, POST /api/admin/theme/create, DELETE /api/admin/theme/delete, GET /api/admin/theme/get, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get, PUT /api/admin/theme/update, POST /api/admin/user/create, GET /api/admin/user/status, POST /api/announcement, POST /api/applist, DELETE /api/foru/information, GET /api/foru/information, POST /api/foru/information, PUT /api/foru/information, DELETE /api/foru/lost, GET /api/foru/lost, POST /api/foru/lost, PUT /api/foru/lost, POST /api/foru/upload_img, GET /api/func/bus/announcement, GET /api/func/bus/config, GET /api/func/bus/info, GET /api/func/card/balance, POST /api/func/card/record, GET /api/func/electricity/balance, GET /api/func/electricity/consumption, POST /api/func/electricity/record, GET /api/func/electricity/subscription, POST /api/func/electricity/subscription, GET /api/func/home/get, POST /api/func/home/update, GET /api/func/information, POST /api/func/lesson/create, POST /api/func/lesson/delete, POST /api/func/lesson/get, POST /api/func/lesson/update, POST /api/func/library/current, POST /api/func/library/history, GET /api/func/lost, GET /api/func/lost/kind_list, DELETE /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/borrow, POST /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/info, POST /api/func/supplies-borrow/info, GET /api/func/supplies-borrow/qa, GET /api/func/supplies-borrow/supplies, POST /api/func/theme/choose, GET /api/func/theme/get, POST /api/func/zf/classtable, POST /api/func/zf/exam, POST /api/func/zf/midtermscore, POST /api/func/zf/room, POST /api/func/zf/score, POST /api/info, POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/cancel-reject, DELETE /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/qa, POST /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/record, GET /api/stuac/supplies-borrow/student-info, DELETE /api/stuac/supplies-borrow/supplies, GET /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies, PUT /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies-cancel, POST /api/stuac/supplies-borrow/supplies-check, GET /api/stuac/supplies-borrow/supplies-export, POST /api/stuac/supplies-borrow/supplies-import, POST /api/stuac/supplies-borrow/supplies-return, PUT /api/stuac/supplies-borrow/supplies-update, POST /api/user/bind/oauth, POST /api/user/bind/yxy/login, POST /api/user/bind/yxy/send/code, POST /api/user/bind/zf, POST /api/user/create/student, POST /api/user/create/student/wechat, POST /api/user/del, POST /api/user/info, POST /api/user/login, POST /api/user/login/session, POST /api/user/login/wechat, POST /api/user/repass, POST /api/user/theme]
+    seed: [uninit]
+    steps:
+      - {name: "POST /api/admin/announcement/create", request: {method: POST, path: /api/admin/announcement/create}, expect: {code: 200404}}
+      - {name: "POST /api/admin/announcement/delete", request: {method: POST, path: /api/admin/announcement/delete}, expect: {code: 200404}}
+      - {name: "POST /api/admin/announcement/update", request: {method: POST, path: /api/admin/announcement/update}, expect: {code: 200404}}
+      - {name: "POST /api/admin/applist/create", request: {method: POST, path: /api/admin/applist/create}, expect: {code: 200404}}
+      - {name: "POST /api/admin/applist/delete", request: {method: POST, path: /api/admin/applist/delete}, expect: {code: 200404}}
+      - {name: "POST /api/admin/applist/update", request: {method: POST, path: /api/admin/applist/update}, expect: {code: 200404}}
+      - {name: "GET /api/admin/check", request: {method: GET, path: /api/admin/check}, expect: {code: 200404}}
+      - {name: "POST /api/admin/schoolbus/create", request: {method: POST, path: /api/admin/schoolbus/create}, expect: {code: 200404}}
+      - {name: "POST /api/admin/schoolbus/delete", request: {method: POST, path: /api/admin/schoolbus/delete}, expect: {code: 200404}}
+      - {name: "POST /api/admin/schoolbus/update", request: {method: POST, path: /api/admin/schoolbus/update}, expect: {code: 200404}}
+      - {name: "POST /api/admin/set/encrypt", request: {method: POST, path: /api/admin/set/encrypt}, expect: {code: 200404}}
+      - {name: "GET /api/admin/set/reset", request: {method: GET, path: /api/admin/set/reset}, expect: {code: 200404}}
+      - {name: "POST /api/admin/set/systeminfo", request: {method: POST, path: /api/admin/set/systeminfo}, expect: {code: 200404}}
+      - {name: "POST /api/admin/theme/create", request: {method: POST, path: /api/admin/theme/create}, expect: {code: 200404}}
+      - {name: "DELETE /api/admin/theme/delete", request: {method: DELETE, path: /api/admin/theme/delete}, expect: {code: 200404}}
+      - {name: "GET /api/admin/theme/get", request: {method: GET, path: /api/admin/theme/get}, expect: {code: 200404}}
+      - {name: "POST /api/admin/theme/permission/create", request: {method: POST, path: /api/admin/theme/permission/create}, expect: {code: 200404}}
+      - {name: "GET /api/admin/theme/permission/get", request: {method: GET, path: /api/admin/theme/permission/get}, expect: {code: 200404}}
+      - {name: "PUT /api/admin/theme/update", request: {method: PUT, path: /api/admin/theme/update}, expect: {code: 200404}}
+      - {name: "POST /api/admin/user/create", request: {method: POST, path: /api/admin/user/create}, expect: {code: 200404}}
+      - {name: "GET /api/admin/user/status", request: {method: GET, path: /api/admin/user/status}, expect: {code: 200404}}
+      - {name: "POST /api/announcement", request: {method: POST, path: /api/announcement}, expect: {code: 200404}}
+      - {name: "POST /api/applist", request: {method: POST, path: /api/applist}, expect: {code: 200404}}
+      - {name: "DELETE /api/foru/information", request: {method: DELETE, path: /api/foru/information}, expect: {code: 200404}}
+      - {name: "GET /api/foru/information", request: {method: GET, path: /api/foru/information}, expect: {code: 200404}}
+      - {name: "POST /api/foru/information", request: {method: POST, path: /api/foru/information}, expect: {code: 200404}}
+      - {name: "PUT /api/foru/information", request: {method: PUT, path: /api/foru/information}, expect: {code: 200404}}
+      - {name: "DELETE /api/foru/lost", request: {method: DELETE, path: /api/foru/lost}, expect: {code: 200404}}
+      - {name: "GET /api/foru/lost", request: {method: GET, path: /api/foru/lost}, expect: {code: 200404}}
+      - {name: "POST /api/foru/lost", request: {method: POST, path: /api/foru/lost}, expect: {code: 200404}}
+      - {name: "PUT /api/foru/lost", request: {method: PUT, path: /api/foru/lost}, expect: {code: 200404}}
+      - {name: "POST /api/foru/upload_img", request: {method: POST, path: /api/foru/upload_img}, expect: {code: 200404}}
+      - {name: "GET /api/func/bus/announcement", request: {method: GET, path: /api/func/bus/announcement}, expect: {code: 200404}}
+      - {name: "GET /api/func/bus/config", request: {method: GET, path: /api/func/bus/config}, expect: {code: 200404}}
+      - {name: "GET /api/func/bus/info", request: {method: GET, path: /api/func/bus/info}, expect: {code: 200404}}
+      - {name: "GET /api/func/card/balance", request: {method: GET, path: /api/func/card/balance}, expect: {code: 200404}}
+      - {name: "POST /api/func/card/record", request: {method: POST, path: /api/func/card/record}, expect: {code: 200404}}
+      - {name: "GET /api/func/electricity/balance", request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200404}}
+      - {name: "GET /api/func/electricity/consumption", request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200404}}
+      - {name: "POST /api/func/electricity/record", request: {method: POST, path: /api/func/electricity/record}, expect: {code: 200404}}
+      - {name: "GET /api/func/electricity/subscription", request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 200404}}
+      - {name: "POST /api/func/electricity/subscription", request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 200404}}
+      - {name: "GET /api/func/home/get", request: {method: GET, path: /api/func/home/get}, expect: {code: 200404}}
+      - {name: "POST /api/func/home/update", request: {method: POST, path: /api/func/home/update}, expect: {code: 200404}}
+      - {name: "GET /api/func/information", request: {method: GET, path: /api/func/information}, expect: {code: 200404}}
+      - {name: "POST /api/func/lesson/create", request: {method: POST, path: /api/func/lesson/create}, expect: {code: 200404}}
+      - {name: "POST /api/func/lesson/delete", request: {method: POST, path: /api/func/lesson/delete}, expect: {code: 200404}}
+      - {name: "POST /api/func/lesson/get", request: {method: POST, path: /api/func/lesson/get}, expect: {code: 200404}}
+      - {name: "POST /api/func/lesson/update", request: {method: POST, path: /api/func/lesson/update}, expect: {code: 200404}}
+      - {name: "POST /api/func/library/current", request: {method: POST, path: /api/func/library/current}, expect: {code: 200404}}
+      - {name: "POST /api/func/library/history", request: {method: POST, path: /api/func/library/history}, expect: {code: 200404}}
+      - {name: "GET /api/func/lost", request: {method: GET, path: /api/func/lost}, expect: {code: 200404}}
+      - {name: "GET /api/func/lost/kind_list", request: {method: GET, path: /api/func/lost/kind_list}, expect: {code: 200404}}
+      - {name: "DELETE /api/func/supplies-borrow/borrow", request: {method: DELETE, path: /api/func/supplies-borrow/borrow}, expect: {code: 200404}}
+      - {name: "GET /api/func/supplies-borrow/borrow", request: {method: GET, path: /api/func/supplies-borrow/borrow}, expect: {code: 200404}}
+      - {name: "POST /api/func/supplies-borrow/borrow", request: {method: POST, path: /api/func/supplies-borrow/borrow}, expect: {code: 200404}}
+      - {name: "GET /api/func/supplies-borrow/info", request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 200404}}
+      - {name: "POST /api/func/supplies-borrow/info", request: {method: POST, path: /api/func/supplies-borrow/info}, expect: {code: 200404}}
+      - {name: "GET /api/func/supplies-borrow/qa", request: {method: GET, path: /api/func/supplies-borrow/qa}, expect: {code: 200404}}
+      - {name: "GET /api/func/supplies-borrow/supplies", request: {method: GET, path: /api/func/supplies-borrow/supplies}, expect: {code: 200404}}
+      - {name: "POST /api/func/theme/choose", request: {method: POST, path: /api/func/theme/choose}, expect: {code: 200404}}
+      - {name: "GET /api/func/theme/get", request: {method: GET, path: /api/func/theme/get}, expect: {code: 200404}}
+      - {name: "POST /api/func/zf/classtable", request: {method: POST, path: /api/func/zf/classtable}, expect: {code: 200404}}
+      - {name: "POST /api/func/zf/exam", request: {method: POST, path: /api/func/zf/exam}, expect: {code: 200404}}
+      - {name: "POST /api/func/zf/midtermscore", request: {method: POST, path: /api/func/zf/midtermscore}, expect: {code: 200404}}
+      - {name: "POST /api/func/zf/room", request: {method: POST, path: /api/func/zf/room}, expect: {code: 200404}}
+      - {name: "POST /api/func/zf/score", request: {method: POST, path: /api/func/zf/score}, expect: {code: 200404}}
+      - {name: "POST /api/info", request: {method: POST, path: /api/info}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-check", request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-return", request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/cancel-reject", request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject}, expect: {code: 200404}}
+      - {name: "DELETE /api/stuac/supplies-borrow/qa", request: {method: DELETE, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200404}}
+      - {name: "GET /api/stuac/supplies-borrow/qa", request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/qa", request: {method: POST, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200404}}
+      - {name: "PUT /api/stuac/supplies-borrow/qa", request: {method: PUT, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200404}}
+      - {name: "GET /api/stuac/supplies-borrow/record", request: {method: GET, path: /api/stuac/supplies-borrow/record}, expect: {code: 200404}}
+      - {name: "GET /api/stuac/supplies-borrow/student-info", request: {method: GET, path: /api/stuac/supplies-borrow/student-info}, expect: {code: 200404}}
+      - {name: "DELETE /api/stuac/supplies-borrow/supplies", request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200404}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies", request: {method: GET, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies", request: {method: POST, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200404}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies", request: {method: PUT, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-cancel", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-check", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check}, expect: {code: 200404}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies-export", request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-import", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import}, expect: {code: 200404}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-return", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return}, expect: {code: 200404}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies-update", request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update}, expect: {code: 200404}}
+      - {name: "POST /api/user/bind/oauth", request: {method: POST, path: /api/user/bind/oauth}, expect: {code: 200404}}
+      - {name: "POST /api/user/bind/yxy/login", request: {method: POST, path: /api/user/bind/yxy/login}, expect: {code: 200404}}
+      - {name: "POST /api/user/bind/yxy/send/code", request: {method: POST, path: /api/user/bind/yxy/send/code}, expect: {code: 200404}}
+      - {name: "POST /api/user/bind/zf", request: {method: POST, path: /api/user/bind/zf}, expect: {code: 200404}}
+      - {name: "POST /api/user/create/student", request: {method: POST, path: /api/user/create/student}, expect: {code: 200404}}
+      - {name: "POST /api/user/create/student/wechat", request: {method: POST, path: /api/user/create/student/wechat}, expect: {code: 200404}}
+      - {name: "POST /api/user/del", request: {method: POST, path: /api/user/del}, expect: {code: 200404}}
+      - {name: "POST /api/user/info", request: {method: POST, path: /api/user/info}, expect: {code: 200404}}
+      - {name: "POST /api/user/login", request: {method: POST, path: /api/user/login}, expect: {code: 200404}}
+      - {name: "POST /api/user/login/session", request: {method: POST, path: /api/user/login/session}, expect: {code: 200404}}
+      - {name: "POST /api/user/login/wechat", request: {method: POST, path: /api/user/login/wechat}, expect: {code: 200404}}
+      - {name: "POST /api/user/repass", request: {method: POST, path: /api/user/repass}, expect: {code: 200404}}
+      - {name: "POST /api/user/theme", request: {method: POST, path: /api/user/theme}, expect: {code: 200404}}
+
+  - id: SWP-002
+    desc: every /init route returns 200404 after initialization
+    routes: [POST /api/encrypt, GET /api/init, POST /api/systeminfo]
+    seed: [base]
+    steps:
+      - {name: "POST /api/encrypt", request: {method: POST, path: /api/encrypt}, expect: {code: 200404}}
+      - {name: "GET /api/init", request: {method: GET, path: /api/init}, expect: {code: 200404}}
+      - {name: "POST /api/systeminfo", request: {method: POST, path: /api/systeminfo}, expect: {code: 200404}}
+
+  - id: SWP-003
+    desc: every login/admin-guarded route returns 200503 without a session
+    routes: [POST /api/admin/announcement/create, POST /api/admin/announcement/delete, POST /api/admin/announcement/update, POST /api/admin/applist/create, POST /api/admin/applist/delete, POST /api/admin/applist/update, GET /api/admin/check, POST /api/admin/schoolbus/create, POST /api/admin/schoolbus/delete, POST /api/admin/schoolbus/update, POST /api/admin/set/encrypt, GET /api/admin/set/reset, POST /api/admin/set/systeminfo, POST /api/admin/theme/create, DELETE /api/admin/theme/delete, GET /api/admin/theme/get, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get, PUT /api/admin/theme/update, POST /api/admin/user/create, GET /api/admin/user/status, DELETE /api/foru/information, GET /api/foru/information, POST /api/foru/information, PUT /api/foru/information, DELETE /api/foru/lost, GET /api/foru/lost, POST /api/foru/lost, PUT /api/foru/lost, POST /api/foru/upload_img, GET /api/func/bus/announcement, GET /api/func/bus/config, GET /api/func/bus/info, GET /api/func/card/balance, POST /api/func/card/record, GET /api/func/electricity/balance, GET /api/func/electricity/consumption, POST /api/func/electricity/record, GET /api/func/electricity/subscription, POST /api/func/electricity/subscription, GET /api/func/home/get, POST /api/func/home/update, GET /api/func/information, POST /api/func/lesson/create, POST /api/func/lesson/delete, POST /api/func/lesson/get, POST /api/func/lesson/update, POST /api/func/library/current, POST /api/func/library/history, GET /api/func/lost, GET /api/func/lost/kind_list, DELETE /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/borrow, POST /api/func/supplies-borrow/borrow, GET /api/func/supplies-borrow/info, POST /api/func/supplies-borrow/info, GET /api/func/supplies-borrow/qa, GET /api/func/supplies-borrow/supplies, POST /api/func/theme/choose, GET /api/func/theme/get, POST /api/func/zf/classtable, POST /api/func/zf/exam, POST /api/func/zf/midtermscore, POST /api/func/zf/room, POST /api/func/zf/score, POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/cancel-reject, DELETE /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/qa, POST /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/record, GET /api/stuac/supplies-borrow/student-info, DELETE /api/stuac/supplies-borrow/supplies, GET /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies, PUT /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies-cancel, POST /api/stuac/supplies-borrow/supplies-check, GET /api/stuac/supplies-borrow/supplies-export, POST /api/stuac/supplies-borrow/supplies-import, POST /api/stuac/supplies-borrow/supplies-return, PUT /api/stuac/supplies-borrow/supplies-update, POST /api/user/bind/oauth, POST /api/user/bind/yxy/login, POST /api/user/bind/yxy/send/code, POST /api/user/bind/zf, POST /api/user/del, POST /api/user/info, POST /api/user/repass, POST /api/user/theme]
+    seed: [base]
+    steps:
+      - {name: "POST /api/admin/announcement/create", request: {method: POST, path: /api/admin/announcement/create}, expect: {code: 200503}}
+      - {name: "POST /api/admin/announcement/delete", request: {method: POST, path: /api/admin/announcement/delete}, expect: {code: 200503}}
+      - {name: "POST /api/admin/announcement/update", request: {method: POST, path: /api/admin/announcement/update}, expect: {code: 200503}}
+      - {name: "POST /api/admin/applist/create", request: {method: POST, path: /api/admin/applist/create}, expect: {code: 200503}}
+      - {name: "POST /api/admin/applist/delete", request: {method: POST, path: /api/admin/applist/delete}, expect: {code: 200503}}
+      - {name: "POST /api/admin/applist/update", request: {method: POST, path: /api/admin/applist/update}, expect: {code: 200503}}
+      - {name: "GET /api/admin/check", request: {method: GET, path: /api/admin/check}, expect: {code: 200503}}
+      - {name: "POST /api/admin/schoolbus/create", request: {method: POST, path: /api/admin/schoolbus/create}, expect: {code: 200503}}
+      - {name: "POST /api/admin/schoolbus/delete", request: {method: POST, path: /api/admin/schoolbus/delete}, expect: {code: 200503}}
+      - {name: "POST /api/admin/schoolbus/update", request: {method: POST, path: /api/admin/schoolbus/update}, expect: {code: 200503}}
+      - {name: "POST /api/admin/set/encrypt", request: {method: POST, path: /api/admin/set/encrypt}, expect: {code: 200503}}
+      - {name: "GET /api/admin/set/reset", request: {method: GET, path: /api/admin/set/reset}, expect: {code: 200503}}
+      - {name: "POST /api/admin/set/systeminfo", request: {method: POST, path: /api/admin/set/systeminfo}, expect: {code: 200503}}
+      - {name: "POST /api/admin/theme/create", request: {method: POST, path: /api/admin/theme/create}, expect: {code: 200503}}
+      - {name: "DELETE /api/admin/theme/delete", request: {method: DELETE, path: /api/admin/theme/delete}, expect: {code: 200503}}
+      - {name: "GET /api/admin/theme/get", request: {method: GET, path: /api/admin/theme/get}, expect: {code: 200503}}
+      - {name: "POST /api/admin/theme/permission/create", request: {method: POST, path: /api/admin/theme/permission/create}, expect: {code: 200503}}
+      - {name: "GET /api/admin/theme/permission/get", request: {method: GET, path: /api/admin/theme/permission/get}, expect: {code: 200503}}
+      - {name: "PUT /api/admin/theme/update", request: {method: PUT, path: /api/admin/theme/update}, expect: {code: 200503}}
+      - {name: "POST /api/admin/user/create", request: {method: POST, path: /api/admin/user/create}, expect: {code: 200503}}
+      - {name: "GET /api/admin/user/status", request: {method: GET, path: /api/admin/user/status}, expect: {code: 200503}}
+      - {name: "DELETE /api/foru/information", request: {method: DELETE, path: /api/foru/information}, expect: {code: 200503}}
+      - {name: "GET /api/foru/information", request: {method: GET, path: /api/foru/information}, expect: {code: 200503}}
+      - {name: "POST /api/foru/information", request: {method: POST, path: /api/foru/information}, expect: {code: 200503}}
+      - {name: "PUT /api/foru/information", request: {method: PUT, path: /api/foru/information}, expect: {code: 200503}}
+      - {name: "DELETE /api/foru/lost", request: {method: DELETE, path: /api/foru/lost}, expect: {code: 200503}}
+      - {name: "GET /api/foru/lost", request: {method: GET, path: /api/foru/lost}, expect: {code: 200503}}
+      - {name: "POST /api/foru/lost", request: {method: POST, path: /api/foru/lost}, expect: {code: 200503}}
+      - {name: "PUT /api/foru/lost", request: {method: PUT, path: /api/foru/lost}, expect: {code: 200503}}
+      - {name: "POST /api/foru/upload_img", request: {method: POST, path: /api/foru/upload_img}, expect: {code: 200503}}
+      - {name: "GET /api/func/bus/announcement", request: {method: GET, path: /api/func/bus/announcement}, expect: {code: 200503}}
+      - {name: "GET /api/func/bus/config", request: {method: GET, path: /api/func/bus/config}, expect: {code: 200503}}
+      - {name: "GET /api/func/bus/info", request: {method: GET, path: /api/func/bus/info}, expect: {code: 200503}}
+      - {name: "GET /api/func/card/balance", request: {method: GET, path: /api/func/card/balance}, expect: {code: 200503}}
+      - {name: "POST /api/func/card/record", request: {method: POST, path: /api/func/card/record}, expect: {code: 200503}}
+      - {name: "GET /api/func/electricity/balance", request: {method: GET, path: /api/func/electricity/balance}, expect: {code: 200503}}
+      - {name: "GET /api/func/electricity/consumption", request: {method: GET, path: /api/func/electricity/consumption}, expect: {code: 200503}}
+      - {name: "POST /api/func/electricity/record", request: {method: POST, path: /api/func/electricity/record}, expect: {code: 200503}}
+      - {name: "GET /api/func/electricity/subscription", request: {method: GET, path: /api/func/electricity/subscription}, expect: {code: 200503}}
+      - {name: "POST /api/func/electricity/subscription", request: {method: POST, path: /api/func/electricity/subscription}, expect: {code: 200503}}
+      - {name: "GET /api/func/home/get", request: {method: GET, path: /api/func/home/get}, expect: {code: 200503}}
+      - {name: "POST /api/func/home/update", request: {method: POST, path: /api/func/home/update}, expect: {code: 200503}}
+      - {name: "GET /api/func/information", request: {method: GET, path: /api/func/information}, expect: {code: 200503}}
+      - {name: "POST /api/func/lesson/create", request: {method: POST, path: /api/func/lesson/create}, expect: {code: 200503}}
+      - {name: "POST /api/func/lesson/delete", request: {method: POST, path: /api/func/lesson/delete}, expect: {code: 200503}}
+      - {name: "POST /api/func/lesson/get", request: {method: POST, path: /api/func/lesson/get}, expect: {code: 200503}}
+      - {name: "POST /api/func/lesson/update", request: {method: POST, path: /api/func/lesson/update}, expect: {code: 200503}}
+      - {name: "POST /api/func/library/current", request: {method: POST, path: /api/func/library/current}, expect: {code: 200503}}
+      - {name: "POST /api/func/library/history", request: {method: POST, path: /api/func/library/history}, expect: {code: 200503}}
+      - {name: "GET /api/func/lost", request: {method: GET, path: /api/func/lost}, expect: {code: 200503}}
+      - {name: "GET /api/func/lost/kind_list", request: {method: GET, path: /api/func/lost/kind_list}, expect: {code: 200503}}
+      - {name: "DELETE /api/func/supplies-borrow/borrow", request: {method: DELETE, path: /api/func/supplies-borrow/borrow}, expect: {code: 200503}}
+      - {name: "GET /api/func/supplies-borrow/borrow", request: {method: GET, path: /api/func/supplies-borrow/borrow}, expect: {code: 200503}}
+      - {name: "POST /api/func/supplies-borrow/borrow", request: {method: POST, path: /api/func/supplies-borrow/borrow}, expect: {code: 200503}}
+      - {name: "GET /api/func/supplies-borrow/info", request: {method: GET, path: /api/func/supplies-borrow/info}, expect: {code: 200503}}
+      - {name: "POST /api/func/supplies-borrow/info", request: {method: POST, path: /api/func/supplies-borrow/info}, expect: {code: 200503}}
+      - {name: "GET /api/func/supplies-borrow/qa", request: {method: GET, path: /api/func/supplies-borrow/qa}, expect: {code: 200503}}
+      - {name: "GET /api/func/supplies-borrow/supplies", request: {method: GET, path: /api/func/supplies-borrow/supplies}, expect: {code: 200503}}
+      - {name: "POST /api/func/theme/choose", request: {method: POST, path: /api/func/theme/choose}, expect: {code: 200503}}
+      - {name: "GET /api/func/theme/get", request: {method: GET, path: /api/func/theme/get}, expect: {code: 200503}}
+      - {name: "POST /api/func/zf/classtable", request: {method: POST, path: /api/func/zf/classtable}, expect: {code: 200503}}
+      - {name: "POST /api/func/zf/exam", request: {method: POST, path: /api/func/zf/exam}, expect: {code: 200503}}
+      - {name: "POST /api/func/zf/midtermscore", request: {method: POST, path: /api/func/zf/midtermscore}, expect: {code: 200503}}
+      - {name: "POST /api/func/zf/room", request: {method: POST, path: /api/func/zf/room}, expect: {code: 200503}}
+      - {name: "POST /api/func/zf/score", request: {method: POST, path: /api/func/zf/score}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-check", request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-return", request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/cancel-reject", request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject}, expect: {code: 200503}}
+      - {name: "DELETE /api/stuac/supplies-borrow/qa", request: {method: DELETE, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200503}}
+      - {name: "GET /api/stuac/supplies-borrow/qa", request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/qa", request: {method: POST, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200503}}
+      - {name: "PUT /api/stuac/supplies-borrow/qa", request: {method: PUT, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200503}}
+      - {name: "GET /api/stuac/supplies-borrow/record", request: {method: GET, path: /api/stuac/supplies-borrow/record}, expect: {code: 200503}}
+      - {name: "GET /api/stuac/supplies-borrow/student-info", request: {method: GET, path: /api/stuac/supplies-borrow/student-info}, expect: {code: 200503}}
+      - {name: "DELETE /api/stuac/supplies-borrow/supplies", request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200503}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies", request: {method: GET, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies", request: {method: POST, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200503}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies", request: {method: PUT, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-cancel", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-check", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check}, expect: {code: 200503}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies-export", request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-import", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import}, expect: {code: 200503}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-return", request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return}, expect: {code: 200503}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies-update", request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update}, expect: {code: 200503}}
+      - {name: "POST /api/user/bind/oauth", request: {method: POST, path: /api/user/bind/oauth}, expect: {code: 200503}}
+      - {name: "POST /api/user/bind/yxy/login", request: {method: POST, path: /api/user/bind/yxy/login}, expect: {code: 200503}}
+      - {name: "POST /api/user/bind/yxy/send/code", request: {method: POST, path: /api/user/bind/yxy/send/code}, expect: {code: 200503}}
+      - {name: "POST /api/user/bind/zf", request: {method: POST, path: /api/user/bind/zf}, expect: {code: 200503}}
+      - {name: "POST /api/user/del", request: {method: POST, path: /api/user/del}, expect: {code: 200503}}
+      - {name: "POST /api/user/info", request: {method: POST, path: /api/user/info}, expect: {code: 200503}}
+      - {name: "POST /api/user/repass", request: {method: POST, path: /api/user/repass}, expect: {code: 200503}}
+      - {name: "POST /api/user/theme", request: {method: POST, path: /api/user/theme}, expect: {code: 200503}}
+
+  - id: SWP-004
+    desc: "every admin/foru/stuac route returns 200502 for a logged-in ordinary student (Step 6.1-b5, generated from doc/swagger x-auth)"
+    routes: [POST /api/admin/announcement/create, POST /api/admin/announcement/delete, POST /api/admin/announcement/update, POST /api/admin/applist/create, POST /api/admin/applist/delete, POST /api/admin/applist/update, GET /api/admin/check, POST /api/admin/schoolbus/create, POST /api/admin/schoolbus/delete, POST /api/admin/schoolbus/update, POST /api/admin/set/encrypt, GET /api/admin/set/reset, POST /api/admin/set/systeminfo, POST /api/admin/theme/create, DELETE /api/admin/theme/delete, GET /api/admin/theme/get, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get, PUT /api/admin/theme/update, POST /api/admin/user/create, GET /api/admin/user/status, DELETE /api/foru/information, GET /api/foru/information, POST /api/foru/information, PUT /api/foru/information, DELETE /api/foru/lost, GET /api/foru/lost, POST /api/foru/lost, PUT /api/foru/lost, POST /api/foru/upload_img, POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-return, POST /api/stuac/supplies-borrow/cancel-reject, DELETE /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/qa, POST /api/stuac/supplies-borrow/qa, PUT /api/stuac/supplies-borrow/qa, GET /api/stuac/supplies-borrow/record, GET /api/stuac/supplies-borrow/student-info, DELETE /api/stuac/supplies-borrow/supplies, GET /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies, PUT /api/stuac/supplies-borrow/supplies, POST /api/stuac/supplies-borrow/supplies-cancel, POST /api/stuac/supplies-borrow/supplies-check, GET /api/stuac/supplies-borrow/supplies-export, POST /api/stuac/supplies-borrow/supplies-import, POST /api/stuac/supplies-borrow/supplies-return, PUT /api/stuac/supplies-borrow/supplies-update]
+    seed: [base]
+    steps:
+      - {name: login ordinary student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+      - {name: "POST /api/admin/announcement/create", actor: student, request: {method: POST, path: /api/admin/announcement/create}, expect: {code: 200502}}
+      - {name: "POST /api/admin/announcement/delete", actor: student, request: {method: POST, path: /api/admin/announcement/delete}, expect: {code: 200502}}
+      - {name: "POST /api/admin/announcement/update", actor: student, request: {method: POST, path: /api/admin/announcement/update}, expect: {code: 200502}}
+      - {name: "POST /api/admin/applist/create", actor: student, request: {method: POST, path: /api/admin/applist/create}, expect: {code: 200502}}
+      - {name: "POST /api/admin/applist/delete", actor: student, request: {method: POST, path: /api/admin/applist/delete}, expect: {code: 200502}}
+      - {name: "POST /api/admin/applist/update", actor: student, request: {method: POST, path: /api/admin/applist/update}, expect: {code: 200502}}
+      - {name: "GET /api/admin/check", actor: student, request: {method: GET, path: /api/admin/check}, expect: {code: 200502}}
+      - {name: "POST /api/admin/schoolbus/create", actor: student, request: {method: POST, path: /api/admin/schoolbus/create}, expect: {code: 200502}}
+      - {name: "POST /api/admin/schoolbus/delete", actor: student, request: {method: POST, path: /api/admin/schoolbus/delete}, expect: {code: 200502}}
+      - {name: "POST /api/admin/schoolbus/update", actor: student, request: {method: POST, path: /api/admin/schoolbus/update}, expect: {code: 200502}}
+      - {name: "POST /api/admin/set/encrypt", actor: student, request: {method: POST, path: /api/admin/set/encrypt}, expect: {code: 200502}}
+      - {name: "GET /api/admin/set/reset", actor: student, request: {method: GET, path: /api/admin/set/reset}, expect: {code: 200502}}
+      - {name: "POST /api/admin/set/systeminfo", actor: student, request: {method: POST, path: /api/admin/set/systeminfo}, expect: {code: 200502}}
+      - {name: "POST /api/admin/theme/create", actor: student, request: {method: POST, path: /api/admin/theme/create}, expect: {code: 200502}}
+      - {name: "DELETE /api/admin/theme/delete", actor: student, request: {method: DELETE, path: /api/admin/theme/delete}, expect: {code: 200502}}
+      - {name: "GET /api/admin/theme/get", actor: student, request: {method: GET, path: /api/admin/theme/get}, expect: {code: 200502}}
+      - {name: "POST /api/admin/theme/permission/create", actor: student, request: {method: POST, path: /api/admin/theme/permission/create}, expect: {code: 200502}}
+      - {name: "GET /api/admin/theme/permission/get", actor: student, request: {method: GET, path: /api/admin/theme/permission/get}, expect: {code: 200502}}
+      - {name: "PUT /api/admin/theme/update", actor: student, request: {method: PUT, path: /api/admin/theme/update}, expect: {code: 200502}}
+      - {name: "POST /api/admin/user/create", actor: student, request: {method: POST, path: /api/admin/user/create}, expect: {code: 200502}}
+      - {name: "GET /api/admin/user/status", actor: student, request: {method: GET, path: /api/admin/user/status}, expect: {code: 200502}}
+      - {name: "DELETE /api/foru/information", actor: student, request: {method: DELETE, path: /api/foru/information}, expect: {code: 200502}}
+      - {name: "GET /api/foru/information", actor: student, request: {method: GET, path: /api/foru/information}, expect: {code: 200502}}
+      - {name: "POST /api/foru/information", actor: student, request: {method: POST, path: /api/foru/information}, expect: {code: 200502}}
+      - {name: "PUT /api/foru/information", actor: student, request: {method: PUT, path: /api/foru/information}, expect: {code: 200502}}
+      - {name: "DELETE /api/foru/lost", actor: student, request: {method: DELETE, path: /api/foru/lost}, expect: {code: 200502}}
+      - {name: "GET /api/foru/lost", actor: student, request: {method: GET, path: /api/foru/lost}, expect: {code: 200502}}
+      - {name: "POST /api/foru/lost", actor: student, request: {method: POST, path: /api/foru/lost}, expect: {code: 200502}}
+      - {name: "PUT /api/foru/lost", actor: student, request: {method: PUT, path: /api/foru/lost}, expect: {code: 200502}}
+      - {name: "POST /api/foru/upload_img", actor: student, request: {method: POST, path: /api/foru/upload_img}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-check", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/batch-supplies-return", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/cancel-reject", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/cancel-reject}, expect: {code: 200502}}
+      - {name: "DELETE /api/stuac/supplies-borrow/qa", actor: student, request: {method: DELETE, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200502}}
+      - {name: "GET /api/stuac/supplies-borrow/qa", actor: student, request: {method: GET, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/qa", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200502}}
+      - {name: "PUT /api/stuac/supplies-borrow/qa", actor: student, request: {method: PUT, path: /api/stuac/supplies-borrow/qa}, expect: {code: 200502}}
+      - {name: "GET /api/stuac/supplies-borrow/record", actor: student, request: {method: GET, path: /api/stuac/supplies-borrow/record}, expect: {code: 200502}}
+      - {name: "GET /api/stuac/supplies-borrow/student-info", actor: student, request: {method: GET, path: /api/stuac/supplies-borrow/student-info}, expect: {code: 200502}}
+      - {name: "DELETE /api/stuac/supplies-borrow/supplies", actor: student, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200502}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies", actor: student, request: {method: GET, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200502}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies", actor: student, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-cancel", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-check", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-check}, expect: {code: 200502}}
+      - {name: "GET /api/stuac/supplies-borrow/supplies-export", actor: student, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-import", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-import}, expect: {code: 200502}}
+      - {name: "POST /api/stuac/supplies-borrow/supplies-return", actor: student, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-return}, expect: {code: 200502}}
+      - {name: "PUT /api/stuac/supplies-borrow/supplies-update", actor: student, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies-update}, expect: {code: 200502}}

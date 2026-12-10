@@ -1,0 +1,61 @@
+OP POST /api/announcement steps=10 successValidated=8 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=7 successValidated=6 nonJSON=0 codesSeen=[200500] unverifiedCodes=[200404]
+OP POST /api/info steps=7 successValidated=5 nonJSON=0 codesSeen=[200404] unverifiedCodes=[]
+UNVERIFIED POST /api/applist: error codes never observed: 200404
+ERROR SYS-001 / info (POST /api/info): $.data.week: expected string, got float64
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[1]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[2]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[3]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[4]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[5]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[6]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[7]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[8]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[9]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[10]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[11]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[12]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[13]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[14]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[15]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[16]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[17]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[18]: undocumented field "publishTime"
+ERROR SYS-001 / announcements populated (more than the limit of 20) (POST /api/announcement): $.data[19]: undocumented field "publishTime"
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[0]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[1]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[2]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[3]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[4]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[5]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[6]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[7]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[8]: documented field "extra" missing from the response
+ERROR SYS-001 / applist populated (more than the limit of 10) (POST /api/applist): $.data[9]: documented field "extra" missing from the response
+ERROR INI-002 / info after init with missing keys (POST /api/info): $.data.week: expected string, got float64
+ERROR ADM-010 / list (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR ADM-010 / list (POST /api/announcement): $.data[1]: undocumented field "publishTime"
+ERROR ADM-010 / list after (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR ADM-011 / list rows with NULL title, content and publish_time (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR ADM-011 / list rows with NULL title, content and publish_time (POST /api/announcement): $.data[1]: undocumented field "publishTime"
+ERROR ADM-011 / list rows with NULL title, content and publish_time (POST /api/announcement): $.data[2]: undocumented field "publishTime"
+ERROR ADM-011 / list after update (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR ADM-011 / list after update (POST /api/announcement): $.data[1]: undocumented field "publishTime"
+ERROR ADM-011 / list after update (POST /api/announcement): $.data[2]: undocumented field "publishTime"
+ERROR ADM-011 / list fails when the table is unavailable (POST /api/announcement): business code 200500 missing from x-error-codes [200404]
+ERROR ADM-011 / list after the table is restored (POST /api/announcement): $.data[0]: undocumented field "publishTime"
+ERROR ADM-011 / list after the table is restored (POST /api/announcement): $.data[1]: undocumented field "publishTime"
+ERROR ADM-011 / list after the table is restored (POST /api/announcement): $.data[2]: undocumented field "publishTime"
+ERROR ADM-020 / list (POST /api/applist): $.data[0]: documented field "extra" missing from the response
+ERROR ADM-021 / list rows with NULL columns (POST /api/applist): $.data[0]: documented field "extra" missing from the response
+ERROR ADM-021 / list rows with NULL columns (POST /api/applist): $.data[1]: documented field "extra" missing from the response
+ERROR ADM-021 / list after writes (POST /api/applist): $.data[0]: documented field "extra" missing from the response
+ERROR ADM-021 / list after writes (POST /api/applist): $.data[1]: documented field "extra" missing from the response
+ERROR ADM-021 / list after the table is restored (POST /api/applist): $.data[0]: documented field "extra" missing from the response
+ERROR ADM-021 / list after the table is restored (POST /api/applist): $.data[1]: documented field "extra" missing from the response
+ERROR ADM-040 / info after (POST /api/info): $.data.week: expected string, got float64
+ERROR ADM-042 / info warms the cache (POST /api/info): $.data.week: expected string, got float64
+ERROR ADM-042 / info still served from Redis (POST /api/info): $.data.week: expected string, got float64
+operations=3 matchedSteps=24 errors=55 unverified=1
+exit status 1

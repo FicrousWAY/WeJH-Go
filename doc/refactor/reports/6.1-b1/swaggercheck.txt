@@ -1,0 +1,5 @@
+OP POST /api/announcement steps=10 successValidated=8 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=7 successValidated=6 nonJSON=0 codesSeen=[200500] unverifiedCodes=[200404]
+OP POST /api/info steps=7 successValidated=5 nonJSON=0 codesSeen=[200404] unverifiedCodes=[]
+UNVERIFIED POST /api/applist: error codes never observed: 200404
+operations=3 matchedSteps=24 errors=0 unverified=1

@@ -35,6 +35,19 @@ type excelQuery struct {
 }
 
 // InsertSuppliesRecord 适配 POST /api/stuac/supplies-borrow/supplies-import。
+//
+//	@Summary		导入借用记录
+//	@Description	库存不足返回 200520。已存联系方式无法解密时旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		suppliesRecordForm	true	"借用记录"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503,200520]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-import [post]
 func InsertSuppliesRecord(svc supplies.ImportExportService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesRecordForm
@@ -64,6 +77,17 @@ func InsertSuppliesRecord(svc supplies.ImportExportService, users user.Service) 
 
 // ExportSuppliesRecord 适配 GET /api/stuac/supplies-borrow/supplies-export?campus=。
 // 表格的样式、列宽、表头与单元格内容与旧版逐行一致；文件保存在 ./files，返回文件 URL 前缀加文件名。
+//
+//	@Summary		导出借用记录
+//	@Description	生成 Excel 文件，data 为文件地址。
+//	@Tags			stuac
+//	@Produce		json
+//	@Param			campus	query		int	true	"校区"
+//	@Success		200		{object}	Envelope{data=string}
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-export [get]
 func ExportSuppliesRecord(svc supplies.ImportExportService, users user.Service, fileURLPrefix func() string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data excelQuery

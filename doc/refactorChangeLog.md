@@ -598,3 +598,48 @@ Append execution records using the template in `doc/claudeCodeRefactor.en.md`. P
 - Evidence: doc/refactor/reports/5.4-a5/mutation2*.
 - Step 5.4 completion recorded as D-043. Open: H-1.
 - Next action: Phase 6 Step 6.1 (DTO-backed Swagger operation documentation).
+
+### 2026-12-09 SGT — Step 6.1 batch b1 (Swagger pipeline + system group) — PASS
+- Objective and reason: code-derived Swagger checked against real responses (D-044).
+- Changed files and functions: main.go (general annotations); doc/swagger/md/api.md; doc/swagger/swagger.{json,yaml} (generated); app/compat/legacy/envelope.go (Envelope); sysconfig.go (systemInfoDTO, Info annotations); announcement.go and applist.go (annotations); tests/contract/harness/main.go (StepResult.Method/Path); new tests/contract/tools/swaggercheck; Makefile (swagger, verify-swagger); tests/contract/scenarios/00_engine_system.yaml (SYS-002 applist step, routes list); new doc/refactor/plan-swagger.md.
+- Corrections (retained): the first swag download failed on a sum.golang.org EOF; the retry succeeded (checksums never bypassed). Extension values must be JSON (`"initialized"`). The first descriptions claimed id-descending order; the legacy queries have no ORDER BY, so the text was corrected. The first checker run reported 5 errors for text/plain error responses, which turned out to be the legacy quirk now documented; the checker judges envelopes by body and still requires application/json for success.
+- Commands executed and exit codes: build/vet 0, unit tests 0, gofmt clean, funccomment (compat, main, swaggercheck, harness) missing=0. `make swagger` twice gives byte-identical output. `make verify-swagger` (reports/6.1-b1/equivalence) exit 0: 80 scenarios, 853 steps, 0 failed, 103/103; swaggercheck operations=3, matchedSteps=25, errors=0, unverified=0. Negative spec: 55 errors (exit 1). Perturbation 8/8.
+- Evidence paths: doc/refactor/reports/6.1-b1/.
+- Rollback procedure for this batch: revert the files above and delete doc/swagger and swaggercheck.
+- Next action: 6.1-b2 (user group).
+
+### 2026-12-10 SGT — Step 6.1 batch b2 (user group) — PASS
+- Objective and reason: document the 13 user operations, with every documented code observed or explicitly justified (D-045).
+- Changed files and functions: new app/compat/legacy/userdto.go (DTOs, userInfoDTO moved from session.go); login.go (AuthByPassword, AuthBySession, WeChatLogin responses and annotations); session.go, account.go, bind.go, themePreference.go (annotations, theme DTO); envelope.go (x-nullable); new tests/contract/scenarios/01_sweeps.yaml; tests/contract/scenarios/20_user.yaml (+9 steps); tests/contract/scenarios-slow/61_lifecycle.yaml (+1 step); tests/contract/tools/swaggercheck (multi-report, no-response skip, per-code items, allowlist); new doc/refactor/swaggerUnverified.csv; Makefile verify-swagger (adds the slow suite); doc/swagger regenerated.
+- Corrections (retained): 200506 was wrongly listed for the funnel binds and is removed. The first full run reported LIF-004 (status -1, connection cut at shutdown) as undocumented, so the checker now skips no-response steps. An assertion in the edit script stopped the bind.go edit because the template appears twice; the edit was redone (the YAML edit had already been applied and run).
+- Commands executed and exit codes: build/vet 0, unit tests 0, gofmt clean, funccomment missing=0, `make swagger` deterministic. Sweeps alone: 3 scenarios, 195 steps, 0 failed, 103/103. Targeted user scenarios: 53 steps, 0 failed. `make verify-swagger` (reports/6.1-b2/equivalence): gate 83 scenarios, 1056 steps, 0 failed, 103/103; slow 7 scenarios, 68 steps, 0 failed; swaggercheck (rerun after the checker changes, reports/6.1-b2/swaggercheck.txt) exit 0: operations=16, matchedSteps=298, errors=0, 8 accepted unverified items.
+- Evidence paths: doc/refactor/reports/6.1-b2/.
+- Rollback procedure for this batch: revert the files above.
+- Next action: 6.1-b3 (func: class schedule, academic, library, yxy).
+
+### 2026-12-10 SGT — Step 6.1 batch b3 (func query group) — PASS
+- Objective and reason: document the 21 lesson/zf/library/electricity/bus/card operations, with every documented code observed (D-046).
+- Changed files: new app/compat/legacy/funcdto.go (RawEnvelope, yxy documentation DTOs); annotations in lesson.go, academic.go, yxy.go, sysconfig.go (GetBusConfig); tests/contract/scenarios/30_func_basic.yaml (+FUN-026, 25 steps); tests/contract/scenarios/31_yxy.yaml (+YXY-006, 4 steps); doc/swagger regenerated.
+- First full run: 0 schema errors and 18 unobserved codes (zf/library 200500/200501/200504/200526/200527, electricity 200507/200528). Targeted steps were added for each one; none was allowlisted.
+- Commands executed and exit codes: build/vet 0, unit tests 0, gofmt clean, funccomment missing=0, `make swagger` deterministic. Targeted run: 2 scenarios, 28 steps, 0 failed. `make verify-swagger` (reports/6.1-b3/equivalence) exit 0: gate 85 scenarios, 1084 steps, 0 failed, 103/103; slow 7/68, 0 failed; swaggercheck operations=37, matchedSteps=552, errors=0, 8 accepted (b2 allowlist).
+- Evidence paths: doc/refactor/reports/6.1-b3/.
+- Rollback procedure for this batch: revert the files above.
+- Next action: 6.1-b4 (func: home/lost/notice/supplies/theme).
+
+### 2026-12-10 SGT — Step 6.1 batch b4 (func content group) — PASS
+- Objective and reason: document the 14 home/lost/notice/supplies/theme operations (D-047).
+- Changed files: funcdto.go (lost page, supply group, user themes DTOs; 10 nullable list envelopes); annotations in customizeHome.go, lostfound.go, notice.go, supplies.go, supply.go, borrow.go, theme.go; success types switched to the nullable list envelopes in applist.go, announcement.go, lesson.go, yxy.go; tests/contract/tools/swaggercheck (documented empty-body 5xx); tests/contract/scenarios/40_lost_notice.yaml (+1 step); doc/swagger regenerated.
+- Corrections (retained): the first draft documented HTTP 500 for a missing `page_size`, but the probe run showed 200500, so the docs were fixed. The first full run reported 1 error (supplies list `data: null` undocumented), fixed with the nullable list envelopes.
+- Commands executed and exit codes: build/vet 0, unit tests 0, gofmt clean, funccomment missing=0, `make swagger` deterministic. `make verify-swagger` (reports/6.1-b4/equivalence): gate 85 scenarios, 1085 steps, 0 failed, 103/103; slow 7/68, 0 failed; swaggercheck exit 2 (1 error). After the annotation-only fix, swaggercheck was rerun on the same reports (reports/6.1-b4/swaggercheck.txt), exit 0: operations=51, matchedSteps=696, errors=0, 8 accepted (b2 allowlist). No runtime code changed between the gate run and the recheck.
+- Evidence paths: doc/refactor/reports/6.1-b4/.
+- Rollback procedure for this batch: revert the files above.
+- Next action: 6.1-b5 (admin/foru/stuac/init).
+
+### 2026-12-10 SGT — Step 6.1 batch b5 (admin/foru/stuac/init) — PASS; Step 6.1 complete
+- Objective and reason: document the last 52 operations and close Step 6.1, with every documented code observed or allowlisted with a reason (D-048).
+- Changed files: annotations in account.go, announcement.go, applist.go, schoolbus.go, sysconfig.go (+2 documentation-only functions), theme.go, upload.go, lostfound.go, notice.go, supplies.go, supply.go, supplyexcel.go, adminborrow.go; funcdto.go (admin DTOs, AdminSupplyGroupListEnvelope); tests/contract/scenarios/01_sweeps.yaml (+SWP-004, 50 steps); 10_admin.yaml (+ADM-043); 50_supplies.yaml (+SUP-030); 40_lost_notice.yaml (+LST-030); doc/swagger/md/api.md (init routes); doc/swagger regenerated.
+- Corrections (retained): the annotation script stopped at UploadImg (two-line doc comment) and was resumed idempotently. The GetThemePermission description first said the default themes were excluded; the observed response shows they are included, so it was corrected. 200501 was removed from /admin/user/status (unreachable). First full run: 0 schema errors and 11 unobserved codes. 10 were covered by new steps; 1 was removed as unreachable.
+- Commands executed and exit codes: build/vet 0, unit tests 0, gofmt clean, funccomment missing=0, `make swagger` deterministic. SWP-004 alone: 50 steps, 0 failed. Targeted run: 3 scenarios, 13 steps, 0 failed. `make verify-swagger` (reports/6.1-b5/equivalence) exit 0: gate 89 scenarios, 1148 steps, 0 failed, 103/103; slow 7/68, 0 failed; swaggercheck operations=103, matchedSteps=1210, errors=0, 8 accepted. `make verify-harness-sensitivity` (reports/6.1-b5/sensitivity) 8/8 detected, overall=0.
+- Evidence paths: doc/refactor/reports/6.1-b5/.
+- Rollback procedure for this batch: revert the files above.
+- Next action: Step 6.2 (Swagger UI exposure). This needs owner decisions first: mount path and production exposure, /api/health, where the docs are published, and Q-004/Q-005.

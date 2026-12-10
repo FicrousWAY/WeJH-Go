@@ -1,0 +1,25 @@
+OP POST /api/announcement steps=11 successValidated=8 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=9 successValidated=6 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/info steps=8 successValidated=5 nonJSON=0 codesSeen=[200404] unverifiedCodes=[]
+OP POST /api/user/bind/oauth steps=8 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200526] unverifiedCodes=[200527]
+OP POST /api/user/bind/yxy/login steps=12 successValidated=3 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200509 200517 200528] unverifiedCodes=[]
+OP POST /api/user/bind/yxy/send/code steps=10 successValidated=1 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200507 200517 200524] unverifiedCodes=[]
+OP POST /api/user/bind/zf steps=18 successValidated=9 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/user/create/student steps=12 successValidated=3 nonJSON=0 codesSeen=[200404 200500 200501 200506 200508 200510 200511] unverifiedCodes=[]
+OP POST /api/user/create/student/wechat steps=3 successValidated=0 nonJSON=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200506,200508,200510,200511]
+OP POST /api/user/del steps=10 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200510 200513] unverifiedCodes=[]
+OP POST /api/user/info steps=18 successValidated=11 nonJSON=0 codesSeen=[200404 200503] unverifiedCodes=[]
+OP POST /api/user/login steps=139 successValidated=126 nonJSON=0 codesSeen=[200404 200500 200501 200503 200504 200506] unverifiedCodes=[]
+OP POST /api/user/login/session steps=8 successValidated=4 nonJSON=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/user/login/wechat steps=4 successValidated=0 nonJSON=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200503]
+OP POST /api/user/repass steps=13 successValidated=2 nonJSON=0 codesSeen=[200404 200500 200501 200503 200506 200510 200511 200513 200529] unverifiedCodes=[]
+OP POST /api/user/theme steps=15 successValidated=5 nonJSON=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+ACCEPTED POST /api/user/bind/oauth: error code never observed: 200527 -- same PickFunnelHost path verified on /user/bind/zf with the breaker open (slow suite LIF-001); opening the oauth breaker needs a second 51-failure run
+ACCEPTED POST /api/user/create/student/wechat: success schema never validated -- G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness; only failures before it are observed
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200506 -- G-1: reached only after a successful WeChat exchange; same user-center path verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200508 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200510 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200511 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/login/wechat: success schema never validated -- G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness
+ACCEPTED POST /api/user/login/wechat: error code never observed: 200503 -- G-1: user lookup happens only after a successful WeChat exchange
+operations=16 matchedSteps=298 errors=0 unverified=8

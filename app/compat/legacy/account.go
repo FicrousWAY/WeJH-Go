@@ -73,6 +73,17 @@ func finishRegistration(c *gin.Context, themes theme.Service, u *user.User, stud
 } // 完成注册
 
 // CreateStudentUser 适配 POST /api/user/create/student；学号、用户名、身份证号先转大写。
+//
+//	@Summary		注册学生账号
+//	@Description	学号、用户名、身份证号先转为大写；在统一用户中心注册（通行证已存在时视为成功），本地创建用户与默认主题权限后设置 session Cookie。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createStudentUserForm	true	"注册信息"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200506,200508,200510,200511]
+//	@x-init-state	"initialized"
+//	@Router			/user/create/student [post]
 func CreateStudentUser(users user.Service, themes theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createStudentUserForm
@@ -94,6 +105,17 @@ func CreateStudentUser(users user.Service, themes theme.Service) gin.HandlerFunc
 } // 适配旧版学生注册
 
 // BindOrCreateStudentUserFromWechat 适配 POST /api/user/create/student/wechat；先换取 openID，再转大写并注册。
+//
+//	@Summary		小程序注册学生账号
+//	@Description	先用 code 换取 openID（失败或该 openID 已绑定用户时返回 200500），其余同注册学生账号，并把 openID 写入新用户。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		createStudentUserWechatForm	true	"注册信息"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200506,200508,200510,200511]
+//	@x-init-state	"initialized"
+//	@Router			/user/create/student/wechat [post]
 func BindOrCreateStudentUserFromWechat(users user.Service, themes theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createStudentUserWechatForm
@@ -134,6 +156,18 @@ func checkAccountOwner(c *gin.Context, users user.Service, studentID string) *us
 } // 校验账号归属
 
 // DelAccount 适配 POST /api/user/del。
+//
+//	@Summary		注销账号
+//	@Description	stuid 必须等于当前用户名（否则 200513）；先在统一用户中心注销，再删除本地用户。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		accountIdentityForm	true	"学号与身份证号"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200506,200510,200513]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/del [post]
 func DelAccount(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm accountIdentityForm
@@ -154,6 +188,18 @@ func DelAccount(users user.Service) gin.HandlerFunc {
 } // 适配旧版注销账号
 
 // ResetPass 适配 POST /api/user/repass。
+//
+//	@Summary		重置密码
+//	@Description	stuid 必须等于当前用户名（否则 200513）；先在统一用户中心重置，再更新本地密码。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		rePassForm	true	"学号、身份证号与新密码"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200506,200510,200511,200513,200529]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/repass [post]
 func ResetPass(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm rePassForm
@@ -174,6 +220,18 @@ func ResetPass(users user.Service) gin.HandlerFunc {
 } // 适配旧版重置密码
 
 // CreateAdminAccount 适配 POST /api/admin/user/create；与旧版一致，请求体字段不校验。
+//
+//	@Summary		创建管理账号
+//	@Description	与旧版一致，请求体字段不校验。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		adminAccountForm	true	"账号"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/user/create [post]
 func CreateAdminAccount(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm adminAccountForm
@@ -190,6 +248,17 @@ func CreateAdminAccount(users user.Service) gin.HandlerFunc {
 } // 适配旧版创建管理账号
 
 // GetUserBindStatus 适配 GET /api/admin/user/status?student_id=。
+//
+//	@Summary		查询学生绑定状态
+//	@Description	返回该学号是否已绑定正方与统一认证密码。student_id 不校验（缺失时按空学号查询）。
+//	@Tags			admin
+//	@Produce		json
+//	@Param			student_id	query		string	false	"学号"
+//	@Success		200		{object}	Envelope{data=adminBindStatusDTO}
+//	@x-error-codes	[200404,200500,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/user/status [get]
 func GetUserBindStatus(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data bindStatusQuery
@@ -207,6 +276,16 @@ func GetUserBindStatus(users user.Service) gin.HandlerFunc {
 } // 适配旧版查询绑定状态
 
 // CheckAdmin 适配 GET /api/admin/check。
+//
+//	@Summary		检查管理员权限
+//	@Description	管理员返回成功（data 为 null）。
+//	@Tags			admin
+//	@Produce		json
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/check [get]
 func CheckAdmin(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		u, err := currentUser(c, users)

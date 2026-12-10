@@ -56,6 +56,19 @@ func noticeWriteError(c *gin.Context, err error) {
 } // 映射通知写入错误
 
 // InsertNotice 适配 POST /api/foru/information。
+//
+//	@Summary		发布通知
+//	@Description	图片字段不是字符串时旧版 panic，返回 HTTP 500 且正文为空。成功时 data 为 null。
+//	@Tags			foru
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		noticeForm	true	"通知"
+//	@Success		200		{object}	Envelope
+//	@Failure		500		{string}	string	"旧版 panic：HTTP 500，正文为空"
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/information [post]
 func InsertNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm noticeForm
@@ -83,6 +96,18 @@ func InsertNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版发布通知
 
 // UpdateNotice 适配 PUT /api/foru/information。
+//
+//	@Summary		修改通知
+//	@Description	只能修改本发布者的通知（否则 200502）；不修改图片。成功时 data 为 null。
+//	@Tags			foru
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		noticeForm	true	"通知"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/information [put]
 func UpdateNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm noticeForm
@@ -100,6 +125,17 @@ func UpdateNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版更新通知
 
 // DeleteNotice 适配 DELETE /api/foru/information?notice_id=。
+//
+//	@Summary		删除通知
+//	@Description	只能删除本发布者的通知（否则 200502）。成功时 data 为 null。
+//	@Tags			foru
+//	@Produce		json
+//	@Param			notice_id	query		int	true	"通知 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/information [delete]
 func DeleteNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		noticeID, err := strconv.Atoi(c.Query("notice_id"))
@@ -117,6 +153,16 @@ func DeleteNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版删除通知
 
 // GetNoticeByAdmin 适配 GET /api/foru/information。
+//
+//	@Summary		管理端通知列表
+//	@Description	管理员看到全部通知，其他账号只看到本发布者的通知。
+//	@Tags			foru
+//	@Produce		json
+//	@Success		200		{object}	NoticeListEnvelope
+//	@x-error-codes	[200404,200500,200502,200503]
+//	@x-auth			"foru"
+//	@x-init-state	"initialized"
+//	@Router			/foru/information [get]
 func GetNoticeByAdmin(svc notice.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		publisher := *noticePublisher(c, users, svc)
@@ -130,6 +176,16 @@ func GetNoticeByAdmin(svc notice.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版管理端通知列表
 
 // GetNotice 适配 GET /api/func/information。
+//
+//	@Summary		查询通知列表
+//	@Description	返回全部通知；没有通知时 data 为 null。
+//	@Tags			notice
+//	@Produce		json
+//	@Success		200		{object}	NoticeListEnvelope
+//	@x-error-codes	[200404,200500,200503]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/information [get]
 func GetNotice(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		list, err := svc.ListAll(c)

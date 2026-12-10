@@ -1,0 +1,71 @@
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/6.1-b4/equivalence -require-full-coverage -full-report
+contract fixtures ready
+scenarios=85 steps=1085 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0
+scripts/verify_legacy_equivalence.sh doc/refactor/reports/6.1-b4/equivalence/slow -scenarios 'tests/contract/scenarios-slow/*.yaml' -probe-duration 10s -full-report
+contract fixtures ready
+scenarios=7 steps=68 failed=0 lifecycleDiffs=0 covered=5/103 unknownRouteRefs=0
+go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report doc/refactor/reports/6.1-b4/equivalence/report.json,doc/refactor/reports/6.1-b4/equivalence/slow/report.json
+OP DELETE /api/func/supplies-borrow/borrow steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/bus/announcement steps=7 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/bus/config steps=4 successValidated=0 nonJSON=2 empty5xx=0 codesSeen=[200404 200503] unverifiedCodes=[]
+OP GET /api/func/bus/info steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP GET /api/func/card/balance steps=13 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200514 200528] unverifiedCodes=[]
+OP GET /api/func/electricity/balance steps=13 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200525 200528] unverifiedCodes=[]
+OP GET /api/func/electricity/consumption steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200525 200528] unverifiedCodes=[]
+OP GET /api/func/electricity/subscription steps=11 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507] unverifiedCodes=[]
+OP GET /api/func/home/get steps=11 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP GET /api/func/information steps=6 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP GET /api/func/lost steps=20 successValidated=11 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/lost/kind_list steps=5 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP GET /api/func/supplies-borrow/borrow steps=11 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/supplies-borrow/info steps=8 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP GET /api/func/supplies-borrow/qa steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/supplies-borrow/supplies steps=9 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP GET /api/func/theme/get steps=11 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+OP POST /api/announcement steps=11 successValidated=8 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/applist steps=9 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/func/card/record steps=9 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200507 200514 200528] unverifiedCodes=[]
+OP POST /api/func/electricity/record steps=10 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200507 200525 200528] unverifiedCodes=[]
+OP POST /api/func/electricity/subscription steps=8 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507] unverifiedCodes=[]
+OP POST /api/func/home/update steps=12 successValidated=8 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/lesson/create steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/lesson/delete steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/lesson/get steps=10 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/lesson/update steps=12 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/library/current steps=7 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200504 200526] unverifiedCodes=[]
+OP POST /api/func/library/history steps=7 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200504 200526] unverifiedCodes=[]
+OP POST /api/func/supplies-borrow/borrow steps=11 successValidated=1 nonJSON=0 empty5xx=2 codesSeen=[200404 200500 200501 200503 200519 200520 200521] unverifiedCodes=[]
+OP POST /api/func/supplies-borrow/info steps=10 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/theme/choose steps=14 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+OP POST /api/func/zf/classtable steps=66 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/func/zf/exam steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/func/zf/midtermscore steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/func/zf/room steps=12 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/func/zf/score steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/info steps=8 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404] unverifiedCodes=[]
+OP POST /api/user/bind/oauth steps=9 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526] unverifiedCodes=[200527]
+OP POST /api/user/bind/yxy/login steps=12 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200509 200517 200528] unverifiedCodes=[]
+OP POST /api/user/bind/yxy/send/code steps=10 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200507 200517 200524] unverifiedCodes=[]
+OP POST /api/user/bind/zf steps=23 successValidated=14 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+OP POST /api/user/create/student steps=12 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200506 200508 200510 200511] unverifiedCodes=[]
+OP POST /api/user/create/student/wechat steps=3 successValidated=0 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200506,200508,200510,200511]
+OP POST /api/user/del steps=10 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200510 200513] unverifiedCodes=[]
+OP POST /api/user/info steps=18 successValidated=11 nonJSON=0 empty5xx=0 codesSeen=[200404 200503] unverifiedCodes=[]
+OP POST /api/user/login steps=143 successValidated=130 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200506] unverifiedCodes=[]
+OP POST /api/user/login/session steps=8 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+OP POST /api/user/login/wechat steps=4 successValidated=0 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200503]
+OP POST /api/user/repass steps=13 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200510 200511 200513 200529] unverifiedCodes=[]
+OP POST /api/user/theme steps=15 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+ACCEPTED POST /api/user/bind/oauth: error code never observed: 200527 -- same PickFunnelHost path verified on /user/bind/zf with the breaker open (slow suite LIF-001); opening the oauth breaker needs a second 51-failure run
+ACCEPTED POST /api/user/create/student/wechat: success schema never validated -- G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness; only failures before it are observed
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200506 -- G-1: reached only after a successful WeChat exchange; same user-center path verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200508 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200510 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200511 -- G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
+ACCEPTED POST /api/user/login/wechat: success schema never validated -- G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness
+ACCEPTED POST /api/user/login/wechat: error code never observed: 200503 -- G-1: user lookup happens only after a successful WeChat exchange
+ERROR SUP-001 / supplies campus 3 empty (null data) (GET /api/func/supplies-borrow/supplies): $.data: null but documented as array (mark x-nullable if legacy emits null)
+operations=51 matchedSteps=696 errors=1 unverified=8
+exit status 1
+make: *** [verify-swagger] Error 1
+vs=2

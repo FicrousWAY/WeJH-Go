@@ -40,6 +40,18 @@ func bindFunnel(c *gin.Context, users user.Service, loginType string) {
 } // 绑定 funnel 密码
 
 // BindZFPassword 适配 POST /api/user/bind/zf。
+//
+//	@Summary		绑定正方密码
+//	@Description	用熔断器选出的 funnel 地址以该密码查询一次课表来校验，成功后保存密码。没有可用地址时返回 200527；funnel 请求失败或响应无法解析时返回 200500。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		bindPasswordForm	true	"密码"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/bind/zf [post]
 func BindZFPassword(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		bindFunnel(c, users, user.LoginTypeZF)
@@ -47,6 +59,18 @@ func BindZFPassword(users user.Service) gin.HandlerFunc {
 } // 适配旧版绑定正方密码
 
 // BindOauthPassword 适配 POST /api/user/bind/oauth。
+//
+//	@Summary		绑定统一身份认证密码
+//	@Description	校验方式同绑定正方密码，使用统一身份认证登录。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		bindPasswordForm	true	"密码"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/bind/oauth [post]
 func BindOauthPassword(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		bindFunnel(c, users, user.LoginTypeOauth)
@@ -54,6 +78,18 @@ func BindOauthPassword(users user.Service) gin.HandlerFunc {
 } // 适配旧版绑定统一认证密码
 
 // SendVerificationCode 适配 POST /api/user/bind/yxy/send/code；令牌错误为系统异常，发送错误原样返回。
+//
+//	@Summary		发送易校园验证码
+//	@Description	每次生成新的设备号，取易校园安全令牌后向该手机号发送验证码。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		yxyPhoneForm	true	"手机号"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200506,200507,200517,200524]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/bind/yxy/send/code [post]
 func SendVerificationCode(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm yxyPhoneForm
@@ -79,6 +115,18 @@ func SendVerificationCode(users user.Service) gin.HandlerFunc {
 } // 适配旧版发送易校园验证码
 
 // LoginYxy 适配 POST /api/user/bind/yxy/login。
+//
+//	@Summary		易校园验证码登录（绑定）
+//	@Description	用验证码登录易校园，保存新设备号、易校园 uid 与手机号。成功时 data 为 null。
+//	@Tags			user
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		yxyLoginForm	true	"手机号与验证码"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200503,200506,200509,200517,200528]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/user/bind/yxy/login [post]
 func LoginYxy(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm yxyLoginForm

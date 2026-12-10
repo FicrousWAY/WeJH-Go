@@ -56,6 +56,18 @@ func termQuery(c *gin.Context, svc academic.Service, users user.Service, kind st
 } // 学期类查询
 
 // GetClassTable 适配 POST /api/func/zf/classtable。
+//
+//	@Summary		查询课表
+//	@Description	data 原样透传 funnel 结果（结构由上游决定）。先校验请求体再检查登录。按已绑定的正方/统一认证密码经熔断器选择地址，没有可用地址（未绑定或熔断）时返回 200527；密码错误返回 200504 并清除该密码；统一认证密码未更新返回 200526。
+//	@Tags			zf
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		termForm	true	"学年与学期"
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/zf/classtable [post]
 func GetClassTable(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		termQuery(c, svc, users, academic.ClassTable)
@@ -63,6 +75,18 @@ func GetClassTable(svc academic.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版课表
 
 // GetScore 适配 POST /api/func/zf/score。
+//
+//	@Summary		查询期末成绩
+//	@Description	data 原样透传 funnel 结果（结构由上游决定）。先校验请求体再检查登录。按已绑定的正方/统一认证密码经熔断器选择地址，没有可用地址（未绑定或熔断）时返回 200527；密码错误返回 200504 并清除该密码；统一认证密码未更新返回 200526。
+//	@Tags			zf
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		termForm	true	"学年与学期"
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/zf/score [post]
 func GetScore(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		termQuery(c, svc, users, academic.Score)
@@ -70,6 +94,18 @@ func GetScore(svc academic.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版期末成绩
 
 // GetMidTermScore 适配 POST /api/func/zf/midtermscore。
+//
+//	@Summary		查询期中成绩
+//	@Description	data 原样透传 funnel 结果（结构由上游决定）。先校验请求体再检查登录。按已绑定的正方/统一认证密码经熔断器选择地址，没有可用地址（未绑定或熔断）时返回 200527；密码错误返回 200504 并清除该密码；统一认证密码未更新返回 200526。
+//	@Tags			zf
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		termForm	true	"学年与学期"
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/zf/midtermscore [post]
 func GetMidTermScore(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		termQuery(c, svc, users, academic.MidTermScore)
@@ -77,6 +113,18 @@ func GetMidTermScore(svc academic.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版期中成绩
 
 // GetExam 适配 POST /api/func/zf/exam。
+//
+//	@Summary		查询考试安排
+//	@Description	data 原样透传 funnel 结果（结构由上游决定）。先校验请求体再检查登录。按已绑定的正方/统一认证密码经熔断器选择地址，没有可用地址（未绑定或熔断）时返回 200527；密码错误返回 200504 并清除该密码；统一认证密码未更新返回 200526。
+//	@Tags			zf
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		termForm	true	"学年与学期"
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/zf/exam [post]
 func GetExam(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		termQuery(c, svc, users, academic.Exam)
@@ -84,6 +132,18 @@ func GetExam(svc academic.Service, users user.Service) gin.HandlerFunc {
 } // 适配旧版考试
 
 // GetRoom 适配 POST /api/func/zf/room。
+//
+//	@Summary		查询空教室
+//	@Description	data 原样透传 funnel 结果（结构由上游决定）。先校验请求体再检查登录。按已绑定的正方/统一认证密码经熔断器选择地址，没有可用地址（未绑定或熔断）时返回 200527；密码错误返回 200504 并清除该密码；统一认证密码未更新返回 200526。结果在 Redis 缓存 1 小时，缓存无法解析或写入失败时返回 200500。
+//	@Tags			zf
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		roomForm	true	"查询条件"
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200501,200503,200504,200526,200527]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/zf/room [post]
 func GetRoom(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm roomForm
@@ -122,6 +182,16 @@ func libraryQuery(c *gin.Context, users user.Service, query func(u *user.User) (
 } // 图书馆查询
 
 // GetLibraryCurrent 适配 POST /api/func/library/current。
+//
+//	@Summary		查询图书馆当前借阅
+//	@Description	无请求体。data 原样透传 funnel 结果。未绑定统一认证密码或密码错误返回 200504（后者会清除该密码）；统一认证密码未更新返回 200526。
+//	@Tags			library
+//	@Produce		json
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200503,200504,200526]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/library/current [post]
 func GetLibraryCurrent(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryCurrent(c, u) }) // 当前借阅
@@ -129,6 +199,16 @@ func GetLibraryCurrent(svc academic.Service, users user.Service) gin.HandlerFunc
 } // 适配旧版当前借阅
 
 // GetLibraryHistory 适配 POST /api/func/library/history。
+//
+//	@Summary		查询图书馆历史借阅
+//	@Description	无请求体。data 原样透传 funnel 结果。未绑定统一认证密码或密码错误返回 200504（后者会清除该密码）；统一认证密码未更新返回 200526。
+//	@Tags			library
+//	@Produce		json
+//	@Success		200		{object}	RawEnvelope
+//	@x-error-codes	[200404,200500,200503,200504,200526]
+//	@x-auth			"login"
+//	@x-init-state	"initialized"
+//	@Router			/func/library/history [post]
 func GetLibraryHistory(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryHistory(c, u) }) // 历史借阅

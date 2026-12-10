@@ -1,0 +1,4997 @@
+{
+  "startedAt": "2026-12-10T00:06:20+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 3,
+  "steps": 195,
+  "failedSteps": 0,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "uncoveredRoutes": null,
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/announcement/create",
+      "method": "POST",
+      "path": "/api/admin/announcement/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/announcement/delete",
+      "method": "POST",
+      "path": "/api/admin/announcement/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/announcement/update",
+      "method": "POST",
+      "path": "/api/admin/announcement/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/applist/create",
+      "method": "POST",
+      "path": "/api/admin/applist/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/applist/delete",
+      "method": "POST",
+      "path": "/api/admin/applist/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/applist/update",
+      "method": "POST",
+      "path": "/api/admin/applist/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/admin/check",
+      "method": "GET",
+      "path": "/api/admin/check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/schoolbus/create",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/schoolbus/delete",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/schoolbus/update",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/set/encrypt",
+      "method": "POST",
+      "path": "/api/admin/set/encrypt",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/admin/set/reset",
+      "method": "GET",
+      "path": "/api/admin/set/reset",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/set/systeminfo",
+      "method": "POST",
+      "path": "/api/admin/set/systeminfo",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/theme/create",
+      "method": "POST",
+      "path": "/api/admin/theme/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/admin/theme/delete",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/admin/theme/get",
+      "method": "GET",
+      "path": "/api/admin/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/theme/permission/create",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/admin/theme/permission/get",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/admin/theme/update",
+      "method": "PUT",
+      "path": "/api/admin/theme/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/admin/user/create",
+      "method": "POST",
+      "path": "/api/admin/user/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/admin/user/status",
+      "method": "GET",
+      "path": "/api/admin/user/status",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/announcement",
+      "method": "POST",
+      "path": "/api/announcement",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/applist",
+      "method": "POST",
+      "path": "/api/applist",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/foru/information",
+      "method": "DELETE",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/foru/information",
+      "method": "GET",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/foru/information",
+      "method": "POST",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/foru/information",
+      "method": "PUT",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/foru/lost",
+      "method": "DELETE",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/foru/lost",
+      "method": "GET",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/foru/lost",
+      "method": "POST",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/foru/lost",
+      "method": "PUT",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/foru/upload_img",
+      "method": "POST",
+      "path": "/api/foru/upload_img",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/bus/announcement",
+      "method": "GET",
+      "path": "/api/func/bus/announcement",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/bus/config",
+      "method": "GET",
+      "path": "/api/func/bus/config",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/bus/info",
+      "method": "GET",
+      "path": "/api/func/bus/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/card/balance",
+      "method": "GET",
+      "path": "/api/func/card/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/card/record",
+      "method": "POST",
+      "path": "/api/func/card/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/electricity/balance",
+      "method": "GET",
+      "path": "/api/func/electricity/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/electricity/consumption",
+      "method": "GET",
+      "path": "/api/func/electricity/consumption",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/electricity/record",
+      "method": "POST",
+      "path": "/api/func/electricity/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/electricity/subscription",
+      "method": "GET",
+      "path": "/api/func/electricity/subscription",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/electricity/subscription",
+      "method": "POST",
+      "path": "/api/func/electricity/subscription",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/home/get",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/home/update",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/information",
+      "method": "GET",
+      "path": "/api/func/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/lesson/create",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/lesson/delete",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/lesson/get",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/lesson/update",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/library/current",
+      "method": "POST",
+      "path": "/api/func/library/current",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/library/history",
+      "method": "POST",
+      "path": "/api/func/library/history",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/lost",
+      "method": "GET",
+      "path": "/api/func/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/lost/kind_list",
+      "method": "GET",
+      "path": "/api/func/lost/kind_list",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/func/supplies-borrow/borrow",
+      "method": "DELETE",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/supplies-borrow/borrow",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/supplies-borrow/borrow",
+      "method": "POST",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/supplies-borrow/info",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/supplies-borrow/info",
+      "method": "POST",
+      "path": "/api/func/supplies-borrow/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/supplies-borrow/qa",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/supplies-borrow/supplies",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/theme/choose",
+      "method": "POST",
+      "path": "/api/func/theme/choose",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/func/theme/get",
+      "method": "GET",
+      "path": "/api/func/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/zf/classtable",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/zf/exam",
+      "method": "POST",
+      "path": "/api/func/zf/exam",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/zf/midtermscore",
+      "method": "POST",
+      "path": "/api/func/zf/midtermscore",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/zf/room",
+      "method": "POST",
+      "path": "/api/func/zf/room",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/func/zf/score",
+      "method": "POST",
+      "path": "/api/func/zf/score",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/info",
+      "method": "POST",
+      "path": "/api/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/batch-supplies-check",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/batch-supplies-check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/batch-supplies-return",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/batch-supplies-return",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/cancel-reject",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/cancel-reject",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/stuac/supplies-borrow/qa",
+      "method": "DELETE",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/stuac/supplies-borrow/qa",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/qa",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/stuac/supplies-borrow/qa",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/stuac/supplies-borrow/record",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/stuac/supplies-borrow/student-info",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/student-info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "DELETE /api/stuac/supplies-borrow/supplies",
+      "method": "DELETE",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/stuac/supplies-borrow/supplies",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/supplies",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/stuac/supplies-borrow/supplies",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/supplies-cancel",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-cancel",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/supplies-check",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "GET /api/stuac/supplies-borrow/supplies-export",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/supplies-export",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/supplies-import",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-import",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/stuac/supplies-borrow/supplies-return",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-return",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "PUT /api/stuac/supplies-borrow/supplies-update",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/supplies-update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/bind/oauth",
+      "method": "POST",
+      "path": "/api/user/bind/oauth",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/bind/yxy/login",
+      "method": "POST",
+      "path": "/api/user/bind/yxy/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/bind/yxy/send/code",
+      "method": "POST",
+      "path": "/api/user/bind/yxy/send/code",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/bind/zf",
+      "method": "POST",
+      "path": "/api/user/bind/zf",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/create/student",
+      "method": "POST",
+      "path": "/api/user/create/student",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/create/student/wechat",
+      "method": "POST",
+      "path": "/api/user/create/student/wechat",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/del",
+      "method": "POST",
+      "path": "/api/user/del",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/info",
+      "method": "POST",
+      "path": "/api/user/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/login",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/login/session",
+      "method": "POST",
+      "path": "/api/user/login/session",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/login/wechat",
+      "method": "POST",
+      "path": "/api/user/login/wechat",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/repass",
+      "method": "POST",
+      "path": "/api/user/repass",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-001",
+      "step": "POST /api/user/theme",
+      "method": "POST",
+      "path": "/api/user/theme",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-002",
+      "step": "POST /api/encrypt",
+      "method": "POST",
+      "path": "/api/encrypt",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-002",
+      "step": "GET /api/init",
+      "method": "GET",
+      "path": "/api/init",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-002",
+      "step": "POST /api/systeminfo",
+      "method": "POST",
+      "path": "/api/systeminfo",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/announcement/create",
+      "method": "POST",
+      "path": "/api/admin/announcement/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/announcement/delete",
+      "method": "POST",
+      "path": "/api/admin/announcement/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/announcement/update",
+      "method": "POST",
+      "path": "/api/admin/announcement/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/applist/create",
+      "method": "POST",
+      "path": "/api/admin/applist/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/applist/delete",
+      "method": "POST",
+      "path": "/api/admin/applist/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/applist/update",
+      "method": "POST",
+      "path": "/api/admin/applist/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/admin/check",
+      "method": "GET",
+      "path": "/api/admin/check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/schoolbus/create",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/schoolbus/delete",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/schoolbus/update",
+      "method": "POST",
+      "path": "/api/admin/schoolbus/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/set/encrypt",
+      "method": "POST",
+      "path": "/api/admin/set/encrypt",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/admin/set/reset",
+      "method": "GET",
+      "path": "/api/admin/set/reset",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/set/systeminfo",
+      "method": "POST",
+      "path": "/api/admin/set/systeminfo",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/theme/create",
+      "method": "POST",
+      "path": "/api/admin/theme/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/admin/theme/delete",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/admin/theme/get",
+      "method": "GET",
+      "path": "/api/admin/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/theme/permission/create",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/admin/theme/permission/get",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/admin/theme/update",
+      "method": "PUT",
+      "path": "/api/admin/theme/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/admin/user/create",
+      "method": "POST",
+      "path": "/api/admin/user/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/admin/user/status",
+      "method": "GET",
+      "path": "/api/admin/user/status",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/foru/information",
+      "method": "DELETE",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/foru/information",
+      "method": "GET",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/foru/information",
+      "method": "POST",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/foru/information",
+      "method": "PUT",
+      "path": "/api/foru/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/foru/lost",
+      "method": "DELETE",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/foru/lost",
+      "method": "GET",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/foru/lost",
+      "method": "POST",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/foru/lost",
+      "method": "PUT",
+      "path": "/api/foru/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/foru/upload_img",
+      "method": "POST",
+      "path": "/api/foru/upload_img",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/bus/announcement",
+      "method": "GET",
+      "path": "/api/func/bus/announcement",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/bus/config",
+      "method": "GET",
+      "path": "/api/func/bus/config",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/bus/info",
+      "method": "GET",
+      "path": "/api/func/bus/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/card/balance",
+      "method": "GET",
+      "path": "/api/func/card/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/card/record",
+      "method": "POST",
+      "path": "/api/func/card/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/electricity/balance",
+      "method": "GET",
+      "path": "/api/func/electricity/balance",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/electricity/consumption",
+      "method": "GET",
+      "path": "/api/func/electricity/consumption",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/electricity/record",
+      "method": "POST",
+      "path": "/api/func/electricity/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/electricity/subscription",
+      "method": "GET",
+      "path": "/api/func/electricity/subscription",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/electricity/subscription",
+      "method": "POST",
+      "path": "/api/func/electricity/subscription",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/home/get",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/home/update",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/information",
+      "method": "GET",
+      "path": "/api/func/information",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/lesson/create",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/lesson/delete",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/lesson/get",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/lesson/update",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/library/current",
+      "method": "POST",
+      "path": "/api/func/library/current",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/library/history",
+      "method": "POST",
+      "path": "/api/func/library/history",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/lost",
+      "method": "GET",
+      "path": "/api/func/lost",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/lost/kind_list",
+      "method": "GET",
+      "path": "/api/func/lost/kind_list",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/func/supplies-borrow/borrow",
+      "method": "DELETE",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/supplies-borrow/borrow",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/supplies-borrow/borrow",
+      "method": "POST",
+      "path": "/api/func/supplies-borrow/borrow",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/supplies-borrow/info",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/supplies-borrow/info",
+      "method": "POST",
+      "path": "/api/func/supplies-borrow/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/supplies-borrow/qa",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/supplies-borrow/supplies",
+      "method": "GET",
+      "path": "/api/func/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/theme/choose",
+      "method": "POST",
+      "path": "/api/func/theme/choose",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/func/theme/get",
+      "method": "GET",
+      "path": "/api/func/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/zf/classtable",
+      "method": "POST",
+      "path": "/api/func/zf/classtable",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/zf/exam",
+      "method": "POST",
+      "path": "/api/func/zf/exam",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/zf/midtermscore",
+      "method": "POST",
+      "path": "/api/func/zf/midtermscore",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/zf/room",
+      "method": "POST",
+      "path": "/api/func/zf/room",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/func/zf/score",
+      "method": "POST",
+      "path": "/api/func/zf/score",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/batch-supplies-check",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/batch-supplies-check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/batch-supplies-return",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/batch-supplies-return",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/cancel-reject",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/cancel-reject",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/stuac/supplies-borrow/qa",
+      "method": "DELETE",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/stuac/supplies-borrow/qa",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/qa",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/stuac/supplies-borrow/qa",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/qa",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/stuac/supplies-borrow/record",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/record",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/stuac/supplies-borrow/student-info",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/student-info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "DELETE /api/stuac/supplies-borrow/supplies",
+      "method": "DELETE",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/stuac/supplies-borrow/supplies",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/supplies",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/stuac/supplies-borrow/supplies",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/supplies",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/supplies-cancel",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-cancel",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/supplies-check",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "GET /api/stuac/supplies-borrow/supplies-export",
+      "method": "GET",
+      "path": "/api/stuac/supplies-borrow/supplies-export",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/supplies-import",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-import",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/stuac/supplies-borrow/supplies-return",
+      "method": "POST",
+      "path": "/api/stuac/supplies-borrow/supplies-return",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "PUT /api/stuac/supplies-borrow/supplies-update",
+      "method": "PUT",
+      "path": "/api/stuac/supplies-borrow/supplies-update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/bind/oauth",
+      "method": "POST",
+      "path": "/api/user/bind/oauth",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/bind/yxy/login",
+      "method": "POST",
+      "path": "/api/user/bind/yxy/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/bind/yxy/send/code",
+      "method": "POST",
+      "path": "/api/user/bind/yxy/send/code",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/bind/zf",
+      "method": "POST",
+      "path": "/api/user/bind/zf",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/del",
+      "method": "POST",
+      "path": "/api/user/del",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/info",
+      "method": "POST",
+      "path": "/api/user/info",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/repass",
+      "method": "POST",
+      "path": "/api/user/repass",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "SWP-003",
+      "step": "POST /api/user/theme",
+      "method": "POST",
+      "path": "/api/user/theme",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 195,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

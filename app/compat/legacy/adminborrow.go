@@ -127,6 +127,25 @@ func respond(c *gin.Context, err error) {
 } // 输出结果
 
 // GetSuppliesRecordByAdmin 适配 GET /api/stuac/supplies-borrow/record。
+//
+//	@Summary		管理端借用记录列表
+//	@Description	page_num、page_size 必填；status 取 0–4，choice 取 0–2。
+//	@Tags			stuac
+//	@Produce		json
+//	@Param			page_num	query		int	true	"页码"
+//	@Param			page_size	query		int	true	"每页条数"
+//	@Param			campus	query		int	false	"校区"
+//	@Param			id	query		int	false	"记录 ID"
+//	@Param			student_id	query		string	false	"学号"
+//	@Param			supplies_name	query		string	false	"物资名称"
+//	@Param			spec	query		string	false	"规格"
+//	@Param			status	query		int	false	"状态"
+//	@Param			choice	query		int	false	"筛选"
+//	@Success		200		{object}	Envelope{data=adminRecordPageDTO}
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/record [get]
 func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data adminRecordQuery
@@ -158,6 +177,18 @@ func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService, users user.Servic
 } // 适配旧版管理端借用记录列表
 
 // CheckRecordByAdmin 适配 POST /api/stuac/supplies-borrow/supplies-check。
+//
+//	@Summary		审批借用申请
+//	@Description	supplies_check 为 1 通过、2 驳回。库存不足返回 200520；已驳回返回 200522；状态不符返回 200500。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		checkRecordForm	true	"审批"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503,200520,200522]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-check [post]
 func CheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data checkRecordForm
@@ -168,6 +199,18 @@ func CheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin
 } // 适配旧版单条审批
 
 // BatchCheckRecordByAdmin 适配 POST /api/stuac/supplies-borrow/batch-supplies-check。
+//
+//	@Summary		批量审批借用申请
+//	@Description	库存不足返回 200520；含已驳回记录返回 200522；状态不符或 ID 数量不符返回 200500。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		batchCheckRecordForm	true	"批量审批"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503,200520,200522]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/batch-supplies-check [post]
 func BatchCheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data batchCheckRecordForm
@@ -178,6 +221,18 @@ func BatchCheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service
 } // 适配旧版批量审批
 
 // CancelRejectRecordByAdmin 适配 POST /api/stuac/supplies-borrow/cancel-reject。
+//
+//	@Summary		取消驳回
+//	@Description	记录不是已驳回状态时返回 200500。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		recordIDForm	true	"记录 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/cancel-reject [post]
 func CancelRejectRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data recordIDForm
@@ -188,6 +243,18 @@ func CancelRejectRecordByAdmin(svc supplies.AdminBorrowService, users user.Servi
 } // 适配旧版取消驳回
 
 // ReturnRecordByAdmin 适配 POST /api/stuac/supplies-borrow/supplies-return。
+//
+//	@Summary		确认归还
+//	@Description	supplies_return 为 1 已归还、2 未归还。记录不在借用中返回 200523。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		returnRecordForm	true	"归还"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503,200523]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-return [post]
 func ReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data returnRecordForm
@@ -198,6 +265,18 @@ func ReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gi
 } // 适配旧版归还清点
 
 // BatchReturnRecordByAdmin 适配 POST /api/stuac/supplies-borrow/batch-supplies-return。
+//
+//	@Summary		批量确认归还
+//	@Description	含非借用中记录返回 200523；ID 数量不符返回 200500。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		batchReturnRecordForm	true	"批量归还"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503,200523]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/batch-supplies-return [post]
 func BatchReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data batchReturnRecordForm
@@ -208,6 +287,18 @@ func BatchReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Servic
 } // 适配旧版批量归还清点
 
 // CancelReturnRecordByAdmin 适配 POST /api/stuac/supplies-borrow/supplies-cancel。
+//
+//	@Summary		取消归还
+//	@Description	记录不是已归还状态时返回 200500。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		recordIDForm	true	"记录 ID"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-cancel [post]
 func CancelReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data recordIDForm
@@ -218,6 +309,18 @@ func CancelReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Servi
 } // 适配旧版取消确认归还
 
 // UpdateRecordByAdmin 适配 PUT /api/stuac/supplies-borrow/supplies-update。
+//
+//	@Summary		修改借用记录
+//	@Description	库存不足返回 200520；同一学生已申请过该物资返回 200521。成功时 data 为 null。
+//	@Tags			stuac
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		updateRecordForm	true	"借用记录"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503,200520,200521]
+//	@x-auth			"stuac"
+//	@x-init-state	"initialized"
+//	@Router			/stuac/supplies-borrow/supplies-update [put]
 func UpdateRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data updateRecordForm

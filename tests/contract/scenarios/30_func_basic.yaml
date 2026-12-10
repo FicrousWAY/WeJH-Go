@@ -198,6 +198,37 @@ scenarios:
       - {name: cached object fails to decode as array, actor: student, request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "3", sections: "1-2", week: "3"}}, expect: {code: 200500}}
       - {name: funnel error, actor: student, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 500, message: x}}], request: {method: POST, path: /api/func/zf/room, json: {year: "2024", term: 上, campus: 屏峰, weekday: "1", sections: "1-2", week: "3"}}, expect: {code: 200500}}
 
+  - id: FUN-026
+    desc: "documented error codes for every term, room and library query (Step 6.1-b3); bindings cleared by 412/416 are restored through /user/bind/zf and /user/bind/oauth"
+    routes: [POST /api/func/zf/classtable, POST /api/func/zf/score, POST /api/func/zf/midtermscore, POST /api/func/zf/exam, POST /api/func/zf/room, POST /api/func/library/current, POST /api/func/library/history, POST /api/user/bind/zf, POST /api/user/bind/oauth]
+    seed: [base]
+    restart: true
+    steps:
+      - *loginStudent
+      - {name: score missing term, actor: student, request: {method: POST, path: /api/func/zf/score, json: {year: "2025"}}, expect: {code: 200501}}
+      - {name: exam missing term, actor: student, request: {method: POST, path: /api/func/zf/exam, json: {year: "2025"}}, expect: {code: 200501}}
+      - {name: midterm missing term, actor: student, request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025"}}, expect: {code: 200501}}
+      - {name: score funnel 500, actor: student, stub: [{method: POST, path: /funnel/student/zf/score, body: {code: 500, message: x}}], request: {method: POST, path: /api/func/zf/score, json: {year: "2025", term: 上}}, expect: {code: 200500}}
+      - {name: exam wrong password, actor: student, stub: [{method: POST, path: /funnel/student/zf/exam, body: {code: 412, message: x}}], request: {method: POST, path: /api/func/zf/exam, json: {year: "2025", term: 上}}, expect: {code: 200504}}
+      - {name: score without binding, actor: student, request: {method: POST, path: /api/func/zf/score, json: {year: "2025", term: 上}}, expect: {code: 200527}}
+      - {name: midterm without binding, actor: student, request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025", term: 上}}, expect: {code: 200527}}
+      - {name: room without binding, actor: student, request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "2", sections: "1-2", week: "5"}}, expect: {code: 200527}}
+      - {name: rebind zf, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: midterm wrong password, actor: student, stub: [{method: POST, path: /funnel/student/zf/midtermscore, body: {code: 412, message: x}}], request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025", term: 上}}, expect: {code: 200504}}
+      - {name: rebind zf, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: room wrong password, actor: student, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 412, message: x}}], request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "2", sections: "1-2", week: "6"}}, expect: {code: 200504}}
+      - {name: rebind zf, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: classtable oauth not updated, actor: student, stub: [{method: POST, path: /funnel/student/zf/table, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/zf/classtable, json: {year: "2025", term: 上}}, expect: {code: 200526}}
+      - {name: rebind zf, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: midterm oauth not updated, actor: student, stub: [{method: POST, path: /funnel/student/zf/midtermscore, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/zf/midtermscore, json: {year: "2025", term: 上}}, expect: {code: 200526}}
+      - {name: rebind zf, actor: student, request: {method: POST, path: /api/user/bind/zf, json: {password: zfpw}}, expect: {code: 1}}
+      - {name: room oauth not updated, actor: student, stub: [{method: POST, path: /funnel/student/zf/room, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/zf/room, json: {year: "2025", term: 上, campus: 屏峰, weekday: "2", sections: "1-2", week: "7"}}, expect: {code: 200526}}
+      - *loginStudent2
+      - {name: library history funnel 500, actor: student2, stub: [{method: POST, path: /funnel/student/library/borrow/history, body: {code: 500, message: x}}], request: {method: POST, path: /api/func/library/history}, expect: {code: 200500}}
+      - {name: library current oauth not updated, actor: student2, stub: [{method: POST, path: /funnel/student/library/borrow/current, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/library/current}, expect: {code: 200526}}
+      - {name: rebind oauth, actor: student2, request: {method: POST, path: /api/user/bind/oauth, json: {password: oapw}}, expect: {code: 1}}
+      - {name: library history oauth not updated, actor: student2, stub: [{method: POST, path: /funnel/student/library/borrow/history, body: {code: 416, message: x}}], request: {method: POST, path: /api/func/library/history}, expect: {code: 200526}}
+
   - id: FUN-030
     desc: library current and history borrowing
     routes: [POST /api/func/library/current, POST /api/func/library/history]
