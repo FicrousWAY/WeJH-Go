@@ -49,17 +49,17 @@ scenarios:
       - {name: delete corrupt permission json, actor: admin, sql: ["INSERT INTO themes (id,name,type,is_dark_mode,theme_config) VALUES (5,'x','limited',0,'{}')", "INSERT INTO theme_permissions (student_id,current_theme_id,current_theme_dark_id,theme_permission) VALUES ('s9',1,2,'not-json')"], request: {method: DELETE, path: /api/admin/theme/delete, query: "id=5"}, expect: {code: 200500}}
 
   - id: THM-003
-    desc: theme admin edge cases (Step 5.3 group 3 evidence) - more than 20 permission rows with a missing one (legacy stale-pointer loss, Q-005), duplicate and corrupt permissions, case-insensitive type match, fallback to the lowest default id, database failures
+    desc: theme admin edge cases (Step 5.3 group 3 evidence) - 20 existing permission rows (Q-005 growth case moved to THM-005), duplicate and corrupt permissions, case-insensitive type match, fallback to the lowest default id, database failures
     routes: [POST /api/admin/theme/create, PUT /api/admin/theme/update, GET /api/admin/theme/get, DELETE /api/admin/theme/delete, POST /api/admin/theme/permission/create, GET /api/admin/theme/permission/get]
     seed: [base, themes]
     steps:
       - *loginAdmin
-      - name: grant to 21 students where the first has no permission row (rows after it are lost by legacy)
+      - name: grant to 20 students that all have permission rows (no slice growth; the Q-005 case is THM-005)
         actor: admin
         sql:
           - "INSERT INTO users (username, student_id) VALUES ('u01','s01'),('u02','s02'),('u03','s03'),('u04','s04'),('u05','s05'),('u06','s06'),('u07','s07'),('u08','s08'),('u09','s09'),('u10','s10'),('u11','s11'),('u12','s12'),('u13','s13'),('u14','s14'),('u15','s15'),('u16','s16'),('u17','s17'),('u18','s18'),('u19','s19'),('u20','s20'),('u21','s21'),('u22','s22')"
           - "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('s01',1,2,'{\"theme_id\":[]}'),('s02',1,2,'{\"theme_id\":[]}'),('s03',1,2,'{\"theme_id\":[]}'),('s04',1,2,'{\"theme_id\":[]}'),('s05',1,2,'{\"theme_id\":[]}'),('s06',1,2,'{\"theme_id\":[]}'),('s07',1,2,'{\"theme_id\":[]}'),('s08',1,2,'{\"theme_id\":[]}'),('s09',1,2,'{\"theme_id\":[]}'),('s10',1,2,'{\"theme_id\":[]}'),('s11',1,2,'{\"theme_id\":[]}'),('s12',1,2,'{\"theme_id\":[]}'),('s13',1,2,'{\"theme_id\":[]}'),('s14',1,2,'{\"theme_id\":[]}'),('s15',1,2,'{\"theme_id\":[]}'),('s16',1,2,'{\"theme_id\":[]}'),('s17',1,2,'{\"theme_id\":[]}'),('s18',1,2,'{\"theme_id\":[]}'),('s19',1,2,'{\"theme_id\":[]}'),('s20',1,2,'{\"theme_id\":[]}')"
-        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["s21", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}
         expect: {code: 1}
       - {name: grant to the same 20 existing rows (no growth), actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 4, student_id: ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}, expect: {code: 1}}
       - {name: grant with a repeated student without a row, actor: admin, request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: [s22, s22, nobody, nobody]}}, expect: {code: 1}}
@@ -104,6 +104,26 @@ scenarios:
         sql: ["RENAME TABLE theme_permissions_off TO theme_permissions"]
         request: {method: GET, path: /api/admin/theme/permission/get, query: "student_id=s01"}
         expect: {code: 1}
+
+  - id: THM-005
+    desc: "Q-005 fixed (D-049): 21 students where the first has no permission row; legacy loses the grants of the 20 existing rows after the slice grows, the candidate grants all 21"
+    routes: [POST /api/admin/theme/permission/create]
+    seed: [base, themes]
+    steps:
+      - *loginAdmin
+      - name: grant to 21 students where the first has no permission row
+        actor: admin
+        sql:
+          - "INSERT INTO users (username, student_id) VALUES ('u01','s01'),('u02','s02'),('u03','s03'),('u04','s04'),('u05','s05'),('u06','s06'),('u07','s07'),('u08','s08'),('u09','s09'),('u10','s10'),('u11','s11'),('u12','s12'),('u13','s13'),('u14','s14'),('u15','s15'),('u16','s16'),('u17','s17'),('u18','s18'),('u19','s19'),('u20','s20'),('u21','s21'),('u22','s22')"
+          - "INSERT INTO theme_permissions (student_id, current_theme_id, current_theme_dark_id, theme_permission) VALUES ('s01',1,2,'{\"theme_id\":[]}'),('s02',1,2,'{\"theme_id\":[]}'),('s03',1,2,'{\"theme_id\":[]}'),('s04',1,2,'{\"theme_id\":[]}'),('s05',1,2,'{\"theme_id\":[]}'),('s06',1,2,'{\"theme_id\":[]}'),('s07',1,2,'{\"theme_id\":[]}'),('s08',1,2,'{\"theme_id\":[]}'),('s09',1,2,'{\"theme_id\":[]}'),('s10',1,2,'{\"theme_id\":[]}'),('s11',1,2,'{\"theme_id\":[]}'),('s12',1,2,'{\"theme_id\":[]}'),('s13',1,2,'{\"theme_id\":[]}'),('s14',1,2,'{\"theme_id\":[]}'),('s15',1,2,'{\"theme_id\":[]}'),('s16',1,2,'{\"theme_id\":[]}'),('s17',1,2,'{\"theme_id\":[]}'),('s18',1,2,'{\"theme_id\":[]}'),('s19',1,2,'{\"theme_id\":[]}'),('s20',1,2,'{\"theme_id\":[]}')"
+        request: {method: POST, path: /api/admin/theme/permission/create, json: {theme_id: 3, student_id: ["s21", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20"]}}
+        approvedChange:
+          id: Q-005
+          legacy: {code: 1}
+          candidate: {code: 1}
+          candidateSQL:
+            - {query: "SELECT COUNT(*) FROM theme_permissions WHERE student_id REGEXP '^s(0[1-9]|1[0-9]|2[01])$' AND JSON_CONTAINS(theme_permission, '3', '$.theme_id')", want: "21"}
+            - {query: "SELECT COUNT(*) FROM theme_permissions WHERE student_id REGEXP '^s(0[1-9]|1[0-9]|2[01])$'", want: "21"}
 
   - id: THM-010
     desc: user theme list and choose

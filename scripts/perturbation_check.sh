@@ -36,6 +36,7 @@ for p in "${perturbations[@]}"; do
   command rm -rf "$work"
   mkdir -p "$work"
   tar -C "$repo" --exclude ./.git --exclude ./.refactor --exclude ./doc --exclude ./tests --exclude ./deploy -cf - . | tar -C "$work" -xf -
+  mkdir -p "$work/doc" && cp -R "$repo/doc/swagger" "$work/doc/"  # generated docs package imported by register (D-050)
   before="$(shasum -a 256 "$work/$file" | cut -d' ' -f1)"
   sed -i.bak -e "$expr" "$work/$file"
   after="$(shasum -a 256 "$work/$file" | cut -d' ' -f1)"

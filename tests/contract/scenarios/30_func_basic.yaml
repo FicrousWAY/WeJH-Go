@@ -89,7 +89,7 @@ scenarios:
         expect: {code: 1}
 
   - id: FUN-010
-    desc: custom lessons CRUD (no ownership check on update/delete in legacy)
+    desc: custom lessons CRUD (cross-user update/delete moved to FUN-011, Q-004)
     routes: [POST /api/func/lesson/create, POST /api/func/lesson/get, POST /api/func/lesson/update, POST /api/func/lesson/delete]
     seed: [base]
     steps:
@@ -105,10 +105,49 @@ scenarios:
       - {name: update missing field with id, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1}}, expect: {code: 200501}}
       - {name: update ok, actor: student, request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: 莫干山, lessonName: 改, lessonPlace: B, sections: "5", week: "1", weekday: "3", term: 上, year: "2025"}}, expect: {code: 1}}
       - *loginGrad
-      - {name: other user updates foreign lesson, actor: grad, request: {method: POST, path: /api/func/lesson/update, json: {ID: 2, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: x, year: x}}, expect: {code: 1}}
       - {name: delete missing id, actor: student, request: {method: POST, path: /api/func/lesson/delete, json: {}}, expect: {code: 200501}}
-      - {name: other user deletes foreign lesson, actor: grad, request: {method: POST, path: /api/func/lesson/delete, json: {ID: 1}}, expect: {code: 1}}
       - {name: get after, actor: student, request: {method: POST, path: /api/func/lesson/get, json: {term: 上, year: "2025"}}, expect: {code: 1}}
+
+  - id: FUN-011
+    desc: "Q-004 fixed (D-049): another user's update/delete of a lesson; legacy reassigns or deletes it, the candidate leaves it untouched"
+    routes: [POST /api/func/lesson/create, POST /api/func/lesson/update, POST /api/func/lesson/delete]
+    seed: [base]
+    steps:
+      - *loginStudent
+      - {name: owner creates lesson 1, actor: student, request: {method: POST, path: /api/func/lesson/create, json: *lesson}, expect: {code: 1}}
+      - *loginGrad
+      - name: other user updates the lesson
+        actor: grad
+        request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: x, lessonName: x, lessonPlace: x, sections: x, week: x, weekday: x, term: x, year: x}}
+        approvedChange:
+          id: Q-004
+          legacy: {code: 1}
+          candidate: {code: 1}
+          candidateSQL: [{query: "SELECT username, lesson_name, term FROM lessons WHERE id = 1", want: "202301010101|课|上"}]
+      - name: other user deletes the lesson
+        actor: grad
+        request: {method: POST, path: /api/func/lesson/delete, json: {ID: 1}}
+        approvedChange:
+          id: Q-004
+          legacy: {code: 1}
+          candidate: {code: 1}
+          candidateSQL: [{query: "SELECT COUNT(*) FROM lessons WHERE id = 1", want: "1"}]
+      - name: owner updates own lesson
+        actor: student
+        request: {method: POST, path: /api/func/lesson/update, json: {ID: 1, campus: c, lessonName: 改, lessonPlace: p, sections: "1", week: "1", weekday: "1", term: 上, year: "2025"}}
+        approvedChange:
+          id: Q-004
+          legacy: {code: 1}
+          candidate: {code: 1}
+          candidateSQL: [{query: "SELECT username, lesson_name FROM lessons WHERE id = 1", want: "202301010101|改"}]
+      - name: owner deletes own lesson
+        actor: student
+        request: {method: POST, path: /api/func/lesson/delete, json: {ID: 1}}
+        approvedChange:
+          id: Q-004
+          legacy: {code: 1}
+          candidate: {code: 1}
+          candidateSQL: [{query: "SELECT COUNT(*) FROM lessons", want: "0"}]
 
   - id: FUN-020
     desc: ZF class table, score, mid-term score and exam through funnel with ZF binding

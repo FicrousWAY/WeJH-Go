@@ -1,6 +1,6 @@
 # Phase 6 计划：由代码生成准确的 Swagger 文档
 
-状态：6.1 全部完成（b1–b5，D-044–D-048，103/103 接口）；6.2 待负责人决定后执行（2026-12-10）。工具已在 D-00x 选定：swaggo/swag v1.16.6 与 gin-swagger v1.6.1，不采用 mygo 原生 Swagger（其响应信封固定为 `code/message/data`）。
+状态：6.1、6.2 全部完成（D-044–D-050）：103/103 接口有文档；UI 只在 app.env 为 dev/test 时挂载于 /api/swagger/*（2026-12-10）。工具已在 D-00x 选定：swaggo/swag v1.16.6 与 gin-swagger v1.6.1，不采用 mygo 原生 Swagger（其响应信封固定为 `code/message/data`）。
 
 ## 1. 目标
 

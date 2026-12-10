@@ -55,21 +55,22 @@ func (r *Repository) UpdateNonZero(ctx context.Context, l lesson.Lesson) error {
 	if l.ID != 0 {
 		do = do.Where(t.ID.Eq(l.ID)) // 旧版 Where(&Lesson{ID: id}) 在 id 为 0 时不加条件
 	}
+	do = do.Where(t.Username.Eq(l.Username)) // Q-004：只更新属于该用户的课程
 	m := toModel(l)
 	m.ID = 0                 // 主键只作条件
 	_, err := do.Updates(&m) // 跳过零值字段
 	return err
-} // 只更新非零值字段
+} // 只更新该用户课程的非零值字段
 
-func (r *Repository) Delete(ctx context.Context, id int64) error {
+func (r *Repository) Delete(ctx context.Context, id int64, username string) error {
 	t := r.q.Lesson
 	do := t.WithContext(ctx)
 	if id != 0 {
 		do = do.Where(t.ID.Eq(id)) // 旧版 Delete(Lesson{ID: id}) 在 id 为 0 时不加条件
 	}
-	_, err := do.Delete()
+	_, err := do.Where(t.Username.Eq(username)).Delete() // Q-004：只删除属于该用户的课程
 	return err
-} // 按主键删除课程
+} // 按主键删除该用户的课程
 
 func toModel(l lesson.Lesson) model.Lesson {
 	return model.Lesson{ID: l.ID, Username: l.Username, Campus: l.Campus, LessonName: l.LessonName, LessonPlace: l.LessonPlace,

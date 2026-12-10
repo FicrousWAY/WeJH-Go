@@ -33,16 +33,18 @@ type Scenario struct {
 
 // Step 是一次 HTTP 请求及其比较规则。
 type Step struct {
-	Name      string     `yaml:"name"`
-	Actor     string     `yaml:"actor"`
-	Login     *LoginSpec `yaml:"login"`
-	Request   Request    `yaml:"request"`
-	Expect    *Expect    `yaml:"expect"`
-	Normalize []NormRule `yaml:"normalize"`
-	StubOrder string     `yaml:"stubOrder"`
-	SQL       []string   `yaml:"sql"`
-	Stub      []StubRule `yaml:"stub"`
-	SkipSide  bool       `yaml:"skipSideEffects"`
+	Name    string     `yaml:"name"`
+	Actor   string     `yaml:"actor"`
+	Login   *LoginSpec `yaml:"login"`
+	Request Request    `yaml:"request"`
+	Expect  *Expect    `yaml:"expect"`
+	// Change 声明经负责人批准的有意行为变更：两侧分别按 legacy/candidate 断言，不做逐字节与状态比较。
+	Change    *ApprovedChange `yaml:"approvedChange"`
+	Normalize []NormRule      `yaml:"normalize"`
+	StubOrder string          `yaml:"stubOrder"`
+	SQL       []string        `yaml:"sql"`
+	Stub      []StubRule      `yaml:"stub"`
+	SkipSide  bool            `yaml:"skipSideEffects"`
 	// MaxSeconds 覆盖默认的单步停顿上限（如外部服务超时场景）；0 表示使用默认值。
 	MaxSeconds int `yaml:"maxSeconds"`
 	// Repeat 把同一步骤连续执行 N 次（每次都比较）；SleepMs 在设置桩规则后、发请求前等待（用于定时探活）。
@@ -92,7 +94,27 @@ type Expect struct {
 	Status *int    `yaml:"status"`
 	Code   *int    `yaml:"code"`
 	Msg    *string `yaml:"msg"`
+	// Contains 要求响应正文包含该子串（用于非信封响应，如文档页面）。
+	Contains *string `yaml:"contains"`
 }
+
+// ApprovedChange 是一个经批准的有意行为变更步骤：冻结旧版按 Legacy 断言，候选按 Candidate 断言，
+// 候选库再按 CandidateSQL 校验写入结果。ID 必须登记在批准清单（-approved）中。
+type ApprovedChange struct {
+	ID           string     `yaml:"id"`
+	Legacy       *Expect    `yaml:"legacy"`
+	Candidate    *Expect    `yaml:"candidate"`
+	CandidateSQL []SQLCheck `yaml:"candidateSQL"`
+}
+
+// SQLCheck 在候选库执行查询，把结果各行（列以 | 连接）用换行连接后与 Want 比较。
+type SQLCheck struct {
+	Query string `yaml:"query"`
+	Want  string `yaml:"want"`
+}
+
+// approvedIDs 是批准清单中的变更 ID（由 main 在加载场景前读入）。
+var approvedIDs = map[string]bool{}
 
 // NormRule 是针对具名字段的规范化规则。
 type NormRule struct {
@@ -143,6 +165,9 @@ func loadSuites(patterns []string) ([]*Suite, error) {
 			if len(sc.Routes) == 0 {
 				return nil, fmt.Errorf("%s: scenario %s lists no routes", f, sc.ID)
 			}
+			if err := checkApprovedChanges(sc); err != nil {
+				return nil, fmt.Errorf("%s: scenario %s: %w", f, sc.ID, err)
+			}
 		}
 		suites = append(suites, s)
 	}
@@ -151,6 +176,32 @@ func loadSuites(patterns []string) ([]*Suite, error) {
 	}
 	return suites, nil
 } // 加载并校验场景文件
+
+// checkApprovedChanges 校验变更步骤：ID 已登记、有候选断言、不与 expect 混用；
+// 一旦出现变更步骤，两侧状态可能不同，此后的步骤必须都是变更步骤。
+func checkApprovedChanges(sc Scenario) error {
+	seen := false
+	for i, st := range sc.Steps {
+		if st.Change == nil {
+			if seen {
+				return fmt.Errorf("step %d follows an approvedChange step but is not one (state may differ between the sides)", i+1)
+			}
+			continue
+		}
+		seen = true
+		c := st.Change
+		if !approvedIDs[c.ID] {
+			return fmt.Errorf("step %d: approvedChange id %q is not in the approved list", i+1, c.ID)
+		}
+		if c.Candidate == nil || c.Legacy == nil {
+			return fmt.Errorf("step %d: approvedChange needs both legacy and candidate expectations", i+1)
+		}
+		if st.Expect != nil || st.Parallel || st.Repeat > 0 {
+			return fmt.Errorf("step %d: approvedChange cannot be combined with expect, parallel or repeat", i+1)
+		}
+	}
+	return nil
+} // 校验经批准的变更步骤
 
 func bytesReader(b []byte) *bytes.Reader {
 	return bytes.NewReader(b)

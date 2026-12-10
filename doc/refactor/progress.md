@@ -51,12 +51,14 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 6.1 batch b3 Func query group (21 ops) | PASS (D-046) | 6.1-b3 | reports/6.1-b3 |
 | 6.1 batch b4 Func content group (14 ops), nullable list envelopes | PASS (D-047) | 6.1-b4 | reports/6.1-b4 |
 | 6.1 batch b5 Admin/ForU/StuAC/init (52 ops), role sweep; Step 6.1 complete (103/103 documented) | PASS (D-048) | 6.1-b5 | reports/6.1-b5 |
-| 6.2 – 7.2 | PENDING | — | — |
+| Q-004/Q-005 fixes (owner decision) with approved-change harness support | PASS (D-049) | 6.2 | reports/6.2-q, reports/6.2 |
+| 6.2 Swagger UI (dev/test only), generation and coverage checks, CI job | PASS (D-050) | 6.2 | reports/6.2 |
+| 7.1 – 7.2 | PENDING | — | — |
 
-- Last passing gate: 6.1-b5 (cumulative gate 89/1148/103; slow suite 7/68; swaggercheck 103 ops 0 errors, 8 allowlisted; sensitivity 8/8). Route inventory and verify-generated last ran at 5.4 (no routes or generated code changed since).
+- Last passing gate: 6.2 (gate 92/1159/103 with 8 approved-change steps; slow suite 7/68; swaggercheck 103 ops 0 errors, 8 allowlisted; coverage 103/103; route inventory vs frozen 103/103; verify-generated pass; sensitivity 8/8).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none.
-- Exact next action: Step 6.2 after owner decisions (Swagger UI mount path/exposure, /api/health, publication target, Q-004/Q-005); plan doc/refactor/plan-swagger.md; check with `make verify-swagger`, which runs gate + slow suite); open harness item H-1 (sleep not flagged as environment-invalid); migrated slices' old code stays unreachable until 5.4. Open owner questions: Q-004, Q-005.
+- Exact next action: Phase 7 Step 7.1 (complete acceptance gate; see doc/claudeCodeRefactor.en.md Phase 7).
 - Open coverage gaps: G-1 (WeChat success path), G-5 (concurrency), G-6 (logs), G-8 (production schema). G-2, G-3, G-4, G-7 closed (reports/gaps-a1, gaps-a2).
 
 ## Resume here (updated 2026-12-09 after Step 5.4)

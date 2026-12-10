@@ -1530,6 +1530,12 @@ info:
     | 200527 | 正方相关服务暂不可用 |
     | 200528 | 请先在易校园APP绑定浙工大校园卡 |
     | 200529 | 密码不能与原密码一致 |
+
+    ## 访问与导入
+
+    - 只有 `app.env` 明确配置为 `dev` 或 `test` 时，服务才挂载 Swagger UI（`/api/swagger/index.html`）与规范（`/api/swagger/doc.json`）；`prod`、未配置或其他值都不挂载，这些路径保持 200404。UI 与业务接口同在 `/api` 下，浏览器先调用登录接口后，会话 Cookie 会随后续试用请求一起发送。
+    - 规范以仓库中的 `doc/swagger/swagger.json`、`swagger.yaml` 为准，由 `make swagger` 从代码注解生成，CI 每次构建都会重新生成并比对，同时作为构建产物上传（`swagger-<commit>`）。
+    - Apifox 等工具请导入 `doc/swagger/swagger.json`（或测试环境的 `/api/swagger/doc.json`），不要在工具里另行维护接口定义；接口变化时修改代码注解并重新生成。
   title: WeJH-Go 旧版兼容接口
   version: "1.0"
 paths:
@@ -2883,7 +2889,8 @@ paths:
     post:
       consumes:
       - application/json
-      description: 旧版行为：只要求已登录，不校验课程归属。成功时 data 为 null。
+      description: 只删除属于当前用户的课程（D-049 修复 Q-004）：不属于本人或不存在的 ID 不做任何删除，仍返回成功；会话对应的用户不存在时返回
+        200503。成功时 data 为 null。
       parameters:
       - description: 课程 ID
         in: body
@@ -2941,7 +2948,8 @@ paths:
     post:
       consumes:
       - application/json
-      description: ID 为 0 时返回 200501。只更新属于当前用户的课程；成功时 data 为 null。
+      description: ID 为 0 时返回 200501。只更新属于当前用户的课程（D-049 修复 Q-004）：不属于本人或不存在的 ID 不做任何修改，仍返回成功。成功时
+        data 为 null。
       parameters:
       - description: 课程
         in: body

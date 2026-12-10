@@ -82,12 +82,17 @@ type opStat struct {
 
 func main() {
 	specPath := flag.String("spec", "doc/swagger/swagger.json", "swag 生成的 swagger.json")
+	routesPath := flag.String("routes", "", "routedump 输出（每行一个 JSON 路由）；给出时只做路由覆盖检查")
+	helpers := flag.String("helpers", "GET /api/swagger/*any", "不属于业务路由、不要求文档的辅助路由（逗号分隔）")
 	allowPath := flag.String("allow", "doc/refactor/swaggerUnverified.csv", "允许未验证项的清单（operation,item,reason），每项须写明理由")
 	reportPath := flag.String("report", "", "harness -full-report 生成的 report.json，多个用逗号分隔（如主门禁与慢速套件）")
 	flag.Parse()
 
 	var sp spec
 	mustLoad(*specPath, &sp)
+	if *routesPath != "" {
+		os.Exit(checkCoverage(sp, *routesPath, *helpers))
+	} // 路由覆盖模式
 	var rp report
 	for _, p := range strings.Split(*reportPath, ",") {
 		var one report
@@ -314,6 +319,60 @@ func validateAllOf(sp spec, s *schema, v any, at string) []string {
 	}
 	return validate(sp, merged, v, at)
 } // 校验 allOf 组合
+
+// checkCoverage 比较文档操作与实际注册的路由：缺少文档或文档多出的操作都算失败，具名辅助路由除外。
+func checkCoverage(sp spec, routesPath, helpers string) int {
+	b, err := os.ReadFile(routesPath)
+	if err != nil {
+		fail("%v", err)
+	}
+	helper := map[string]bool{}
+	for _, h := range strings.Split(helpers, ",") {
+		if h = strings.TrimSpace(h); h != "" {
+			helper[h] = true
+		}
+	}
+	routes := map[string]bool{}
+	for _, line := range strings.Split(strings.TrimSpace(string(b)), "\n") {
+		var r struct{ Method, Path string }
+		if err := json.Unmarshal([]byte(line), &r); err != nil {
+			fail("%s: %v", routesPath, err)
+		}
+		if k := r.Method + " " + r.Path; !helper[k] {
+			routes[k] = true
+		}
+	}
+	docs := map[string]bool{}
+	for p, ops := range sp.Paths {
+		for m := range ops {
+			docs[strings.ToUpper(m)+" "+sp.BasePath+p] = true
+		}
+	}
+	var missing, surplus []string
+	for k := range routes {
+		if !docs[k] {
+			missing = append(missing, k)
+		}
+	}
+	for k := range docs {
+		if !routes[k] {
+			surplus = append(surplus, k)
+		}
+	}
+	sort.Strings(missing)
+	sort.Strings(surplus)
+	for _, k := range missing {
+		fmt.Println("MISSING", k)
+	}
+	for _, k := range surplus {
+		fmt.Println("SURPLUS", k)
+	}
+	fmt.Printf("coverage routes=%d documented=%d missing=%d surplus=%d\n", len(routes), len(docs), len(missing), len(surplus))
+	if len(missing)+len(surplus) > 0 {
+		return 1
+	}
+	return 0
+} // 检查文档对业务路由的覆盖
 
 // loadAllow 读取允许未验证项的清单，键为"操作: 项目"，值为理由；文件不存在时为空。
 func loadAllow(path string) map[string]string {

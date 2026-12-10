@@ -107,6 +107,10 @@ func main() {
 	must(enc.Encode(routes))
 } // 输出静态路由契约清单
 
+// helperRouters 是 register 中只挂载辅助路由的函数：docsRouterInit 只在 app.env 为 dev/test 时挂载 Swagger 文档（D-050），
+// 运行时清单工具不加载配置因而不会挂载它，静态清单同样跳过，两者都只含业务路由。
+var helperRouters = map[string]bool{"docsRouterInit": true}
+
 func must(err error) {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -273,6 +277,9 @@ func interp(p *pkgFiles, stmts []ast.Stmt, env map[string]group, consts map[stri
 					Handler:         hs[len(hs)-1],
 				})
 			case *ast.Ident:
+				if helperRouters[fn.Name] {
+					continue // 具名辅助路由（不属于旧版业务路由，按环境开关挂载），不计入清单
+				}
 				fd := findFunc(p, fn.Name)
 				if fd == nil {
 					continue

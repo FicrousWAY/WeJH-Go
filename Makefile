@@ -66,13 +66,25 @@ SWAG := go run github.com/swaggo/swag/cmd/swag@v1.16.6
 
 # Regenerate doc/swagger/swagger.{json,yaml} from the annotations (pinned swag; never edit the output by hand).
 swagger:
-	$(SWAG) init -g main.go -d ./,./app/compat/legacy --exclude ./dao,./tests,./.refactor --md doc/swagger/md -o doc/swagger --outputTypes json,yaml
+	$(SWAG) init -g main.go -d ./,./app/compat/legacy --exclude ./dao,./tests,./.refactor --md doc/swagger/md -o doc/swagger --outputTypes go,json,yaml
 
 # Gate and slow suite with full per-step observations, then validate every documented operation against the real
 # candidate responses of both runs (the slow suite reaches states such as an open circuit breaker).
-verify-swagger:
+# Step 6.2: regenerating from the annotations must reproduce the committed doc/swagger exactly
+# (tracked files unchanged and no new untracked files).
+verify-swagger-generated: swagger
+	git diff --exit-code -- doc/swagger
+	git ls-files --others --exclude-standard -- doc/swagger > .refactor/swagger-untracked.txt
+	test ! -s .refactor/swagger-untracked.txt
+
+# Step 6.2: every registered business route has exactly one documented operation (named helper routes excluded).
+verify-swagger-coverage:
+	go run ./tests/contract/tools/routedump 2>/dev/null > .refactor/swagger-routes.jsonl
+	go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -routes .refactor/swagger-routes.jsonl
+
+verify-swagger: verify-swagger-coverage
 	scripts/verify_legacy_equivalence.sh $(or $(REPORT),.refactor/runs/swagger-$(STAMP)) -require-full-coverage -full-report
 	scripts/verify_legacy_equivalence.sh $(or $(REPORT),.refactor/runs/swagger-$(STAMP))/slow -scenarios 'tests/contract/scenarios-slow/*.yaml' -probe-duration 10s -full-report
 	go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report $(or $(REPORT),.refactor/runs/swagger-$(STAMP))/report.json,$(or $(REPORT),.refactor/runs/swagger-$(STAMP))/slow/report.json
 
-.PHONY: swagger verify-swagger build build-linux gen verify-generated verify-no-runtime-ddl verify-schema-baseline verify-legacy-slow verify-legacy-equivalence verify-harness-sensitivity verify-route-inventory verify-function-comments verify-refactor
+.PHONY: swagger verify-swagger verify-swagger-generated verify-swagger-coverage build build-linux gen verify-generated verify-no-runtime-ddl verify-schema-baseline verify-legacy-slow verify-legacy-equivalence verify-harness-sensitivity verify-route-inventory verify-function-comments verify-refactor

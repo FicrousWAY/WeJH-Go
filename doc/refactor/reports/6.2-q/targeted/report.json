@@ -1,0 +1,2221 @@
+{
+  "startedAt": "2026-12-10T14:17:35+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 5,
+  "steps": 70,
+  "failedSteps": 0,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "POST /api/func/electricity/subscription",
+    "GET /api/func/information",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "POST /api/stuac/supplies-borrow/supplies-return",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "THM-003",
+      "step": "login admin",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:37Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:37Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "grant to 20 students that all have permission rows (no slice growth; the Q-005 case is THM-005)",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "grant to the same 20 existing rows (no growth)",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "grant with a repeated student without a row",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":[\"nobody\",\"nobody\"]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":[\"nobody\",\"nobody\"]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "grant fails on corrupt permission json after creating defaults",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "permission get with corrupt json",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "permission get with empty student id param",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "upper-case ALL type matches in SQL but not in Go comparisons",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "delete upper-case ALL theme rewrites permissions (duplicate student rows)",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "delete default light falls back to the lowest remaining default",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "update with zero values writes them",
+      "method": "PUT",
+      "path": "/api/admin/theme/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "get all after changes",
+      "method": "GET",
+      "path": "/api/admin/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_list\":[{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":7,\"name\":\"z\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_list\":[{\"theme_id\":2,\"name\":\"默认深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"#000\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":3,\"name\":\"限定浅色\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"c\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"bg.png\",\"background_color\":\"\",\"background_position\":\"top\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"s.png\"}},{\"theme_id\":4,\"name\":\"限定深色\",\"is_dark_mode\":true,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}},{\"theme_id\":7,\"name\":\"z\",\"is_dark_mode\":false,\"theme_config\":{\"bar_icon\":{\"home_icon\":\"\",\"function_icon\":\"\",\"my_icon\":\"\",\"selected_home_icon\":\"\",\"selected_function_icon\":\"\",\"selected_my_icon\":\"\"},\"applist_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"quickview_icon\":{\"class_icon\":\"\",\"grade_icon\":\"\",\"exam_icon\":\"\",\"free_classroom_icon\":\"\",\"schoolcard_icon\":\"\",\"lend_icon\":\"\",\"electricity_icon\":\"\",\"schoolbus_icon\":\"\",\"cloth_icon\":\"\"},\"background_img\":\"\",\"background_color\":\"\",\"background_position\":\"\",\"base_color\":{\"base_500\":\"\",\"base_600\":\"\",\"base_700\":\"\"},\"selection_img\":\"\"}}]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "get all fails on a NULL theme config",
+      "method": "GET",
+      "path": "/api/admin/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "theme table unavailable",
+      "method": "GET",
+      "path": "/api/admin/theme/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "create fails",
+      "method": "POST",
+      "path": "/api/admin/theme/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "update fails",
+      "method": "PUT",
+      "path": "/api/admin/theme/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "delete fails",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "permission table unavailable",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "permission get fails",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "delete fails inside the transaction",
+      "method": "DELETE",
+      "path": "/api/admin/theme/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-003",
+      "step": "restored",
+      "method": "GET",
+      "path": "/api/admin/theme/permission/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_name\":[\"默认深色\",\"z\"]},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"theme_name\":[\"默认深色\",\"z\"]},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-005",
+      "step": "login admin",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:39Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:39Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":1,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"auto\",\"userType\":3,\"username\":\"admin\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "THM-005",
+      "step": "grant to 21 students where the first has no permission row",
+      "method": "POST",
+      "path": "/api/admin/theme/permission/create",
+      "pass": true,
+      "approvedChange": "Q-005",
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":{\"invalid_student_ids\":null},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "login student (zf bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "login student2 (oauth bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":true,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":5,\"phoneNum\":\"\",\"studentID\":\"202301010102\",\"themePreference\":\"auto\",\"userType\":0,\"username\":\"202301010102\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass2\",\"stu_id\":\"202301010102\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "login grad (nothing bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:40Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home rows with NULL content, duplicates and another user",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"first\",\"one\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"first\",\"one\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home NULL content reads as one empty item",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update writes the first duplicate only",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update of NULL content",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update with empty strings",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home null content",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home get after empty create",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[\"\"],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lessons with NULL columns and other users in the same term",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"\",\"lessonName\":\"n\",\"lessonPlace\":\"\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"\",\"lessonName\":\"n\",\"lessonPlace\":\"\",\"sections\":\"1\",\"week\":\"1\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update unknown id",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update negative id",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update wrong id type",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update lowercase id key",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update NULL row",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete unknown id",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete anonymous",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get after writes",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home get fails when the table is unavailable",
+      "method": "GET",
+      "path": "/api/func/home/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "home update fails",
+      "method": "POST",
+      "path": "/api/func/home/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get fails when the table is unavailable",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson create fails",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson update fails",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson delete fails",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200500,\"data\":null,\"msg\":\"系统异常，请稍后重试!\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-002",
+      "step": "lesson get after restore",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"z\",\"lessonName\":\"z\",\"lessonPlace\":\"z\",\"sections\":\"z\",\"week\":\"z\",\"weekday\":\"z\",\"term\":\"上\",\"year\":\"2025\"},{\"ID\":2,\"username\":\"202301010101\",\"campus\":\"c2\",\"lessonName\":\"second\",\"lessonPlace\":\"p2\",\"sections\":\"2\",\"week\":\"2\",\"weekday\":\"2\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "anon create",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200503,\"data\":null,\"msg\":\"未登录\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "login student (zf bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:42Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:42Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "create missing year",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "create ok",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "create ok 2",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get missing term",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get term 上",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"屏峰\",\"lessonName\":\"课\",\"lessonPlace\":\"教A\",\"sections\":\"1-2\",\"week\":\"1-16\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"屏峰\",\"lessonName\":\"课\",\"lessonPlace\":\"教A\",\"sections\":\"1-2\",\"week\":\"1-16\",\"weekday\":\"1\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get none",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update id zero",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update missing field with id",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "update ok",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "login grad (nothing bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:43Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:43Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "delete missing id",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":200501,\"data\":null,\"msg\":\"参数错误\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-010",
+      "step": "get after",
+      "method": "POST",
+      "path": "/api/func/lesson/get",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"莫干山\",\"lessonName\":\"改\",\"lessonPlace\":\"B\",\"sections\":\"5\",\"week\":\"1\",\"weekday\":\"3\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":[{\"ID\":1,\"username\":\"202301010101\",\"campus\":\"莫干山\",\"lessonName\":\"改\",\"lessonPlace\":\"B\",\"sections\":\"5\",\"week\":\"1\",\"weekday\":\"3\",\"term\":\"上\",\"year\":\"2025\"}],\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "login student (zf bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "owner creates lesson 1",
+      "method": "POST",
+      "path": "/api/func/lesson/create",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "login grad (nothing bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:17:44Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":6,\"phoneNum\":\"\",\"studentID\":\"202301010103\",\"themePreference\":\"auto\",\"userType\":1,\"username\":\"202301010103\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass3\",\"stu_id\":\"202301010103\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "other user updates the lesson",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "approvedChange": "Q-004",
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "other user deletes the lesson",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "approvedChange": "Q-004",
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "owner updates own lesson",
+      "method": "POST",
+      "path": "/api/func/lesson/update",
+      "pass": true,
+      "approvedChange": "Q-004",
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "FUN-011",
+      "step": "owner deletes own lesson",
+      "method": "POST",
+      "path": "/api/func/lesson/delete",
+      "pass": true,
+      "approvedChange": "Q-004",
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": null,
+        "body": "{\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 70,
+  "approvedChangeSteps": 5,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

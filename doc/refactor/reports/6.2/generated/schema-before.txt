@@ -1,0 +1,152 @@
+announcements	content	longtext	YES	<NULL>		
+announcements	id	bigint	NO	<NULL>	auto_increment	
+announcements	publish_time	timestamp	YES	<NULL>		'发布时间'
+announcements	title	longtext	YES	<NULL>		
+app_lists	background_color	longtext	YES	<NULL>		
+app_lists	icon	longtext	YES	<NULL>		
+app_lists	id	bigint	NO	<NULL>	auto_increment	
+app_lists	require	longtext	YES	<NULL>		
+app_lists	route	longtext	YES	<NULL>		
+app_lists	title	longtext	YES	<NULL>		
+borrow_records	apply_time	timestamp	YES	<NULL>		
+borrow_records	borrow_time	timestamp	YES	<NULL>		
+borrow_records	campus	tinyint unsigned	YES	<NULL>		
+borrow_records	college	longtext	YES	<NULL>		
+borrow_records	contact	longtext	YES	<NULL>		
+borrow_records	count	bigint unsigned	YES	<NULL>		
+borrow_records	dormitory	longtext	YES	<NULL>		
+borrow_records	gender	longtext	YES	<NULL>		
+borrow_records	id	bigint	NO	<NULL>	auto_increment	
+borrow_records	name	longtext	YES	<NULL>		
+borrow_records	organization	longtext	YES	<NULL>		
+borrow_records	return_time	timestamp	YES	<NULL>		
+borrow_records	status	bigint	YES	<NULL>		
+borrow_records	student_id	longtext	YES	<NULL>		
+borrow_records	supplies_id	bigint	YES	<NULL>		
+configs	id	bigint	NO	<NULL>	auto_increment	
+configs	key	longtext	YES	<NULL>		
+configs	update_time	timestamp	YES	<NULL>		'设置时间'
+configs	value	longtext	YES	<NULL>		
+customize_homes	content	longtext	YES	<NULL>		
+customize_homes	id	bigint	NO	<NULL>	auto_increment	
+customize_homes	username	longtext	YES	<NULL>		
+lessons	campus	longtext	YES	<NULL>		
+lessons	id	bigint	NO	<NULL>	auto_increment	
+lessons	lesson_name	longtext	YES	<NULL>		
+lessons	lesson_place	longtext	YES	<NULL>		
+lessons	sections	longtext	YES	<NULL>		
+lessons	term	longtext	YES	<NULL>		
+lessons	username	longtext	YES	<NULL>		
+lessons	week	longtext	YES	<NULL>		
+lessons	weekday	longtext	YES	<NULL>		
+lessons	year	longtext	YES	<NULL>		
+lost_and_found_records	campus	longtext	YES	<NULL>		
+lost_and_found_records	contact	longtext	YES	<NULL>		
+lost_and_found_records	id	bigint	NO	<NULL>	auto_increment	
+lost_and_found_records	img1	longtext	YES	<NULL>		
+lost_and_found_records	img2	longtext	YES	<NULL>		
+lost_and_found_records	img3	longtext	YES	<NULL>		
+lost_and_found_records	introduction	longtext	YES	<NULL>		
+lost_and_found_records	is_processed	tinyint(1)	YES	<NULL>		
+lost_and_found_records	item_name	longtext	YES	<NULL>		
+lost_and_found_records	kind	longtext	YES	<NULL>		
+lost_and_found_records	lost_or_found_place	longtext	YES	<NULL>		
+lost_and_found_records	lost_or_found_time	longtext	YES	<NULL>		
+lost_and_found_records	pickup_place	longtext	YES	<NULL>		
+lost_and_found_records	publish_time	timestamp	YES	<NULL>		
+lost_and_found_records	publisher	longtext	YES	<NULL>		
+lost_and_found_records	type	tinyint(1)	YES	<NULL>		
+lost_kinds	id	bigint	NO	<NULL>	auto_increment	
+lost_kinds	kind_name	longtext	YES	<NULL>		
+low_battery_alert_subscriptions	campus	longtext	YES	<NULL>		
+low_battery_alert_subscriptions	count	bigint	YES	<NULL>		
+low_battery_alert_subscriptions	id	bigint	NO	<NULL>	auto_increment	
+low_battery_alert_subscriptions	threshold	bigint	YES	<NULL>		
+low_battery_alert_subscriptions	user_id	bigint	YES	<NULL>		
+notices	content	longtext	YES	<NULL>		
+notices	id	bigint	NO	<NULL>	auto_increment	
+notices	img1	longtext	YES	<NULL>		
+notices	img2	longtext	YES	<NULL>		
+notices	img3	longtext	YES	<NULL>		
+notices	publish_time	timestamp	YES	<NULL>		
+notices	publisher	longtext	YES	<NULL>		
+notices	title	longtext	YES	<NULL>		
+personal_infos	college	longtext	YES	<NULL>		
+personal_infos	contact	longtext	YES	<NULL>		
+personal_infos	dormitory	longtext	YES	<NULL>		
+personal_infos	gender	longtext	YES	<NULL>		
+personal_infos	name	longtext	YES	<NULL>		
+personal_infos	student_id	varchar(191)	NO	<NULL>		
+qas	content	longtext	YES	<NULL>		
+qas	id	bigint	NO	<NULL>	auto_increment	
+qas	publish_time	timestamp	YES	<NULL>		
+qas	publisher	longtext	YES	<NULL>		
+qas	title	longtext	YES	<NULL>		
+schema_migrations	dirty	tinyint(1)	NO	<NULL>		
+schema_migrations	version	bigint	NO	<NULL>		
+school_bus_search_records	departure	longtext	YES	<NULL>		
+school_bus_search_records	destination	longtext	YES	<NULL>		
+school_bus_search_records	id	bigint	NO	<NULL>	auto_increment	
+school_bus_search_records	username	longtext	YES	<NULL>		
+school_buses	departure	longtext	YES	<NULL>		
+school_buses	destination	longtext	YES	<NULL>		
+school_buses	id	bigint	NO	<NULL>	auto_increment	
+school_buses	line	longtext	YES	<NULL>		
+school_buses	start_time	longtext	YES	<NULL>		
+school_buses	type	bigint	YES	<NULL>		
+school_buses	updated_at	timestamp	YES	<NULL>		
+supplies	borrowed	bigint unsigned	YES	<NULL>		
+supplies	campus	tinyint unsigned	YES	<NULL>		
+supplies	deleted_at	datetime(3)	YES	<NULL>		
+supplies	id	bigint	NO	<NULL>	auto_increment	
+supplies	img	longtext	YES	<NULL>		
+supplies	kind	longtext	YES	<NULL>		
+supplies	name	longtext	YES	<NULL>		
+supplies	organization	longtext	YES	<NULL>		
+supplies	spec	longtext	YES	<NULL>		
+supplies	stock	bigint unsigned	YES	<NULL>		
+theme_permissions	current_theme_dark_id	bigint	YES	<NULL>		
+theme_permissions	current_theme_id	bigint	YES	<NULL>		
+theme_permissions	id	bigint	NO	<NULL>	auto_increment	
+theme_permissions	student_id	longtext	YES	<NULL>		
+theme_permissions	theme_permission	longtext	YES	<NULL>		
+themes	id	bigint	NO	<NULL>	auto_increment	
+themes	is_dark_mode	tinyint(1)	YES	<NULL>		
+themes	name	longtext	YES	<NULL>		
+themes	theme_config	longtext	YES	<NULL>		
+themes	type	longtext	YES	<NULL>		
+users	create_time	datetime(3)	YES	<NULL>		
+users	device_id	longtext	YES	<NULL>		
+users	id	bigint	NO	<NULL>	auto_increment	
+users	jh_password	longtext	YES	<NULL>		
+users	lib_password	longtext	YES	<NULL>		
+users	oauth_password	longtext	YES	<NULL>		
+users	phone_num	longtext	YES	<NULL>		
+users	student_id	longtext	YES	<NULL>		
+users	theme_preference	varchar(10)	YES	auto		'主题偏好'
+users	type	bigint	YES	<NULL>		
+users	union_id	longtext	YES	<NULL>		
+users	username	longtext	YES	<NULL>		
+users	wechat_open_id	longtext	YES	<NULL>		
+users	yxy_uid	longtext	YES	<NULL>		
+users	zf_password	longtext	YES	<NULL>		
+announcements	PRIMARY	id
+app_lists	PRIMARY	id
+borrow_records	PRIMARY	id
+configs	PRIMARY	id
+customize_homes	PRIMARY	id
+lessons	PRIMARY	id
+lost_and_found_records	PRIMARY	id
+lost_kinds	PRIMARY	id
+low_battery_alert_subscriptions	PRIMARY	id
+notices	PRIMARY	id
+personal_infos	PRIMARY	student_id
+qas	PRIMARY	id
+schema_migrations	PRIMARY	version
+school_bus_search_records	PRIMARY	id
+school_buses	PRIMARY	id
+supplies	idx_supplies_deleted_at	deleted_at
+supplies	PRIMARY	id
+theme_permissions	PRIMARY	id
+themes	PRIMARY	id
+users	PRIMARY	id

@@ -1,0 +1,5 @@
+FAIL DOC-001 / spec
+    DOCS-UI candidate: expect body containing "\"basePath\": \"/api\"", cand got "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}"
+FAIL DOC-001 / ui page
+    DOCS-UI candidate: expect body containing "swagger-ui", cand got "{\"code\":200404,\"data\":null,\"msg\":\"Not Found\"}"
+scenarios=1 steps=4 failed=2 lifecycleDiffs=0 covered=1/103 unknownRouteRefs=0 approvedChangeSteps=3

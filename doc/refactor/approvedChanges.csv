@@ -1,0 +1,4 @@
+id,decision,summary
+Q-004,D-049,lesson update/delete act only on the caller's own lessons; foreign or unknown ids change nothing and still return success; delete resolves the session user (200503 when missing)
+Q-005,D-049,theme permission grants are no longer lost when the permission slice grows past 20 rows; every listed existing student is granted
+DOCS-UI,D-050,"Swagger UI and spec at GET /api/swagger/* when app.env is dev or test (the harness candidate runs with test); legacy and production return 200404 there"

@@ -81,7 +81,7 @@ func (f *fakeLessonRepo) UpdateNonZero(context.Context, lesson.Lesson) error {
 	return nil
 } // 不做任何事
 
-func (f *fakeLessonRepo) Delete(context.Context, int64) error {
+func (f *fakeLessonRepo) Delete(context.Context, int64, string) error {
 	return nil
 } // 不做任何事
 

@@ -1,0 +1,26 @@
+suite: docs
+# Step 6.2 (D-050): the candidate runs with app.env test, so the Swagger UI and spec are mounted under /api/swagger
+# (a helper path outside the business routes); the frozen legacy binary has no such route (200404).
+stub:
+  - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+
+scenarios:
+  - id: DOC-001
+    desc: "Swagger UI and spec are served in the test environment; the session cookie (Path=/api) keeps working beside them"
+    routes: [ENGINE swagger-docs, POST /api/user/info]
+    seed: [base]
+    steps:
+      - {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+      - name: spec
+        actor: student
+        request: {method: GET, path: /api/swagger/doc.json}
+        approvedChange: {id: DOCS-UI, legacy: {code: 200404}, candidate: {status: 200, contains: "\"basePath\": \"/api\""}}
+      - name: ui page
+        actor: student
+        request: {method: GET, path: /api/swagger/index.html}
+        approvedChange: {id: DOCS-UI, legacy: {code: 200404}, candidate: {status: 200, contains: "swagger-ui"}}
+      - name: same session still authenticates a documented operation
+        actor: student
+        request: {method: POST, path: /api/user/info}
+        approvedChange: {id: DOCS-UI, legacy: {code: 1}, candidate: {code: 1}}

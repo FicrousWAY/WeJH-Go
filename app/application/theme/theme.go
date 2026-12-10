@@ -72,8 +72,8 @@ type FormatTheme struct {
 
 // Permission 是一条主题权限记录。
 //
-// 字段类型与顺序必须与旧版 models.ThemePermission 相同（元素大小相同）：
-// 授权流程按旧版算法在容量 20 的切片上追加并持有元素指针，扩容时机依赖元素大小（见 D-016、Q-005）。
+// Q-005 修复（D-049）之前，授权流程依赖与旧版 models.ThemePermission 相同的元素大小来复现切片扩容；
+// 修复后不再依赖，字段保持不变。
 type Permission struct {
 	ID                 int
 	StudentID          string

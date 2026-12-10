@@ -365,6 +365,40 @@ func (s *Side) execSQL(stmts string) error {
 	return err
 } // 执行夹具 SQL
 
+// queryText 执行只读查询，返回各行（列以 | 连接、NULL 记为 NULL）以换行连接的文本。
+func (s *Side) queryText(q string) (string, error) {
+	rows, err := s.db.Query(q)
+	if err != nil {
+		return "", err
+	}
+	defer rows.Close()
+	cols, err := rows.Columns()
+	if err != nil {
+		return "", err
+	}
+	var lines []string
+	for rows.Next() {
+		vals := make([]sql.NullString, len(cols))
+		ptrs := make([]any, len(cols))
+		for i := range vals {
+			ptrs[i] = &vals[i]
+		}
+		if err := rows.Scan(ptrs...); err != nil {
+			return "", err
+		}
+		parts := make([]string, len(cols))
+		for i, v := range vals {
+			if v.Valid {
+				parts[i] = v.String
+			} else {
+				parts[i] = "NULL"
+			}
+		}
+		lines = append(lines, strings.Join(parts, "|"))
+	}
+	return strings.Join(lines, "\n"), rows.Err()
+} // 在本侧库执行查询并返回文本结果
+
 // sha256Hex 与旧版 CheckLocalLogin 使用的口令摘要一致，仅用于生成夹具。
 func sha256Hex(s string) string {
 	h := sha256.Sum256([]byte(s))

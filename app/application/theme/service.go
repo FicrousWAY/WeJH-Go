@@ -133,26 +133,25 @@ func (s *service) Grant(ctx context.Context, themeID int, reqStudentIDs []string
 	if err != nil {
 		return nil, err
 	}
-	// 旧版 GORM Find 结果是容量 20 的切片；之后的追加可能扩容，使 permissionMap 中的指针指向旧数组，
-	// 这些学号的修改随之丢失。此处按同样方式构造切片以保持旧版结果（Q-005）。
-	permissions := make([]Permission, 0, 20)
-	for _, p := range found {
-		permissions = append(permissions, p)
-	}
-	permissionMap := map[string]*Permission{}
+	// Q-005（D-049 修复）：旧版在可能扩容的切片上持有元素指针，扩容后经旧指针的修改不会保存，
+	// 授权会静默丢失。这里记录下标而不是指针，追加新记录后所有修改都写回同一切片。
+	permissions := append([]Permission(nil), found...)
+	index := map[string]int{}
 	for i, p := range permissions {
-		permissionMap[p.StudentID] = &permissions[i]
+		index[p.StudentID] = i // 同一学号多条记录时取最后一条（与旧版 map 赋值一致）
 	}
 	for _, sid := range studentIDs {
-		permission, ok := permissionMap[sid]
+		i, ok := index[sid]
 		if !ok {
 			created, err := s.ensureDefault(ctx, sid)
 			if err != nil {
 				return nil, err
 			}
 			permissions = append(permissions, created)
-			permission = &permissions[len(permissions)-1]
+			i = len(permissions) - 1
+			index[sid] = i
 		}
+		permission := &permissions[i] // 只在本次循环内使用，之后的追加不影响已写入的值
 		var data permissionData
 		if err := json.Unmarshal([]byte(permission.ThemePermission), &data); err != nil {
 			return nil, err

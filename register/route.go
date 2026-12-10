@@ -11,6 +11,7 @@ func Route(r *gin.Engine) {
 
 	const pre = "/api"
 	deps := newDependencies()
+	docsRouterInit(r) // 非生产环境的 Swagger 文档（辅助路径，不受初始化状态守卫）
 
 	api := r.Group(pre, legacy.RequireInit(deps.sysconfig))
 	{

@@ -20,7 +20,7 @@ func funcRouterInit(r *gin.RouterGroup, deps dependencies) {
 			lesson.POST("/create", legacy.CreateLesson(deps.lesson, deps.user))
 			lesson.POST("/get", legacy.GetLesson(deps.lesson, deps.user))
 			lesson.POST("/update", legacy.UpdateLesson(deps.lesson, deps.user))
-			lesson.POST("/delete", legacy.DeleteLesson(deps.lesson))
+			lesson.POST("/delete", legacy.DeleteLesson(deps.lesson, deps.user))
 		}
 
 		electricity := fun.Group("/electricity", legacy.RequireLogin)

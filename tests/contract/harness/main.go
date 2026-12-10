@@ -7,6 +7,7 @@ import (
 	"crypto/aes"
 	"crypto/cipher"
 	"encoding/base64"
+	"encoding/csv"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -47,6 +48,7 @@ type StepResult struct {
 	Pass     bool     `json:"pass"`
 	Diffs    []string `json:"diffs,omitempty"`
 	Expect   []string `json:"expectFailures,omitempty"`
+	Change   string   `json:"approvedChange,omitempty"` // 经批准的有意行为变更 ID（本步不做两侧比较）
 	Ref      Observed `json:"ref"`
 	Cand     Observed `json:"cand"`
 	Stopped  bool     `json:"stopped,omitempty"` // 本步骤已关停两侧进程
@@ -67,6 +69,7 @@ type Report struct {
 	// Results 默认只含未通过的步骤（含两侧完整观察结果）；-full-report 时含全部步骤。
 	Results         []StepResult `json:"results"`
 	PassedSteps     int          `json:"passedSteps"`
+	ChangeSteps     int          `json:"approvedChangeSteps"`
 	FatalError      string       `json:"fatalError,omitempty"`
 	EnvInvalid      []string     `json:"environmentInvalid,omitempty"`
 	CoverageEnforce bool         `json:"coverageEnforced"`
@@ -93,6 +96,7 @@ func main() {
 	candConfig := flag.String("cand-config", "mygo", "候选侧配置格式（legacy 或 mygo；Step 3.2b 起为 mygo）")
 	candSchema := flag.String("cand-schema", "sql", "候选侧建表方式（automigrate 或 sql；Step 4.2 起为 sql）")
 	migrateBin := flag.String("dbmigrate", ".refactor/bin/dbmigrate", "dbmigrate 二进制（cand-schema=sql 时使用）")
+	approved := flag.String("approved", "doc/refactor/approvedChanges.csv", "经批准的有意行为变更清单（id,decision,summary）")
 	flag.Parse()
 	if *refBin == "" || *candBin == "" || *out == "" {
 		fmt.Fprintln(os.Stderr, "-ref, -cand and -out are required")
@@ -100,6 +104,10 @@ func main() {
 	}
 	rep := &Report{StartedAt: time.Now().Format(time.RFC3339), RefBin: *refBin, CandBin: *candBin, CoverageEnforce: *full, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}
 	keepAll = *fullReport
+	if err := loadApproved(*approved); err != nil {
+		fmt.Fprintln(os.Stderr, "approved list:", err)
+		os.Exit(2)
+	}
 	refConfigFormat, candConfigFormat = *refConfig, *candConfig
 	candSchemaMode, migrateBinPath = *candSchema, mustAbs(*migrateBin)
 	code := run(rep, *refBin, *candBin, *scen, *fixtures, *contracts, *work, *filter, *full, Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration})
@@ -263,6 +271,9 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 					if res.Pass {
 						rep.PassedSteps++
 					}
+					if res.Change != "" {
+						rep.ChangeSteps++
+					}
 					if !res.Pass || keepAll {
 						rep.Results = append(rep.Results, res)
 					}
@@ -296,8 +307,8 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 		}
 	}
 	sort.Strings(rep.UnknownRoutes)
-	fmt.Printf("scenarios=%d steps=%d failed=%d lifecycleDiffs=%d covered=%d/%d unknownRouteRefs=%d\n",
-		rep.Scenarios, rep.Steps, rep.Failed, len(rep.Lifecycle), len(rep.Covered), len(routes), len(rep.UnknownRoutes))
+	fmt.Printf("scenarios=%d steps=%d failed=%d lifecycleDiffs=%d covered=%d/%d unknownRouteRefs=%d approvedChangeSteps=%d\n",
+		rep.Scenarios, rep.Steps, rep.Failed, len(rep.Lifecycle), len(rep.Covered), len(routes), len(rep.UnknownRoutes), rep.ChangeSteps)
 	for _, l := range rep.Lifecycle {
 		fmt.Println("LIFECYCLE", l)
 	}
@@ -364,6 +375,9 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 		obs[i] = o
 	}
 	res.Ref, res.Cand = obs[0], obs[1]
+	if st.Change != nil {
+		return approvedChangeResult(res, st.Change, cand)
+	}
 	res.Diffs = compareObserved(obs[0], obs[1], st.Normalize, st.StubOrder)
 	res.Expect = checkExpect(st.Expect, obs[0])
 	if !st.SkipSide {
@@ -523,6 +537,53 @@ func sendDuringShutdown(s *Side, actor string, r Request, after time.Duration) (
 	return o, nil
 } // 在进程关停期间发送请求
 
+// approvedChangeResult 按经批准的变更判定步骤：旧版须符合 legacy 断言，候选须符合 candidate 断言与候选库查询。
+func approvedChangeResult(res StepResult, c *ApprovedChange, cand *Side) (StepResult, error) {
+	res.Change = c.ID
+	for _, e := range checkExpect(c.Legacy, res.Ref) {
+		res.Expect = append(res.Expect, c.ID+" legacy: "+e)
+	}
+	for _, e := range checkExpect(c.Candidate, res.Cand) {
+		res.Expect = append(res.Expect, c.ID+" candidate: "+strings.Replace(e, "ref got", "cand got", 1))
+	}
+	for _, q := range c.CandidateSQL {
+		got, err := cand.queryText(q.Query)
+		if err != nil {
+			return res, fmt.Errorf("%s candidateSQL: %w", c.ID, err)
+		}
+		if got != q.Want {
+			res.Expect = append(res.Expect, fmt.Sprintf("%s candidateSQL %q: want %q, got %q", c.ID, q.Query, q.Want, got))
+		}
+	}
+	res.Pass = len(res.Expect) == 0
+	return res, nil
+} // 判定经批准的变更步骤
+
+// loadApproved 读入批准清单；每行须有 id、批准依据（决策编号）与说明。
+func loadApproved(path string) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	rows, err := csv.NewReader(bytes.NewReader(b)).ReadAll()
+	if err != nil {
+		return err
+	}
+	for i, r := range rows {
+		if i == 0 {
+			continue
+		}
+		if len(r) != 3 || strings.TrimSpace(r[0]) == "" || strings.TrimSpace(r[1]) == "" || strings.TrimSpace(r[2]) == "" {
+			return fmt.Errorf("%s line %d: need id,decision,summary", path, i+1)
+		}
+		approvedIDs[r[0]] = true
+	}
+	return nil
+} // 读入经批准的变更清单
+
 func checkExpect(e *Expect, o Observed) []string {
 	if e == nil {
 		return nil
@@ -530,6 +591,9 @@ func checkExpect(e *Expect, o Observed) []string {
 	var out []string
 	if e.Status != nil && *e.Status != o.Status {
 		out = append(out, fmt.Sprintf("expect status %d, ref got %d", *e.Status, o.Status))
+	}
+	if e.Contains != nil && !strings.Contains(o.Body, *e.Contains) {
+		out = append(out, fmt.Sprintf("expect body containing %q, ref got %q", *e.Contains, trunc(o.Body)))
 	}
 	if e.Code != nil || e.Msg != nil {
 		var env struct {

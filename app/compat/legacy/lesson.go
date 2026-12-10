@@ -113,7 +113,7 @@ func GetLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 // UpdateLesson 适配 POST /api/func/lesson/update；ID 为 0 时与旧版一样返回参数错误。
 //
 //	@Summary		修改自定义课程
-//	@Description	ID 为 0 时返回 200501。只更新属于当前用户的课程；成功时 data 为 null。
+//	@Description	ID 为 0 时返回 200501。只更新属于当前用户的课程（D-049 修复 Q-004）：不属于本人或不存在的 ID 不做任何修改，仍返回成功。成功时 data 为 null。
 //	@Tags			lesson
 //	@Accept			json
 //	@Produce		json
@@ -140,13 +140,13 @@ func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 			return
 		}
 		utils.JsonSuccessResponse(c, nil)
-	} // 更新课程（旧版不校验归属）
+	} // 更新当前用户的课程
 } // 适配旧版更新课程
 
-// DeleteLesson 适配 POST /api/func/lesson/delete；旧版不读取会话、不校验归属。
+// DeleteLesson 适配 POST /api/func/lesson/delete；按 D-049 修复 Q-004：读取会话用户，只删除本人的课程。
 //
 //	@Summary		删除自定义课程
-//	@Description	旧版行为：只要求已登录，不校验课程归属。成功时 data 为 null。
+//	@Description	只删除属于当前用户的课程（D-049 修复 Q-004）：不属于本人或不存在的 ID 不做任何删除，仍返回成功；会话对应的用户不存在时返回 200503。成功时 data 为 null。
 //	@Tags			lesson
 //	@Accept			json
 //	@Produce		json
@@ -156,19 +156,24 @@ func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 //	@x-auth			"login"
 //	@x-init-state	"initialized"
 //	@Router			/func/lesson/delete [post]
-func DeleteLesson(svc lesson.Service) gin.HandlerFunc {
+func DeleteLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteLessonForm
 		if err := c.ShouldBindJSON(&postForm); err != nil {
 			apiException.AbortWithException(c, apiException.ParamError, err)
 			return
 		}
-		if err := svc.Delete(c, int64(postForm.ID)); err != nil {
+		user, err := currentUser(c, users)
+		if err != nil {
+			apiException.AbortWithException(c, apiException.NotLogin, err)
+			return
+		}
+		if err := svc.Delete(c, int64(postForm.ID), user.Username); err != nil {
 			apiException.AbortWithException(c, apiException.ServerError, err)
 			return
 		}
 		utils.JsonSuccessResponse(c, nil)
-	} // 按主键删除课程
+	} // 删除当前用户的课程
 } // 适配旧版删除课程
 
 func (f lessonForm) toLesson(id int, username string) lesson.Lesson {

@@ -60,3 +60,9 @@ Swagger 2.0 无法描述 Cookie 认证，因此本文档没有定义 securityDef
 | 200527 | 正方相关服务暂不可用 |
 | 200528 | 请先在易校园APP绑定浙工大校园卡 |
 | 200529 | 密码不能与原密码一致 |
+
+## 访问与导入
+
+- 只有 `app.env` 明确配置为 `dev` 或 `test` 时，服务才挂载 Swagger UI（`/api/swagger/index.html`）与规范（`/api/swagger/doc.json`）；`prod`、未配置或其他值都不挂载，这些路径保持 200404。UI 与业务接口同在 `/api` 下，浏览器先调用登录接口后，会话 Cookie 会随后续试用请求一起发送。
+- 规范以仓库中的 `doc/swagger/swagger.json`、`swagger.yaml` 为准，由 `make swagger` 从代码注解生成，CI 每次构建都会重新生成并比对，同时作为构建产物上传（`swagger-<commit>`）。
+- Apifox 等工具请导入 `doc/swagger/swagger.json`（或测试环境的 `/api/swagger/doc.json`），不要在工具里另行维护接口定义；接口变化时修改代码注解并重新生成。
