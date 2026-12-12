@@ -119,6 +119,7 @@ func main() {
 	candConfig := flag.String("cand-config", "mygo", "候选侧配置格式（legacy 或 mygo；Step 3.2b 起为 mygo）")
 	candSchema := flag.String("cand-schema", "sql", "候选侧建表方式（automigrate 或 sql；Step 4.2 起为 sql）")
 	migrateBin := flag.String("dbmigrate", ".refactor/bin/dbmigrate", "dbmigrate 二进制（cand-schema=sql 时使用）")
+	rehearse := flag.Bool("rehearse-rollback", false, "执行回滚演练（Step 7.2）：候选、冻结旧版、候选先后接入同一数据库与 Redis")
 	approved := flag.String("approved", "doc/refactor/approvedChanges.csv", "经批准的有意行为变更清单（id,decision,summary）")
 	flag.Parse()
 	if *refBin == "" || *candBin == "" || *out == "" {
@@ -127,6 +128,10 @@ func main() {
 	}
 	rep := &Report{StartedAt: time.Now().Format(time.RFC3339), RefBin: *refBin, CandBin: *candBin, CoverageEnforce: *full, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}
 	keepAll = *fullReport
+	if *rehearse {
+		candSchemaMode, migrateBinPath = *candSchema, mustAbs(*migrateBin)
+		os.Exit(rehearseRollback(*refBin, *candBin, *fixtures, *work, *out, Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}))
+	}
 	if err := loadApproved(*approved); err != nil {
 		fmt.Fprintln(os.Stderr, "approved list:", err)
 		os.Exit(2)

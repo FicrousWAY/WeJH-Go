@@ -1,0 +1,98 @@
+{
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "database": "wejh_rollback",
+  "checks": [
+    {
+      "phase": "A forward",
+      "name": "candidate starts on the dbmigrate schema with the DML-only account",
+      "pass": true
+    },
+    {
+      "phase": "A forward",
+      "name": "logins on the candidate",
+      "pass": true
+    },
+    {
+      "phase": "A forward",
+      "name": "candidate writes",
+      "pass": true
+    },
+    {
+      "phase": "A forward",
+      "name": "candidate graceful stop",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy starts on the candidate's database",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy AutoMigrate leaves the business schema unchanged",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy startup writes no data",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "candidate-issued sessions stay valid and reads are byte-identical after rollback",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy reads see the candidate's writes",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy writes after rollback",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "legacy graceful stop",
+      "pass": true
+    },
+    {
+      "phase": "B rollback",
+      "name": "schema_migrations untouched by legacy",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "candidate restarts (schema version check passes)",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "business schema unchanged since rollback",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "candidate startup writes no data",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "sessions stay valid and reads of legacy-written data are byte-identical",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "candidate reads see the legacy writes",
+      "pass": true
+    },
+    {
+      "phase": "C roll forward",
+      "name": "candidate graceful stop",
+      "pass": true
+    }
+  ],
+  "failed": 0
+}

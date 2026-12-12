@@ -143,29 +143,7 @@ log:
 `
 
 func (s *Side) setup(inf Infra) error {
-	if err := os.MkdirAll(s.Work, 0o755); err != nil {
-		return err
-	}
-	_, port, _ := net.SplitHostPort(inf.MySQLAddr)
-	tmpl, cfgPath := configTemplate, filepath.Join(s.Work, "config.yaml")
-	if s.ConfigFormat == "mygo" {
-		tmpl, cfgPath = mygoConfigTemplate, filepath.Join(s.Work, "conf", "config.yaml")
-	}
-	// 清掉另一种格式的旧配置文件，确保进程只能读到本侧声明的格式。
-	_ = os.Remove(filepath.Join(s.Work, "config.yaml"))
-	_ = os.RemoveAll(filepath.Join(s.Work, "conf"))
-	if err := os.MkdirAll(filepath.Dir(cfgPath), 0o755); err != nil {
-		return err
-	}
-	cfg := fmt.Sprintf(tmpl, s.Port, s.DBName, port, inf.MySQLPass, inf.SessionDriver, s.RedisPort, s.StubPort, inf.ProbeDuration, s.StubPort, s.StubPort, s.StubPort)
-	if s.SchemaMode == "sql" {
-		// 运行时账号只有 DML 权限：任何 DDL 都会报错，门禁因此同时证明进程不执行 DDL。
-		cfg = strings.Replace(cfg, "username: root\n  password: \""+inf.MySQLPass+"\"", "username: "+dmlUser(s)+"\n  password: \""+dmlPass+"\"", 1)
-		if !strings.Contains(cfg, "username: "+dmlUser(s)) {
-			return fmt.Errorf("%s: could not switch the config to the DML-only account", s.Name)
-		}
-	}
-	if err := os.WriteFile(cfgPath, []byte(cfg), 0o600); err != nil {
+	if err := s.writeConfig(inf); err != nil {
 		return err
 	}
 	root, err := sql.Open("mysql", fmt.Sprintf("root:%s@tcp(%s)/?parseTime=false&multiStatements=true", inf.MySQLPass, inf.MySQLAddr))
@@ -192,6 +170,51 @@ func (s *Side) setup(inf Infra) error {
 	s.stub, err = startStub(s.StubPort)
 	return err
 } // 初始化工作目录、配置、数据库与 Redis
+
+// writeConfig 按本侧的配置格式与建表方式写出配置文件（只写文件，不动数据库）。
+func (s *Side) writeConfig(inf Infra) error {
+	if err := os.MkdirAll(s.Work, 0o755); err != nil {
+		return err
+	}
+	_, port, _ := net.SplitHostPort(inf.MySQLAddr)
+	tmpl, cfgPath := configTemplate, filepath.Join(s.Work, "config.yaml")
+	if s.ConfigFormat == "mygo" {
+		tmpl, cfgPath = mygoConfigTemplate, filepath.Join(s.Work, "conf", "config.yaml")
+	}
+	// 清掉另一种格式的旧配置文件，确保进程只能读到本侧声明的格式。
+	_ = os.Remove(filepath.Join(s.Work, "config.yaml"))
+	_ = os.RemoveAll(filepath.Join(s.Work, "conf"))
+	if err := os.MkdirAll(filepath.Dir(cfgPath), 0o755); err != nil {
+		return err
+	}
+	cfg := fmt.Sprintf(tmpl, s.Port, s.DBName, port, inf.MySQLPass, inf.SessionDriver, s.RedisPort, s.StubPort, inf.ProbeDuration, s.StubPort, s.StubPort, s.StubPort)
+	if s.SchemaMode == "sql" {
+		// 运行时账号只有 DML 权限：任何 DDL 都会报错，门禁因此同时证明进程不执行 DDL。
+		cfg = strings.Replace(cfg, "username: root\n  password: \""+inf.MySQLPass+"\"", "username: "+dmlUser(s)+"\n  password: \""+dmlPass+"\"", 1)
+		if !strings.Contains(cfg, "username: "+dmlUser(s)) {
+			return fmt.Errorf("%s: could not switch the config to the DML-only account", s.Name)
+		}
+	}
+	if err := os.WriteFile(cfgPath, []byte(cfg), 0o600); err != nil {
+		return err
+	}
+	return nil
+} // 写出本侧配置文件
+
+// attach 让本侧接入已存在的数据库与 Redis（不删库、不清空 Redis），用于回滚演练中先后运行的两个二进制共享同一套数据。
+func (s *Side) attach(inf Infra) error {
+	if err := s.writeConfig(inf); err != nil {
+		return err
+	}
+	var err error
+	s.db, err = sql.Open("mysql", fmt.Sprintf("root:%s@tcp(%s)/%s?parseTime=false&multiStatements=true&loc=Local", inf.MySQLPass, inf.MySQLAddr, s.DBName))
+	if err != nil {
+		return err
+	}
+	s.rdb = redis.NewClient(&redis.Options{Addr: fmt.Sprintf("127.0.0.1:%d", s.RedisPort)})
+	s.stub, err = startStub(s.StubPort)
+	return err
+} // 接入已有数据库与 Redis
 
 // dmlPass 是一次性夹具库中 DML 账号的口令。
 const dmlPass = "contract-dml"

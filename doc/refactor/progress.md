@@ -53,13 +53,13 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 6.1 batch b5 Admin/ForU/StuAC/init (52 ops), role sweep; Step 6.1 complete (103/103 documented) | PASS (D-048) | 6.1-b5 | reports/6.1-b5 |
 | Q-004/Q-005 fixes (owner decision) with approved-change harness support | PASS (D-049) | 6.2 | reports/6.2-q, reports/6.2 |
 | 6.2 Swagger UI (dev/test only), generation and coverage checks, CI job | PASS (D-050) | 6.2 | reports/6.2 |
-| 7.1 Complete acceptance gate (all local gates PASS; H-1 fixed; G-5 closed; route mapping complete; CI updated) | IN_PROGRESS: GitHub CI run NOT RUN (G-1 accepted, D-052) | 7.1 | reports/7.1, acceptance-7.1.md |
-| 7.2 | PENDING | — | — |
+| 7.1 Complete acceptance gate (all local gates PASS; H-1 fixed; G-5 closed; route mapping complete; CI updated) | PASS (D-051–D-053; GitHub run 48979924824) | 7.1 | reports/7.1, acceptance-7.1.md |
+| 7.2 Rollback rehearsal (candidate → legacy → candidate on shared data, 18/18), operations runbook, final report | PASS (D-054) | 7.2 | reports/7.2, operations.md, final-report.md |
 
-- Last passing gate: 7.1 local (gate 94/1164/103 with 8 approved-change steps; slow 7/68; swaggercheck 103 ops 0 errors; route inventory vs frozen 103/103; schema baseline, no-runtime-DDL, generated, swagger-generated, comments 2050/0 missing; sensitivity 8/8).
+- Last passing gate: 7.1 local and GitHub CI (gate 94/1164/103 with 8 approved-change steps; slow 7/68; swaggercheck 103 ops 0 errors; route inventory vs frozen 103/103; schema baseline, no-runtime-DDL, generated, swagger-generated, comments 2050/0 missing; sensitivity 8/8).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
-- Current blocker: none.
-- Exact next action: get one GitHub run of the updated workflow (needs commit + push; see the change log for the trigger question); then mark 7.1 PASS and start Step 7.2 (rollback rehearsal).
+- Current blocker: none. Refactor complete (2026-12-12).
+- Exact next action: none in the runbook; all steps complete (see doc/refactor/final-report.md for deferred items and the release procedure in operations.md).
 - Open coverage gaps: none open. G-1 accepted by the owner on unit-level evidence (D-052). G-5 closed (CON-001/002), G-6 and G-8 closed by D-008, G-2/3/4/7 closed earlier. H-1 fixed (D-051).
 
 ## Resume here (updated 2026-12-09 after Step 5.4)

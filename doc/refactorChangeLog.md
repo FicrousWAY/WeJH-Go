@@ -668,3 +668,18 @@ Append execution records using the template in `doc/claudeCodeRefactor.en.md`. P
 
 ### 2026-12-12 SGT — CI push trigger for refactor branches (D-053)
 - .github/workflows/go.yml: push trigger now covers `refactor/**`. Committed together with the Step 7.1 work and pushed so the workflow runs once on GitHub; the result is recorded in the next entry.
+
+### 2026-12-12 SGT — Step 7.1 GitHub CI run — PASS; Step 7.1 complete
+- GitHub Actions run 48979924824 (FicrousWAY/WeJH-Go, commit 3075700, push trigger refactor/**): conclusion success. build 13:29:15–13:31:15Z, swagger 13:29:16–13:30:19Z, contract-gate 13:29:15–13:36:49Z.
+- The short contract-gate time was checked against its log before being accepted: route inventory static 103 = runtime 103; coverage 103/103; gate 94 scenarios / 1164 steps / 0 failed / 103/103 with 8 approved-change steps; slow 7/68; swaggercheck 103 operations, 1221 steps, 0 errors, 8 accepted; schema baseline, no-runtime-DDL and generated checks ALL PASS; comments 2050 functions, 0 missing.
+- Annotation: GitHub's Node.js 20 deprecation notice for actions/checkout@v4, actions/setup-go@v5 and actions/upload-artifact@v4 (currently forced onto Node.js 24). Not a failure; a later action version bump will clear it.
+- Evidence: doc/refactor/reports/7.1/github-ci/ (contract-gate job log, run summary).
+- Step 7.1 status: PASS. Next action: Step 7.2.
+
+### 2026-12-12 SGT — Step 7.2 rollback rehearsal and delivery — PASS; refactor complete
+- Objective and reason: rehearse rolling back to the frozen binary against the compatible schema and shared sessions, and deliver the operator documentation and final report (D-054).
+- Changed files and functions: tests/contract/harness/env.go (writeConfig and attach split from setup), new rollback.go (rehearsalCheck, rehearsalReport, rehearsalReq, rehearseRollback, expectCodes, doReads, compareReads, expectContains, diffMaps, mustSchema, finishRehearsal, writeRehearsal), main.go (-rehearse-rollback); new doc/refactor/operations.md and final-report.md.
+- Failed attempts and corrections (retained): attempt 1 ran before MySQL was ready, because Docker Desktop was not running after the host restarted (reports/7.2/rehearsal-attempt1-mysql-down.txt). Attempt 2 failed one check because the borrow application used a supply that the fixture student had already applied for; legacy-compatible behavior returned 200521, so the request was moved to supply 7 (rehearsal-attempt2-fixture-conflict). Attempt 3 passed 16/16 but did not prove that the reads saw the other build's writes; content checks were added (rehearsal-attempt3-no-content-checks). In the runbook draft, "legacy needs DDL rights" was reworded to what was tested.
+- Commands executed and exit codes: harness vet/test/build 0; funccomment on the harness 0 missing; rehearsal exit 0 (18 checks, 0 failed); harness smoke run after the setup refactor exit 0 (27 scenarios, 407 steps, 0 failed, 103/103).
+- Evidence paths: doc/refactor/reports/7.2/.
+- Status: Step 7.2 PASS. All runbook steps are complete; deferred items are listed in final-report.md.

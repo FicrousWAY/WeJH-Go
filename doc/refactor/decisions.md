@@ -469,3 +469,10 @@ The other fixes do not change any verified behavior: dbmigrate `up` refuses unve
 
 - Owner decision (2026-12-12): add a push trigger for `refactor/**` so the updated workflow (build, swagger, contract-gate) runs on the refactor branch without a PR. `workflow_dispatch` alone cannot be used from this branch because the default branch's workflow does not declare it yet.
 - The run happens on the fork the branch is pushed to (FicrousWAY/WeJH-Go) and needs Actions enabled there.
+
+## D-054 (2026-12-12) Step 7.2: rollback rehearsal and delivery
+
+- The harness gains `-rehearse-rollback`: one database and one Redis are used in turn by the candidate (dbmigrate schema, DML-only account), the frozen legacy binary (attached to the same data; AutoMigrate at start) and the candidate again. `Side.setup` was split into `writeConfig` plus `attach` so that a side can join existing data without dropping it.
+- The rehearsal checks: startup on the other build's data; that the business schema is unchanged by legacy AutoMigrate; no startup writes; `schema_migrations` untouched; candidate-issued sessions valid on legacy and back; byte-identical reads across each switch (with content checks proving the other side's writes are visible); writes after each switch; graceful stop. Result: 18/18 pass (reports/7.2/rehearsal).
+- Operator documentation: doc/refactor/operations.md. Final report against the definition of done: doc/refactor/final-report.md.
+- Not rehearsed: legacy with a DML-only account (legacy always had DDL rights); a production data copy (D-008); the memory session driver for rollback (not viable for legacy logins, G-7).

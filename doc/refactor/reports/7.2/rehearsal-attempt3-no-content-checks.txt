@@ -1,0 +1,17 @@
+PASS A forward / candidate starts on the dbmigrate schema with the DML-only account
+PASS A forward / logins on the candidate
+PASS A forward / candidate writes
+PASS A forward / candidate graceful stop
+PASS B rollback / legacy starts on the candidate's database
+PASS B rollback / legacy AutoMigrate leaves the business schema unchanged
+PASS B rollback / legacy startup writes no data
+PASS B rollback / candidate-issued sessions stay valid and reads are byte-identical after rollback
+PASS B rollback / legacy writes after rollback
+PASS B rollback / legacy graceful stop
+PASS B rollback / schema_migrations untouched by legacy
+PASS C roll forward / candidate restarts (schema version check passes)
+PASS C roll forward / business schema unchanged since rollback
+PASS C roll forward / candidate startup writes no data
+PASS C roll forward / sessions stay valid and reads of legacy-written data are byte-identical
+PASS C roll forward / candidate graceful stop
+rehearsal checks=16 failed=0

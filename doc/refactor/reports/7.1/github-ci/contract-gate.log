@@ -1,0 +1,614 @@
+contract-gate	Set up job	﻿2026-12-12T13:29:16.3342504Z Current runner version: '2.338.2'
+contract-gate	Set up job	2026-12-12T13:29:16.3364109Z ##[group]Runner Image Provisioner
+contract-gate	Set up job	2026-12-12T13:29:16.3364908Z Hosted Compute Agent
+contract-gate	Set up job	2026-12-12T13:29:16.3365352Z Version: 20261111.635
+contract-gate	Set up job	2026-12-12T13:29:16.3365807Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+contract-gate	Set up job	2026-12-12T13:29:16.3366351Z Build Date: 2026-11-11T01:49:01Z
+contract-gate	Set up job	2026-12-12T13:29:16.3366867Z Worker ID: {aa0efd7c-fd87-4e15-ad9a-fb137b3d4a52}
+contract-gate	Set up job	2026-12-12T13:29:16.3367681Z Region: eastus
+contract-gate	Set up job	2026-12-12T13:29:16.3368116Z Cloud: Azure
+contract-gate	Set up job	2026-12-12T13:29:16.3368544Z ##[endgroup]
+contract-gate	Set up job	2026-12-12T13:29:16.3369700Z ##[group]Operating System
+contract-gate	Set up job	2026-12-12T13:29:16.3370232Z Ubuntu
+contract-gate	Set up job	2026-12-12T13:29:16.3370596Z 26.04.1
+contract-gate	Set up job	2026-12-12T13:29:16.3371005Z LTS
+contract-gate	Set up job	2026-12-12T13:29:16.3371371Z ##[endgroup]
+contract-gate	Set up job	2026-12-12T13:29:16.3371753Z ##[group]Runner Image
+contract-gate	Set up job	2026-12-12T13:29:16.3372216Z Image: ubuntu-26.04
+contract-gate	Set up job	2026-12-12T13:29:16.3372605Z Version: 20261129.15.1
+contract-gate	Set up job	2026-12-12T13:29:16.3373405Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+contract-gate	Set up job	2026-12-12T13:29:16.3375072Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+contract-gate	Set up job	2026-12-12T13:29:16.3375821Z ##[endgroup]
+contract-gate	Set up job	2026-12-12T13:29:16.3376794Z ##[group]GITHUB_TOKEN Permissions
+contract-gate	Set up job	2026-12-12T13:29:16.3379235Z Contents: read
+contract-gate	Set up job	2026-12-12T13:29:16.3379713Z Metadata: read
+contract-gate	Set up job	2026-12-12T13:29:16.3380261Z Packages: read
+contract-gate	Set up job	2026-12-12T13:29:16.3380787Z ##[endgroup]
+contract-gate	Set up job	2026-12-12T13:29:16.3382778Z Secret source: Actions
+contract-gate	Set up job	2026-12-12T13:29:16.3383600Z Cache mode: write
+contract-gate	Set up job	2026-12-12T13:29:16.3384610Z Prepare workflow directory
+contract-gate	Set up job	2026-12-12T13:29:16.3728700Z Prepare all required actions
+contract-gate	Set up job	2026-12-12T13:29:16.3804693Z Getting action download info
+contract-gate	Set up job	2026-12-12T13:29:16.6681804Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+contract-gate	Set up job	2026-12-12T13:29:16.7318477Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+contract-gate	Set up job	2026-12-12T13:29:17.2213930Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+contract-gate	Set up job	2026-12-12T13:29:18.0305322Z Complete job name: contract-gate
+contract-gate	Run actions/checkout@v4	﻿2026-12-12T13:29:18.1073574Z ##[group]Run actions/checkout@v4
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1074726Z with:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1075453Z   fetch-depth: 0
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1076256Z   repository: FicrousWAY/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1083172Z   token: ***
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1083901Z   ssh-strict: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1084617Z   ssh-user: git
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1085358Z   persist-credentials: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1086181Z   clean: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1087079Z   sparse-checkout-cone-mode: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1088076Z   fetch-tags: false
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1088845Z   show-progress: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1089599Z   lfs: false
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1090298Z   submodules: false
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1091095Z   set-safe-directory: true
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1091915Z   allow-unsafe-pr-checkout: false
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.1093041Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3586077Z Syncing repository: FicrousWAY/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3588342Z ##[group]Getting Git version info
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3588995Z Working directory is '/home/runner/work/WeJH-Go/WeJH-Go'
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3590123Z [command]/usr/bin/git version
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3600754Z git version 2.56.1
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3616323Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3628866Z Temporarily overriding HOME='/home/runner/work/_temp/cfb8ee93-b9ec-4884-9c4f-757f6b92f33e' before making global git config changes
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3641217Z Adding repository directory to the temporary git global config as a safe directory
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3642310Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WeJH-Go/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3691282Z Deleting the contents of '/home/runner/work/WeJH-Go/WeJH-Go'
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3695237Z ##[group]Initializing the repository
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3702269Z [command]/usr/bin/git init /home/runner/work/WeJH-Go/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3794457Z hint: Using 'master' as the name for the initial branch. This default branch name
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3795673Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3797261Z hint: to use in all of your new repositories, which will suppress this warning,
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3797919Z hint: call:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3798321Z hint:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3798882Z hint: 	git config --global init.defaultBranch <name>
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3799374Z hint:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3799804Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3800377Z hint: 'development'. The just-created branch can be renamed via this command:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3801098Z hint:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3801485Z hint: 	git branch -m <name>
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3801868Z hint:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3802342Z hint: Disable this message with "git config set advice.defaultBranchName false"
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3804722Z Initialized empty Git repository in /home/runner/work/WeJH-Go/WeJH-Go/.git/
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3836026Z [command]/usr/bin/git remote add origin https://github.com/FicrousWAY/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3868784Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3872854Z ##[group]Disabling automatic garbage collection
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3873467Z [command]/usr/bin/git config --local gc.auto 0
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3899784Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3900621Z ##[group]Setting up auth
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3903011Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.3926812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4321278Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4363087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4554766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4578369Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4755189Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4788440Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4789381Z ##[group]Fetching the repository
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:18.4796622Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5299664Z From https://github.com/FicrousWAY/WeJH-Go
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5300442Z  * [new branch]      main                  -> origin/main
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5300905Z  * [new branch]      refactor/gbc-mygo-gen -> origin/refactor/gbc-mygo-gen
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5313952Z [command]/usr/bin/git branch --list --remote origin/refactor/gbc-mygo-gen
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5337994Z   origin/refactor/gbc-mygo-gen
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5345181Z [command]/usr/bin/git rev-parse refs/remotes/origin/refactor/gbc-mygo-gen
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5367905Z 30757006c730e8783f5234ede9f0075b10248088
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5370270Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5370909Z ##[group]Determining the checkout info
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5371546Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5375673Z [command]/usr/bin/git sparse-checkout disable
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5456928Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5481560Z ##[group]Checking out the ref
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.5484786Z [command]/usr/bin/git checkout --progress --force -B refactor/gbc-mygo-gen refs/remotes/origin/refactor/gbc-mygo-gen
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.6214684Z Switched to a new branch 'refactor/gbc-mygo-gen'
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.6218325Z branch 'refactor/gbc-mygo-gen' set up to track 'origin/refactor/gbc-mygo-gen'.
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.6226252Z ##[endgroup]
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.6262361Z [command]/usr/bin/git log -1 --format=%H
+contract-gate	Run actions/checkout@v4	2026-12-12T13:29:19.6281323Z 30757006c730e8783f5234ede9f0075b10248088
+contract-gate	Set up Go	﻿2026-12-12T13:29:19.6498237Z ##[group]Run actions/setup-go@v5
+contract-gate	Set up Go	2026-12-12T13:29:19.6498589Z with:
+contract-gate	Set up Go	2026-12-12T13:29:19.6498831Z   go-version: 1.24.7
+contract-gate	Set up Go	2026-12-12T13:29:19.6499081Z   check-latest: false
+contract-gate	Set up Go	2026-12-12T13:29:19.6500987Z   token: ***
+contract-gate	Set up Go	2026-12-12T13:29:19.6501242Z   cache: true
+contract-gate	Set up Go	2026-12-12T13:29:19.6501559Z ##[endgroup]
+contract-gate	Set up Go	2026-12-12T13:29:19.7522752Z Setup go version spec 1.24.7
+contract-gate	Set up Go	2026-12-12T13:29:19.7531146Z Attempting to download 1.24.7...
+contract-gate	Set up Go	2026-12-12T13:29:19.7660481Z (node:2197) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+contract-gate	Set up Go	2026-12-12T13:29:19.7661278Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract-gate	Set up Go	2026-12-12T13:29:20.5794140Z matching 1.24.7...
+contract-gate	Set up Go	2026-12-12T13:29:20.5833185Z Acquiring 1.24.7 from https://github.com/actions/go-versions/releases/download/1.24.7-17451178159/go-1.24.7-linux-x64.tar.gz
+contract-gate	Set up Go	2026-12-12T13:29:21.0661919Z Extracting Go...
+contract-gate	Set up Go	2026-12-12T13:29:21.0745082Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/eacfff29-bfad-4c3f-a2d9-22ed7627c54f -f /home/runner/work/_temp/94eb37ef-de41-40db-878c-0df78f9c5936
+contract-gate	Set up Go	2026-12-12T13:29:22.0375920Z Successfully extracted go to /home/runner/work/_temp/eacfff29-bfad-4c3f-a2d9-22ed7627c54f
+contract-gate	Set up Go	2026-12-12T13:29:22.0376776Z Adding to the cache ...
+contract-gate	Set up Go	2026-12-12T13:29:26.0885414Z Successfully cached go to /opt/hostedtoolcache/go/1.24.7/x64
+contract-gate	Set up Go	2026-12-12T13:29:26.0888854Z Added go to the path
+contract-gate	Set up Go	2026-12-12T13:29:26.0890766Z Successfully set up Go version 1.24.7
+contract-gate	Set up Go	2026-12-12T13:29:26.1061386Z [command]/opt/hostedtoolcache/go/1.24.7/x64/bin/go env GOMODCACHE
+contract-gate	Set up Go	2026-12-12T13:29:26.1087415Z [command]/opt/hostedtoolcache/go/1.24.7/x64/bin/go env GOCACHE
+contract-gate	Set up Go	2026-12-12T13:29:26.1113037Z /home/runner/go/pkg/mod
+contract-gate	Set up Go	2026-12-12T13:29:26.1127701Z /home/runner/.cache/go-build
+contract-gate	Set up Go	2026-12-12T13:29:26.1798098Z Cache is not found
+contract-gate	Set up Go	2026-12-12T13:29:26.1824836Z go version go1.24.7 linux/amd64
+contract-gate	Set up Go	2026-12-12T13:29:26.1825133Z 
+contract-gate	Set up Go	2026-12-12T13:29:26.1825552Z ##[group]go env
+contract-gate	Set up Go	2026-12-12T13:29:26.2995334Z AR='ar'
+contract-gate	Set up Go	2026-12-12T13:29:26.2995770Z CC='gcc'
+contract-gate	Set up Go	2026-12-12T13:29:26.2996167Z CGO_CFLAGS='-O2 -g'
+contract-gate	Set up Go	2026-12-12T13:29:26.2996468Z CGO_CPPFLAGS=''
+contract-gate	Set up Go	2026-12-12T13:29:26.2996750Z CGO_CXXFLAGS='-O2 -g'
+contract-gate	Set up Go	2026-12-12T13:29:26.2997327Z CGO_ENABLED='1'
+contract-gate	Set up Go	2026-12-12T13:29:26.2997600Z CGO_FFLAGS='-O2 -g'
+contract-gate	Set up Go	2026-12-12T13:29:26.2997928Z CGO_LDFLAGS='-O2 -g'
+contract-gate	Set up Go	2026-12-12T13:29:26.2998195Z CXX='g++'
+contract-gate	Set up Go	2026-12-12T13:29:26.2998436Z GCCGO='gccgo'
+contract-gate	Set up Go	2026-12-12T13:29:26.2998757Z GO111MODULE=''
+contract-gate	Set up Go	2026-12-12T13:29:26.2999010Z GOAMD64='v1'
+contract-gate	Set up Go	2026-12-12T13:29:26.2999282Z GOARCH='amd64'
+contract-gate	Set up Go	2026-12-12T13:29:26.2999590Z GOAUTH='netrc'
+contract-gate	Set up Go	2026-12-12T13:29:26.2999844Z GOBIN=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3000199Z GOCACHE='/home/runner/.cache/go-build'
+contract-gate	Set up Go	2026-12-12T13:29:26.3000535Z GOCACHEPROG=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3000798Z GODEBUG=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3001070Z GOENV='/home/runner/.config/go/env'
+contract-gate	Set up Go	2026-12-12T13:29:26.3001405Z GOEXE=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3001689Z GOEXPERIMENT=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3001946Z GOFIPS140='off'
+contract-gate	Set up Go	2026-12-12T13:29:26.3002179Z GOFLAGS=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3002939Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3956288443=/tmp/go-build -gno-record-gcc-switches'
+contract-gate	Set up Go	2026-12-12T13:29:26.3003690Z GOHOSTARCH='amd64'
+contract-gate	Set up Go	2026-12-12T13:29:26.3003997Z GOHOSTOS='linux'
+contract-gate	Set up Go	2026-12-12T13:29:26.3004265Z GOINSECURE=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3004600Z GOMOD='/home/runner/work/WeJH-Go/WeJH-Go/go.mod'
+contract-gate	Set up Go	2026-12-12T13:29:26.3004994Z GOMODCACHE='/home/runner/go/pkg/mod'
+contract-gate	Set up Go	2026-12-12T13:29:26.3005400Z GONOPROXY=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3005723Z GONOSUMDB=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3006045Z GOOS='linux'
+contract-gate	Set up Go	2026-12-12T13:29:26.3006315Z GOPATH='/home/runner/go'
+contract-gate	Set up Go	2026-12-12T13:29:26.3006620Z GOPRIVATE=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3007165Z GOPROXY='https://proxy.golang.org,direct'
+contract-gate	Set up Go	2026-12-12T13:29:26.3007611Z GOROOT='/opt/hostedtoolcache/go/1.24.7/x64'
+contract-gate	Set up Go	2026-12-12T13:29:26.3008241Z GOSUMDB='sum.golang.org'
+contract-gate	Set up Go	2026-12-12T13:29:26.3008544Z GOTELEMETRY='local'
+contract-gate	Set up Go	2026-12-12T13:29:26.3008886Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+contract-gate	Set up Go	2026-12-12T13:29:26.3009237Z GOTMPDIR=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3009669Z GOTOOLCHAIN='auto'
+contract-gate	Set up Go	2026-12-12T13:29:26.3010073Z GOTOOLDIR='/opt/hostedtoolcache/go/1.24.7/x64/pkg/tool/linux_amd64'
+contract-gate	Set up Go	2026-12-12T13:29:26.3010455Z GOVCS=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3010761Z GOVERSION='go1.24.7'
+contract-gate	Set up Go	2026-12-12T13:29:26.3011072Z GOWORK=''
+contract-gate	Set up Go	2026-12-12T13:29:26.3011397Z PKG_CONFIG='pkg-config'
+contract-gate	Set up Go	2026-12-12T13:29:26.3011582Z 
+contract-gate	Set up Go	2026-12-12T13:29:26.3012037Z ##[endgroup]
+contract-gate	Aggregate refactor gate	﻿2026-12-12T13:29:26.3142615Z ##[group]Run mkdir -p .refactor && make verify-refactor
+contract-gate	Aggregate refactor gate	2026-12-12T13:29:26.3143132Z ^[[36;1mmkdir -p .refactor && make verify-refactor^[[0m
+contract-gate	Aggregate refactor gate	2026-12-12T13:29:26.3167207Z shell: /usr/bin/bash -e {0}
+contract-gate	Aggregate refactor gate	2026-12-12T13:29:26.3167556Z ##[endgroup]
+contract-gate	Aggregate refactor gate	2026-12-12T13:29:26.3292680Z scripts/route_inventory.sh . .refactor/runs/routes-20261212-132926
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:07.5002107Z static=103 runtime=103 errors=0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:07.5064964Z go run ./tests/contract/tools/routedump 2>/dev/null > .refactor/swagger-routes.jsonl
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:08.6149954Z go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -routes .refactor/swagger-routes.jsonl
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:08.7432196Z coverage routes=103 documented=103 missing=0 surplus=0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:08.7456663Z scripts/verify_legacy_equivalence.sh .refactor/runs/swagger-20261212-132926 -require-full-coverage -full-report
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:08.8688972Z Unable to find image 'mysql:lts@sha256:1f2ca53a9e94ff9f1f313099fa7dc7fb2f72e180ca5b2ef83574031e451bbbf1' locally
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.1683587Z docker.io/library/mysql@sha256:1f2ca53a9e94ff9f1f313099fa7dc7fb2f72e180ca5b2ef83574031e451bbbf1: Pulling from library/mysql
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3026732Z e26aeb2f30fc: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3028263Z e4cbfa65dad1: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3029332Z 879cd3ebb36d: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3029837Z 33862e5ceb08: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3030476Z f17aa983d06c: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3031190Z f64e2f7e7474: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3031554Z 8266f5aed732: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3031930Z ab463331dffa: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3032269Z 5718e8feb833: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3032608Z 33b170cdfe3d: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3752443Z e4cbfa65dad1: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3760927Z f17aa983d06c: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3767406Z f64e2f7e7474: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3768159Z 5718e8feb833: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3775411Z 33b170cdfe3d: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.3784370Z e26aeb2f30fc: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.4738773Z 7d3bf7588ad6: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.5746047Z 8266f5aed732: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.8736290Z 8bc76d00ecec: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:09.8744638Z 33862e5ceb08: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:10.1729889Z 879cd3ebb36d: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:10.9721023Z ab463331dffa: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:10.9800813Z 33862e5ceb08: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.0744705Z f17aa983d06c: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.0773225Z 5718e8feb833: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.0800083Z 8266f5aed732: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.1735889Z e4cbfa65dad1: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.1744446Z f64e2f7e7474: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.7740131Z 33b170cdfe3d: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:11.7765217Z 879cd3ebb36d: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:14.9746420Z e26aeb2f30fc: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:14.9754218Z ab463331dffa: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:14.9755477Z Digest: sha256:1f2ca53a9e94ff9f1f313099fa7dc7fb2f72e180ca5b2ef83574031e451bbbf1
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:14.9756562Z Status: Downloaded newer image for mysql@sha256:1f2ca53a9e94ff9f1f313099fa7dc7fb2f72e180ca5b2ef83574031e451bbbf1
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.6007384Z Unable to find image 'redis:latest@sha256:ace7d4c03a63942082252ac7fbcd507d3e76347a79ea1dbc754894beedc5fc21' locally
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.7962410Z docker.io/library/redis@sha256:ace7d4c03a63942082252ac7fbcd507d3e76347a79ea1dbc754894beedc5fc21: Pulling from library/redis
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8925982Z 7b6057b4e70b: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8926807Z b0f701f383ca: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8927626Z 01cb6b1caa48: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8928052Z 40748add9f4f: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8928527Z f886a078a9ad: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8928929Z 4f4fb700ef54: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.8929288Z 939e74015c83: Pulling fs layer
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:21.9049380Z 4f4fb700ef54: Already exists
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.0064626Z b0f701f383ca: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.0072852Z f886a078a9ad: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.0088472Z 7b6057b4e70b: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.0130426Z 939e74015c83: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.1042566Z f53fd50487b2: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.1049542Z e4bd0dfd38e8: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.4042297Z 40748add9f4f: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.4043519Z 01cb6b1caa48: Download complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.9061640Z b0f701f383ca: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.9098146Z 939e74015c83: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:22.9128702Z 40748add9f4f: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2579603Z 4f4fb700ef54: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2587267Z f886a078a9ad: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2598906Z 7b6057b4e70b: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2611347Z 01cb6b1caa48: Pull complete
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2612481Z Digest: sha256:ace7d4c03a63942082252ac7fbcd507d3e76347a79ea1dbc754894beedc5fc21
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:23.2613767Z Status: Downloaded newer image for redis@sha256:ace7d4c03a63942082252ac7fbcd507d3e76347a79ea1dbc754894beedc5fc21
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.6835816Z contract fixtures ready
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7058676Z go: downloading github.com/gin-gonic/gin v1.10.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7059696Z go: downloading github.com/gin-contrib/cors v1.7.2
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7133852Z go: downloading github.com/spf13/viper v1.19.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7153164Z go: downloading gorm.io/driver/mysql v1.5.7
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7402557Z go: downloading gorm.io/gorm v1.25.12
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7403808Z go: downloading github.com/zjutjh/WeJH-SDK v0.2.2
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.7560774Z go: downloading github.com/gin-contrib/sessions v1.0.2
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8561486Z go: downloading github.com/go-sql-driver/mysql v1.7.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8728873Z go: downloading github.com/fsnotify/fsnotify v1.7.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8872439Z go: downloading github.com/sagikazarmark/slog-shim v0.1.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8945247Z go: downloading github.com/spf13/afero v1.11.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8946131Z go: downloading github.com/spf13/cast v1.7.1
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8946574Z go: downloading github.com/spf13/pflag v1.0.5
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.8975067Z go: downloading github.com/gin-contrib/sse v1.0.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.9062751Z go: downloading golang.org/x/net v0.35.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.9218629Z go: downloading github.com/bradfitz/gomemcache v0.0.0-20230905024940-24af94b03874
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:27.9244114Z go: downloading golang.org/x/text v0.22.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.0453052Z go: downloading golang.org/x/sys v0.30.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.0454344Z go: downloading github.com/gorilla/sessions v1.3.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.0579594Z go: downloading github.com/gomodule/redigo v2.0.0+incompatible
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.0719587Z go: downloading github.com/snowdreamtech/redistore v0.0.0-20231007100540-6364ca2c97b4
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.1560492Z go: downloading github.com/hashicorp/hcl v1.0.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.1793273Z go: downloading gopkg.in/ini.v1 v1.67.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.1854575Z go: downloading github.com/magiconair/properties v1.8.7
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.1921134Z go: downloading github.com/pelletier/go-toml/v2 v2.2.3
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.1971198Z go: downloading github.com/go-playground/validator/v10 v10.24.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.2208510Z go: downloading github.com/ugorji/go/codec v1.2.12
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.2315702Z go: downloading google.golang.org/protobuf v1.36.5
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.3862808Z go: downloading golang.org/x/crypto v0.33.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:30:28.4135952Z go: downloading github.com/gabriel-vasile/mimetype v1.4.8
+contract-gate	Aggregate refactor gate	2026-12-12T13:31:20.4137818Z go: downloading github.com/cespare/xxhash/v2 v2.1.2
+contract-gate	Aggregate refactor gate	2026-12-12T13:31:23.9545590Z go: downloading github.com/golang-migrate/migrate/v4 v4.19.1
+contract-gate	Aggregate refactor gate	2026-12-12T13:33:27.4910024Z scenarios=94 steps=1164 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0 approvedChangeSteps=8
+contract-gate	Aggregate refactor gate	2026-12-12T13:33:27.5069383Z scripts/verify_legacy_equivalence.sh .refactor/runs/swagger-20261212-132926/slow -scenarios 'tests/contract/scenarios-slow/*.yaml' -probe-duration 10s -full-report
+contract-gate	Aggregate refactor gate	2026-12-12T13:33:33.5653853Z contract fixtures ready
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6156071Z scenarios=7 steps=68 failed=0 lifecycleDiffs=0 covered=5/103 unknownRouteRefs=0 approvedChangeSteps=0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6184468Z go run ./tests/contract/tools/swaggercheck -spec doc/swagger/swagger.json -report .refactor/runs/swagger-20261212-132926/report.json,.refactor/runs/swagger-20261212-132926/slow/report.json
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6721888Z OP DELETE /api/admin/theme/delete steps=13 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6723283Z OP DELETE /api/foru/information steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6724369Z OP DELETE /api/foru/lost steps=10 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6725431Z OP DELETE /api/func/supplies-borrow/borrow steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6726626Z OP DELETE /api/stuac/supplies-borrow/qa steps=11 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6727685Z OP DELETE /api/stuac/supplies-borrow/supplies steps=12 successValidated=4 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6728453Z OP GET /api/admin/check steps=12 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6729115Z OP GET /api/admin/set/reset steps=7 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6729864Z OP GET /api/admin/theme/get steps=8 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6730599Z OP GET /api/admin/theme/permission/get steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6731345Z OP GET /api/admin/user/status steps=10 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6732093Z OP GET /api/foru/information steps=8 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6732769Z OP GET /api/foru/lost steps=13 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6733504Z OP GET /api/func/bus/announcement steps=7 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6734407Z OP GET /api/func/bus/config steps=4 successValidated=0 nonJSON=2 empty5xx=0 codesSeen=[200404 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6735044Z OP GET /api/func/bus/info steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6735792Z OP GET /api/func/card/balance steps=13 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200514 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6736548Z OP GET /api/func/electricity/balance steps=13 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200525 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6737829Z OP GET /api/func/electricity/consumption steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507 200525 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6738621Z OP GET /api/func/electricity/subscription steps=11 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6739335Z OP GET /api/func/home/get steps=11 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6740042Z OP GET /api/func/information steps=6 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6740818Z OP GET /api/func/lost steps=20 successValidated=11 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6741517Z OP GET /api/func/lost/kind_list steps=5 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6742240Z OP GET /api/func/supplies-borrow/borrow steps=11 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6742977Z OP GET /api/func/supplies-borrow/info steps=8 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6743713Z OP GET /api/func/supplies-borrow/qa steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6744498Z OP GET /api/func/supplies-borrow/supplies steps=9 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6745242Z OP GET /api/func/theme/get steps=11 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6745857Z OP GET /api/init steps=5 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6746501Z OP GET /api/stuac/supplies-borrow/qa steps=10 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6750754Z OP GET /api/stuac/supplies-borrow/record steps=17 successValidated=9 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6751889Z OP GET /api/stuac/supplies-borrow/student-info steps=8 successValidated=2 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6752846Z OP GET /api/stuac/supplies-borrow/supplies steps=10 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6753673Z OP GET /api/stuac/supplies-borrow/supplies-export steps=11 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6754470Z OP POST /api/admin/announcement/create steps=11 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6755277Z OP POST /api/admin/announcement/delete steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6756040Z OP POST /api/admin/announcement/update steps=9 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6756808Z OP POST /api/admin/applist/create steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6757902Z OP POST /api/admin/applist/delete steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6758892Z OP POST /api/admin/applist/update steps=13 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6759911Z OP POST /api/admin/schoolbus/create steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6761174Z OP POST /api/admin/schoolbus/delete steps=8 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6762429Z OP POST /api/admin/schoolbus/update steps=9 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6763499Z OP POST /api/admin/set/encrypt steps=6 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6764553Z OP POST /api/admin/set/systeminfo steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6765399Z OP POST /api/admin/theme/create steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6766381Z OP POST /api/admin/theme/permission/create steps=17 successValidated=9 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6767752Z OP POST /api/admin/user/create steps=7 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6768446Z OP POST /api/announcement steps=11 successValidated=8 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6769071Z OP POST /api/applist steps=9 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6769722Z OP POST /api/encrypt steps=5 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6770402Z OP POST /api/foru/information steps=8 successValidated=2 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6771150Z OP POST /api/foru/lost steps=9 successValidated=3 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6771821Z OP POST /api/foru/upload_img steps=13 successValidated=5 nonJSON=0 empty5xx=3 codesSeen=[200404 200502 200503 200518] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6772563Z OP POST /api/func/card/record steps=9 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200507 200514 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6773388Z OP POST /api/func/electricity/record steps=10 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200507 200525 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6774181Z OP POST /api/func/electricity/subscription steps=8 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200507] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6774942Z OP POST /api/func/home/update steps=12 successValidated=8 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6775644Z OP POST /api/func/lesson/create steps=8 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6776340Z OP POST /api/func/lesson/delete steps=8 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6777231Z OP POST /api/func/lesson/get steps=10 successValidated=6 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6777931Z OP POST /api/func/lesson/update steps=13 successValidated=7 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6778734Z OP POST /api/func/library/current steps=7 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200504 200526] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6779610Z OP POST /api/func/library/history steps=7 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200503 200504 200526] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6780516Z OP POST /api/func/supplies-borrow/borrow steps=11 successValidated=1 nonJSON=0 empty5xx=2 codesSeen=[200404 200500 200501 200503 200519 200520 200521] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6781300Z OP POST /api/func/supplies-borrow/info steps=10 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6782027Z OP POST /api/func/theme/choose steps=14 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6782793Z OP POST /api/func/zf/classtable steps=66 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6785275Z OP POST /api/func/zf/exam steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6786262Z OP POST /api/func/zf/midtermscore steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6787439Z OP POST /api/func/zf/room steps=12 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6788361Z OP POST /api/func/zf/score steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6789158Z OP POST /api/info steps=8 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6789931Z OP POST /api/stuac/supplies-borrow/batch-supplies-check steps=13 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503 200520 200522] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6790850Z OP POST /api/stuac/supplies-borrow/batch-supplies-return steps=11 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503 200523] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6791712Z OP POST /api/stuac/supplies-borrow/cancel-reject steps=8 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6792500Z OP POST /api/stuac/supplies-borrow/qa steps=6 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6793644Z OP POST /api/stuac/supplies-borrow/supplies steps=10 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6794792Z OP POST /api/stuac/supplies-borrow/supplies-cancel steps=8 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6795839Z OP POST /api/stuac/supplies-borrow/supplies-check steps=12 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503 200520 200522] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6796710Z OP POST /api/stuac/supplies-borrow/supplies-import steps=13 successValidated=4 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503 200520] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6797806Z OP POST /api/stuac/supplies-borrow/supplies-return steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503 200523] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6798589Z OP POST /api/systeminfo steps=5 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6799317Z OP POST /api/user/bind/oauth steps=9 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526] unverifiedCodes=[200527]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6800111Z OP POST /api/user/bind/yxy/login steps=12 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200509 200517 200528] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6800934Z OP POST /api/user/bind/yxy/send/code steps=10 successValidated=1 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200507 200517 200524] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6802141Z OP POST /api/user/bind/zf steps=23 successValidated=14 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200526 200527] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6802962Z OP POST /api/user/create/student steps=12 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200506 200508 200510 200511] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6803759Z OP POST /api/user/create/student/wechat steps=3 successValidated=0 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200506,200508,200510,200511]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6804524Z OP POST /api/user/del steps=10 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200510 200513] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6805269Z OP POST /api/user/info steps=19 successValidated=12 nonJSON=0 empty5xx=0 codesSeen=[200404 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6805943Z OP POST /api/user/login steps=152 successValidated=139 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200504 200506] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6806676Z OP POST /api/user/login/session steps=8 successValidated=4 nonJSON=0 empty5xx=0 codesSeen=[200404 200500] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6807549Z OP POST /api/user/login/wechat steps=4 successValidated=0 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501] unverifiedCodes=[200503]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6808312Z OP POST /api/user/repass steps=13 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503 200506 200510 200511 200513 200529] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6809049Z OP POST /api/user/theme steps=15 successValidated=5 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6809775Z OP PUT /api/admin/theme/update steps=8 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6810544Z OP PUT /api/foru/information steps=12 successValidated=2 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6811347Z OP PUT /api/foru/lost steps=13 successValidated=3 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6812090Z OP PUT /api/stuac/supplies-borrow/qa steps=10 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6812883Z OP PUT /api/stuac/supplies-borrow/supplies steps=12 successValidated=4 nonJSON=0 empty5xx=1 codesSeen=[200404 200500 200501 200502 200503] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6813730Z OP PUT /api/stuac/supplies-borrow/supplies-update steps=13 successValidated=3 nonJSON=0 empty5xx=0 codesSeen=[200404 200500 200501 200502 200503 200520 200521] unverifiedCodes=[]
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6814869Z ACCEPTED POST /api/user/bind/oauth: error code never observed: 200527 -- same PickFunnelHost path verified on /user/bind/zf with the breaker open (slow suite LIF-001); opening the oauth breaker needs a second 51-failure run
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6816181Z ACCEPTED POST /api/user/create/student/wechat: success schema never validated -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): the WeChat code-to-openID exchange cannot be stubbed in the harness; only failures before it are observed
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6817925Z ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200506 -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same user-center path verified on /user/create/student
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6819420Z ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200508 -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6820889Z ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200510 -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6822282Z ACCEPTED POST /api/user/create/student/wechat: error code never observed: 200511 -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6823566Z ACCEPTED POST /api/user/login/wechat: success schema never validated -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): the WeChat code-to-openID exchange cannot be stubbed in the harness
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6824885Z ACCEPTED POST /api/user/login/wechat: error code never observed: 200503 -- G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): user lookup happens only after a successful WeChat exchange
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6825658Z operations=103 matchedSteps=1221 errors=0 unverified=8
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6826074Z scripts/verify_no_runtime_ddl.sh .refactor/runs/no-ddl-20261212-132926
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.6887676Z PASS: no AutoMigrate/Migrator/CreateTable/DropTable in app, config or main.go
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:12.7398967Z PASS: candidate runs as wejh_cand_dml with SELECT, INSERT, UPDATE, DELETE only
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:15.8441284Z PASS: candidate started on the SQL-built schema with DDL denied; schema identical before/after
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:16.1538292Z PASS: no_version: startup refused with 'cannot read schema_migrations'
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:16.5047345Z PASS: wrong_version: startup refused with 'does not match the version 1'
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:16.8585603Z PASS: dirty: startup refused with 'is dirty'
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:17.2169634Z PASS: empty_version: startup refused with 'has no version row'
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:17.4312922Z PASS: bad_addr: http_server.addr "18082" refused at startup
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:17.4337340Z ALL PASS
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:17.4341848Z scripts/verify_schema_baseline.sh .refactor/runs/schema-20261212-132926
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:25.4066539Z PASS: legacy AutoMigrate created 18 business tables in bl_legacy
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:25.5087489Z PASS: fresh database migrated to version 1; second up is a no-op
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:25.5671200Z PASS: legacy AutoMigrate schema equals the migrations (business tables, columns, defaults, comments, indexes, collation)
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:25.8760790Z PASS: up on an existing unversioned database refused (points to adopt), database left unversioned
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:26.1250983Z PASS: existing database copy (~10 rows) adopted at version 1 with identical table checksums; re-adopt refused
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:26.4315558Z PASS: drifted database (users.create_time datetime(3)->datetime) refused and left unversioned
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:26.7425745Z PASS: edited migration rejected by SHA256SUMS
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:26.8300624Z ALL PASS
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:26.8304523Z scripts/verify_generated.sh .refactor/runs/generated-20261212-132926
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:35.1836349Z PASS: dao/ equals a fresh generation (37 files)
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:35.1863861Z PASS: two consecutive generations are byte-identical
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:35.1890806Z PASS: generation did not change the schema
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:35.3989443Z PASS: generated metadata equals the schema: tables=18 columns=130 diffs=0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.6509555Z PASS: build, vet, gofmt and Chinese comments: files=39 functions=1069 missing=0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.7120619Z ALL PASS
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.7124715Z go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g main.go -d ./,./app/compat/legacy --exclude ./dao,./tests,./.refactor --md doc/swagger/md -o doc/swagger --outputTypes go,json,yaml
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.8561317Z go: downloading github.com/urfave/cli/v2 v2.3.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.8568993Z go: downloading golang.org/x/text v0.21.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.8727261Z go: downloading sigs.k8s.io/yaml v1.3.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:39.9227192Z go: downloading golang.org/x/tools v0.21.1-0.20240508182429-e35e4ccd0d2d
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:40.1962527Z go: downloading github.com/cpuguy83/go-md2man/v2 v2.0.0-20190314233015-f79a8a8ca69d
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:40.2224477Z go: downloading golang.org/x/mod v0.17.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:40.2561412Z go: downloading github.com/russross/blackfriday/v2 v2.0.1
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:40.2728719Z go: downloading golang.org/x/net v0.34.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:40.3299866Z go: downloading github.com/shurcooL/sanitized_anchor_name v1.0.0
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.2715889Z 2026/12/12 13:36:42 Generate swagger docs....
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.2716876Z 2026/12/12 13:36:42 Generate general API Info, search dir:./
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.3884323Z 2026/12/12 13:36:42 Generate general API Info, search dir:./app/compat/legacy
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4383854Z 2026/12/12 13:36:42 Generating legacy.termForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4384544Z 2026/12/12 13:36:42 Generating legacy.RawEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4385043Z 2026/12/12 13:36:42 Generating legacy.roomForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4385780Z 2026/12/12 13:36:42 Generating legacy.createStudentUserForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4386253Z 2026/12/12 13:36:42 Generating legacy.Envelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4386712Z 2026/12/12 13:36:42 Generating legacy.createStudentUserWechatForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4387420Z 2026/12/12 13:36:42 Generating legacy.accountIdentityForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4387925Z 2026/12/12 13:36:42 Generating legacy.rePassForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4388352Z 2026/12/12 13:36:42 Generating legacy.adminAccountForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4388920Z 2026/12/12 13:36:42 Generating legacy.adminBindStatusDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4390348Z 2026/12/12 13:36:42 Generating legacy.adminRecordPageDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4390866Z 2026/12/12 13:36:42 Generating legacy.adminRecordDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4391332Z 2026/12/12 13:36:42 Generating legacy.checkRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4391761Z 2026/12/12 13:36:42 Generating legacy.batchCheckRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4392258Z 2026/12/12 13:36:42 Generating legacy.recordIDForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4392740Z 2026/12/12 13:36:42 Generating legacy.returnRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4393186Z 2026/12/12 13:36:42 Generating legacy.batchReturnRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4393687Z 2026/12/12 13:36:42 Generating legacy.updateRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4394202Z 2026/12/12 13:36:42 Generating legacy.AnnouncementListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4394691Z 2026/12/12 13:36:42 Generating legacy.announcementDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4395139Z 2026/12/12 13:36:42 Generating legacy.createAnnouncementForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4395616Z 2026/12/12 13:36:42 Generating legacy.updateAnnouncementForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4396177Z 2026/12/12 13:36:42 Generating legacy.deleteAnnouncementForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4396575Z 2026/12/12 13:36:42 Generating legacy.AppListListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4397226Z 2026/12/12 13:36:42 Generating legacy.appListDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4397645Z 2026/12/12 13:36:42 Generating legacy.createAppListForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4398126Z 2026/12/12 13:36:42 Generating legacy.deleteAppListForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4398603Z 2026/12/12 13:36:42 Generating legacy.bindPasswordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4399030Z 2026/12/12 13:36:42 Generating legacy.yxyPhoneForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4399495Z 2026/12/12 13:36:42 Generating legacy.yxyLoginForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4399876Z 2026/12/12 13:36:42 Generating legacy.userBorrowDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4400305Z 2026/12/12 13:36:42 Generating legacy.applyBorrowForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4400807Z 2026/12/12 13:36:42 Generating legacy.updateCustomizeHomeForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4401264Z 2026/12/12 13:36:42 Generating legacy.lessonForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4401769Z 2026/12/12 13:36:42 Generating legacy.fetchLessonForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4402162Z 2026/12/12 13:36:42 Generating legacy.LessonListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4403137Z 2026/12/12 13:36:42 Generating legacy.lessonDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4403588Z 2026/12/12 13:36:42 Generating legacy.deleteLessonForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4404026Z 2026/12/12 13:36:42 Generating legacy.passwordLoginForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4404757Z 2026/12/12 13:36:42 Generating legacy.userData
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4405157Z 2026/12/12 13:36:42 Generating legacy.userInfoView
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4405514Z 2026/12/12 13:36:42 Generating legacy.bindStatusDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4405922Z 2026/12/12 13:36:42 Generating legacy.sessionUserData
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4406339Z 2026/12/12 13:36:42 Generating legacy.sessionUserView
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4406778Z 2026/12/12 13:36:42 Generating legacy.sessionBindStatusDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4407357Z 2026/12/12 13:36:42 Generating legacy.wechatLoginForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4407809Z 2026/12/12 13:36:42 Generating legacy.wechatUserData
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4408301Z 2026/12/12 13:36:42 Generating legacy.wechatUserView
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4408658Z 2026/12/12 13:36:42 Generating legacy.lostPageDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4409088Z 2026/12/12 13:36:42 Generating legacy.lostRecordDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4409461Z 2026/12/12 13:36:42 Generating legacy.LostKindListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4409980Z 2026/12/12 13:36:42 Generating legacy.lostKindDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4410367Z 2026/12/12 13:36:42 Generating legacy.lostForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4410782Z 2026/12/12 13:36:42 Generating legacy.noticeForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4411206Z 2026/12/12 13:36:42 Generating legacy.NoticeListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4411598Z 2026/12/12 13:36:42 Generating legacy.noticeDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4412030Z 2026/12/12 13:36:42 Generating legacy.createSchoolBusForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4412492Z 2026/12/12 13:36:42 Generating legacy.updateSchoolBusForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4412956Z 2026/12/12 13:36:42 Generating legacy.deleteSchoolBusForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4413467Z 2026/12/12 13:36:42 Generating legacy.createQAForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4413891Z 2026/12/12 13:36:42 Generating legacy.QaListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4414285Z 2026/12/12 13:36:42 Generating legacy.qaDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4414659Z 2026/12/12 13:36:42 Generating legacy.updateQAForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4414981Z 2026/12/12 13:36:42 Generating legacy.personalInfoDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4415426Z 2026/12/12 13:36:42 Generating legacy.personalInfoForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4415874Z 2026/12/12 13:36:42 Generating legacy.SupplyGroupListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4416341Z 2026/12/12 13:36:42 Generating legacy.supplyGroupDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4416808Z 2026/12/12 13:36:42 Generating legacy.supplySpecDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4417321Z 2026/12/12 13:36:42 Generating legacy.AdminSupplyGroupListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4417713Z 2026/12/12 13:36:42 Generating legacy.adminSupplyGroupDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4418167Z 2026/12/12 13:36:42 Generating legacy.adminSupplySpecDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4418603Z 2026/12/12 13:36:42 Generating legacy.suppliesForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4418945Z 2026/12/12 13:36:42 Generating legacy.specInfoForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4419377Z 2026/12/12 13:36:42 Generating legacy.suppliesRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4419837Z 2026/12/12 13:36:42 Generating legacy.systemInfoForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4420231Z 2026/12/12 13:36:42 Generating legacy.encryptForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4420626Z 2026/12/12 13:36:42 Generating legacy.systemInfoDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4421446Z 2026/12/12 13:36:42 Generating legacy.createThemeForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4421835Z 2026/12/12 13:36:42 Generating theme.Config
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4422213Z 2026/12/12 13:36:42 Generating theme.BarIcon
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4422631Z 2026/12/12 13:36:42 Generating theme.AppListIcon
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4423099Z 2026/12/12 13:36:42 Generating theme.BaseColor
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4423543Z 2026/12/12 13:36:42 Generating legacy.updateThemeForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4423993Z 2026/12/12 13:36:42 Generating legacy.allThemesDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4424442Z 2026/12/12 13:36:42 Generating legacy.formatThemeDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4424909Z 2026/12/12 13:36:42 Generating legacy.addThemePermissionForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4425434Z 2026/12/12 13:36:42 Generating legacy.invalidStudentIDsDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4425880Z 2026/12/12 13:36:42 Generating legacy.themeNamesDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4426350Z 2026/12/12 13:36:42 Generating legacy.userThemesDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4426924Z 2026/12/12 13:36:42 Generating legacy.chooseThemeForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4427474Z 2026/12/12 13:36:42 Generating legacy.themePreferenceForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4427919Z 2026/12/12 13:36:42 Generating legacy.themePreferenceData
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4428380Z 2026/12/12 13:36:42 Generating legacy.busInfoDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4428774Z 2026/12/12 13:36:42 Generating legacy.busLineDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4429156Z 2026/12/12 13:36:42 Generating legacy.busTimeDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4429671Z 2026/12/12 13:36:42 Generating legacy.busAnnouncementDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4430128Z 2026/12/12 13:36:42 Generating legacy.busAnnouncementItemDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4430684Z 2026/12/12 13:36:42 Generating legacy.cardRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4431122Z 2026/12/12 13:36:42 Generating legacy.CardRecordListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4431540Z 2026/12/12 13:36:42 Generating legacy.cardRecordDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4432046Z 2026/12/12 13:36:42 Generating legacy.elecBalanceDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4432485Z 2026/12/12 13:36:42 Generating legacy.elecRecordForm
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4432867Z 2026/12/12 13:36:42 Generating legacy.ElecRechargeListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4433261Z 2026/12/12 13:36:42 Generating legacy.elecRechargeDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4433605Z 2026/12/12 13:36:42 Generating legacy.ElecUsageListEnvelope
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4433997Z 2026/12/12 13:36:42 Generating legacy.elecUsageDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4434330Z 2026/12/12 13:36:42 Generating legacy.subscriptionDTO
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4571254Z 2026/12/12 13:36:42 create docs.go at doc/swagger/docs.go
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4627357Z 2026/12/12 13:36:42 create swagger.json at doc/swagger/swagger.json
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4829338Z 2026/12/12 13:36:42 create swagger.yaml at doc/swagger/swagger.yaml
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4905473Z git diff --exit-code -- doc/swagger
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4973839Z git ls-files --others --exclude-standard -- doc/swagger > .refactor/swagger-untracked.txt
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4994329Z test ! -s .refactor/swagger-untracked.txt
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.4998839Z go run ./tests/contract/tools/funccomment -summary $(ls -d app config cmd register dao tests main.go 2>/dev/null)
+contract-gate	Aggregate refactor gate	2026-12-12T13:36:42.5677778Z files=191 functions=2050 missing=0
+contract-gate	Keep the reports	﻿2026-12-12T13:36:42.5772940Z ##[group]Run actions/upload-artifact@v4
+contract-gate	Keep the reports	2026-12-12T13:36:42.5773227Z with:
+contract-gate	Keep the reports	2026-12-12T13:36:42.5773580Z   name: contract-reports-30757006c730e8783f5234ede9f0075b10248088
+contract-gate	Keep the reports	2026-12-12T13:36:42.5773915Z   path: .refactor/runs/
+contract-gate	Keep the reports	2026-12-12T13:36:42.5774175Z   if-no-files-found: warn
+contract-gate	Keep the reports	2026-12-12T13:36:42.5774464Z   compression-level: 6
+contract-gate	Keep the reports	2026-12-12T13:36:42.5774703Z   overwrite: false
+contract-gate	Keep the reports	2026-12-12T13:36:42.5774951Z   include-hidden-files: false
+contract-gate	Keep the reports	2026-12-12T13:36:42.5775193Z ##[endgroup]
+contract-gate	Keep the reports	2026-12-12T13:36:42.7109280Z (node:20829) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+contract-gate	Keep the reports	2026-12-12T13:36:42.7110010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract-gate	Keep the reports	2026-12-12T13:36:42.7248863Z With the provided path, there will be 38 files uploaded
+contract-gate	Keep the reports	2026-12-12T13:36:42.7250267Z Artifact name is valid!
+contract-gate	Keep the reports	2026-12-12T13:36:42.7251028Z Root directory input is valid!
+contract-gate	Keep the reports	2026-12-12T13:36:42.9227145Z Beginning upload of artifact content to blob storage
+contract-gate	Keep the reports	2026-12-12T13:36:42.9874496Z (node:20829) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+contract-gate	Keep the reports	2026-12-12T13:36:43.0580686Z Uploaded bytes 89762
+contract-gate	Keep the reports	2026-12-12T13:36:43.0726708Z Finished uploading artifact content to blob storage!
+contract-gate	Keep the reports	2026-12-12T13:36:43.0727635Z SHA256 digest of uploaded artifact zip is dd8ad9a74fc0e68046ac360d2e460dba3bbfde9dcaf59abab76154003dcc8056
+contract-gate	Keep the reports	2026-12-12T13:36:43.0729264Z Finalizing artifact upload
+contract-gate	Keep the reports	2026-12-12T13:36:43.3692933Z Artifact contract-reports-30757006c730e8783f5234ede9f0075b10248088.zip successfully finalized. Artifact ID 16618748403
+contract-gate	Keep the reports	2026-12-12T13:36:43.3694101Z Artifact contract-reports-30757006c730e8783f5234ede9f0075b10248088 has been successfully uploaded! Final size is 89762 bytes. Artifact ID is 16618748403
+contract-gate	Keep the reports	2026-12-12T13:36:43.3698649Z Artifact download URL: https://github.com/FicrousWAY/WeJH-Go/actions/runs/48979924824/artifacts/16618748403
+contract-gate	Post Set up Go	﻿2026-12-12T13:36:43.3852070Z Post job cleanup.
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4797883Z (node:20843) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4798704Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4849527Z [command]/opt/hostedtoolcache/go/1.24.7/x64/bin/go env GOMODCACHE
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4884658Z [command]/opt/hostedtoolcache/go/1.24.7/x64/bin/go env GOCACHE
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4909983Z /home/runner/go/pkg/mod
+contract-gate	Post Set up Go	2026-12-12T13:36:43.4928066Z /home/runner/.cache/go-build
+contract-gate	Post Set up Go	2026-12-12T13:36:43.5088346Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/WeJH-Go/WeJH-Go --files-from manifest.txt --use-compress-program zstdmt
+contract-gate	Post Set up Go	2026-12-12T13:36:46.8288081Z Failed to save: Unable to reserve cache with key setup-go-Linux-x64-ubuntu26-go-1.24.7-00a4ed276471351fae12c6e05f8f0e55adb94c3d98123915c43dab68bb91bbc5, another job may be creating this cache.
+contract-gate	Post Run actions/checkout@v4	﻿2026-12-12T13:36:46.8670235Z Post job cleanup.
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9340048Z [command]/usr/bin/git version
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9372454Z git version 2.56.1
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9404449Z Temporarily overriding HOME='/home/runner/work/_temp/2637b3a8-8e02-471e-b028-fb252c818aa7' before making global git config changes
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9405349Z Adding repository directory to the temporary git global config as a safe directory
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9409073Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WeJH-Go/WeJH-Go
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9440443Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9466446Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9693574Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9718868Z http.https://github.com/.extraheader
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9727437Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:46.9753758Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:47.0024005Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+contract-gate	Post Run actions/checkout@v4	2026-12-12T13:36:47.0049735Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+contract-gate	Complete job	﻿2026-12-12T13:36:47.0360018Z Cleaning up orphan processes
+contract-gate	Complete job	2026-12-12T13:36:47.0682911Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

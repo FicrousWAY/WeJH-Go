@@ -53,5 +53,9 @@ directory). A first attempt whose `make` arguments were never split by zsh (no g
 `.github/workflows/go.yml` no longer mutates dependencies (`go mod download` + `go mod verify` instead of `go get .`) and runs
 gofmt, vet, tests, the release build, the harness and migration-tool modules, the comment audit, the Swagger job and the
 `contract-gate` job (`make verify-refactor`, which now aggregates route inventory, verify-swagger, no-runtime-DDL, schema
-baseline, generated code, Swagger generation and comments). Every command was run locally and passed. The workflow has
-**not run on GitHub yet** (it triggers on main and on manual dispatch); it needs one run before Step 7.1 can be marked PASS.
+baseline, generated code, Swagger generation and comments). Every command was run locally and passed. GitHub run 48979924824 on FicrousWAY/WeJH-Go (commit 3075700, push trigger
+`refactor/**`, D-053) succeeded on 2026-12-12: build 2m, swagger 1m, contract-gate 7m34s. The contract-gate log shows the
+real gate (route inventory 103 = 103, coverage 103/103, gate 94/1164/0 failed with 8 approved-change steps, slow 7/68,
+swaggercheck 103 ops 0 errors, schema, no-runtime-DDL and generated checks ALL PASS, comments 2050/0 missing). Evidence:
+reports/7.1/github-ci/. The only annotation is GitHub's Node.js 20 deprecation notice for actions/checkout@v4,
+setup-go@v5 and upload-artifact@v4 (they run on Node.js 24 for now).
