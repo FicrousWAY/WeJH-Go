@@ -1,9 +1,9 @@
 operation,item,reason
-POST /api/user/create/student/wechat,success schema never validated,G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness; only failures before it are observed
-POST /api/user/create/student/wechat,error code never observed: 200506,G-1: reached only after a successful WeChat exchange; same user-center path verified on /user/create/student
-POST /api/user/create/student/wechat,error code never observed: 200508,G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
-POST /api/user/create/student/wechat,error code never observed: 200510,G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
-POST /api/user/create/student/wechat,error code never observed: 200511,G-1: reached only after a successful WeChat exchange; same code verified on /user/create/student
-POST /api/user/login/wechat,success schema never validated,G-1: the WeChat code-to-openID exchange cannot be stubbed in the harness
-POST /api/user/login/wechat,error code never observed: 200503,G-1: user lookup happens only after a successful WeChat exchange
+POST /api/user/create/student/wechat,success schema never validated,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): the WeChat code-to-openID exchange cannot be stubbed in the harness; only failures before it are observed"
+POST /api/user/create/student/wechat,error code never observed: 200506,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same user-center path verified on /user/create/student"
+POST /api/user/create/student/wechat,error code never observed: 200508,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student"
+POST /api/user/create/student/wechat,error code never observed: 200510,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student"
+POST /api/user/create/student/wechat,error code never observed: 200511,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): reached only after a successful WeChat exchange; same code verified on /user/create/student"
+POST /api/user/login/wechat,success schema never validated,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): the WeChat code-to-openID exchange cannot be stubbed in the harness"
+POST /api/user/login/wechat,error code never observed: 200503,"G-1 (accepted by the owner, D-052; success branches unit-tested in tests/unit/compatlegacy/wechat_test.go): user lookup happens only after a successful WeChat exchange"
 POST /api/user/bind/oauth,error code never observed: 200527,same PickFunnelHost path verified on /user/bind/zf with the breaker open (slow suite LIF-001); opening the oauth breaker needs a second 51-failure run

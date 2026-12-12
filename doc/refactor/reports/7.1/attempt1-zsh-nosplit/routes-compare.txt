@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ficrousway/GitHub/WeJH-Go/scripts/compare_route_inventories.py", line 30, in <module>
+    cs, cr = load(sys.argv[2])
+             ~~~~^^^^^^^^^^^^^
+  File "/Users/ficrousway/GitHub/WeJH-Go/scripts/compare_route_inventories.py", line 20, in load
+    static = {(r["method"], r["path"]): r for r in json.load(open(f"{d}/routes.static.json"))}
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'doc/refactor/reports/7.1/routes/routes.static.json'

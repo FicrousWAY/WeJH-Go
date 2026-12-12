@@ -1,0 +1,3 @@
+== make verify-function-comments
+go run ./tests/contract/tools/funccomment -summary $(ls -d app config cmd register dao tests main.go 2>/dev/null)
+files=191 functions=2050 missing=0

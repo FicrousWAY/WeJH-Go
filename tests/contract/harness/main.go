@@ -19,6 +19,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"text/template"
 	"time"
 )
@@ -35,6 +36,28 @@ var candSchemaMode, migrateBinPath string
 // stepStallLimit 是单步（两侧请求加快照）允许的最长墙钟时间；超过说明宿主休眠或虚拟机卡顿，
 // 时钟跳变会污染 TTL/时间比较，此时整次运行判为环境无效（退出码 3），既不算通过也不算行为差异。
 const stepStallLimit = 20 * time.Second
+
+// clockJumpLimit 是墙钟比单调时钟多走的容许量。macOS 休眠（含 Maintenance Sleep）期间单调时钟不前进而墙钟前进，
+// 只看单调耗时会漏判（H-1，D-040）；两者之差超过该值即判为宿主休眠，整次运行判为环境无效。
+const clockJumpLimit = 2 * time.Second
+
+// stallProblem 判断一段耗时是否受宿主卡顿或休眠影响，返回问题描述（无问题时为空）。
+// mono 为单调时钟耗时，wall 为墙钟耗时（time.Time.Round(0) 去掉单调读数后相减）。
+func stallProblem(mono, wall, limit time.Duration) string {
+	if drift := wall - mono; drift > clockJumpLimit || drift < -clockJumpLimit {
+		return fmt.Sprintf("wall clock moved %s while the monotonic clock moved %s (host sleep or clock jump)", wall.Round(time.Millisecond), mono.Round(time.Millisecond))
+	}
+	if mono > limit {
+		return fmt.Sprintf("took %s (limit %s)", mono.Round(time.Millisecond), limit)
+	}
+	return ""
+} // 判断宿主卡顿或休眠
+
+// elapsed 返回自 began 起的单调耗时与墙钟耗时。
+func elapsed(began time.Time) (mono, wall time.Duration) {
+	now := time.Now()
+	return now.Sub(began), now.Round(0).Sub(began.Round(0))
+} // 计算单调与墙钟耗时
 
 // fixtureEncryptKey 必须与 fixtures/base.sql 中 configs.encryptKey 的值一致。
 const fixtureEncryptKey = "contractfixture1"
@@ -128,6 +151,7 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 	if err != nil {
 		return fail(err)
 	}
+	runBegan := time.Now()
 	var re *regexp.Regexp
 	if filter != "" {
 		re = regexp.MustCompile(filter)
@@ -257,8 +281,9 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 					if st.MaxSeconds > 0 {
 						limit = time.Duration(st.MaxSeconds) * time.Second
 					}
-					if took := time.Since(began); took > limit {
-						rep.EnvInvalid = append(rep.EnvInvalid, fmt.Sprintf("%s / %s took %s (limit %s)", sc.ID, res.Step, took.Round(time.Millisecond), limit))
+					mono, wall := elapsed(began)
+					if p := stallProblem(mono, wall, limit); p != "" {
+						rep.EnvInvalid = append(rep.EnvInvalid, fmt.Sprintf("%s / %s %s", sc.ID, res.Step, p))
 					}
 					rep.Steps++
 					if !res.Pass {
@@ -312,6 +337,9 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 	for _, l := range rep.Lifecycle {
 		fmt.Println("LIFECYCLE", l)
 	}
+	if mono, wall := elapsed(runBegan); wall-mono > clockJumpLimit || mono-wall > clockJumpLimit {
+		rep.EnvInvalid = append(rep.EnvInvalid, "whole run: "+stallProblem(mono, wall, mono+time.Hour)) // 步骤之间的休眠也会被发现
+	}
 	for _, e := range rep.EnvInvalid {
 		fmt.Println("ENVIRONMENT INVALID", e)
 	}
@@ -335,6 +363,9 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 		req = Request{Method: "POST", Path: "/api/user/login", JSON: map[string]any{"username": st.Login.Username, "password": st.Login.Password}}
 	}
 	res.Method, res.Path = req.Method, strings.SplitN(req.Path, "?", 2)[0]
+	if len(st.Concurrent) > 0 {
+		res.Method, res.Path = "CONCURRENT", st.Concurrent[0].Path // 聚合结果不是单个响应，不参与文档校验
+	}
 	var obs [2]Observed
 	if st.Parallel {
 		if err := runParallel(st, req, ref, cand, &obs); err != nil {
@@ -360,7 +391,17 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 		}
 		var o Observed
 		var err error
-		if st.ShutdownAfterMs > 0 {
+		if len(st.Concurrent) > 0 {
+			var each []Observed
+			o, each, err = sendConcurrent(s, st.Actor, st.Concurrent)
+			if err == nil && s == ref {
+				for k, e := range each {
+					for _, f := range checkExpect(st.Expect, e) {
+						res.Expect = append(res.Expect, fmt.Sprintf("request %d: %s", k+1, f))
+					}
+				}
+			}
+		} else if st.ShutdownAfterMs > 0 {
 			o, err = sendDuringShutdown(s, st.Actor, req, time.Duration(st.ShutdownAfterMs)*time.Millisecond)
 			res.Stopped = true
 		} else {
@@ -379,7 +420,9 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 		return approvedChangeResult(res, st.Change, cand)
 	}
 	res.Diffs = compareObserved(obs[0], obs[1], st.Normalize, st.StubOrder)
-	res.Expect = checkExpect(st.Expect, obs[0])
+	if len(st.Concurrent) == 0 {
+		res.Expect = checkExpect(st.Expect, obs[0])
+	}
 	if !st.SkipSide {
 		rs, err := ref.snapshot()
 		if err != nil {
@@ -396,6 +439,40 @@ func runStep(sc Scenario, idx int, st Step, ref, cand *Side) (StepResult, error)
 	res.Pass = len(res.Diffs) == 0 && len(res.Expect) == 0
 	return res, nil
 } // 在两侧执行同一步骤并比较
+
+// sendConcurrent 在本侧同时发出一组请求，返回聚合结果（各响应的"状态 正文"排序后逐行拼接）与各响应。
+// 聚合使响应比较与完成顺序无关；数据库与 Redis 的最终状态由调用方照常比较。
+func sendConcurrent(s *Side, actor string, reqs []Request) (Observed, []Observed, error) {
+	each := make([]Observed, len(reqs))
+	errs := make([]error, len(reqs))
+	var wg sync.WaitGroup
+	start := make(chan struct{})
+	for i, r := range reqs {
+		wg.Add(1)
+		go func(i int, r Request) {
+			defer wg.Done()
+			<-start
+			each[i], errs[i] = send(s, actor, r)
+		}(i, r) // 等待统一起跑后发送
+	}
+	close(start)
+	wg.Wait()
+	lines := make([]string, len(reqs))
+	for i, o := range each {
+		if errs[i] != nil {
+			return Observed{}, nil, errs[i]
+		}
+		lines[i] = fmt.Sprintf("%d %s", o.Status, o.Body)
+	}
+	sort.Strings(lines)
+	var calls []StubCall
+	for _, o := range each {
+		calls = append(calls, o.Stub...) // 外部调用归属于哪个并发请求取决于时序，合并后按内容排序
+	}
+	calls = append(calls, s.stub.takeCalls()...)
+	sort.SliceStable(calls, func(i, j int) bool { return fmt.Sprint(calls[i]) < fmt.Sprint(calls[j]) }) // 按调用内容排序
+	return Observed{Status: 200, Body: strings.Join(lines, "\n"), Stub: calls}, each, nil
+} // 并发发送一组请求
 
 func send(s *Side, actor string, r Request) (Observed, error) {
 	url := fmt.Sprintf("http://127.0.0.1:%d%s", s.Port, r.Path)

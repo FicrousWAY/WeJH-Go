@@ -1,0 +1,9 @@
+PASS: no AutoMigrate/Migrator/CreateTable/DropTable in app, config or main.go
+PASS: candidate runs as wejh_cand_dml with SELECT, INSERT, UPDATE, DELETE only
+PASS: candidate started on the SQL-built schema with DDL denied; schema identical before/after
+PASS: no_version: startup refused with 'cannot read schema_migrations'
+PASS: wrong_version: startup refused with 'does not match the version 1'
+PASS: dirty: startup refused with 'is dirty'
+PASS: empty_version: startup refused with 'has no version row'
+PASS: bad_addr: http_server.addr "18082" refused at startup
+ALL PASS

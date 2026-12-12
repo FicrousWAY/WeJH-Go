@@ -53,13 +53,14 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 6.1 batch b5 Admin/ForU/StuAC/init (52 ops), role sweep; Step 6.1 complete (103/103 documented) | PASS (D-048) | 6.1-b5 | reports/6.1-b5 |
 | Q-004/Q-005 fixes (owner decision) with approved-change harness support | PASS (D-049) | 6.2 | reports/6.2-q, reports/6.2 |
 | 6.2 Swagger UI (dev/test only), generation and coverage checks, CI job | PASS (D-050) | 6.2 | reports/6.2 |
-| 7.1 – 7.2 | PENDING | — | — |
+| 7.1 Complete acceptance gate (all local gates PASS; H-1 fixed; G-5 closed; route mapping complete; CI updated) | IN_PROGRESS: GitHub CI run NOT RUN (G-1 accepted, D-052) | 7.1 | reports/7.1, acceptance-7.1.md |
+| 7.2 | PENDING | — | — |
 
-- Last passing gate: 6.2 (gate 92/1159/103 with 8 approved-change steps; slow suite 7/68; swaggercheck 103 ops 0 errors, 8 allowlisted; coverage 103/103; route inventory vs frozen 103/103; verify-generated pass; sensitivity 8/8).
+- Last passing gate: 7.1 local (gate 94/1164/103 with 8 approved-change steps; slow 7/68; swaggercheck 103 ops 0 errors; route inventory vs frozen 103/103; schema baseline, no-runtime-DDL, generated, swagger-generated, comments 2050/0 missing; sensitivity 8/8).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none.
-- Exact next action: Phase 7 Step 7.1 (complete acceptance gate; see doc/claudeCodeRefactor.en.md Phase 7).
-- Open coverage gaps: G-1 (WeChat success path), G-5 (concurrency), G-6 (logs), G-8 (production schema). G-2, G-3, G-4, G-7 closed (reports/gaps-a1, gaps-a2).
+- Exact next action: get one GitHub run of the updated workflow (needs commit + push; see the change log for the trigger question); then mark 7.1 PASS and start Step 7.2 (rollback rehearsal).
+- Open coverage gaps: none open. G-1 accepted by the owner on unit-level evidence (D-052). G-5 closed (CON-001/002), G-6 and G-8 closed by D-008, G-2/3/4/7 closed earlier. H-1 fixed (D-051).
 
 ## Resume here (updated 2026-12-09 after Step 5.4)
 

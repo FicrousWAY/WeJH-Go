@@ -325,7 +325,6 @@ func extractContract(handler string) *contract {
 	if fd == nil {
 		return nil
 	}
-	f := fileOf(p, fd)
 	rel, _ := filepath.Rel(root, fset.Position(fd.Pos()).Filename)
 	ct := &contract{File: filepath.ToSlash(rel) + ":" + strconv.Itoa(fset.Position(fd.Pos()).Line)}
 	seen := map[string]bool{}
@@ -336,56 +335,102 @@ func extractContract(handler string) *contract {
 			*list = append(*list, v)
 		}
 	} // 去重追加
-	ast.Inspect(fd.Body, func(n ast.Node) bool {
-		switch x := n.(type) {
-		case *ast.CallExpr:
-			sel, ok := x.Fun.(*ast.SelectorExpr)
-			if !ok {
-				return true
-			}
-			recv, _ := sel.X.(*ast.Ident)
-			if recv == nil {
-				return true
-			}
-			name := sel.Sel.Name
-			ip := importPath(f, recv.Name)
-			switch {
-			case ip == "" && strings.HasPrefix(name, "ShouldBind"):
-				b := binding{Call: name}
-				if len(x.Args) == 1 {
-					b.Type, b.Fields = resolveBindType(p, f, fd, x.Args[0])
-				}
-				ct.Bindings = append(ct.Bindings, b)
-			case ip == "" && (name == "Query" || name == "DefaultQuery" || name == "GetQuery"):
-				if len(x.Args) > 0 {
-					if lit, ok := x.Args[0].(*ast.BasicLit); ok {
-						s, _ := strconv.Unquote(lit.Value)
-						add(&ct.QueryKeys, s)
-					}
-				}
-			case ip == "" && (name == "MultipartForm" || name == "FormFile"):
-				ct.Multipart = true
-			case ip == "" && (name == "Redirect" || name == "Data" || name == "JSON" || name == "SaveUploadedFile" || name == "SetCookie" || name == "Header"):
-				add(&ct.OtherWrites, name)
-			case strings.HasSuffix(ip, "/app/utils") && strings.HasPrefix(name, "Json"):
-				add(&ct.Responses, name)
-			case strings.HasSuffix(ip, "/sessionServices"):
-				add(&ct.SessionCalls, name)
-			case strings.Contains(ip, "/app/services/") || strings.HasSuffix(ip, "/app/config"):
-				add(&ct.ServiceCalls, path.Base(ip)+"."+name)
-			}
-		case *ast.SelectorExpr:
-			if id, ok := x.X.(*ast.Ident); ok && strings.HasSuffix(importPath(f, id.Name), "/app/apiException") &&
-				x.Sel.Name != "AbortWithException" && x.Sel.Name != "AbortWithError" {
-				add(&ct.APIExceptions, x.Sel.Name)
-			}
+	visited := map[*ast.FuncDecl]bool{}
+	var visit func(fd *ast.FuncDecl, owner string)
+	visit = func(fd *ast.FuncDecl, owner string) {
+		if visited[fd] {
+			return
 		}
-		return true
-	}) // 遍历处理器函数体
+		visited[fd] = true
+		f := fileOf(p, fd)
+		params := paramTypes(f, fd)
+		ast.Inspect(fd.Body, func(n ast.Node) bool {
+			switch x := n.(type) {
+			case *ast.CallExpr:
+				if id, ok := x.Fun.(*ast.Ident); ok {
+					if h := findFunc(p, id.Name); h != nil {
+						visit(h, id.Name) // 同包辅助函数（如 termQuery、yxyResult、currentUser）一并解析
+					}
+					return true
+				}
+				sel, ok := x.Fun.(*ast.SelectorExpr)
+				if !ok {
+					return true
+				}
+				recv, _ := sel.X.(*ast.Ident)
+				if recv == nil {
+					return true
+				}
+				name := sel.Sel.Name
+				ip := importPath(f, recv.Name)
+				switch {
+				case ip == "" && strings.HasPrefix(name, "ShouldBind"):
+					b := binding{Call: name}
+					if len(x.Args) == 1 {
+						b.Type, b.Fields = resolveBindType(p, f, fd, x.Args[0])
+					}
+					ct.Bindings = append(ct.Bindings, b)
+				case ip == "" && (name == "Query" || name == "DefaultQuery" || name == "GetQuery"):
+					if len(x.Args) > 0 {
+						if lit, ok := x.Args[0].(*ast.BasicLit); ok {
+							s, _ := strconv.Unquote(lit.Value)
+							add(&ct.QueryKeys, s)
+						}
+					}
+				case ip == "" && (name == "MultipartForm" || name == "FormFile"):
+					ct.Multipart = true
+				case ip == "" && (name == "Redirect" || name == "Data" || name == "JSON" || name == "SaveUploadedFile" || name == "SetCookie" || name == "Header"):
+					add(&ct.OtherWrites, name)
+				case strings.HasSuffix(ip, "/app/utils") && strings.HasPrefix(name, "Json"):
+					add(&ct.Responses, name)
+				case strings.HasSuffix(ip, "/sessionServices"):
+					add(&ct.SessionCalls, name)
+				case strings.HasSuffix(ip, "github.com/gin-contrib/sessions"):
+					add(&ct.SessionCalls, owner) // 兼容层经 currentUser/setSession 等辅助函数读写会话
+				case strings.Contains(ip, "/app/services/") || strings.HasSuffix(ip, "/app/config"):
+					add(&ct.ServiceCalls, path.Base(ip)+"."+name)
+				case ip == "" && params[recv.Name] != "":
+					add(&ct.ServiceCalls, params[recv.Name]+"."+name) // 新应用 API（app/application/...）的方法调用
+				}
+			case *ast.SelectorExpr:
+				if id, ok := x.X.(*ast.Ident); ok && strings.HasSuffix(importPath(f, id.Name), "/app/apiException") &&
+					x.Sel.Name != "AbortWithException" && x.Sel.Name != "AbortWithError" {
+					add(&ct.APIExceptions, x.Sel.Name)
+				}
+			}
+			return true
+		}) // 遍历函数体
+	} // 解析处理器及其同包辅助函数
+	visit(fd, fd.Name.Name)
 	sort.Strings(ct.APIExceptions)
 	sort.Strings(ct.ServiceCalls)
+	sort.Strings(ct.SessionCalls)
+	sort.Strings(ct.Responses)
 	return ct
 } // 提取单个处理器的请求契约
+
+// paramTypes 返回函数参数中类型来自 app/application 的参数名到"包.类型"的映射（如 users -> user.Service）。
+func paramTypes(f *ast.File, fd *ast.FuncDecl) map[string]string {
+	out := map[string]string{}
+	for _, fl := range fd.Type.Params.List {
+		t := fl.Type
+		if st, ok := t.(*ast.StarExpr); ok {
+			t = st.X
+		}
+		sel, ok := t.(*ast.SelectorExpr)
+		if !ok {
+			continue
+		}
+		pkg, ok := sel.X.(*ast.Ident)
+		if !ok || !strings.Contains(importPath(f, pkg.Name), "/app/application/") {
+			continue
+		}
+		for _, nm := range fl.Names {
+			out[nm.Name] = pkg.Name + "." + sel.Sel.Name
+		}
+	}
+	return out
+} // 提取应用层服务参数
 
 func resolveBindType(p *pkgFiles, f *ast.File, fd *ast.FuncDecl, arg ast.Expr) (string, []field) {
 	u, ok := arg.(*ast.UnaryExpr)

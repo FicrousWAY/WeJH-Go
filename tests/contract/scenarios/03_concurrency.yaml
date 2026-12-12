@@ -1,0 +1,109 @@
+suite: concurrency
+# Step 7.1 (G-5): requests sent at the same time on each side. Responses are compared as a sorted multiset and the
+# database/Redis state afterwards as usual. Stock and counters are updated with atomic SQL expressions in legacy
+# (stock = stock - ?, count = count + 1); a candidate that read-modified-wrote in Go would lose updates here.
+stub:
+  - {method: POST, path: /funnel/student/zf/table, body: {code: 200, message: ok, data: {lessonsTable: []}}}
+  - {method: POST, path: /uc/api/auth, body: {code: 200, msg: ok, data: null}}
+
+scenarios:
+  - id: CON-001
+    desc: "20 simultaneous approvals then 20 simultaneous returns on the same supply (stock 100, 2 each)"
+    routes: [POST /api/stuac/supplies-borrow/supplies-check, POST /api/stuac/supplies-borrow/supplies-return]
+    seed: [base, supplies]
+    steps:
+      - {name: login stuac, actor: stuac, login: {username: stuac, password: stuacpass}, expect: {code: 1}}
+      - name: 20 approvals at once
+        actor: stuac
+        sql:
+          - "UPDATE supplies SET stock = 100, borrowed = 0 WHERE id = 1"
+          - >-
+            INSERT INTO borrow_records (id, name, gender, student_id, college, dormitory, contact, campus, supplies_id, count, organization, apply_time, borrow_time, return_time, status) VALUES
+            (101, '并发1', '男', '202399990001', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (102, '并发2', '男', '202399990002', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (103, '并发3', '男', '202399990003', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (104, '并发4', '男', '202399990004', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (105, '并发5', '男', '202399990005', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (106, '并发6', '男', '202399990006', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (107, '并发7', '男', '202399990007', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (108, '并发8', '男', '202399990008', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (109, '并发9', '男', '202399990009', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (110, '并发10', '男', '202399990010', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (111, '并发11', '男', '202399990011', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (112, '并发12', '男', '202399990012', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (113, '并发13', '男', '202399990013', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (114, '并发14', '男', '202399990014', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (115, '并发15', '男', '202399990015', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (116, '并发16', '男', '202399990016', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (117, '并发17', '男', '202399990017', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (118, '并发18', '男', '202399990018', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (119, '并发19', '男', '202399990019', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1),
+            (120, '并发20', '男', '202399990020', '学院', '1-1', '{{aes "13800000000" ""}}', 2, 1, 2, '学生事务大厅', '2025-03-01 10:00:00', NULL, NULL, 1)
+        concurrent:
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 101}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 102}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 103}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 104}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 105}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 106}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 107}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 108}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 109}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 110}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 111}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 112}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 113}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 114}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 115}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 116}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 117}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 118}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 119}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-check, json: {supplies_check: 1, id: 120}}
+        expect: {code: 1}
+      - name: 20 returns at once
+        actor: stuac
+        concurrent:
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 101}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 102}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 103}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 104}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 105}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 106}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 107}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 108}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 109}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 110}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 111}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 112}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 113}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 114}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 115}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 116}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 117}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 118}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 119}}
+          - {method: POST, path: /api/stuac/supplies-borrow/supplies-return, json: {supplies_return: 1, id: 120}}
+        expect: {code: 1}
+
+  - id: CON-002
+    desc: "10 simultaneous low-battery subscriptions by one user on an existing row (count = count + 1)"
+    routes: [POST /api/func/electricity/subscription]
+    seed: [base]
+    steps:
+      - {name: login student (yxy bound), actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+      - name: 10 subscriptions at once
+        actor: student
+        sql: ["INSERT INTO low_battery_alert_subscriptions (user_id, campus, threshold, count) SELECT id, 'zhpf', 20, 1 FROM users WHERE username = '202301010101'"]
+        concurrent:
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+          - {method: POST, path: /api/func/electricity/subscription}
+        expect: {code: 1}

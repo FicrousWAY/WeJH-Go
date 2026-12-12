@@ -1,0 +1,4 @@
+FAIL CON-002 / 10 subscriptions at once
+    low_battery_alert_subscriptions[0].count: ref "11" cand "2"
+    redis keys/pttl ref [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799734,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799755,880f8bc3)]
+scenarios=1 steps=2 failed=1 lifecycleDiffs=0 covered=1/103 unknownRouteRefs=0 approvedChangeSteps=0

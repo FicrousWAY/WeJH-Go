@@ -58,8 +58,11 @@ verify-route-inventory:
 verify-function-comments:
 	go run ./tests/contract/tools/funccomment -summary $$(ls -d app config cmd register dao tests main.go 2>/dev/null)
 
-# Aggregate of the gates implemented so far; exits non-zero if any gate fails.
-verify-refactor: verify-route-inventory verify-legacy-equivalence verify-no-runtime-ddl verify-schema-baseline verify-generated verify-function-comments
+# Step 7.1 aggregate gate; exits non-zero if any gate fails. verify-swagger runs the route coverage check, the full
+# differential gate, the slow suite and the response-based doc check; no-runtime-ddl and schema-baseline reuse the
+# fixture state it leaves. Each gate writes its own report under .refactor/runs/ (do not pass one REPORT for all).
+# The harness sensitivity check (verify-harness-sensitivity, about 15 minutes) is run separately.
+verify-refactor: verify-route-inventory verify-swagger verify-no-runtime-ddl verify-schema-baseline verify-generated verify-swagger-generated verify-function-comments
 
 # ---- Swagger (Phase 6; doc/refactor/plan-swagger.md) ----
 SWAG := go run github.com/swaggo/swag/cmd/swag@v1.16.6

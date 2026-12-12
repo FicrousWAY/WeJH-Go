@@ -1,0 +1,1 @@
+dbmigrate: database "bl_existing" already has 18 tables but no schema_migrations: it is an existing legacy database, use `adopt` instead of `up`

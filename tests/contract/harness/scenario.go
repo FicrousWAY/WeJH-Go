@@ -38,6 +38,8 @@ type Step struct {
 	Login   *LoginSpec `yaml:"login"`
 	Request Request    `yaml:"request"`
 	Expect  *Expect    `yaml:"expect"`
+	// Concurrent 是同时发出的一组请求（G-5）：每侧并发发送，响应按"状态 正文"排序后作为多重集比较，之后照常比较状态。
+	Concurrent []Request `yaml:"concurrent"`
 	// Change 声明经负责人批准的有意行为变更：两侧分别按 legacy/candidate 断言，不做逐字节与状态比较。
 	Change    *ApprovedChange `yaml:"approvedChange"`
 	Normalize []NormRule      `yaml:"normalize"`
@@ -182,6 +184,9 @@ func loadSuites(patterns []string) ([]*Suite, error) {
 func checkApprovedChanges(sc Scenario) error {
 	seen := false
 	for i, st := range sc.Steps {
+		if len(st.Concurrent) > 0 && (st.Login != nil || st.Request.Path != "" || st.Parallel || st.Repeat > 0 || st.Change != nil || st.ShutdownAfterMs > 0) {
+			return fmt.Errorf("step %d: concurrent cannot be combined with login, request, parallel, repeat, approvedChange or shutdown", i+1)
+		}
 		if st.Change == nil {
 			if seen {
 				return fmt.Errorf("step %d follows an approvedChange step but is not one (state may differ between the sides)", i+1)

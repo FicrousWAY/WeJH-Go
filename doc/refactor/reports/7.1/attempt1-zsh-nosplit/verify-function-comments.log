@@ -1,0 +1,4 @@
+go run ./tests/contract/tools/funccomment -summary $(ls -d app config cmd register dao tests main.go 2>/dev/null)
+files=191 functions=2048 missing=1
+exit status 1
+make: *** [verify-function-comments] Error 1

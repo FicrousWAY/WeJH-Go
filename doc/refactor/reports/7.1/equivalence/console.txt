@@ -1,0 +1,2 @@
+scenarios=94 steps=1164 failed=0 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=0 approvedChangeSteps=8
+exit=0

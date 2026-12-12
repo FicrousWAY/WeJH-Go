@@ -448,3 +448,24 @@ The other fixes do not change any verified behavior: dbmigrate `up` refuses unve
 - CI (.github/workflows/go.yml) gains a `swagger` job: generation check, coverage check, and upload of swagger.json, swagger.yaml and api.md as artifact `swagger-<sha>`. `go test ./...` now includes register/route_docs_test.go: env matrix, unloaded config, and mounted/unmounted responses.
 - DOC-001 (approved change DOCS-UI) shows that the candidate in the test environment serves the spec and UI (checked by content, not just status), and that the same session cookie still authenticates `/api/user/info`. Before the content check was added, a stale candidate binary passed on status alone (the 200404 envelope is also HTTP 200). That gap was closed and the stale binary now fails.
 - api.md documents access, the cookie flow, the single source of truth, and Apifox import of the generated spec.
+
+## D-051 (2026-12-10) Step 7.1 acceptance gate: harness and gap closures, CI without dependency mutation
+
+- H-1 fixed: the harness compares wall-clock and monotonic elapsed time for every step and for the whole run, and marks the run environment-invalid (exit 3) when they differ by more than 2 s. macOS stops the monotonic clock during sleep, which is why the D-040 Maintenance Sleep went unnoticed. tests/contract/harness/stall_test.go includes that case.
+- G-5 closed: the new `concurrent` step sends a batch of requests in parallel on each side and compares responses as a sorted multiset; state is compared as usual and stub calls are merged in sorted order. CON-001 (20 approvals, then 20 returns, on one supply) and CON-002 (10 subscription bumps) pass. A read-modify-write mutant of the subscription counter is detected (legacy count 11, mutant 2), so the scenarios prove that the candidate kept legacy's atomic SQL expressions (`stock = stock - ?`, `count = count + 1`).
+- G-6 and G-8 are closed by the owner decisions already recorded in D-008 (log format change accepted; the baseline schema is legacy AutoMigrate).
+- G-1 remains not differentially verified: the WeChat SDK's host is fixed. tests/unit/compatlegacy/wechat_test.go drives both success branches through the injected code-to-openID port and compares the bytes with the frozen legacy literal; a field-swap mutation fails it. A differential run needs a Linux container setup with a test CA and a TLS-intercepting stub. This is an owner decision.
+- routeast now follows same-package helper functions and records session helpers and application-service calls, so routeMapping.csv is complete: 103 rows, no empty cell ("none" means extracted and empty), doc_operation taken from the spec, latest_evidence reports/7.1. Inventory comparators are unaffected, because they check only that a contract exists.
+- `make verify-refactor` is now the single aggregate: route inventory, verify-swagger, no-runtime DDL, schema baseline, generated code, Swagger generation and comments. Sensitivity runs separately (about 15 minutes). CI replaces `go get .` with `go mod download` + `go mod verify`, adds gofmt, vet, the release build, the harness and deploy/sql modules, the comment audit and a `contract-gate` job (`make verify-refactor`, full history for the frozen 5e35679 build), and gains `workflow_dispatch`. All commands pass locally; the workflow has not yet run on GitHub.
+- Acceptance matrix: doc/refactor/acceptance-7.1.md.
+
+## D-052 (2026-12-12) Owner decision: accept unit-level evidence for G-1
+
+- Owner decision (2026-12-12): accept the unit-level evidence for the WeChat success path (G-1); do not build the Linux container setup with a TLS-intercepting stub.
+- Evidence relied on: tests/unit/compatlegacy/wechat_test.go (both success branches through the injected code-to-openID port, byte comparison with the frozen legacy literal, cookie attributes, upper-casing, default theme permission; a field-swap mutation fails it). The failure branches stay covered by the differential gate (USR-003). The 7 G-1 items in doc/refactor/swaggerUnverified.csv stay allowlisted and now cite D-052.
+- Residual risk accepted by the owner: differences that only appear with a real Code2Session response (for example SDK-level decoding) are not compared between the binaries.
+
+## D-053 (2026-12-12) Owner decision: run CI on refactor branches
+
+- Owner decision (2026-12-12): add a push trigger for `refactor/**` so the updated workflow (build, swagger, contract-gate) runs on the refactor branch without a PR. `workflow_dispatch` alone cannot be used from this branch because the default branch's workflow does not declare it yet.
+- The run happens on the fork the branch is pushed to (FicrousWAY/WeJH-Go) and needs Actions enabled there.

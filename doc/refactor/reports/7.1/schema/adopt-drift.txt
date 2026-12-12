@@ -1,0 +1,2 @@
+DIFF users.create_time: expected "14|datetime(3)|YES|<NULL>||||", live "14|datetime|YES|<NULL>||||"
+dbmigrate: refusing to adopt: 1 schema differences (write a corrective migration or fix the database first)

@@ -2,11 +2,13 @@ name: Go
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "refactor/**"] # refactor/**：重构分支推送即运行（Step 7.1，D-053）
   pull_request:
     branches: ["main"]
+  workflow_dispatch: # 手动触发（Step 7.1：在 GitHub 上首次运行聚合门禁时使用）
 
 jobs:
+  # Step 7.1: fixed dependencies only (go.mod/go.sum are never mutated in CI; the old `go get .` could change them).
   build:
     runs-on: ubuntu-latest
     steps:
@@ -17,14 +19,31 @@ jobs:
         with:
           go-version: "1.24.7"
 
-      - name: Install dependencies
-        run: go get .
+      - name: Download and verify modules
+        run: go mod download && go mod verify
+
+      - name: Formatting
+        run: test -z "$(gofmt -l app config cmd register tests main.go)"
 
       - name: Build
         run: go build -v ./...
 
+      - name: Vet
+        run: go vet ./...
+
       - name: Test
         run: go test -v ./...
+
+      - name: Release build (linux/amd64, default tags, as in the Makefile)
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o wejh .
+
+      - name: Harness and migration tool modules
+        run: |
+          (cd tests/contract/harness && go mod verify && go vet . && go test .)
+          (cd deploy/sql && go mod verify && go vet ./... && go build ./...)
+
+      - name: Chinese trailing comments on every function
+        run: make verify-function-comments
 
   # Step 6.2 (D-050): the committed Swagger docs must match the annotations, cover every business route,
   # and are published as a versioned build artifact. The docs UI itself is only mounted when app.env is dev or test.
@@ -52,3 +71,28 @@ jobs:
             doc/swagger/swagger.json
             doc/swagger/swagger.yaml
             doc/swagger/md/api.md
+
+  # Step 7.1: the reproducible aggregate gate. The frozen legacy binary is built from commit 5e35679 (needs full
+  # history) and compared with the candidate on Docker MySQL/Redis fixtures; then generated code and schema checks.
+  contract-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.7"
+
+      - name: Aggregate refactor gate
+        run: mkdir -p .refactor && make verify-refactor
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-reports-${{ github.sha }}
+          path: .refactor/runs/

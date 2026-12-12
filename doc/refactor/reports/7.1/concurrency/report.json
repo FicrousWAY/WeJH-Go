@@ -1,0 +1,303 @@
+{
+  "startedAt": "2026-12-10T14:42:18+08:00",
+  "refBin": ".refactor/bin/legacy.bin",
+  "candBin": ".refactor/bin/candidate.bin",
+  "scenarios": 2,
+  "steps": 5,
+  "failedSteps": 0,
+  "lifecycleDiffs": null,
+  "coveredRoutes": [
+    "POST /api/func/electricity/subscription",
+    "POST /api/stuac/supplies-borrow/supplies-check",
+    "POST /api/stuac/supplies-borrow/supplies-return"
+  ],
+  "uncoveredRoutes": [
+    "POST /api/admin/announcement/create",
+    "POST /api/admin/announcement/delete",
+    "POST /api/admin/announcement/update",
+    "POST /api/admin/applist/create",
+    "POST /api/admin/applist/delete",
+    "POST /api/admin/applist/update",
+    "GET /api/admin/check",
+    "POST /api/admin/schoolbus/create",
+    "POST /api/admin/schoolbus/delete",
+    "POST /api/admin/schoolbus/update",
+    "POST /api/admin/set/encrypt",
+    "GET /api/admin/set/reset",
+    "POST /api/admin/set/systeminfo",
+    "POST /api/admin/theme/create",
+    "DELETE /api/admin/theme/delete",
+    "GET /api/admin/theme/get",
+    "POST /api/admin/theme/permission/create",
+    "GET /api/admin/theme/permission/get",
+    "PUT /api/admin/theme/update",
+    "POST /api/admin/user/create",
+    "GET /api/admin/user/status",
+    "POST /api/announcement",
+    "POST /api/applist",
+    "POST /api/encrypt",
+    "DELETE /api/foru/information",
+    "GET /api/foru/information",
+    "POST /api/foru/information",
+    "PUT /api/foru/information",
+    "DELETE /api/foru/lost",
+    "GET /api/foru/lost",
+    "POST /api/foru/lost",
+    "PUT /api/foru/lost",
+    "POST /api/foru/upload_img",
+    "GET /api/func/bus/announcement",
+    "GET /api/func/bus/config",
+    "GET /api/func/bus/info",
+    "GET /api/func/card/balance",
+    "POST /api/func/card/record",
+    "GET /api/func/electricity/balance",
+    "GET /api/func/electricity/consumption",
+    "POST /api/func/electricity/record",
+    "GET /api/func/electricity/subscription",
+    "GET /api/func/home/get",
+    "POST /api/func/home/update",
+    "GET /api/func/information",
+    "POST /api/func/lesson/create",
+    "POST /api/func/lesson/delete",
+    "POST /api/func/lesson/get",
+    "POST /api/func/lesson/update",
+    "POST /api/func/library/current",
+    "POST /api/func/library/history",
+    "GET /api/func/lost",
+    "GET /api/func/lost/kind_list",
+    "DELETE /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/borrow",
+    "POST /api/func/supplies-borrow/borrow",
+    "GET /api/func/supplies-borrow/info",
+    "POST /api/func/supplies-borrow/info",
+    "GET /api/func/supplies-borrow/qa",
+    "GET /api/func/supplies-borrow/supplies",
+    "POST /api/func/theme/choose",
+    "GET /api/func/theme/get",
+    "POST /api/func/zf/classtable",
+    "POST /api/func/zf/exam",
+    "POST /api/func/zf/midtermscore",
+    "POST /api/func/zf/room",
+    "POST /api/func/zf/score",
+    "POST /api/info",
+    "GET /api/init",
+    "POST /api/stuac/supplies-borrow/batch-supplies-check",
+    "POST /api/stuac/supplies-borrow/batch-supplies-return",
+    "POST /api/stuac/supplies-borrow/cancel-reject",
+    "DELETE /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/qa",
+    "POST /api/stuac/supplies-borrow/qa",
+    "PUT /api/stuac/supplies-borrow/qa",
+    "GET /api/stuac/supplies-borrow/record",
+    "GET /api/stuac/supplies-borrow/student-info",
+    "DELETE /api/stuac/supplies-borrow/supplies",
+    "GET /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies",
+    "PUT /api/stuac/supplies-borrow/supplies",
+    "POST /api/stuac/supplies-borrow/supplies-cancel",
+    "GET /api/stuac/supplies-borrow/supplies-export",
+    "POST /api/stuac/supplies-borrow/supplies-import",
+    "PUT /api/stuac/supplies-borrow/supplies-update",
+    "POST /api/systeminfo",
+    "POST /api/user/bind/oauth",
+    "POST /api/user/bind/yxy/login",
+    "POST /api/user/bind/yxy/send/code",
+    "POST /api/user/bind/zf",
+    "POST /api/user/create/student",
+    "POST /api/user/create/student/wechat",
+    "POST /api/user/del",
+    "POST /api/user/info",
+    "POST /api/user/login",
+    "POST /api/user/login/session",
+    "POST /api/user/login/wechat",
+    "POST /api/user/repass",
+    "POST /api/user/theme"
+  ],
+  "unknownRouteRefs": null,
+  "results": [
+    {
+      "scenario": "CON-001",
+      "step": "login stuac",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:42:19Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":3,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"dark\",\"userType\":4,\"username\":\"stuac\"}},\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:42:19Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":false,\"zf\":false},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":3,\"phoneNum\":\"\",\"studentID\":\"\",\"themePreference\":\"dark\",\"userType\":4,\"username\":\"stuac\"}},\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "CON-001",
+      "step": "20 approvals at once",
+      "method": "CONCURRENT",
+      "path": "/api/stuac/supplies-borrow/supplies-check",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "CON-001",
+      "step": "20 returns at once",
+      "method": "CONCURRENT",
+      "path": "/api/stuac/supplies-borrow/supplies-return",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    },
+    {
+      "scenario": "CON-002",
+      "step": "login student (yxy bound)",
+      "method": "POST",
+      "path": "/api/user/login",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:42:19Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      },
+      "cand": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "cookies": [
+          {
+            "name": "wejh-session",
+            "empty": false,
+            "path": "/api",
+            "domain": "",
+            "maxAge": 604800,
+            "expires": "2026-12-17T06:42:19Z",
+            "secure": false,
+            "httpOnly": false,
+            "sameSite": 0
+          }
+        ],
+        "body": "{\"code\":1,\"data\":{\"user\":{\"bind\":{\"oauth\":false,\"yxy\":true,\"zf\":true},\"createTime\":\"2024-01-02T03:04:05+08:00\",\"id\":4,\"phoneNum\":\"13800000000\",\"studentID\":\"202301010101\",\"themePreference\":\"light\",\"userType\":0,\"username\":\"202301010101\"}},\"msg\":\"OK\"}",
+        "stub": [
+          {
+            "method": "POST",
+            "path": "/uc/api/auth",
+            "query": "",
+            "contentType": "application/json",
+            "body": "{\"password\":\"stupass\",\"stu_id\":\"202301010101\"}",
+            "matched": true
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "CON-002",
+      "step": "10 subscriptions at once",
+      "method": "CONCURRENT",
+      "path": "/api/func/electricity/subscription",
+      "pass": true,
+      "ref": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      },
+      "cand": {
+        "status": 200,
+        "headers": null,
+        "cookies": null,
+        "body": "200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}\n200 {\"code\":1,\"data\":null,\"msg\":\"OK\"}",
+        "stub": null
+      }
+    }
+  ],
+  "passedSteps": 5,
+  "approvedChangeSteps": 0,
+  "coverageEnforced": false,
+  "sessionDriver": "redis",
+  "probeDuration": "1h"
+}

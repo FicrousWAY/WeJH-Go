@@ -6,7 +6,13 @@ rebuilt; the other migration columns
 (adapter .. latest_evidence) are carried over from the existing CSV by
 method+path so that progress is never lost. List fields use ';' separators.
 
-usage: scripts/gen_route_mapping.py <routes.static.json> <evidence-path>
+Inventory columns describe the current tree as extracted by tests/contract/tools/routeast, which
+follows same-package helper functions (Step 7.1). An empty list is written as "none" so that a
+blank cell always means "not extracted". doc_operation is rebuilt from doc/swagger/swagger.json.
+With --refresh-evidence, latest_evidence of every route is set to <evidence-path> (use it only
+after a full gate run that re-verified all routes).
+
+usage: scripts/gen_route_mapping.py <routes.static.json> <evidence-path> [--refresh-evidence]
 """
 import csv
 import glob
@@ -45,6 +51,21 @@ def scenario_ids():
     return {k: sorted(v) for k, v in out.items()}
 
 
+def doc_operations():
+    """Map "METHOD /api/path" -> "summary [x-auth]" from the generated Swagger spec."""
+    spec = json.load(open(os.path.join(os.path.dirname(__file__), "..", "doc", "swagger", "swagger.json")))
+    out = {}
+    for p, ops in spec["paths"].items():
+        for m, op in ops.items():
+            auth = op.get("x-auth", "public")
+            out[f"{m.upper()} {spec['basePath']}{p}"] = f"{op.get('summary', '')} [{auth}]"
+    return out
+
+
+def nonempty(v):
+    return v if v else "none"
+
+
 def binding_summary(bs):
     parts = []
     for b in bs or []:
@@ -58,6 +79,8 @@ def binding_summary(bs):
 
 def main():
     manifest, evidence = sys.argv[1], sys.argv[2]
+    refresh = "--refresh-evidence" in sys.argv[3:]
+    docs = doc_operations()
     routes = json.load(open(manifest))
     existing = {}
     if os.path.exists(OUT):
@@ -75,19 +98,22 @@ def main():
             "middleware": ";".join(short(m).split(".")[-1] for m in r["groupMiddleware"] + r["routeMiddleware"]),
             "handler": short(r["handler"]),
             "handler_file": c.get("file", ""),
-            "bindings": binding_summary(c.get("bindings")),
-            "query_keys": ";".join(c.get("queryKeys") or []),
+            "bindings": nonempty(binding_summary(c.get("bindings"))),
+            "query_keys": nonempty(";".join(c.get("queryKeys") or [])),
             "multipart": "yes" if c.get("multipart") else "no",
-            "other_writes": ";".join(c.get("otherWrites") or []),
-            "response_helpers": ";".join(c.get("responses") or []),
-            "api_exceptions": ";".join(c.get("apiExceptions") or []),
-            "session_calls": ";".join(c.get("sessionCalls") or []),
-            "service_calls": ";".join(c.get("serviceCalls") or []),
+            "other_writes": nonempty(";".join(c.get("otherWrites") or [])),
+            "response_helpers": nonempty(";".join(c.get("responses") or [])),
+            "api_exceptions": nonempty(";".join(c.get("apiExceptions") or [])),
+            "session_calls": nonempty(";".join(c.get("sessionCalls") or [])),
+            "service_calls": nonempty(";".join(c.get("serviceCalls") or [])),
         }
         prev = existing.get((r["method"], r["path"]))
         for col in MIGRATION:
             row[col] = prev[col] if prev and col in prev else ""
         row["fixture_test_ids"] = ";".join(ids.get(f"{r['method']} {r['path']}", []))
+        row["doc_operation"] = docs.get(f"{r['method']} {r['path']}", "")
+        if refresh:
+            row["latest_evidence"] = evidence
         if not row["migration_status"]:
             row["migration_status"] = "LEGACY"
             row["latest_evidence"] = evidence

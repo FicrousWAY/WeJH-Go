@@ -1,0 +1,197 @@
++(eval):1> go build ./...
++(eval):1> echo 'build=0'
+build=0
++(eval):1> go vet ./...
++(eval):1> echo 'vet=0'
+vet=0
++(eval):1> grep -v 'no test files'
++(eval):1> go test ./...
++grep:1> local _cc_a
++grep:2> _cc_a=-v
++grep:3> case -v (-*-filter* | -*-pager* | -*-view* | -*-format-open* | -*-config* | ---* | -@* | -*-save-config* | -[Zz]* | -[!-]*[Zz]* | --null | --null-data)
++grep:2> _cc_a=no test files
++grep:3> case no test files (-*-filter* | -*-pager* | -*-view* | -*-format-open* | -*-config* | ---* | -@* | -*-save-config* | -[Zz]* | -[!-]*[Zz]* | --null | --null-data)
++grep:5> local _cc_w _cc_m _cc_o
++grep:6> unset _cc_w _cc_m _cc_o
++grep:7> local +i _cc_w _cc_m _cc_o
++grep:8> _cc_m='' _cc_o='' 
++grep:9> _cc_w=-v
++grep:10> [[ -n '' ]]
++grep:11> case -v (--)
++grep:11> case -v (-[ef] | -[!-]*[ef] | --file | --regexp)
++grep:12> case -v (--*ignore-files* | --*hidden | --perl* | -P* | -[!-]*P*)
++grep:13> case -v (--*recursive | --dir* | -[dDrR]* | -[!-]*[rR]*)
++grep:14> case -v (--ext* | --fix* | -[EF]* | -[!-]*[EF]*)
++grep:15> case -v (--inv* | -v*)
++grep:15> _cc_m=' v' 
++grep:16> case -v (--quiet | --silent | -q* | -[!-]*q*)
++grep:17> case -v (--files-with* | -[lL]* | -[!-]*[lL]*)
++grep:18> case -v (--file | --file=*)
++grep:18> case -v (-f* | -[!-]*f*)
++grep:20> [[ ' v' == *a* ]]
++grep:20> case -v (\$[!\\\)\|]* | *[!\\]\$[!\\\)\|]* | *[!\\\[\(\|]\^*)
++grep:9> _cc_w=no test files
++grep:10> [[ -n '' ]]
++grep:11> case no test files (--)
++grep:11> case no test files (-[ef] | -[!-]*[ef] | --file | --regexp)
++grep:12> case no test files (--*ignore-files* | --*hidden | --perl* | -P* | -[!-]*P*)
++grep:13> case no test files (--*recursive | --dir* | -[dDrR]* | -[!-]*[rR]*)
++grep:14> case no test files (--ext* | --fix* | -[EF]* | -[!-]*[EF]*)
++grep:15> case no test files (--inv* | -v* | -[!-]*v*)
++grep:16> case no test files (--quiet | --silent | -q* | -[!-]*q*)
++grep:17> case no test files (--files-with* | -[lL]* | -[!-]*[lL]*)
++grep:18> case no test files (--file | --file=*)
++grep:18> case no test files (-f* | -[!-]*f*)
++grep:20> [[ ' v' == *a* ]]
++grep:20> case no test files (\$[!\\\)\|]* | *[!\\]\$[!\\\)\|]* | *[!\\\[\(\|]\^*)
++grep:22> [[ ' v' != *v* || ! /dev/fd/1 -ef /dev/null ]]
++grep:23> case  v (*e*)
++grep:24> case  v (*[uk]*)
++grep:25> case  v (*f* | *a* | *v*[ql]* | *[ql]*v*)
++grep:26> [[ -x '/Users/ficrousway/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude' ]]
++grep:27> local _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:28> unset _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:29> local +i _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:30> _cc_named='' _cc_tell='' _cc_root='' _cc_here='' _cc_bare='' 
++grep:31> _cc_word=-v
++grep:31> case -v (*Containers* | *containers*)
++grep:31> case -v (/Users/ficrousway/Library | /Users/ficrousway/Library/ | /Users/ficrousway | /Users/ficrousway/ | /Users | /Users/ | /)
++grep:31> case -v (. | ./)
++grep:31> case -v (-[rR]* | -[!-]*[rR]* | --recursive | --dereference-recursive)
++grep:31> case -v (-*)
++grep:31> _cc_word=no test files
++grep:31> case no test files (*Containers* | *containers*)
++grep:31> case no test files (/Users/ficrousway/Library | /Users/ficrousway/Library/ | /Users/ficrousway | /Users/ficrousway/ | /Users | /Users/ | /)
++grep:31> case no test files (. | ./)
++grep:31> case no test files (-[rR]* | -[!-]*[rR]* | --recursive | --dereference-recursive)
++grep:31> case no test files (-*)
++grep:31> case no test files (*)
++grep:31> _cc_bare=x 
++grep:32> _cc_word='' 
++grep:33> [[ -n '' ]]
++grep:34> [[ x == x ]]
++grep:34> _cc_here=1 
++grep:35> [[ -z '' ]]
++grep:36> [[ . -ef /Users/ficrousway/Library ]]
++grep:37> [[ . -ef /Users/ficrousway ]]
++grep:38> [[ . -ef /Users ]]
++grep:39> [[ -n '' || . -ef / ]]
++grep:40> [[ -n '' ]]
++grep:42> case  v (*l*)
++grep:43> [[ -n 5.9 ]]
++grep:44> jobs -Z _
++grep:44> local +r -x BUN_ENABLE_CRASH_REPORTING
++grep:44> BUN_ENABLE_CRASH_REPORTING=0 
++grep:44> ARGV0=ugrep ugrep -G --ignore-files --hidden -I '--encoding=UTF-8' '--exclude-dir=.git' '--exclude-dir=.svn' '--exclude-dir=.hg' '--exclude-dir=.bzr' '--exclude-dir=.jj' '--exclude-dir=.sl' -v 'no test files'
+ok  	wejh-go/register	(cached)
+ok  	wejh-go/tests/unit/announcementservice	(cached)
+ok  	wejh-go/tests/unit/applistservice	(cached)
+ok  	wejh-go/tests/unit/compatlegacy	(cached)
+ok  	wejh-go/tests/unit/configredis	(cached)
+ok  	wejh-go/tests/unit/customizehomeservice	(cached)
+ok  	wejh-go/tests/unit/logbridge	(cached)
+ok  	wejh-go/tests/unit/themepreference	(cached)
+ok  	wejh-go/tests/unit/userservice	(cached)
++(eval):1> echo 'test=0'
+test=0
++(eval):1> cd tests/contract/harness
++(eval):1> go vet .
++(eval):1> go test .
+ok  	contractharness	(cached)
++(eval):1> echo 'harness=0'
+harness=0
++(eval):1> cd deploy/sql
++(eval):1> go vet ./...
++(eval):1> grep -v 'no test files'
++(eval):1> go test ./...
++grep:1> local _cc_a
++grep:2> _cc_a=-v
++grep:3> case -v (-*-filter* | -*-pager* | -*-view* | -*-format-open* | -*-config* | ---* | -@* | -*-save-config* | -[Zz]* | -[!-]*[Zz]* | --null | --null-data)
++grep:2> _cc_a=no test files
++grep:3> case no test files (-*-filter* | -*-pager* | -*-view* | -*-format-open* | -*-config* | ---* | -@* | -*-save-config* | -[Zz]* | -[!-]*[Zz]* | --null | --null-data)
++grep:5> local _cc_w _cc_m _cc_o
++grep:6> unset _cc_w _cc_m _cc_o
++grep:7> local +i _cc_w _cc_m _cc_o
++grep:8> _cc_m='' _cc_o='' 
++grep:9> _cc_w=-v
++grep:10> [[ -n '' ]]
++grep:11> case -v (--)
++grep:11> case -v (-[ef] | -[!-]*[ef] | --file | --regexp)
++grep:12> case -v (--*ignore-files* | --*hidden | --perl* | -P* | -[!-]*P*)
++grep:13> case -v (--*recursive | --dir* | -[dDrR]* | -[!-]*[rR]*)
++grep:14> case -v (--ext* | --fix* | -[EF]* | -[!-]*[EF]*)
++grep:15> case -v (--inv* | -v*)
++grep:15> _cc_m=' v' 
++grep:16> case -v (--quiet | --silent | -q* | -[!-]*q*)
++grep:17> case -v (--files-with* | -[lL]* | -[!-]*[lL]*)
++grep:18> case -v (--file | --file=*)
++grep:18> case -v (-f* | -[!-]*f*)
++grep:20> [[ ' v' == *a* ]]
++grep:20> case -v (\$[!\\\)\|]* | *[!\\]\$[!\\\)\|]* | *[!\\\[\(\|]\^*)
++grep:9> _cc_w=no test files
++grep:10> [[ -n '' ]]
++grep:11> case no test files (--)
++grep:11> case no test files (-[ef] | -[!-]*[ef] | --file | --regexp)
++grep:12> case no test files (--*ignore-files* | --*hidden | --perl* | -P* | -[!-]*P*)
++grep:13> case no test files (--*recursive | --dir* | -[dDrR]* | -[!-]*[rR]*)
++grep:14> case no test files (--ext* | --fix* | -[EF]* | -[!-]*[EF]*)
++grep:15> case no test files (--inv* | -v* | -[!-]*v*)
++grep:16> case no test files (--quiet | --silent | -q* | -[!-]*q*)
++grep:17> case no test files (--files-with* | -[lL]* | -[!-]*[lL]*)
++grep:18> case no test files (--file | --file=*)
++grep:18> case no test files (-f* | -[!-]*f*)
++grep:20> [[ ' v' == *a* ]]
++grep:20> case no test files (\$[!\\\)\|]* | *[!\\]\$[!\\\)\|]* | *[!\\\[\(\|]\^*)
++grep:22> [[ ' v' != *v* || ! /dev/fd/1 -ef /dev/null ]]
++grep:23> case  v (*e*)
++grep:24> case  v (*[uk]*)
++grep:25> case  v (*f* | *a* | *v*[ql]* | *[ql]*v*)
++grep:26> [[ -x '/Users/ficrousway/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude' ]]
++grep:27> local _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:28> unset _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:29> local +i _cc_word _cc_named _cc_tell _cc_root _cc_here _cc_bare
++grep:30> _cc_named='' _cc_tell='' _cc_root='' _cc_here='' _cc_bare='' 
++grep:31> _cc_word=-v
++grep:31> case -v (*Containers* | *containers*)
++grep:31> case -v (/Users/ficrousway/Library | /Users/ficrousway/Library/ | /Users/ficrousway | /Users/ficrousway/ | /Users | /Users/ | /)
++grep:31> case -v (. | ./)
++grep:31> case -v (-[rR]* | -[!-]*[rR]* | --recursive | --dereference-recursive)
++grep:31> case -v (-*)
++grep:31> _cc_word=no test files
++grep:31> case no test files (*Containers* | *containers*)
++grep:31> case no test files (/Users/ficrousway/Library | /Users/ficrousway/Library/ | /Users/ficrousway | /Users/ficrousway/ | /Users | /Users/ | /)
++grep:31> case no test files (. | ./)
++grep:31> case no test files (-[rR]* | -[!-]*[rR]* | --recursive | --dereference-recursive)
++grep:31> case no test files (-*)
++grep:31> case no test files (*)
++grep:31> _cc_bare=x 
++grep:32> _cc_word='' 
++grep:33> [[ -n '' ]]
++grep:34> [[ x == x ]]
++grep:34> _cc_here=1 
++grep:35> [[ -z '' ]]
++grep:36> [[ . -ef /Users/ficrousway/Library ]]
++grep:37> [[ . -ef /Users/ficrousway ]]
++grep:38> [[ . -ef /Users ]]
++grep:39> [[ -n '' || . -ef / ]]
++grep:40> [[ -n '' ]]
++grep:42> case  v (*l*)
++grep:43> [[ -n 5.9 ]]
++grep:44> jobs -Z _
++grep:44> local +r -x BUN_ENABLE_CRASH_REPORTING
++grep:44> BUN_ENABLE_CRASH_REPORTING=0 
++grep:44> ARGV0=ugrep ugrep -G --ignore-files --hidden -I '--encoding=UTF-8' '--exclude-dir=.git' '--exclude-dir=.svn' '--exclude-dir=.hg' '--exclude-dir=.bzr' '--exclude-dir=.jj' '--exclude-dir=.sl' -v 'no test files'
++grep:44> return 1
++(eval):1> echo 'sqlmod=1'
+sqlmod=1
++(eval):1> CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o .refactor/bin/wejh-linux-amd64 .
++(eval):1> echo 'linux=0'
+linux=0
++(eval):1> go build -tags jsoniter -o .refactor/bin/wejh-jsoniter .
++(eval):1> echo 'jsoniter=0'
+jsoniter=0
++(eval):1> go vet -tags jsoniter ./...
++(eval):1> echo 'vet_jsoniter=0'
+vet_jsoniter=0
+
+NOTE: sqlmod=1 above is the exit status of `grep -v "no test files"` (every line filtered out; deploy/sql has no test files), not of go vet/test. Rerun without the filter: go vet ./... exit 0; go test ./... exit 0 (no test files).
