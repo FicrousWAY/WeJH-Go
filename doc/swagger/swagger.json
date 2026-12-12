@@ -420,6 +420,49 @@
                 "x-init-state": "initialized"
             }
         },
+        "/admin/set/busconfig": {
+            "post": {
+                "description": "url 必填，且必须是带主机名的 http 或 https 地址（否则 200501）。保存后 GET /func/bus/config 跳转到该地址。成功时 data 为 null。",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin"
+                ],
+                "summary": "设置校车配置地址",
+                "parameters": [
+                    {
+                        "description": "校车配置地址",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/legacy.busConfigForm"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/legacy.Envelope"
+                        }
+                    }
+                },
+                "x-auth": "admin",
+                "x-error-codes": [
+                    200404,
+                    200500,
+                    200501,
+                    200502,
+                    200503
+                ],
+                "x-init-state": "initialized"
+            }
+        },
         "/admin/set/encrypt": {
             "post": {
                 "description": "同一处理函数也挂在初始化前的 POST /encrypt。成功时 data 为 null。",
@@ -5028,6 +5071,17 @@
                     "type": "string"
                 },
                 "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "legacy.busConfigForm": {
+            "type": "object",
+            "required": [
+                "url"
+            ],
+            "properties": {
+                "url": {
                     "type": "string"
                 }
             }

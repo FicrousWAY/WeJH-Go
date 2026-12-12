@@ -1,0 +1,3 @@
+== make verify-route-inventory REPORT=doc/refactor/reports/upstream-sync/routes
+scripts/route_inventory.sh . doc/refactor/reports/upstream-sync/routes
+static=104 runtime=104 errors=0

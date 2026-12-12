@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"net/http"
+	"net/url"
 	"time"
 
 	"wejh-go/app/apiException"
@@ -23,6 +24,12 @@ type systemInfoForm struct {
 	FileUrlValue       string `json:"fileUrlValue"`
 	RegisterTips       string `json:"registerTips"`
 }
+
+// busConfigForm 与 upstream main 的 adminController.busConfigForm 一致（PR #119）。
+type busConfigForm struct {
+	URL string `json:"url" binding:"required"`
+}
+
 type encryptForm struct {
 	EncryptKey string `json:"encryptKey"`
 }
@@ -236,3 +243,37 @@ func setEncryptKeyBeforeInit() {} // 仅用于文档
 //	@x-init-state	"uninitialized"
 //	@Router			/systeminfo [post]
 func setSystemInfoBeforeInit() {} // 仅用于文档
+
+// SetBusConfig 适配 POST /api/admin/set/busconfig（upstream main 6c9d098 / PR #119 新增，D-055）；
+// 与 upstream 一致：地址必须是带主机名的 http 或 https URL，保存后由 GET /api/func/bus/config 跳转。
+//
+//	@Summary		设置校车配置地址
+//	@Description	url 必填，且必须是带主机名的 http 或 https 地址（否则 200501）。保存后 GET /func/bus/config 跳转到该地址。成功时 data 为 null。
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Param			body	body		busConfigForm	true	"校车配置地址"
+//	@Success		200		{object}	Envelope
+//	@x-error-codes	[200404,200500,200501,200502,200503]
+//	@x-auth			"admin"
+//	@x-init-state	"initialized"
+//	@Router			/admin/set/busconfig [post]
+func SetBusConfig(store *sysconfig.Store) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var form busConfigForm
+		if err := c.ShouldBindJSON(&form); err != nil {
+			apiException.AbortWithException(c, apiException.ParamError, err)
+			return
+		}
+		u, err := url.Parse(form.URL)
+		if err != nil || u.Hostname() == "" || (u.Scheme != "http" && u.Scheme != "https") {
+			apiException.AbortWithException(c, apiException.ParamError, err)
+			return
+		}
+		if err := store.SetBusConfigURL(form.URL); err != nil {
+			apiException.AbortWithException(c, apiException.ServerError, err)
+			return
+		}
+		utils.JsonSuccessResponse(c, nil)
+	} // 校验并保存校车配置地址
+} // 适配 upstream 设置校车配置地址

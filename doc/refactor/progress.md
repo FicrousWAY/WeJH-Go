@@ -54,9 +54,10 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | Q-004/Q-005 fixes (owner decision) with approved-change harness support | PASS (D-049) | 6.2 | reports/6.2-q, reports/6.2 |
 | 6.2 Swagger UI (dev/test only), generation and coverage checks, CI job | PASS (D-050) | 6.2 | reports/6.2 |
 | 7.1 Complete acceptance gate (all local gates PASS; H-1 fixed; G-5 closed; route mapping complete; CI updated) | PASS (D-051–D-053; GitHub run 48979924824) | 7.1 | reports/7.1, acceptance-7.1.md |
+| Route check vs upstream main; busconfig ported; reference = upstream main 92391c7 | PASS (D-055) | upstream-sync | reports/route-check, reports/upstream-sync |
 | 7.2 Rollback rehearsal (candidate → legacy → candidate on shared data, 18/18), operations runbook, final report | PASS (D-054) | 7.2 | reports/7.2, operations.md, final-report.md |
 
-- Last passing gate: 7.1 local and GitHub CI (gate 94/1164/103 with 8 approved-change steps; slow 7/68; swaggercheck 103 ops 0 errors; route inventory vs frozen 103/103; schema baseline, no-runtime-DDL, generated, swagger-generated, comments 2050/0 missing; sensitivity 8/8).
+- Last passing gate: upstream-sync (reference upstream main 92391c7: gate 95/1178/104, slow 7/68, swaggercheck 104 ops 0 errors, route inventory 104/104, sensitivity 8/8, rollback rehearsal 18/18).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none. Refactor complete (2026-12-12).
 - Exact next action: none in the runbook; all steps complete (see doc/refactor/final-report.md for deferred items and the release procedure in operations.md).

@@ -35,6 +35,7 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 			set.GET("/reset", legacy.ResetInit(deps.sysconfig))
 			set.POST("/encrypt", legacy.SetEncryptKey(deps.sysconfig))
 			set.POST("/systeminfo", legacy.SetSystemInfo(deps.sysconfig))
+			set.POST("/busconfig", legacy.SetBusConfig(deps.sysconfig)) // upstream main PR #119（D-055）
 		}
 		user := admin.Group("/user")
 		{

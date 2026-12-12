@@ -245,3 +245,28 @@ scenarios:
         sql: ["RENAME TABLE configs_off TO configs"]
         request: {method: POST, path: /api/systeminfo, json: {yearValue: "2030"}}
         expect: {code: 1}
+
+  - id: ADM-044
+    desc: "upstream PR #119 (ported, D-055): admins set the bus config URL; it is validated (http/https with a host) and served by GET /api/func/bus/config"
+    routes: [POST /api/admin/set/busconfig, GET /api/func/bus/config]
+    seed: [base]
+    steps:
+      - {name: anonymous, request: {method: POST, path: /api/admin/set/busconfig, json: {url: "https://new.example.invalid/bus.json"}}, expect: {code: 200503}}
+      - {name: login student, actor: student, login: {username: "202301010101", password: stupass}, expect: {code: 1}}
+      - {name: non-admin, actor: student, request: {method: POST, path: /api/admin/set/busconfig, json: {url: "https://new.example.invalid/bus.json"}}, expect: {code: 200502}}
+      - {name: login admin, actor: admin, login: {username: admin, password: adminpass}, expect: {code: 1}}
+      - {name: missing url, actor: admin, request: {method: POST, path: /api/admin/set/busconfig, json: {}}, expect: {code: 200501}}
+      - {name: not a url with host, actor: admin, request: {method: POST, path: /api/admin/set/busconfig, json: {url: "bus.json"}}, expect: {code: 200501}}
+      - {name: ftp scheme rejected, actor: admin, request: {method: POST, path: /api/admin/set/busconfig, json: {url: "ftp://new.example.invalid/bus.json"}}, expect: {code: 200501}}
+      - {name: valid url, actor: admin, request: {method: POST, path: /api/admin/set/busconfig, json: {url: "https://new.example.invalid/bus.json"}}, expect: {code: 1}}
+      - {name: redirect uses the new url, actor: student, request: {method: GET, path: /api/func/bus/config}, expect: {status: 302}}
+      - name: write fails with the configs table unavailable
+        actor: admin
+        sql: ["RENAME TABLE configs TO configs_off"]
+        request: {method: POST, path: /api/admin/set/busconfig, json: {url: "https://other.example.invalid/bus.json"}}
+        expect: {code: 200500}
+      - name: restored
+        actor: admin
+        sql: ["RENAME TABLE configs_off TO configs"]
+        request: {method: POST, path: /api/admin/set/busconfig, json: {url: "http://plain.example.invalid/bus.json"}}
+        expect: {code: 1}

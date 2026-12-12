@@ -1,0 +1,9 @@
+verify-swagger=0
+verify-no-runtime-ddl=0
+verify-schema-baseline=0
+verify-generated=0
+verify-harness-sensitivity=0
+verify-route-inventory=0
+verify-function-comments=0
+routes-compare=0
+rollback-rehearsal=0

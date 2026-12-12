@@ -7,7 +7,7 @@
       "wejh-go/app/midwares.CheckAdmin"
     ],
     "routeMiddleware": [],
-    "handler": "wejh-go/app/compat/legacy.CreateAnnouncement",
+    "handler": "wejh-go/app/controllers/adminController.CreateAnnouncement",
     "contract": {
       "bindings": [
         {
@@ -37,9 +37,11 @@
       "responses": [
         "JsonSuccessResponse"
       ],
-      "serviceCalls": null,
+      "serviceCalls": [
+        "announcementServices.CreateAnnouncement"
+      ],
       "sessionCalls": null,
-      "file": "app/compat/legacy/announcement.go:53"
+      "file": "app/controllers/adminController/annoucement.go:25"
     }
   },
   {
@@ -50,7 +52,7 @@
       "wejh-go/app/midwares.CheckAdmin"
     ],
     "routeMiddleware": [],
-    "handler": "wejh-go/app/compat/legacy.DeleteAnnouncement",
+    "handler": "wejh-go/app/controllers/adminController.DeleteAnnouncement",
     "contract": {
       "bindings": [
         {
@@ -75,9 +77,11 @@
       "responses": [
         "JsonSuccessResponse"
       ],
-      "serviceCalls": null,
+      "serviceCalls": [
+        "announcementServices.DeleteAnnouncement"
+      ],
       "sessionCalls": null,
-      "file": "app/compat/legacy/announcement.go:85"
+      "file": "app/controllers/adminController/annoucement.go:60"
     }
   },
   {
@@ -88,7 +92,7 @@
       "wejh-go/app/midwares.CheckAdmin"
     ],
     "routeMiddleware": [],
-    "handler": "wejh-go/app/compat/legacy.UpdateAnnouncement",
+    "handler": "wejh-go/app/controllers/adminController.UpdateAnnouncement",
     "contract": {
       "bindings": [
         {
@@ -124,9 +128,11 @@
       "responses": [
         "JsonSuccessResponse"
       ],
-      "serviceCalls": null,
+      "serviceCalls": [
+        "announcementServices.UpdateAnnouncement"
+      ],
       "sessionCalls": null,
-      "file": "app/compat/legacy/announcement.go:69"
+      "file": "app/controllers/adminController/annoucement.go:40"
     }
   },
   {
@@ -499,6 +505,47 @@
   },
   {
     "method": "POST",
+    "path": "/api/admin/set/busconfig",
+    "groupMiddleware": [
+      "wejh-go/app/midwares.CheckInit",
+      "wejh-go/app/midwares.CheckAdmin"
+    ],
+    "routeMiddleware": [],
+    "handler": "wejh-go/app/controllers/adminController.SetBusConfig",
+    "contract": {
+      "bindings": [
+        {
+          "call": "ShouldBindJSON",
+          "type": "busConfigForm",
+          "fields": [
+            {
+              "name": "URL",
+              "type": "string",
+              "json": "url",
+              "binding": "required"
+            }
+          ]
+        }
+      ],
+      "queryKeys": null,
+      "multipart": false,
+      "otherWrites": null,
+      "apiExceptions": [
+        "ParamError",
+        "ServerError"
+      ],
+      "responses": [
+        "JsonSuccessResponse"
+      ],
+      "serviceCalls": [
+        "config.SetBusConfigUrl"
+      ],
+      "sessionCalls": null,
+      "file": "app/controllers/adminController/init.go:32"
+    }
+  },
+  {
+    "method": "POST",
     "path": "/api/admin/set/encrypt",
     "groupMiddleware": [
       "wejh-go/app/midwares.CheckInit",
@@ -534,7 +581,7 @@
         "config.SetEncryptKey"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:80"
+      "file": "app/controllers/adminController/init.go:103"
     }
   },
   {
@@ -565,7 +612,7 @@
         "config.ResetInit"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:36"
+      "file": "app/controllers/adminController/init.go:59"
     }
   },
   {
@@ -645,7 +692,7 @@
         "config.SetSystemInfo"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:63"
+      "file": "app/controllers/adminController/init.go:86"
     }
   },
   {
@@ -1021,7 +1068,7 @@
       "wejh-go/app/midwares.CheckInit"
     ],
     "routeMiddleware": [],
-    "handler": "wejh-go/app/compat/legacy.GetAnnouncement",
+    "handler": "wejh-go/app/controllers/systemController.GetAnnouncement",
     "contract": {
       "bindings": null,
       "queryKeys": null,
@@ -1033,9 +1080,11 @@
       "responses": [
         "JsonSuccessResponse"
       ],
-      "serviceCalls": null,
+      "serviceCalls": [
+        "announcementServices.GetAnnouncements"
+      ],
       "sessionCalls": null,
-      "file": "app/compat/legacy/announcement.go:41"
+      "file": "app/controllers/systemController/announcement.go:11"
     }
   },
   {
@@ -1100,7 +1149,7 @@
         "config.SetEncryptKey"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:80"
+      "file": "app/controllers/adminController/init.go:103"
     }
   },
   {
@@ -1121,6 +1170,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1132,7 +1182,9 @@
         "noticeServices.DeleteNotice",
         "noticeServices.GetNoticeById"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/noticeController/notice.go:92"
     }
   },
@@ -1151,6 +1203,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ServerError"
       ],
       "responses": [
@@ -1160,7 +1213,9 @@
         "noticeServices.GetNoticeBySuperAdmin",
         "noticeServices.GetRecordByAdmin"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/noticeController/notice.go:115"
     }
   },
@@ -1216,6 +1271,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1225,7 +1281,9 @@
       "serviceCalls": [
         "noticeServices.CreateRecord"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/noticeController/notice.go:32"
     }
   },
@@ -1282,6 +1340,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1292,7 +1351,9 @@
         "noticeServices.GetNoticeById",
         "noticeServices.UpdateNotice"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/noticeController/notice.go:63"
     }
   },
@@ -1314,6 +1375,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1325,7 +1387,9 @@
         "lostAndFoundRecordServices.GetRecordById",
         "lostAndFoundRecordServices.UpdateRecord"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/lostAndFoundRecordController/lostAndFoundRecordController.go:337"
     }
   },
@@ -1366,6 +1430,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1378,7 +1443,9 @@
         "lostAndFoundRecordServices.GetTotalPageNumByAdmin",
         "lostAndFoundRecordServices.GetTotalPageNumBySuperAdmin"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/lostAndFoundRecordController/lostAndFoundRecordController.go:80"
     }
   },
@@ -1469,6 +1536,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1478,7 +1546,9 @@
       "serviceCalls": [
         "lostAndFoundRecordServices.CreateRecord"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/lostAndFoundRecordController/lostAndFoundRecordController.go:156"
     }
   },
@@ -1570,6 +1640,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -1581,7 +1652,9 @@
         "lostAndFoundRecordServices.RemoveImg",
         "lostAndFoundRecordServices.UpdateRecord"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/lostAndFoundRecordController/lostAndFoundRecordController.go:198"
     }
   },
@@ -3288,7 +3361,7 @@
         "config.SetInit"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:27"
+      "file": "app/controllers/adminController/init.go:50"
     }
   },
   {
@@ -3472,6 +3545,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3482,7 +3556,9 @@
         "suppliesServices.DeleteQA",
         "suppliesServices.GetQAbyID"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/QA.go:135"
     }
   },
@@ -3501,6 +3577,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ServerError"
       ],
       "responses": [
@@ -3510,7 +3587,9 @@
         "suppliesServices.GetQAListByPublisher",
         "suppliesServices.GetQAListBySuperAdmin"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/QA.go:68"
     }
   },
@@ -3548,6 +3627,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3557,7 +3637,9 @@
       "serviceCalls": [
         "suppliesServices.CreateQA"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/QA.go:20"
     }
   },
@@ -3601,6 +3683,7 @@
       "multipart": false,
       "otherWrites": null,
       "apiExceptions": [
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3611,7 +3694,9 @@
         "suppliesServices.GetQAbyID",
         "suppliesServices.UpdateQA"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/QA.go:94"
     }
   },
@@ -3733,6 +3818,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3742,7 +3828,9 @@
       "serviceCalls": [
         "suppliesServices.GetPersonalInfoByStudentID"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/personalInfo.go:78"
     }
   },
@@ -3764,6 +3852,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3780,7 +3869,9 @@
         "suppliesServices.GetBorrowRecordBySuppliesID",
         "suppliesServices.GetSuppliesById"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/supplies.go:201"
     }
   },
@@ -3813,6 +3904,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3823,7 +3915,9 @@
         "suppliesServices.GetSuppliesByAdmin",
         "suppliesServices.GetSuppliesByPublisher"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/supplies.go:294"
     }
   },
@@ -3874,6 +3968,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3883,7 +3978,9 @@
       "serviceCalls": [
         "suppliesServices.CreateSupplies"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/supplies.go:82"
     }
   },
@@ -3934,6 +4031,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -3949,7 +4047,9 @@
         "suppliesServices.UpdateStockByInsertSpec",
         "suppliesServices.UpdateSupplies"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/supplies.go:121"
     }
   },
@@ -4082,6 +4182,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError"
       ],
@@ -4094,7 +4195,9 @@
         "suppliesServices.GetALLSuppliesById",
         "suppliesServices.GetExcelData"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/borrowRecord.go:846"
     }
   },
@@ -4187,6 +4290,7 @@
       "otherWrites": null,
       "apiExceptions": [
         "NotAdmin",
+        "NotLogin",
         "ParamError",
         "ServerError",
         "StockNotEnough"
@@ -4204,7 +4308,9 @@
         "suppliesServices.PassSuppliesRecord",
         "suppliesServices.SavePersonalInfo"
       ],
-      "sessionCalls": null,
+      "sessionCalls": [
+        "GetUserSession"
+      ],
       "file": "app/controllers/funcControllers/suppliesController/borrowRecord.go:726"
     }
   },
@@ -4428,7 +4534,7 @@
         "config.SetSystemInfo"
       ],
       "sessionCalls": null,
-      "file": "app/controllers/adminController/init.go:63"
+      "file": "app/controllers/adminController/init.go:86"
     }
   },
   {

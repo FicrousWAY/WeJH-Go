@@ -403,6 +403,13 @@ definitions:
       title:
         type: string
     type: object
+  legacy.busConfigForm:
+    properties:
+      url:
+        type: string
+    required:
+    - url
+    type: object
   legacy.busInfoDTO:
     properties:
       list:
@@ -1817,6 +1824,37 @@ paths:
           schema:
             $ref: '#/definitions/legacy.Envelope'
       summary: 修改校车班次
+      tags:
+      - admin
+      x-auth: admin
+      x-error-codes:
+      - 200404
+      - 200500
+      - 200501
+      - 200502
+      - 200503
+      x-init-state: initialized
+  /admin/set/busconfig:
+    post:
+      consumes:
+      - application/json
+      description: url 必填，且必须是带主机名的 http 或 https 地址（否则 200501）。保存后 GET /func/bus/config
+        跳转到该地址。成功时 data 为 null。
+      parameters:
+      - description: 校车配置地址
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/legacy.busConfigForm'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/legacy.Envelope'
+      summary: 设置校车配置地址
       tags:
       - admin
       x-auth: admin

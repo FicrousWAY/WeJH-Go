@@ -72,7 +72,8 @@ jobs:
             doc/swagger/swagger.yaml
             doc/swagger/md/api.md
 
-  # Step 7.1: the reproducible aggregate gate. The frozen legacy binary is built from commit 5e35679 (needs full
+  # Step 7.1: the reproducible aggregate gate. The reference legacy binary is built from zjutjh/WeJH-Go 92391c7 (D-055;
+  # scripts/build_contract_bins.sh fetches that exact commit from the original repository; needs full
   # history) and compared with the candidate on Docker MySQL/Redis fixtures; then generated code and schema checks.
   contract-gate:
     runs-on: ubuntu-latest

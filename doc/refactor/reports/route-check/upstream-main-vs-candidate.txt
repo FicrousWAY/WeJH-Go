@@ -1,0 +1,38 @@
+FAIL UPS-001 / anonymous
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200503) cand number(200404)
+    $.msg: ref string(未登录) cand string(Not Found)
+    redis keys ref 1 cand 0: ref [initKey] cand []
+    redis keys/pttl ref [initKey(-1,3cbc87c7)] cand []
+FAIL UPS-001 / non-admin
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200502) cand number(200404)
+    $.msg: ref string(该用户无管理员权限) cand string(Not Found)
+FAIL UPS-001 / missing url
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200501) cand number(200404)
+    $.msg: ref string(参数错误) cand string(Not Found)
+FAIL UPS-001 / not a url with host
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200501) cand number(200404)
+    $.msg: ref string(参数错误) cand string(Not Found)
+FAIL UPS-001 / ftp scheme rejected
+    header Content-Type: ref "text/plain; charset=utf-8" cand "application/json; charset=utf-8"
+    $.code: ref number(200501) cand number(200404)
+    $.msg: ref string(参数错误) cand string(Not Found)
+FAIL UPS-001 / valid url
+    $.code: ref number(1) cand number(200404)
+    $.msg: ref string(OK) cand string(Not Found)
+    configs[11].value: ref "https://new.example.invalid/bus.json" cand "https://bus-config.example.invalid/config.json"
+    configs[11].update_time: ref "2026-12-12 22:16:27" cand "2024-01-01 00:00:00"
+    redis keys ref 5 cand 4: ref [busConfigUrlKey encryptKey initKey session_* session_*] cand [encryptKey initKey session_* session_*]
+    redis keys/pttl ref [busConfigUrlKey(-1,78dd5acf) encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799513,3262c150) session_*(604799312,880f8bc3)] cand [encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799528,3262c150) session_*(604799330,880f8bc3)]
+FAIL UPS-001 / redirect uses the new url
+    header Location: ref "https://new.example.invalid/bus.json" cand "https://bus-config.example.invalid/config.json"
+    body (non-JSON or JSON mismatch): ref "<a href=\"https://new.example.invalid/bus.json\">Found</a>.\n\n" cand "<a href=\"https://bus-config.example.invalid/config.json\">Found</a>.\n\n"
+    configs[11].value: ref "https://new.example.invalid/bus.json" cand "https://bus-config.example.invalid/config.json"
+    configs[11].update_time: ref "2026-12-12 22:16:27" cand "2024-01-01 00:00:00"
+    redis[0]: ref {Key:busConfigUrlKey Type:string Value:https://new.example.invalid/bus.json PTTL:-1} cand {Key:busConfigUrlKey Type:string Value:https://bus-config.example.invalid/config.json PTTL:-1}
+    redis keys/pttl ref [busConfigUrlKey(-1,78dd5acf) encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799409,3262c150) session_*(604799208,880f8bc3)] cand [busConfigUrlKey(-1,b484cf3c) encryptKey(-1,949c033c) initKey(-1,3cbc87c7) session_*(604799425,3262c150) session_*(604799227,880f8bc3)]
+scenarios=95 steps=1173 failed=7 lifecycleDiffs=0 covered=103/103 unknownRouteRefs=1 approvedChangeSteps=8
+rc=1

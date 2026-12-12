@@ -89,10 +89,18 @@ def main():
                 existing[(row["method"], row["path"])] = row
     ids = scenario_ids()
     rows = []
-    for i, r in enumerate(routes, 1):
+    # route_id is stable: existing routes keep theirs, new routes get the next free number (older log entries cite ids).
+    next_id = max([int(v["route_id"][1:]) for v in existing.values()] + [0]) + 1
+    for r in routes:
+        prev_row = existing.get((r["method"], r["path"]))
+        if prev_row:
+            rid = prev_row["route_id"]
+        else:
+            rid = f"R{next_id:03d}"
+            next_id += 1
         c = r["contract"] or {}
         row = {
-            "route_id": f"R{i:03d}",
+            "route_id": rid,
             "method": r["method"],
             "path": r["path"],
             "middleware": ";".join(short(m).split(".")[-1] for m in r["groupMiddleware"] + r["routeMiddleware"]),

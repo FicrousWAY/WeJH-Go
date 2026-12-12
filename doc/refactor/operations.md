@@ -1,12 +1,12 @@
 # Operations: release, rollback and recovery (Step 7.2)
 
-This is the operator's reference for moving production from the frozen legacy build (commit 5e35679) to the
+This is the operator's reference for moving production from the legacy build (the original repository's main, zjutjh/WeJH-Go 92391c7; D-055) to the
 refactored build, and back if needed. Nothing here was executed against production; every procedure below was
 rehearsed on disposable Docker MySQL/Redis fixtures (evidence: `doc/refactor/reports/7.2/`).
 
 ## 1. What changes for operators
 
-| Topic | Legacy (5e35679) | Refactored build |
+| Topic | Legacy (upstream main 92391c7) | Refactored build |
 | --- | --- | --- |
 | Binary start | `./wejh` (runs the HTTP server) | `./wejh` (default command is the HTTP server; `./wejh server` is the same, `./wejh cron` runs the cron jobs alone) |
 | Config file | `./config.yaml` | `./conf/config.yaml` (mygo format; key mapping in decisions.md D-008; `--config` selects another directory) |

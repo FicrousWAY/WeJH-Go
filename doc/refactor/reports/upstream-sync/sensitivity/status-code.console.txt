@@ -1,0 +1,13 @@
+FAIL ADM-001 / anon
+    status: ref 200 cand 400
+FAIL ADM-001 / student denied
+    status: ref 200 cand 400
+FAIL ADM-001 / foru denied
+    status: ref 200 cand 400
+FAIL ADM-001 / stuac denied
+    status: ref 200 cand 400
+FAIL ADM-001 / session for deleted user is cleared
+    status: ref 200 cand 400
+FAIL ADM-001 / after clear
+    status: ref 200 cand 400
+scenarios=1 steps=11 failed=6 lifecycleDiffs=0 covered=1/104 unknownRouteRefs=0 approvedChangeSteps=0

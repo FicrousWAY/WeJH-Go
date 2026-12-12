@@ -1,19 +1,19 @@
 # WeJH-Go compatible refactor: final report (Step 7.2, 2026-12-12)
 
-Branch `refactor/gbc-mygo-gen` (fork FicrousWAY/WeJH-Go). Frozen reference: commit 5e35679. No production release,
+Branch `refactor/gbc-mygo-gen` (fork FicrousWAY/WeJH-Go). Reference: the original repository's main, zjutjh/WeJH-Go 92391c7 (D-055; until 2026-12-12 the frozen commit 5e35679, which lacked `POST /api/admin/set/busconfig`). No production release,
 production migration or real external call was made; all evidence comes from disposable fixtures and CI.
 
 ## Definition of done
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Every public business endpoint preserved, served by a compat adapter calling the new application API in-process | MET | routeMapping.csv (103 rows, every handler in app/compat/legacy); route inventory vs frozen 103/103 (reports/7.1/routes-compare.txt) |
+| Every public business endpoint preserved, served by a compat adapter calling the new application API in-process | MET | routeMapping.csv (104 rows, every handler in app/compat/legacy); route inventory vs upstream main 104/104 (reports/upstream-sync/routes-compare.txt) |
 | Business logic in the new core; bridges and duplicates removed | MET | D-043 (app/controllers, app/services, app/midwares, app/config, app/models removed) |
-| Full legacy-vs-candidate behavior and side-effect checks pass, per-step evidence, no unresolved mandatory gap | MET | reports/7.1 (gate 94/1164/103 with no differences; 8 approved changes Q-004/Q-005/DOCS-UI), GitHub run 48979924824; G-1 accepted by the owner (D-052), other gaps closed (acceptance-7.1.md) |
+| Full legacy-vs-candidate behavior and side-effect checks pass, per-step evidence, no unresolved mandatory gap | MET | reports/upstream-sync (gate 95/1178/104 with no differences against upstream main; 8 approved changes Q-004/Q-005/DOCS-UI); reports/7.1 and GitHub run 48979924824 for the earlier reference; G-1 accepted by the owner (D-052), other gaps closed (acceptance-7.1.md) |
 | No DDL at startup or generation; versioned SQL supports fresh creation and verified adoption | MET | reports/7.1/no-ddl, reports/7.1/schema, deploy/sql (D-011) |
 | Gen code and Chinese function comments reproducible; all project functions commented | MET | reports/7.1/generated (two regenerations identical), comments 2050/0 missing |
-| Swagger covers all business operations, generated and validated automatically; Apifox not a second contract | MET | doc/swagger (103/103), swaggercheck 0 errors, CI swagger job, api.md import note (D-044–D-050) |
-| Change log, progress, route mapping, decisions, reports and rollback rehearsal complete and truthful | MET | doc/refactorChangeLog.md, progress.md, decisions.md D-001–D-054, reports/, reports/7.2 |
+| Swagger covers all business operations, generated and validated automatically; Apifox not a second contract | MET | doc/swagger (104/104), swaggercheck 0 errors, CI swagger job, api.md import note (D-044–D-050) |
+| Change log, progress, route mapping, decisions, reports and rollback rehearsal complete and truthful | MET | doc/refactorChangeLog.md, progress.md, decisions.md D-001–D-055, reports/, reports/7.2 |
 
 ## Deliverables
 
@@ -52,3 +52,12 @@ D-008 (versions, schema strategy, logs), D-049 (fix Q-004/Q-005), D-050 (Swagger
 - GitHub's Node.js 20 deprecation notice for actions/checkout@v4, setup-go@v5 and upload-artifact@v4: bump the
   action versions in a later change.
 - Publishing the docs to a site was not chosen; the committed doc/swagger and the CI artifact are the publication.
+
+## Update 2026-12-12: reference moved to the original repository's main (D-055)
+
+A route check against zjutjh/WeJH-Go `main` (reports/route-check) found one route added upstream after the freeze:
+`POST /api/admin/set/busconfig` (PR #119). It is now ported (`legacy.SetBusConfig` → `sysconfig.Store.SetBusConfigURL`),
+documented, swept by SWP-001/003/004 and tested by ADM-044, and the gate reference is upstream main 92391c7. All gates
+pass against it (reports/upstream-sync): 104/104 routes, gate 95/1178 with no differences, slow 7/68, swaggercheck 104
+operations 0 errors, route inventory 104/104, schema, no-DDL, generated, comments, sensitivity 8/8, and the rollback
+rehearsal 18/18 with the upstream main binary.

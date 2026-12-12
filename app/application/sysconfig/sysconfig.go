@@ -127,6 +127,9 @@ func (s *Store) FileURL() string { return s.get(keyFileURL) } // 读取文件 UR
 // BusConfigURL 返回校车配置跳转地址。
 func (s *Store) BusConfigURL() string { return s.get(keyBusConfigURL) } // 读取校车配置地址
 
+// SetBusConfigURL 对应 upstream main 的 config.SetBusConfigUrl（PR #119，D-055）。
+func (s *Store) SetBusConfigURL(v string) error { return s.set(keyBusConfigURL, v) } // 设置校车配置地址
+
 // Initialized 与旧版 config.GetInit 一致：配置值为 "True" 才算已初始化（缓存未命中时回源并回写）。
 func (s *Store) Initialized() bool { return s.get(keyInit) == "True" } // 是否已初始化
 
