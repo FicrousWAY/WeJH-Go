@@ -32,15 +32,28 @@ go build
 
 | 文件 | 作用 |
 | --- | --- |
-| `register/boot.go` | 引导器：配置、外部服务地址、日志、Redis、数据库（含表结构版本检查）、熔断器、微信 |
+| `register/boot.go`、`register/resources.go` | 引导器：检查配置，创建日志、Redis、数据库（含表结构版本检查）与外部服务客户端 |
 | `register/server.go` | HTTP 服务（兼容旧版的中间件顺序、2 秒读头超时、5 秒优雅关停） |
-| `register/route*.go`、`register/deps.go` | 路由注册与依赖组装 |
+| `register/route*.go`、`register/deps.go` | 路由注册与依赖组装（没有全局变量，全部显式传入） |
 | `register/cmd.go` | 命令注册（`server`、`cron`，业务命令用 `command.Add` 添加） |
 | `register/cron.go` | 定时任务：`CronWithHTTPServer` 随 HTTP 服务运行（有任务时才启动），`Cron` 由 `cron` 命令运行 |
 
 新增定时任务可以用 `gbc cron <名称>` 生成，再到 `register/cron.go` 中登记。
 运行 `cron` 命令或登记了伴生任务时，mygo 会写入 `./logs/cron.log`（配置 `cron.log.error_filename` 可修改）。
 启动时程序会在标准输出打印“命令[app]开始执行”，不需要时在 config.yaml 中设置 `command.output: false`。
+
+## 代码结构
+
+```text
+app/compat/legacy      旧版接口适配层：解码请求、权限守卫、输出 {code, data, msg}（公共函数在 respond.go）
+app/application/<模块>  业务规则与端口接口；不依赖 gin、gorm、redis，模块之间互不引用（只共用 user 模块）
+app/repositories/<模块> 数据库读写（GORM Gen）；每张表只由一个仓储读写
+app/infrastructure     外部服务客户端：funnel（含熔断与探活）、统一用户中心、易校园、微信，共用 httpclient 的连接池
+config、register        连接创建与启动组装
+```
+
+这些依赖规则由 `tests/unit/architecture` 检查，违反时 `go test ./...` 会失败。
+适配层调用业务代码时传 `c.Request.Context()`，不要传 `c` 本身。
 
 ## 风格规范说明
 
@@ -88,9 +101,9 @@ yaml 的格式就自己百度/Google吧，建议学会了以后在看下面的�
 
 ### 如何添加自己的配置
 
-如果要添加自己的配置，可以在 config 中添加一个对象（键值对），然后 在这个对象中添加你想要的配置 **（可以参考之前的设置）**。 之后所有的配置都会被读入 conf 包 中的 Config 变量
+如果要添加自己的配置，可以在 config 中添加一个对象（键值对），然后 在这个对象中添加你想要的配置 **（可以参考之前的设置）**。 之后用 mygo 的 `config.Pick()` 读取（在 `register/resources.go` 中读取一次，再作为参数传给需要它的代码）。
 
-> PS: 程序会自动监视配置文件，如果配置文件发生了变化，程序会自动更新
+> PS: 配置只在启动时读取，修改后需要重启程序
 
 ## Contributing
 

@@ -6,7 +6,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/user"
 	"wejh-go/app/application/yxy"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -44,19 +43,18 @@ func yxyResult(c *gin.Context, data interface{}, err error) {
 	var pass yxy.PassThrough
 	switch {
 	case errors.As(err, &pass):
-		apiException.AbortWithError(c, pass.Err)
+		failErr(c, pass.Err)
 	case err != nil:
-		apiException.AbortWithException(c, apiException.ServerError, err)
+		fail(c, apiException.ServerError, err)
 	default:
-		utils.JsonSuccessResponse(c, data)
+		success(c, data)
 	}
 } // 输出易校园结果
 
 // withUser 检查登录后执行查询并输出结果。
 func withUser(c *gin.Context, users user.Service, query func(u *user.User) (interface{}, error)) {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
+	u := loginUser(c, users)
+	if u == nil {
 		return
 	}
 	data, err := query(u)
@@ -78,8 +76,7 @@ func withUser(c *gin.Context, users user.Service, query func(u *user.User) (inte
 func GetBusInfo(svc yxy.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var req busInfoQuery
-		if err := c.ShouldBindQuery(&req); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &req) {
 			return
 		}
 		data, err := svc.BusInfo(req.Search)
@@ -103,8 +100,7 @@ func GetBusInfo(svc yxy.Service) gin.HandlerFunc {
 func GetBusAnnouncement(svc yxy.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var req busAnnouncementQuery
-		if err := c.ShouldBindQuery(&req); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &req) {
 			return
 		}
 		data, err := svc.BusAnnouncement(req.Page, req.PageSize)
@@ -125,7 +121,7 @@ func GetBusAnnouncement(svc yxy.Service) gin.HandlerFunc {
 //	@Router			/func/card/balance [get]
 func GetCardBalance(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.CardBalance(c, u) }) // 校园卡余额
+		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.CardBalance(c.Request.Context(), u) }) // 校园卡余额
 	} // 查询校园卡余额
 } // 适配旧版校园卡余额
 
@@ -145,11 +141,12 @@ func GetCardBalance(svc yxy.Service, users user.Service) gin.HandlerFunc {
 func GetCardRecord(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm cardRecordForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.CardRecords(c, u, postForm.QueryTime) }) // 消费记录
+		withUser(c, users, func(u *user.User) (interface{}, error) {
+			return svc.CardRecords(c.Request.Context(), u, postForm.QueryTime)
+		}) // 消费记录
 	} // 查询校园卡消费记录
 } // 适配旧版校园卡消费记录
 
@@ -168,11 +165,10 @@ func GetCardRecord(svc yxy.Service, users user.Service) gin.HandlerFunc {
 func GetElecBalance(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var q campusQuery
-		if err := c.ShouldBindQuery(&q); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &q) {
 			return
 		}
-		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.ElecBalance(c, u, q.Campus) }) // 电费余额
+		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.ElecBalance(c.Request.Context(), u, q.Campus) }) // 电费余额
 	} // 查询电费余额
 } // 适配旧版电费余额
 
@@ -192,12 +188,11 @@ func GetElecBalance(svc yxy.Service, users user.Service) gin.HandlerFunc {
 func GetElecRechargeRecords(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm elecRecordForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		withUser(c, users, func(u *user.User) (interface{}, error) {
-			return svc.ElecRechargeRecords(c, u, postForm.Campus, postForm.Page)
+			return svc.ElecRechargeRecords(c.Request.Context(), u, postForm.Campus, postForm.Page)
 		}) // 充值记录
 	} // 查询电费充值记录
 } // 适配旧版电费充值记录
@@ -217,11 +212,12 @@ func GetElecRechargeRecords(svc yxy.Service, users user.Service) gin.HandlerFunc
 func GetElecConsumptionRecords(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var q campusQuery
-		if err := c.ShouldBindQuery(&q); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &q) {
 			return
 		}
-		withUser(c, users, func(u *user.User) (interface{}, error) { return svc.ElecConsumptionRecords(c, u, q.Campus) }) // 用电记录
+		withUser(c, users, func(u *user.User) (interface{}, error) {
+			return svc.ElecConsumptionRecords(c.Request.Context(), u, q.Campus)
+		}) // 用电记录
 	} // 查询电费使用记录
 } // 适配旧版电费使用记录
 
@@ -238,7 +234,7 @@ func GetElecConsumptionRecords(svc yxy.Service, users user.Service) gin.HandlerF
 //	@Router			/func/electricity/subscription [post]
 func SubscribeLowBatteryAlert(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		withUser(c, users, func(u *user.User) (interface{}, error) { return nil, svc.Subscribe(c, u) }) // 订阅
+		withUser(c, users, func(u *user.User) (interface{}, error) { return nil, svc.Subscribe(c.Request.Context(), u) }) // 订阅
 	} // 订阅低电量提醒
 } // 适配旧版订阅低电量提醒
 
@@ -257,12 +253,11 @@ func SubscribeLowBatteryAlert(svc yxy.Service, users user.Service) gin.HandlerFu
 func GetLowBatteryAlertSubscription(svc yxy.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var q campusQuery
-		if err := c.ShouldBindQuery(&q); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &q) {
 			return
 		}
 		withUser(c, users, func(u *user.User) (interface{}, error) {
-			sub, err := svc.Subscription(c, u, q.Campus)
+			sub, err := svc.Subscription(c.Request.Context(), u, q.Campus)
 			if err != nil {
 				return nil, err
 			}

@@ -2,6 +2,8 @@ package suppliesRepository
 
 import (
 	"context"
+	"errors"
+	"strings"
 	"time"
 
 	"wejh-go/app/application/supplies"
@@ -30,7 +32,8 @@ func (r *Repository) AdminRecordPage(ctx context.Context, q supplies.AdminRecord
 		query = query.Where("supplies.spec = ?", q.Spec)
 	}
 	if q.Status != 0 {
-		query = query.Where(model.BorrowRecord{Status: int64(q.Status)})
+		// 旧版没有 ORDER BY，实际按主键顺序返回；显式写出，使分页不随执行计划变化。
+		query = query.Where(model.BorrowRecord{Status: int64(q.Status)}).Order("borrow_records.id")
 	} else {
 		switch q.Choice {
 		case 0:
@@ -57,25 +60,42 @@ func (r *Repository) AdminRecordPage(ctx context.Context, q supplies.AdminRecord
 	return out, num, nil
 } // 管理端借用记录联表查询
 
-// FirstBorrowByOthers 对应 Where(BorrowRecord{StudentID, College, SuppliesID, Campus, Count, ApplyTime}).First（零值跳过）。
-func (r *Repository) FirstBorrowByOthers(ctx context.Context, b supplies.BorrowRecord) (supplies.BorrowRecord, error) {
-	t := r.q.BorrowRecord
-	do := t.WithContext(ctx).Where(r.borrowConds(b.Campus, 0, b.StudentID, b.SuppliesID)...)
-	if b.College != "" {
-		do = do.Where(t.College.Eq(b.College))
+// matchBatch 是一条 UNION ALL 语句包含的最多分支数。
+const matchBatch = 100
+
+// MatchBorrows 为每条记录执行旧版的 Where(BorrowRecord{StudentID, College, SuppliesID, Campus, Count, ApplyTime}).First，
+// 并把同一页的查询合并为一条 UNION ALL（旧版每条记录一次往返）。每个分支的条件、排序与 LIMIT 1 都与旧版相同，
+// 因此字段完全相同的重复记录仍取主键最小的一条。
+func (r *Repository) MatchBorrows(ctx context.Context, rows []supplies.BorrowRecord) ([]supplies.BorrowRecord, error) {
+	db := r.q.BorrowRecord.WithContext(ctx).UnderlyingDB().Session(&gorm.Session{NewDB: true})
+	out := make([]supplies.BorrowRecord, len(rows))
+	for start := 0; start < len(rows); start += matchBatch {
+		batch := rows[start:min(start+matchBatch, len(rows))]
+		branches := make([]any, len(batch))
+		for i, b := range batch {
+			cond := model.BorrowRecord{StudentID: b.StudentID, College: b.College, SuppliesID: int64(b.SuppliesID), Campus: b.Campus, Count: uint64(b.Count)}
+			if !b.ApplyTime.IsZero() {
+				cond.ApplyTime = &b.ApplyTime
+			}
+			branches[i] = db.Table("borrow_records").Select("? AS n, id, name", i).Where(cond).Order("id").Limit(1)
+		}
+		var found []struct {
+			N    int
+			ID   int
+			Name string
+		}
+		if err := db.Raw("(?)"+strings.Repeat(" UNION ALL (?)", len(batch)-1), branches...).Scan(&found).Error; err != nil {
+			return nil, err
+		}
+		if len(found) != len(batch) {
+			return nil, supplies.ErrNotFound
+		}
+		for _, f := range found {
+			out[start+f.N] = supplies.BorrowRecord{ID: f.ID, Name: f.Name}
+		}
 	}
-	if b.Count != 0 {
-		do = do.Where(t.Count.Eq(uint64(b.Count)))
-	}
-	if !b.ApplyTime.IsZero() {
-		do = do.Where(t.ApplyTime.Eq(b.ApplyTime))
-	}
-	m, err := do.First()
-	if err != nil {
-		return supplies.BorrowRecord{}, err
-	}
-	return borrowFromModel(m), nil
-} // 按其他字段取借用记录
+	return out, nil
+} // 批量反查真实的借用记录
 
 // int64s 把 id 列表转换为 int64。
 func int64s(ids []int) []int64 {
@@ -219,6 +239,9 @@ var _ supplies.ImportExportRepository = (*Repository)(nil)
 // FirstSupplyBy 对应 Where(Supplies{Name, Kind, Spec, Organization, Campus}).First（旧版 CheckSuppliesStock 的查询）。
 func (r *Repository) FirstSupplyBy(ctx context.Context, name, kind, spec, organization string, campus uint8) (supplies.Supply, error) {
 	m, err := r.supplyConds(r.q.Supply.WithContext(ctx), name, kind, spec, organization, campus).First()
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return supplies.Supply{}, supplies.ErrNotFound
+	}
 	if err != nil {
 		return supplies.Supply{}, err
 	}
@@ -243,7 +266,7 @@ func (r *Repository) ExportBorrows(ctx context.Context, campus uint8, organizati
 	if organization != "" {
 		do = do.Where(t.Organization.Eq(organization))
 	}
-	rows, err := do.Where(t.Status.In(3, 4)).Find()
+	rows, err := do.Where(t.Status.In(3, 4)).Order(t.ID).Find() // 旧版没有 ORDER BY，实际按主键顺序返回
 	out, _ := borrowsFromModels(rows, nil)
 	return out, err
 } // 查询导出记录

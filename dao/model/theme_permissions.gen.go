@@ -9,7 +9,7 @@ const TableNameThemePermission = "theme_permissions"
 // ThemePermission mapped from table <theme_permissions>
 type ThemePermission struct {
 	ID                 int64  `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
-	StudentID          string `gorm:"column:student_id;type:longtext" json:"student_id"`
+	StudentID          string `gorm:"column:student_id;type:longtext;index:idx_theme_permissions_student_id,priority:1" json:"student_id"`
 	CurrentThemeID     int64  `gorm:"column:current_theme_id;type:bigint" json:"current_theme_id"`
 	CurrentThemeDarkID int64  `gorm:"column:current_theme_dark_id;type:bigint" json:"current_theme_dark_id"`
 	ThemePermission    string `gorm:"column:theme_permission;type:longtext" json:"theme_permission"`

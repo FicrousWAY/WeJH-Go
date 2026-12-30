@@ -458,3 +458,97 @@ scenarios:
       - {name: cancel return invalid json, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/supplies-cancel, raw: "{", contentType: application/json}, expect: {code: 200501}}
       - {name: update qa invalid json, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/qa, raw: "{", contentType: application/json}, expect: {code: 200501}}
       - {name: update supplies invalid json, actor: stuac, request: {method: PUT, path: /api/stuac/supplies-borrow/supplies, raw: "{", contentType: application/json}, expect: {code: 200501}}
+
+  - id: SUP-031
+    desc: borrow lists with many rows (batched supply lookup and record matching, D-056) - paging in both orders, exact duplicates, soft-deleted supplies, NULL apply time, zero count, case-insensitive college, more rows than one UNION batch
+    routes: [GET /api/stuac/supplies-borrow/record, GET /api/func/supplies-borrow/borrow, GET /api/stuac/supplies-borrow/supplies-export]
+    seed: [base, supplies]
+    steps:
+      - name: login stuac (230 borrowed records over 7 supplies, apply_time descending while id ascends)
+        actor: stuac
+        login: {username: stuac, password: stuacpass}
+        sql:
+          - |
+            INSERT INTO borrow_records (id, name, gender, student_id, college, dormitory, contact, campus, supplies_id, count, organization, apply_time, borrow_time, return_time, status)
+            WITH RECURSIVE s AS (SELECT 1 n UNION ALL SELECT n + 1 FROM s WHERE n < 230)
+            SELECT 100 + n, CONCAT('人', n), '男', '202301010101', '学院', '1-1', '{{aes "13800000000" ""}}', IF(1 + n % 7 = 4, 1, 2), 1 + n % 7, 1 + n % 2, '学生事务大厅',
+              '2025-03-01 00:00:00' - INTERVAL n MINUTE, '2025-03-02 00:00:00' - INTERVAL (n * 37 % 230) MINUTE, NULL, 3 FROM s
+        expect: {code: 1}
+      - *loginStudent
+      - {name: status filter first page, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=15&status=3"}, expect: {code: 1}, normalize: *times}
+      - {name: status filter third page, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=3&page_size=15&status=3"}, expect: {code: 1}, normalize: *times}
+      - {name: status and spec filter, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=2&page_size=10&status=3&supplies_name=%E8%A5%BF%E8%A3%85&spec=M"}, expect: {code: 1}, normalize: *times}
+      - {name: all records in one page (three UNION batches), actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=250&choice=0"}, expect: {code: 1}, normalize: *times}
+      - {name: choice 2 second page, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=2&page_size=20&choice=2"}, expect: {code: 1}, normalize: *times}
+      - {name: page after the end, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=99&page_size=20&status=3"}, expect: {code: 1}}
+      - {name: student list resolves every supply, actor: student, request: {method: GET, path: /api/func/supplies-borrow/borrow, query: "campus=2&status=3"}, expect: {code: 1}}
+      - {name: export every record, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/supplies-export, query: "campus=2"}, expect: {code: 1}, normalize: [{path: $.data, kind: uuid}]}
+      - name: exact duplicates resolve to the lowest id, other rows match case-insensitively, by a zero count or a NULL time
+        actor: stuac
+        sql:
+          - "DELETE FROM borrow_records WHERE id > 100"
+          - |
+            INSERT INTO borrow_records (id, name, gender, student_id, college, dormitory, contact, campus, supplies_id, count, organization, apply_time, borrow_time, return_time, status) VALUES
+            (201, '甲', '男', 's1', '学院', '1', '{{aes "1" ""}}', 2, 1, 1, '学生事务大厅', '2025-04-01 00:00:00', NULL, NULL, 1),
+            (202, '乙', '女', 's1', '学院', '2', '{{aes "2" ""}}', 2, 1, 1, '学生事务大厅', '2025-04-01 00:00:00', NULL, NULL, 1),
+            (203, '丙', '女', 's2', 'College', '2', '{{aes "2" ""}}', 2, 1, 1, '学生事务大厅', '2025-04-02 00:00:00', NULL, NULL, 1),
+            (204, '丁', '女', 's2', 'COLLEGE', '2', '{{aes "2" ""}}', 2, 1, 1, '学生事务大厅', '2025-04-02 00:00:00', NULL, NULL, 1),
+            (205, '戊', '女', 's3', '学院', '2', '{{aes "2" ""}}', 2, 5, 3, '学生事务大厅', '2025-04-03 00:00:00', NULL, NULL, 1),
+            (206, '己', '女', 's3', '学院', '2', '{{aes "2" ""}}', 2, 5, 0, '学生事务大厅', '2025-04-03 00:00:00', NULL, NULL, 1),
+            (207, '庚', '女', 's4', '学院', '2', '{{aes "2" ""}}', 2, 7, 2, '学生事务大厅', '2025-04-04 00:00:00', NULL, NULL, 1),
+            (208, '辛', '女', 's4', '学院', '2', '{{aes "2" ""}}', 2, 7, 2, '学生事务大厅', NULL, NULL, NULL, 1),
+            (209, '壬', '女', '', '', '2', '{{aes "2" ""}}', 2, 3, 2, 'Admin', '2025-04-05 00:00:00', NULL, NULL, 1)
+        request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=50&status=1"}
+        expect: {code: 1}
+        normalize: *times
+      - {name: only one student, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=50&choice=1&student_id=s1&status=1"}, expect: {code: 1}, normalize: *times}
+      - name: a supply moved to another campus no longer matches its records and fails the list
+        actor: stuac
+        sql: ["UPDATE supplies SET campus = 3 WHERE id = 7"]
+        request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=50&status=1"}
+        expect: {code: 200500}
+      - {name: a page without that supply still works, actor: stuac, request: {method: GET, path: /api/stuac/supplies-borrow/record, query: "page_num=1&page_size=50&status=1&student_id=s2"}, expect: {code: 1}, normalize: *times}
+
+  - id: SUP-032
+    desc: batch approval and return over shared, missing and mixed-kind supplies (D-056) - stock is checked per record, not in total, so a batch can fail half-way; deleting a supply with many records
+    routes: [POST /api/stuac/supplies-borrow/batch-supplies-check, POST /api/stuac/supplies-borrow/batch-supplies-return, DELETE /api/stuac/supplies-borrow/supplies]
+    seed: [base, supplies]
+    steps:
+      - name: login stuac (eight pending records)
+        actor: stuac
+        login: {username: stuac, password: stuacpass}
+        sql:
+          - |
+            INSERT INTO borrow_records (id, name, gender, student_id, college, dormitory, contact, campus, supplies_id, count, organization, apply_time, borrow_time, return_time, status) VALUES
+            (301, '甲', '男', 's1', '学院', '1', '{{aes "1" ""}}', 2, 1, 2, '学生事务大厅', '2025-04-01 00:00:00', NULL, NULL, 1),
+            (302, '乙', '女', 's2', '学院', '2', '{{aes "2" ""}}', 2, 1, 2, '学生事务大厅', '2025-04-02 00:00:00', NULL, NULL, 1),
+            (303, '丙', '女', 's3', '学院', '2', '{{aes "2" ""}}', 2, 1, 2, '学生事务大厅', '2025-04-03 00:00:00', NULL, NULL, 1),
+            (304, '丁', '女', 's4', '学院', '2', '{{aes "2" ""}}', 2, 7, 1, '学生事务大厅', '2025-04-04 00:00:00', NULL, NULL, 1),
+            (305, '戊', '女', 's5', '学院', '2', '{{aes "2" ""}}', 2, 6, 0, '学生事务大厅', '2025-04-05 00:00:00', NULL, NULL, 1),
+            (306, '己', '女', 's6', '学院', '2', '{{aes "2" ""}}', 2, 99, 1, '学生事务大厅', '2025-04-06 00:00:00', NULL, NULL, 1),
+            (307, '庚', '女', 's7', '学院', '2', '{{aes "2" ""}}', 2, 7, 9, '学生事务大厅', '2025-04-07 00:00:00', NULL, NULL, 1),
+            (308, '辛', '女', 's8', '学院', '2', '{{aes "2" ""}}', 2, 0, 1, '学生事务大厅', '2025-04-08 00:00:00', NULL, NULL, 1)
+        expect: {code: 1}
+      - {name: a missing supply fails the batch before any write, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [301, 306]}}, expect: {code: 200500}}
+      - {name: one record over stock fails the batch before any write, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [301, 307]}}, expect: {code: 200520}}
+      - {name: approve records of three supplies, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [304, 301, 305]}}, expect: {code: 1}}
+      - {name: stock runs out half-way although each record fits, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [302, 303]}}, expect: {code: 200500}}
+      - {name: supply id 0 takes the first supply, actor: stuac, request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-check, json: {supplies_check: 1, ids: [308]}}}
+      - name: confirm return over formal and non-formal supplies
+        actor: stuac
+        sql: ["UPDATE borrow_records SET status = 3, borrow_time = '2025-04-09 00:00:00' WHERE id IN (301, 302, 304, 305)", "UPDATE supplies SET borrowed = 9 WHERE id IN (1, 6, 7)"]
+        request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {supplies_return: 1, ids: [301, 304, 305]}}
+        expect: {code: 1}
+      - name: cancel lending resets every listed record once one of them is formal
+        actor: stuac
+        sql: ["UPDATE borrow_records SET status = 3, borrow_time = '2025-04-10 00:00:00' WHERE id IN (301, 302, 304, 305)"]
+        request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {supplies_return: 2, ids: [305, 301, 302]}}
+        expect: {code: 1}
+      - name: confirm return with a missing supply marks the records before failing
+        actor: stuac
+        sql: ["UPDATE borrow_records SET status = 3 WHERE id IN (304, 306)"]
+        request: {method: POST, path: /api/stuac/supplies-borrow/batch-supplies-return, json: {supplies_return: 1, ids: [304, 306]}}
+        expect: {code: 200500}
+      - {name: delete a supply with only pending records, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=2"}}
+      - {name: delete a supply with borrowed and pending records, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=1"}}
+      - {name: delete a supply without records, actor: stuac, request: {method: DELETE, path: /api/stuac/supplies-borrow/supplies, query: "id=7"}}

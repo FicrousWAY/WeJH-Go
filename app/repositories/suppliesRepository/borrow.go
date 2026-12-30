@@ -85,6 +85,20 @@ func (r *Repository) FirstSupplyUnscoped(ctx context.Context, id int) (supplies.
 	return supplyFromModel(m), nil
 } // 按主键取物资（含已软删除）
 
+// SuppliesByIDsUnscoped 对应 Unscoped().Where("id IN ?", ids).Find。
+func (r *Repository) SuppliesByIDsUnscoped(ctx context.Context, ids []int) (map[int]supplies.Supply, error) {
+	t := r.q.Supply
+	rows, err := t.WithContext(ctx).Unscoped().Where(t.ID.In(int64s(ids)...)).Find()
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[int]supplies.Supply, len(rows))
+	for _, m := range rows {
+		out[int(m.ID)] = supplyFromModel(m)
+	}
+	return out, nil
+} // 批量取物资（含已软删除）
+
 // FirstActiveBorrow 对应 Where(BorrowRecord{SuppliesID, StudentID, Status: 1}).Or(BorrowRecord{..., Status: 3}).First。
 func (r *Repository) FirstActiveBorrow(ctx context.Context, supplyID int, studentID string) (supplies.BorrowRecord, error) {
 	m, err := r.q.BorrowRecord.WithContext(ctx).Where(r.borrowConds(0, 1, studentID, supplyID)...).

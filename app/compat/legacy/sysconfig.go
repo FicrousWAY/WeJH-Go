@@ -7,7 +7,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/sysconfig"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -47,9 +46,9 @@ type encryptForm struct {
 func SetInit(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if err := store.SetInit(); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 标记已初始化
 } // 适配旧版初始化
 
@@ -66,11 +65,7 @@ func SetInit(store *sysconfig.Store) gin.HandlerFunc {
 //	@Router			/admin/set/reset [get]
 func ResetInit(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		if err := store.ResetInit(); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, store.ResetInit())
 	} // 重置初始化状态
 } // 适配旧版重置初始化
 
@@ -90,18 +85,13 @@ func ResetInit(store *sysconfig.Store) gin.HandlerFunc {
 func SetSystemInfo(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm systemInfoForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		err := store.SetSystemInfo(sysconfig.SystemInfo{Year: postForm.YearValue, Term: postForm.TermValue,
 			TermStartDate: postForm.TermStartDateValue, ScoreYear: postForm.ScoreYearValue, ScoreTerm: postForm.ScoreTermValue,
 			JpgURL: postForm.JpgUrlValue, FileURL: postForm.FileUrlValue, RegisterTips: postForm.RegisterTips, SchoolBusURL: postForm.SchoolBusUrlValue})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 设置系统信息
 } // 适配旧版设置系统信息
 
@@ -121,15 +111,10 @@ func SetSystemInfo(store *sysconfig.Store) gin.HandlerFunc {
 func SetEncryptKey(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm encryptForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := store.SetEncryptKey(postForm.EncryptKey); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, store.SetEncryptKey(postForm.EncryptKey))
 	} // 设置加密密钥
 } // 适配旧版设置加密密钥
 
@@ -161,8 +146,8 @@ type systemInfoDTO struct {
 //	@Router			/info [post]
 func Info(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		term, schoolBusURL, jpgURL, fileURL, registerTips := store.Info()
-		startTime, _ := time.ParseInLocation("2006-01-02", term.StartDate, time.Local)
+		conf := store.Info()
+		startTime, _ := time.ParseInLocation("2006-01-02", conf.TermStartDate, time.Local)
 		currentTime := time.Now()
 		daysToMonday := (int(time.Monday) - int(startTime.Weekday()) + 7) % 7
 		weekStart := startTime.AddDate(0, 0, daysToMonday)
@@ -172,17 +157,17 @@ func Info(store *sysconfig.Store) gin.HandlerFunc {
 		if days >= 0 {
 			week = days/7 + 1
 		}
-		utils.JsonSuccessResponse(c, systemInfoDTO{
-			FileURL:       fileURL,
+		success(c, systemInfoDTO{
+			FileURL:       conf.FileURL,
 			IsBegin:       week > 0,
-			JpgURL:        jpgURL,
-			RegisterTips:  registerTips,
-			SchoolBusURL:  schoolBusURL,
-			ScoreTerm:     term.ScoreTerm,
-			ScoreYear:     term.ScoreYear,
-			Term:          term.Term,
-			TermStartDate: term.StartDate,
-			TermYear:      term.Year,
+			JpgURL:        conf.JpgURL,
+			RegisterTips:  conf.RegisterTips,
+			SchoolBusURL:  conf.SchoolBusURL,
+			ScoreTerm:     conf.ScoreTerm,
+			ScoreYear:     conf.ScoreYear,
+			Term:          conf.Term,
+			TermStartDate: conf.TermStartDate,
+			TermYear:      conf.Year,
 			Time:          currentTime,
 			Week:          week,
 		})
@@ -206,7 +191,7 @@ func GetBusConfig(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		url := store.BusConfigURL()
 		if url == "" {
-			apiException.AbortWithException(c, apiException.NotFound, nil)
+			fail(c, apiException.NotFound, nil)
 			return
 		}
 		c.Redirect(http.StatusFound, url)
@@ -261,19 +246,14 @@ func setSystemInfoBeforeInit() {} // 仅用于文档
 func SetBusConfig(store *sysconfig.Store) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var form busConfigForm
-		if err := c.ShouldBindJSON(&form); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &form) {
 			return
 		}
 		u, err := url.Parse(form.URL)
 		if err != nil || u.Hostname() == "" || (u.Scheme != "http" && u.Scheme != "https") {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		if err := store.SetBusConfigURL(form.URL); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, store.SetBusConfigURL(form.URL))
 	} // 校验并保存校车配置地址
 } // 适配 upstream 设置校车配置地址

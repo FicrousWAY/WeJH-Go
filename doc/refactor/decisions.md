@@ -34,6 +34,7 @@ swaggo + gin-swagger (runbook default). Native mygo Swagger is not adopted: its 
 - Q-004 (resolved 2026-12-10 by D-049; originally deferred): `/api/func/lesson/update` and `/delete` act on any lesson id without an ownership check (update also reassigns the lesson to the caller; delete does not read the session at all). Preserved as legacy behavior in Step 5.3 (D-015, gated by FUN-010/FUN-002); a fix needs an owner decision because it changes visible behavior.
 - Q-005 (resolved 2026-12-10 by D-049; originally deferred): `/api/admin/theme/permission/create` loses grants. Legacy appends missing default permission rows to the capacity-20 slice returned by GORM Find while holding pointers into it. When the slice grows (more than 20 rows in total), changes made through the stale pointers, to every existing row processed after the growth, are not saved, yet the response is success. Reproduced by THM-003 (21 students, the first without a row: the other 20 stay ungranted). The candidate keeps this behavior on purpose (D-016); a fix changes stored permissions and needs an owner decision.
 - Q-006 (observation): theme type checks differ between SQL and Go. SQL `type = 'all'` is case-insensitive under utf8mb4_0900_ai_ci, while the Go checks `== "all"` are exact, so a theme typed 'ALL' is a default in queries but gets the limited-theme delete and grant paths. Preserved (THM-003).
+- Q-007 (resolved 2026-12-30 by D-057; found the same day): when a logged-in request could not load its user, the session id was deleted whatever the reason, so one temporary database error logged the user out until they logged in again. Legacy does the same (`sessionServices.GetUserSession`). Seen in a benchmark run: 15 failed connections turned into 447 "not logged in" answers.
 
 ## D-004 (2026-10-29) Differential harness design
 
@@ -484,3 +485,45 @@ The other fixes do not change any verified behavior: dbmigrate `up` refuses unve
 - Reference: `scripts/build_contract_bins.sh` now builds the reference legacy binary from upstream main 92391c721bbe645e9576691cecd1cfb50adbb7be. Because that commit is not in the fork, the script fetches exactly that commit from the original repository when it is missing. `doc/refactor/routeContracts.json` is upstream main's inventory (104 routes); the inventory baseline is reports/route-check/routes-upstream-main. The baseline migration is unchanged, because PR #119 changes no model.
 - Tests: ADM-044 (from the route-check scenario, plus a 200500 step with the configs table renamed); SWP-001/003/004 include the route. `scripts/gen_route_mapping.py` now keeps existing route ids (new routes get the next free id: busconfig is R104), so ids cited in older log entries stay valid.
 - Upstream `dev` (10e0738) changes only funnel internals, is not merged into main, and was not ported.
+
+## D-056 (2026-12-30) Owner request: simplify the architecture, decouple modules, reduce latency
+
+Owner request (2026-12-30): re-check the project against the original requirements, optimize the architecture, remove redundant logic and frameworks, decouple the modules, and keep query and overall cost as low as possible because response time matters. The runbook excludes such work from the compatibility refactor itself, so this is a separate change on top of it. Every non-negotiable requirement still applies: responses, codes, cookies, database, Redis, file and outbound-call effects stay identical to upstream main, and the differential gate decides.
+
+### Query cost
+- Migration 000002 adds ten lookup indexes (`doc/refactor/approvedSchema.csv`). Legacy text columns are `longtext` without indexes, so login and every per-user query scanned whole tables. Indexes only: no column, constraint or uniqueness change. `RequiredSchemaVersion` is 2. An index on `borrow_records.supplies_id` was measured and rejected, because the optimizer then chose a worse plan for the admin list.
+- `dbmigrate check` compares with the schema at the recorded version (the baseline when unversioned); `adopt` records the newest version that matches (1 for a legacy database), and `up` then applies 000002.
+- Connection settings (config/database): client-side parameter interpolation (one round trip per statement instead of PREPARE + EXECUTE), no implicit transaction around single statements (explicit transactions are unchanged), up to 100 idle connections instead of 2, and at most 100 open connections (legacy had no limit and exhausted MySQL under 32 concurrent exports).
+- The 000002 indexes changed the row order of two queries that had no ORDER BY (admin records filtered by status, export). They now order by primary key explicitly, which is the order legacy returned in practice.
+- Repeated queries removed: borrow lists load all supplies with one query; the admin list resolves its records with one UNION ALL query that keeps legacy's per-row condition, order and LIMIT 1; batch approval and return no longer re-read what they just read; supply deletion reads the borrow records once; the theme list reads the permission row once; binding yxy writes the user row once instead of three times.
+
+### Redis and session cost
+- One MGET per request reads the initialization flag and the encryption key; the key then travels in the request context, so decrypting N records no longer costs N reads. `/api/info` reads its nine values with one MGET.
+- config/session/store.go replaces redigo + redistore with a store on the application's go-redis client. Keys, gob encoding, signing, TTL and cookies are the same, so sessions are shared with legacy in both directions (rollback rehearsal). redistore sent a PING before every command.
+
+### Waiting for external services
+- app/infrastructure/httpclient is the only HTTP client (15 s timeout, no redirects, proxy from the environment, cookies kept across funnel retries, as legacy) and keeps up to 100 idle connections per host instead of 2. Errors and logs no longer contain the request URL, which can hold account identifiers.
+- The yxy "silent login" after a card balance or card record query runs in the background. Its result was always ignored; the outbound request is still sent and is compared by the harness (sensitivity case `background-call`). Shutdown waits for it within the 5 s limit.
+
+### Structure
+- Adapters share one set of protocol helpers (app/compat/legacy/respond.go). The guard loads the current user once per request and admin handlers reuse it; the second authorization check inside admin handlers could never fail and is gone.
+- No global clients or configuration: `register.Resources` holds the connections and external clients, and `Route(r, res)` passes them on. app/apiException holds only error values and no longer depends on gin.
+- The users table belongs to the user module. Theme, theme preference and yxy unbinding go through it. The circuit breaker is part of the funnel client.
+- tests/unit/architecture enforces the import direction, the independence of application modules, one repository per table, and that `*gin.Context` never enters the application layer.
+- The last rule fixes a real defect that predates this change: `*gin.Context` was passed as `context.Context`. gin reuses that object, and a database transaction can still read it after the request ends. The race detector reported it on the full gate; handlers now pass an immutable request context, and the race-enabled gate is clean.
+- Removed: app/utils/{fetch,circuitBreaker,stateCode}, config/{api,circuitBreaker,config,wechat}, themepreference packages, and the modules silenceper/wechat, boj/redistore, gomodule/redigo, bytedance/gopkg, gomemcache, fatih/structs and tidwall/*. The WeChat SDK was used for one GET request; app/infrastructure/wechatClient replaces it. Its success and error decoding is unit-tested, because the real service is unreachable from the harness (G-1 stays accepted by D-052, now with our own decoding).
+- Kept: the empty cron registration, because it belongs to the gbc-template skeleton the owner approved (S4, D-037).
+- Behavior visible to operators only: configuration is read once (the file watcher had no effect), `wechat.driver` is no longer read, and a missing `biz.zf_circuit.duration` now stops startup with a message instead of a panic.
+
+### Verification tooling
+- The harness runs in parallel shards (`-shards`, own ports, databases and Redis pair per shard), so the full gate takes about 40 s and the slow suite about 70 s. `-bench` measures one build and reads MySQL and Redis server counters.
+- `approvedSchema.csv` lists the only schema differences the gate accepts; each must exist on the candidate and be absent on legacy.
+- New scenarios SUP-031 and SUP-032 cover the batched queries: 230 records, exact duplicates, soft-deleted, missing and id-0 supplies, NULL times, case-insensitive matching, and stock running out half-way through a batch. Sensitivity grew from 8 to 12 cases.
+
+## D-057 (2026-12-30) Owner decision: fix Q-007, keep the session on database errors
+
+- Owner decision (2026-12-30): fix Q-007 as proposed.
+- Fix (`currentUser` in app/compat/legacy/respond.go): the session id is deleted only when the repository reports `user.ErrNotFound`. Any other lookup error ends the request but leaves the session, so the next request works once the database recovers. The change applies to every route that loads the user, including the admin guards and session login.
+- Unchanged: the response in both cases (200503; 200500 on `/api/user/login/session`), and clearing the session of a user who no longer exists (USR-030 still compares that state with legacy).
+- After an error the candidate also sends no `Set-Cookie` header, because it no longer rewrites the session.
+- Harness: approved change `Q-007`. The two steps around each `users` outage in USR-004, USR-005 and USR-006 now assert both sides separately, and USR-004 gained two steps for a user who really disappears (8 steps in total). Sensitivity cases `session-kept` (old behavior restored) and `session-cleared` (never cleared) cover both directions. tests/unit/compatlegacy/session_test.go checks the same sequence without a database and fails with the old condition.

@@ -87,10 +87,20 @@ func NewCache(client *redis.Client) *Cache {
 
 var _ sysconfig.Cache = (*Cache)(nil)
 
-// Get 读取缓存值。
-func (c *Cache) Get(key string) (string, error) {
-	return c.client.Get(context.Background(), key).Result()
-} // 读取缓存
+// GetMany 用一条 MGET 读取多个 key。
+func (c *Cache) GetMany(keys ...string) ([]*string, error) {
+	values, err := c.client.MGet(context.Background(), keys...).Result()
+	if err != nil {
+		return nil, err
+	}
+	out := make([]*string, len(keys))
+	for i, v := range values {
+		if text, ok := v.(string); ok {
+			out[i] = &text
+		}
+	}
+	return out, nil
+} // 批量读取缓存
 
 // Set 无过期写入缓存，忽略错误。
 func (c *Cache) Set(key, value string) {

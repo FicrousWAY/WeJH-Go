@@ -57,10 +57,16 @@ type Repository interface {
 	// UpdateNonZero 对应 Model(User{}).Where(User{Username, ID}).Updates(user)：条件与写入都跳过零值字段。
 	UpdateNonZero(ctx context.Context, u User) error
 	DeleteByID(ctx context.Context, id int) error
+	// UpdateThemePreference 只更新主题偏好一列，不存在的用户不报错。
+	UpdateThemePreference(ctx context.Context, id int, theme string) error
+	// ClearYxyDevice 清空易校园设备号；clearUID 为真时同时清空易校园 uid。
+	ClearYxyDevice(ctx context.Context, id int, clearUID bool) error
+	// ExistingStudentIDs 返回存在的学号（不排序，可能重复）。
+	ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error)
 }
 
-// KeyProvider 返回敏感字段的加密密钥（旧版 app/config.GetEncryptKey，读取 Redis 缓存或 configs 表）。
-type KeyProvider func() string
+// KeyProvider 返回敏感字段的加密密钥；同一请求内由入口预取，不会重复访问 Redis。
+type KeyProvider func(ctx context.Context) string
 
 // Service 是用户账户的新应用 API。
 type Service interface {
@@ -79,6 +85,12 @@ type Service interface {
 	SendYxyCode(phoneNum string) (tokenErr, sendErr error)
 	LoginYxy(ctx context.Context, u *User, code, phoneNum string) error
 	ForgetPassword(ctx context.Context, u *User, err error, passwordType string)
+	// SetThemePreference 保存主题偏好（取值由适配层按旧版规则校验）。
+	SetThemePreference(ctx context.Context, id int, theme string) error
+	// UnbindYxy 解除易校园绑定：清空设备号，clearUID 为真时同时清空 uid。
+	UnbindYxy(ctx context.Context, id int, clearUID bool) error
+	// ExistingStudentIDs 返回给定学号中实际存在的学号。
+	ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error)
 }
 
 // service 是用户 API 的实现。
@@ -98,14 +110,14 @@ func (s *service) GetByID(ctx context.Context, id int) (*User, error) {
 	if err != nil {
 		return nil, err
 	}
-	s.decrypt(&u)
+	s.decrypt(ctx, &u)
 	return &u, nil
 } // 按主键取用户并解密
 
 // decrypt 与旧版 userServices.DecryptUserKeyInfo 一致：总是先读取密钥（可能回写 Redis 缓存），
 // 再去掉以 JHPassword 为盐的后缀；密文异常时同样会越界 panic。
-func (s *service) decrypt(u *User) {
-	key := s.key()
+func (s *service) decrypt(ctx context.Context, u *User) {
+	key := s.key(ctx)
 	strip := func(field *string) {
 		if *field != "" {
 			slt := utils.AesDecrypt(*field, key)
@@ -119,8 +131,8 @@ func (s *service) decrypt(u *User) {
 } // 解密敏感字段
 
 // encrypt 与旧版 EncryptUserKeyInfo 一致：总是先读取密钥，再以 JHPassword 为盐加密非空的敏感字段。
-func (s *service) encrypt(u *User) {
-	key := s.key()
+func (s *service) encrypt(ctx context.Context, u *User) {
+	key := s.key(ctx)
 	seal := func(field *string) {
 		if *field != "" {
 			*field = utils.AesEncrypt(*field+u.JHPassword, key)

@@ -24,17 +24,6 @@ func New(q *query.Query) *Repository {
 
 var _ yxy.Repository = (*Repository)(nil)
 
-// Unbind 对应 Model(&User{}).Where("id = ?", id).Updates(map{"device_id": "", ["yxy_uid": ""]})。
-func (r *Repository) Unbind(ctx context.Context, userID int, clearUID bool) error {
-	u := r.q.User
-	updates := map[string]interface{}{"device_id": ""}
-	if clearUID {
-		updates["yxy_uid"] = ""
-	}
-	_, err := u.WithContext(ctx).Where(u.ID.Eq(int64(userID))).Updates(updates)
-	return err
-} // 解绑易校园
-
 func subFromModel(m *model.LowBatteryAlertSubscription) yxy.Subscription {
 	return yxy.Subscription{ID: int(m.ID), UserID: int(m.UserID), Campus: m.Campus, Threshold: int(m.Threshold), Count: int(m.Count)}
 } // 生成模型映射为订阅

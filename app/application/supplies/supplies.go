@@ -6,31 +6,28 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"wejh-go/app/application/user"
 )
 
 // ErrNotOwner 表示当前管理员不是发布方，也不是超级管理员。
 var ErrNotOwner = errors.New("not the owner")
 
-// ErrNoIdentity 表示当前用户既不是学生事务大厅也不是管理员（旧版写入系统异常并返回 nil 身份）。
-var ErrNoIdentity = errors.New("no supplies identity")
-
 // 身份名称，取值与旧版 suppliesController.getIdentity 相同。
 const (
 	IdentityStudentAffairs = "学生事务大厅"
 	IdentityAdmin          = "Admin"
-	userTypeAdmin          = 3 // 旧版 models.Admin
-	userTypeStudentAffairs = 4 // 旧版 models.StudentAffairsCenter
 )
 
-// IdentityOf 由用户类型得出物资管理身份；其他类型返回 ErrNoIdentity。
-func IdentityOf(userType int) (string, error) {
+// IdentityOf 由用户类型得出物资管理身份；没有物资管理权限的类型返回空字符串。
+func IdentityOf(userType int) string {
 	switch userType {
-	case userTypeStudentAffairs:
-		return IdentityStudentAffairs, nil
-	case userTypeAdmin:
-		return IdentityAdmin, nil
+	case user.StudentAffairsCenter:
+		return IdentityStudentAffairs
+	case user.Admin:
+		return IdentityAdmin
 	}
-	return "", ErrNoIdentity
+	return ""
 } // 计算物资管理身份
 
 // QA 是一条物资问答；PublishTime 为 NULL 时为零值时间。
@@ -56,13 +53,13 @@ type QARepository interface {
 	DeleteQA(ctx context.Context, id int) error
 }
 
-// QAService 是物资问答的新应用 API。identity 为指针：与旧版一致，在查询之后、比较时才解引用。
+// QAService 是物资问答的新应用 API；identity 是当前物资管理员的身份名称。
 type QAService interface {
 	Create(ctx context.Context, identity string, title, content string) error
 	ListByPublisher(ctx context.Context, publisher string) ([]QA, error)
 	ListForAdmin(ctx context.Context, identity string) ([]QA, error)
-	Update(ctx context.Context, identity *string, id int, title, content string) error
-	Delete(ctx context.Context, identity *string, id int) error
+	Update(ctx context.Context, identity string, id int, title, content string) error
+	Delete(ctx context.Context, identity string, id int) error
 }
 
 // qaService 是问答 API 的实现。
@@ -92,25 +89,25 @@ func (s *qaService) ListForAdmin(ctx context.Context, identity string) ([]QA, er
 } // 管理端问答列表
 
 // authorize 取问答并校验发布方（发布方本人或超级管理员）。
-func (s *qaService) authorize(ctx context.Context, identity *string, id int) error {
+func (s *qaService) authorize(ctx context.Context, identity string, id int) error {
 	qa, err := s.repo.FirstQA(ctx, id)
 	if err != nil {
 		return err
 	}
-	if qa.Publisher != *identity && *identity != IdentityAdmin {
+	if qa.Publisher != identity && identity != IdentityAdmin {
 		return ErrNotOwner
 	}
 	return nil
 } // 校验问答归属
 
-func (s *qaService) Update(ctx context.Context, identity *string, id int, title, content string) error {
+func (s *qaService) Update(ctx context.Context, identity string, id int, title, content string) error {
 	if err := s.authorize(ctx, identity, id); err != nil {
 		return err
 	}
 	return s.repo.UpdateQANonZero(ctx, QA{ID: id, Title: title, Content: content, PublishTime: s.now()})
 } // 更新问答（刷新发布时间）
 
-func (s *qaService) Delete(ctx context.Context, identity *string, id int) error {
+func (s *qaService) Delete(ctx context.Context, identity string, id int) error {
 	if err := s.authorize(ctx, identity, id); err != nil {
 		return err
 	}

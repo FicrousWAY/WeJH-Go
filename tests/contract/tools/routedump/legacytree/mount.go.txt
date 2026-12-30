@@ -1,0 +1,19 @@
+package main
+
+import (
+	"wejh-go/app/midwares"
+	"wejh-go/config/router"
+
+	"github.com/gin-contrib/cors"
+	"github.com/gin-gonic/gin"
+)
+
+// mount 按冻结旧版 main.go 的顺序挂载全局中间件并注册全部路由。
+func mount(r *gin.Engine) {
+	r.Use(cors.Default())
+	r.Use(midwares.ErrHandler())
+	r.NoMethod(midwares.HandleNotFound)
+	r.NoRoute(midwares.HandleNotFound)
+	r.Use(func(c *gin.Context) { c.Next() }) // 占位 session.Init 的 sessions.Sessions 中间件
+	router.Init(r)
+} // 注册冻结旧版的路由

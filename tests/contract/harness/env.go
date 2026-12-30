@@ -36,6 +36,7 @@ type Side struct {
 	// 进程使用只有 DML 权限的账号，Step 4.2 起的候选）。
 	SchemaMode string
 	Migrate    string // dbmigrate 二进制路径（SchemaMode=sql 时使用）
+	Instance   int    // 并行运行的实例编号：决定端口、库名、账号与工作目录（0 为默认实例）
 
 	proc    *exec.Cmd
 	procErr chan error
@@ -53,6 +54,8 @@ type Infra struct {
 	MySQLPass     string
 	SessionDriver string // redis（默认，生产配置）或 memory（旧版 memstore 分支）
 	ProbeDuration string // zfCircuit.duration：熔断探活周期（默认 1h，探活场景用短周期）
+	Instance      int    // 并行运行的实例编号（见 Side.Instance）
+	Shard, Shards int    // 只运行第 Shard 份场景（共 Shards 份；Shards 为 0 时不分片）
 }
 
 // mygoConfigTemplate 与 configTemplate 取值一一对应、占位符顺序相同，只是键名换成 mygo 格式（D-008）。
@@ -142,6 +145,20 @@ log:
   logCompress: false
 `
 
+// useInstance 把一侧切换到第 n 个并行实例：端口各加 10n，库名、账号与工作目录加后缀，互不共享任何状态。
+// 每个实例使用自己的一对 Redis 容器（scripts/contract_env.sh 按 16379+10n、16380+10n 启动）。
+func (s *Side) useInstance(n int, absWork string) {
+	if n == 0 {
+		return
+	}
+	s.Instance = n
+	s.Port += 10 * n
+	s.StubPort += 10 * n
+	s.RedisPort += 10 * n
+	s.DBName = fmt.Sprintf("%s_%d", s.DBName, n)
+	s.Work = filepath.Join(absWork, fmt.Sprintf("instance%d", n), s.Name)
+} // 切换并行实例
+
 func (s *Side) setup(inf Infra) error {
 	if err := s.writeConfig(inf); err != nil {
 		return err
@@ -220,6 +237,9 @@ func (s *Side) attach(inf Infra) error {
 const dmlPass = "contract-dml"
 
 func dmlUser(s *Side) string {
+	if s.Instance > 0 {
+		return fmt.Sprintf("wejh_%s%d_dml", s.Name, s.Instance)
+	}
 	return "wejh_" + s.Name + "_dml"
 } // 返回本侧 DML 账号名
 

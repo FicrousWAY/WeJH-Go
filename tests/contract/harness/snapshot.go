@@ -61,9 +61,12 @@ func (s *Side) schema() (map[string]string, error) {
 		if err := rows.Scan(&t, &c, &pos, &typ, &null, &def, &key, &extra, &coll, &cmt); err != nil {
 			return nil, err
 		}
+		if key == "MUL" {
+			key = "" // 只反映该列有普通索引；索引本身在下面逐个比较
+		}
 		out[t+"."+c] = strings.Join([]string{pos, typ, null, def, key, extra, coll, cmt}, "|")
 	}
-	irows, err := s.db.Query(`SELECT table_name, index_name, non_unique, GROUP_CONCAT(column_name ORDER BY seq_in_index)
+	irows, err := s.db.Query(`SELECT table_name, index_name, non_unique, GROUP_CONCAT(CONCAT(column_name, IFNULL(CONCAT('(', sub_part, ')'), ''), IF(collation = 'D', ' DESC', '')) ORDER BY seq_in_index)
 		FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name <> 'schema_migrations' GROUP BY table_name, index_name, non_unique`)
 	if err != nil {
 		return nil, err

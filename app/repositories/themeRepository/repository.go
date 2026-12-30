@@ -217,20 +217,6 @@ func (r *Repository) UpdatePermissionJSON(ctx context.Context, studentID, permis
 	return err
 } // 改写权限列表
 
-// ExistingStudentIDs 对应 Select("student_id").Where("student_id IN ?", ids).Find(&users)。
-func (r *Repository) ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error) {
-	u := r.q.User
-	rows, err := u.WithContext(ctx).Select(u.StudentID).Where(u.StudentID.In(studentIDs...)).Find()
-	if err != nil {
-		return nil, err
-	}
-	out := make([]string, 0, len(rows))
-	for _, m := range rows {
-		out = append(out, m.StudentID)
-	}
-	return out, nil
-} // 查询存在的学号
-
 // Transaction 对应 DB.Transaction：fn 中的仓储使用同一事务连接。
 func (r *Repository) Transaction(ctx context.Context, fn func(tx theme.Repository) error) error {
 	return r.q.Transaction(func(tx *query.Query) error {

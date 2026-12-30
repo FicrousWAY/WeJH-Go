@@ -9,12 +9,13 @@ import (
 
 // service 是主题 API 的实现，算法与旧版 themeServices 逐步对应（包括已知缺陷，见 D-016）。
 type service struct {
-	repo Repository
+	repo     Repository
+	students Students
 }
 
 // NewService 创建主题服务。
-func NewService(repo Repository) Service {
-	return &service{repo: repo}
+func NewService(repo Repository, students Students) Service {
+	return &service{repo: repo, students: students}
 } // 创建主题服务
 
 func (s *service) Create(ctx context.Context, name, themeType string, isDarkMode bool, cfg Config) error {
@@ -109,7 +110,7 @@ func (s *service) Grant(ctx context.Context, themeID int, reqStudentIDs []string
 	if len(reqStudentIDs) == 0 {
 		return nil, errors.New("reqStudentIDs is invalid")
 	}
-	existing, err := s.repo.ExistingStudentIDs(ctx, reqStudentIDs)
+	existing, err := s.students.ExistingStudentIDs(ctx, reqStudentIDs)
 	if err != nil {
 		return nil, err
 	}
@@ -184,14 +185,11 @@ func (s *service) PermittedNames(ctx context.Context, studentID string) ([]strin
 } // 查询可用主题名称
 
 func (s *service) UserThemes(ctx context.Context, studentID string) (UserThemes, error) {
-	p, err := s.repo.FirstPermission(ctx, studentID)
-	if errors.Is(err, ErrNotFound) {
-		p, err = s.ensureDefault(ctx, studentID)
-	}
+	p, err := s.ensureDefault(ctx, studentID)
 	if err != nil {
 		return UserThemes{}, err
 	}
-	themes, err := s.permitted(ctx, studentID)
+	themes, err := s.themesOf(ctx, p)
 	if err != nil {
 		return UserThemes{}, err
 	}
@@ -266,25 +264,23 @@ func (s *service) ensureDefault(ctx context.Context, studentID string) (Permissi
 	return p, err
 } // 确保学号有默认权限记录
 
-// permitted 与旧版 getPermittedThemes 一致。
+// permitted 与旧版 getPermittedThemes 一致：没有权限记录时先创建默认记录。
 func (s *service) permitted(ctx context.Context, studentID string) ([]Theme, error) {
-	var data permissionData
-	p, err := s.repo.FirstPermission(ctx, studentID)
-	switch {
-	case errors.Is(err, ErrNotFound):
-		if _, err := s.ensureDefault(ctx, studentID); err != nil {
-			return nil, err
-		}
-		data = permissionData{ThemeIDs: []int{}}
-	case err != nil:
+	p, err := s.ensureDefault(ctx, studentID)
+	if err != nil {
 		return nil, err
-	default:
-		if err := json.Unmarshal([]byte(p.ThemePermission), &data); err != nil {
-			return nil, err
-		}
+	}
+	return s.themesOf(ctx, p)
+} // 查询学号可用的主题
+
+// themesOf 按权限记录查询可用主题：全部 all 类型主题加上记录中授权的限定主题。
+func (s *service) themesOf(ctx context.Context, p Permission) ([]Theme, error) {
+	var data permissionData
+	if err := json.Unmarshal([]byte(p.ThemePermission), &data); err != nil {
+		return nil, err
 	}
 	return s.repo.PermittedThemes(ctx, data.ThemeIDs)
-} // 查询学号可用的主题
+} // 按权限记录查询主题
 
 // format 解析主题配置；没有主题时返回 nil（旧版输出 null）。
 func format(themes []Theme) ([]FormatTheme, error) {

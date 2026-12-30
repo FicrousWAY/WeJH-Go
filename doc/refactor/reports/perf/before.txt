@@ -1,0 +1,23 @@
+系统信息 /info                                     code=1      p50=   1.56ms p95=   1.77ms conc_p95=   12.23ms rps=   4437 sql=  0.0 rows=      0.0 redis= 10.0 up= 0.0 conns=0 failed=0
+公告 /announcement                               code=1      p50=   0.60ms p95=   0.64ms conc_p95=    7.58ms rps=   7100 sql=  2.0 rows=     10.0 redis=  1.0 up= 0.0 conns=203 failed=0
+应用列表 /applist                                  code=1      p50=   0.53ms p95=   0.60ms conc_p95=    6.47ms rps=   8389 sql=  2.0 rows=      0.0 redis=  1.0 up= 0.0 conns=203 failed=0
+密码登录 /user/login                               code=1      p50=  31.78ms p95=  32.41ms conc_p95=   75.13ms rps=    605 sql=  2.0 rows=  25006.0 redis=  4.0 up= 1.0 conns=209 failed=0
+会话登录 /user/login/session                       code=1      p50=   1.38ms p95=   1.49ms conc_p95=   11.68ms rps=   4096 sql=  2.0 rows=      1.0 redis=  6.0 up= 0.0 conns=256 failed=0
+用户信息 /user/info                                code=1      p50=   0.99ms p95=   1.17ms conc_p95=    8.90ms rps=   5574 sql=  2.0 rows=      1.0 redis=  4.0 up= 0.0 conns=203 failed=0
+主题偏好（写）/user/theme                             code=1      p50=   1.63ms p95=   1.71ms conc_p95=   20.30ms rps=   1877 sql=  6.0 rows=      2.0 redis=  4.0 up= 0.0 conns=222 failed=0
+自定义课程 /func/lesson/get                         code=1      p50=  13.23ms p95=  13.95ms conc_p95=  147.57ms rps=    343 sql=  4.0 rows=  50001.0 redis=  4.0 up= 0.0 conns=257 failed=0
+自定义首页 /func/home/get                           code=1      p50=   4.70ms p95=   5.19ms conc_p95=   58.28ms rps=    934 sql=  4.0 rows=  25001.0 redis=  4.0 up= 0.0 conns=380 failed=0
+主题列表 /func/theme/get                           code=1      p50=   9.11ms p95=   9.67ms conc_p95=  102.51ms rps=    460 sql=  8.0 rows=  50007.0 redis=  4.0 up= 0.0 conns=381 failed=0
+通知 /func/information                           code=1      p50=   1.89ms p95=   2.36ms conc_p95=   19.30ms rps=   2406 sql=  1.0 rows=    200.0 redis=  3.0 up= 0.0 conns=215 failed=0
+失物招领 /func/lost                                code=1      p50=   2.71ms p95=   2.87ms conc_p95=   28.01ms rps=   1724 sql=  4.0 rows=  10010.0 redis=  3.0 up= 0.0 conns=269 failed=0
+借用记录 /supplies-borrow/borrow                   code=1      p50=   7.87ms p95=   8.16ms conc_p95=   50.68ms rps=    782 sql= 26.0 rows=  10239.0 redis=  4.0 up= 0.0 conns=692 failed=0
+物资列表 /supplies-borrow/supplies                 code=1      p50=   0.84ms p95=   0.90ms conc_p95=    8.29ms rps=   5698 sql=  2.0 rows=      6.0 redis=  3.0 up= 0.0 conns=248 failed=0
+课表 /func/zf/classtable                         code=1      p50=  23.93ms p95=  26.33ms conc_p95=   39.86ms rps=   1286 sql=  2.0 rows=      1.0 redis=  4.0 up= 1.0 conns=155 failed=0
+校园卡余额 /func/card/balance                       code=1      p50=  47.35ms p95=  48.62ms conc_p95=   66.83ms rps=    696 sql=  2.0 rows=      1.0 redis=  4.0 up= 2.0 conns=203 failed=0
+电费余额 /func/electricity/balance                 code=1      p50=  25.61ms p95=  26.79ms conc_p95=   39.06ms rps=   1302 sql=  2.0 rows=      1.0 redis=  4.0 up= 1.0 conns=131 failed=0
+低电量订阅（写）/electricity/subscription              code=1      p50=  13.97ms p95=  14.36ms conc_p95=  301.22ms rps=    111 sql=  8.0 rows=  74997.0 redis=  4.0 up= 0.0 conns=43 failed=0
+管理端借用记录 /stuac/record                          code=1      p50=  24.09ms p95=  25.94ms conc_p95=  209.84ms rps=    206 sql= 88.0 rows=  30972.0 redis= 25.0 up= 0.0 conns=1491 failed=0
+管理端物资 /stuac/supplies                          code=1      p50=   1.82ms p95=   2.00ms conc_p95=   19.81ms rps=   2327 sql=  6.0 rows=      8.0 redis=  5.0 up= 0.0 conns=613 failed=0
+管理端失物 /foru/lost                               code=1      p50=   3.79ms p95=   3.93ms conc_p95=   39.28ms rps=   1112 sql=  8.0 rows=  10012.0 redis=  5.0 up= 0.0 conns=708 failed=0
+管理端绑定状态 /admin/user/status                     code=1      p50=   7.63ms p95=   7.98ms conc_p95=   87.14ms rps=    626 sql=  4.0 rows=  25007.0 redis=  4.0 up= 0.0 conns=312 failed=0
+导出借用记录 /stuac/supplies-export                  code=1      p50= 102.67ms p95= 107.20ms conc_p95=  531.12ms rps=     65 sql=406.0 rows=  10418.0 redis=206.0 up= 0.0 conns=3339 failed=0

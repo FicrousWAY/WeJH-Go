@@ -3,7 +3,6 @@ package legacy
 import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -23,20 +22,18 @@ type yxyLoginForm struct {
 // bindFunnel 是正方与统一认证绑定共用的适配逻辑：先解码请求体，再检查登录。
 func bindFunnel(c *gin.Context, users user.Service, loginType string) {
 	var postForm bindPasswordForm
-	if err := c.ShouldBindJSON(&postForm); err != nil {
-		apiException.AbortWithException(c, apiException.ParamError, err)
+	if !bindJSON(c, &postForm) {
 		return
 	}
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
+	u := loginUser(c, users)
+	if u == nil {
 		return
 	}
-	if err := users.BindFunnelPassword(c, u, loginType, postForm.PassWord); err != nil {
-		apiException.AbortWithError(c, err)
+	if err := users.BindFunnelPassword(c.Request.Context(), u, loginType, postForm.PassWord); err != nil {
+		failErr(c, err)
 		return
 	}
-	utils.JsonSuccessResponse(c, nil)
+	success(c, nil)
 } // 绑定 funnel 密码
 
 // BindZFPassword 适配 POST /api/user/bind/zf。
@@ -93,24 +90,23 @@ func BindOauthPassword(users user.Service) gin.HandlerFunc {
 func SendVerificationCode(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm yxyPhoneForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		if _, err := currentUser(c, users); err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+			fail(c, apiException.NotLogin, err)
 			return
 		}
 		tokenErr, sendErr := users.SendYxyCode(postForm.PhoneNum)
 		if tokenErr != nil {
-			apiException.AbortWithException(c, apiException.ServerError, tokenErr)
+			fail(c, apiException.ServerError, tokenErr)
 			return
 		}
 		if sendErr != nil {
-			apiException.AbortWithError(c, sendErr)
+			failErr(c, sendErr)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 发送易校园验证码
 } // 适配旧版发送易校园验证码
 
@@ -130,19 +126,17 @@ func SendVerificationCode(users user.Service) gin.HandlerFunc {
 func LoginYxy(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm yxyLoginForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
-		if err := users.LoginYxy(c, u, postForm.Code, postForm.PhoneNum); err != nil {
-			apiException.AbortWithError(c, err)
+		if err := users.LoginYxy(c.Request.Context(), u, postForm.Code, postForm.PhoneNum); err != nil {
+			failErr(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 绑定易校园账号
 } // 适配旧版易校园登录

@@ -2,9 +2,7 @@ package legacy
 
 import (
 	"wejh-go/app/apiException"
-	"wejh-go/app/application/themepreference"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -27,22 +25,20 @@ type themePreferenceForm struct {
 //	@x-auth			"login"
 //	@x-init-state	"initialized"
 //	@Router			/user/theme [post]
-func SetThemePreference(svc themepreference.Service, users user.Service) gin.HandlerFunc {
+func SetThemePreference(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
 		var req themePreferenceForm
-		if err := c.ShouldBindJSON(&req); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &req) {
 			return
 		}
-		if err := svc.Set(c, int64(uint(user.ID)), req.Theme); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+		if err := users.SetThemePreference(c.Request.Context(), user.ID, req.Theme); err != nil {
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, themePreferenceData{ThemePreference: req.Theme})
+		success(c, themePreferenceData{ThemePreference: req.Theme})
 	} // 保存当前用户的主题偏好
 } // 适配旧版设置主题偏好

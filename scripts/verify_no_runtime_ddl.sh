@@ -19,11 +19,11 @@ schema() { q "SELECT table_name, column_name, column_type, is_nullable, IFNULL(c
 
 # 1. Static: no schema-mutating GORM calls in candidate runtime code (tests, deploy tooling and the frozen
 #    reference under .refactor are excluded by construction).
-grep -rnE 'AutoMigrate|\.Migrator\(\)|CreateTable\(|DropTable\(' app config main.go | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//' > "$out/static-search.txt" || true
+grep -rnE 'AutoMigrate|\.Migrator\(\)|CreateTable\(|DropTable\(' app config register main.go | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//' > "$out/static-search.txt" || true
 if [ -s "$out/static-search.txt" ]; then
   fail "schema-mutating calls found in runtime code (see static-search.txt)"
 fi
-pass "no AutoMigrate/Migrator/CreateTable/DropTable in app, config or main.go"
+pass "no AutoMigrate/Migrator/CreateTable/DropTable in app, config, register or main.go"
 
 # 2. The candidate's runtime account cannot run DDL.
 grep -q 'username: wejh_cand_dml' "$cand_cfg" || fail "candidate config does not use the DML-only account"
@@ -64,8 +64,11 @@ incompatible() { # $1 name, $2 setup SQL, $3 expected message
   pass "$1: startup refused with '$3'"
 }
 incompatible no_version "" "cannot read schema_migrations"
-incompatible wrong_version "CREATE TABLE ddl_wrong_version.schema_migrations (version bigint NOT NULL PRIMARY KEY, dirty tinyint(1) NOT NULL); INSERT INTO ddl_wrong_version.schema_migrations VALUES (2, 0)" "does not match the version 1"
-incompatible dirty "CREATE TABLE ddl_dirty.schema_migrations (version bigint NOT NULL PRIMARY KEY, dirty tinyint(1) NOT NULL); INSERT INTO ddl_dirty.schema_migrations VALUES (1, 1)" "is dirty"
+required=$(sed -n 's/^const RequiredSchemaVersion = //p' config/database/database.go)
+for v in $((required - 1)) $((required + 1)); do  # a database that still needs `dbmigrate up`, and one that is too new
+  incompatible "version_$v" "CREATE TABLE ddl_version_$v.schema_migrations (version bigint NOT NULL PRIMARY KEY, dirty tinyint(1) NOT NULL); INSERT INTO ddl_version_$v.schema_migrations VALUES ($v, 0)" "version $v does not match the version $required"
+done
+incompatible dirty "CREATE TABLE ddl_dirty.schema_migrations (version bigint NOT NULL PRIMARY KEY, dirty tinyint(1) NOT NULL); INSERT INTO ddl_dirty.schema_migrations VALUES ($required, 1)" "is dirty"
 incompatible empty_version "CREATE TABLE ddl_empty_version.schema_migrations (version bigint NOT NULL PRIMARY KEY, dirty tinyint(1) NOT NULL)" "has no version row"
 
 # 5. A malformed listen address is refused at startup instead of binding an unexpected port.

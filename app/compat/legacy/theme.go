@@ -4,7 +4,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/theme"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -62,15 +61,10 @@ type formatThemeDTO struct {
 func CreateTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data createThemeForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		if err := svc.Create(c, data.ThemeName, data.ThemeType, data.IsDarkMode, data.ThemeConfig); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Create(c.Request.Context(), data.ThemeName, data.ThemeType, data.IsDarkMode, data.ThemeConfig))
 	} // 校验并创建主题
 } // 适配旧版创建主题
 
@@ -90,15 +84,10 @@ func CreateTheme(svc theme.Service) gin.HandlerFunc {
 func UpdateTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data updateThemeForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		if err := svc.Update(c, data.ThemeID, data.ThemeName, data.IsDarkMode, data.ThemeConfig); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Update(c.Request.Context(), data.ThemeID, data.ThemeName, data.IsDarkMode, data.ThemeConfig))
 	} // 校验并更新主题
 } // 适配旧版更新主题
 
@@ -115,12 +104,8 @@ func UpdateTheme(svc theme.Service) gin.HandlerFunc {
 //	@Router			/admin/theme/get [get]
 func GetAllTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		themes, err := svc.ListAll(c)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, gin.H{"theme_list": toFormatThemeDTOs(themes)})
+		themes, err := svc.ListAll(c.Request.Context())
+		reply(c, gin.H{"theme_list": toFormatThemeDTOs(themes)}, err)
 	} // 查询全部主题
 } // 适配旧版主题列表
 
@@ -139,15 +124,10 @@ func GetAllTheme(svc theme.Service) gin.HandlerFunc {
 func DeleteTheme(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data deleteThemeQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		if err := svc.Delete(c, data.ID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Delete(c.Request.Context(), data.ID))
 	} // 校验并删除主题
 } // 适配旧版删除主题
 
@@ -167,16 +147,11 @@ func DeleteTheme(svc theme.Service) gin.HandlerFunc {
 func AddThemePermission(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data addThemePermissionForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		invalid, err := svc.Grant(c, data.ThemeID, data.StudentID)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, gin.H{"invalid_student_ids": invalid})
+		invalid, err := svc.Grant(c.Request.Context(), data.ThemeID, data.StudentID)
+		reply(c, gin.H{"invalid_student_ids": invalid}, err)
 	} // 授予主题权限
 } // 适配旧版添加主题权限
 
@@ -195,16 +170,11 @@ func AddThemePermission(svc theme.Service) gin.HandlerFunc {
 func GetThemePermission(svc theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data getThemePermissionQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		names, err := svc.PermittedNames(c, data.StudentID)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, gin.H{"theme_name": names})
+		names, err := svc.PermittedNames(c.Request.Context(), data.StudentID)
+		reply(c, gin.H{"theme_name": names}, err)
 	} // 查询学号可用主题名称
 } // 适配旧版查询主题权限
 
@@ -221,17 +191,16 @@ func GetThemePermission(svc theme.Service) gin.HandlerFunc {
 //	@Router			/func/theme/get [get]
 func GetThemeList(svc theme.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		ut, err := svc.UserThemes(c, user.StudentID)
+		ut, err := svc.UserThemes(c.Request.Context(), user.StudentID)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, gin.H{
+		success(c, gin.H{
 			"theme_list":            toFormatThemeDTOs(ut.Themes),
 			"current_theme_id":      ut.CurrentThemeID,
 			"current_theme_dark_id": ut.CurrentThemeDarkID,
@@ -255,20 +224,14 @@ func GetThemeList(svc theme.Service, users user.Service) gin.HandlerFunc {
 func ChooseCurrentTheme(svc theme.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data chooseThemeForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		if err := svc.Choose(c, user.StudentID, data.ID, data.DarkID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Choose(c.Request.Context(), user.StudentID, data.ID, data.DarkID))
 	} // 选择当前主题
 } // 适配旧版选择主题
 

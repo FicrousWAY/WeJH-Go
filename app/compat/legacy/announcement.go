@@ -7,7 +7,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/announcement"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -49,12 +48,8 @@ const legacyAnnouncementLimit = 20
 //	@Router			/announcement [post]
 func GetAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		list, err := svc.List(c, legacyAnnouncementLimit)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toAnnouncementDTOs(list))
+		list, err := svc.List(c.Request.Context(), legacyAnnouncementLimit)
+		reply(c, toAnnouncementDTOs(list), err)
 	} // 查询公告列表并按旧格式输出
 } // 适配旧版公告列表
 
@@ -74,15 +69,14 @@ func GetAnnouncement(svc announcement.Service) gin.HandlerFunc {
 func CreateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createAnnouncementForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Create(c, announcement.CreateCommand{Title: postForm.Title, Content: postForm.Content}); err != nil {
-			apiException.AbortWithError(c, err)
+		if err := svc.Create(c.Request.Context(), announcement.CreateCommand{Title: postForm.Title, Content: postForm.Content}); err != nil {
+			failErr(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 校验并创建公告
 } // 适配旧版创建公告
 
@@ -102,15 +96,14 @@ func CreateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 func UpdateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm updateAnnouncementForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Update(c, announcement.UpdateCommand{ID: postForm.ID, Title: postForm.Title, Content: postForm.Content}); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if err := svc.Update(c.Request.Context(), announcement.UpdateCommand{ID: postForm.ID, Title: postForm.Title, Content: postForm.Content}); err != nil {
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 校验并更新公告
 } // 适配旧版更新公告
 
@@ -130,15 +123,14 @@ func UpdateAnnouncement(svc announcement.Service) gin.HandlerFunc {
 func DeleteAnnouncement(svc announcement.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteAnnouncementForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Delete(c, postForm.ID); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if err := svc.Delete(c.Request.Context(), postForm.ID); err != nil {
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 校验并删除公告
 } // 适配旧版删除公告
 

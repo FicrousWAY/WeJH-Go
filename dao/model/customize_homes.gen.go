@@ -9,7 +9,7 @@ const TableNameCustomizeHome = "customize_homes"
 // CustomizeHome mapped from table <customize_homes>
 type CustomizeHome struct {
 	ID       int64  `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
-	Username string `gorm:"column:username;type:longtext" json:"username"`
+	Username string `gorm:"column:username;type:longtext;index:idx_customize_homes_username,priority:1" json:"username"`
 	Content  string `gorm:"column:content;type:longtext" json:"content"`
 }
 

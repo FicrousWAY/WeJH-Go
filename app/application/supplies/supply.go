@@ -75,9 +75,7 @@ type SupplyRepository interface {
 	SoftDeleteSupply(ctx context.Context, id int) error
 	HardDeleteSupply(ctx context.Context, id int) error
 
-	// FirstBorrowBySupply 取该物资的第一条借用记录（Contact 为密文）；不存在时返回 ErrNotFound。supplyID 为 0 时不加条件。
-	FirstBorrowBySupply(ctx context.Context, supplyID int) (BorrowRecord, error)
-	// BorrowsBySupply 查询该物资的全部借用记录（不排序）。
+	// BorrowsBySupply 按主键顺序查询该物资的全部借用记录（Contact 为密文）；supplyID 为 0 时不加条件。
 	BorrowsBySupply(ctx context.Context, supplyID int) ([]BorrowRecord, error)
 	DeleteBorrow(ctx context.Context, id int) error
 }
@@ -177,28 +175,19 @@ func (s *supplyService) Delete(ctx context.Context, identity string, id int) err
 	if err != nil {
 		return err
 	}
-	if onlyOne { // 同名物资没有其他规格，且没有借用历史时才删除图片
-		records, err := s.repo.BorrowsBySupply(ctx, id)
-		if err != nil {
-			return err
-		}
-		if !hasBorrowHistory(records) {
-			s.remove(supply.Img)
-		}
-	}
-	first, err := s.repo.FirstBorrowBySupply(ctx, id)
-	if errors.Is(err, ErrNotFound) {
-		return s.repo.HardDeleteSupply(ctx, supply.ID)
-	}
-	if err != nil {
-		return err
-	}
-	_ = decryptContact(first.Contact, s.key) // 旧版 GetBorrowRecordBySuppliesID 会解密（读取密钥，空密文 panic）
 	records, err := s.repo.BorrowsBySupply(ctx, id)
 	if err != nil {
 		return err
 	}
-	if hasBorrowHistory(records) {
+	history := hasBorrowHistory(records)
+	if onlyOne && !history { // 同名物资没有其他规格，且没有借用历史时才删除图片
+		s.remove(supply.Img)
+	}
+	if len(records) == 0 {
+		return s.repo.HardDeleteSupply(ctx, supply.ID)
+	}
+	_ = decryptContact(ctx, records[0].Contact, s.key) // 旧版会解密第一条借用记录（空密文 panic）
+	if history {
 		err = s.repo.SoftDeleteSupply(ctx, supply.ID)
 	} else {
 		err = s.repo.HardDeleteSupply(ctx, supply.ID)
@@ -217,8 +206,8 @@ func (s *supplyService) Delete(ctx context.Context, identity string, id int) err
 } // 删除物资：有借用中或已归还记录时软删除，否则硬删除；同时删除未审核与被驳回的借用记录
 
 // decryptContact 与旧版 aesDecryptContact 一致：读取密钥并解密（空密文 panic）。
-func decryptContact(cipher string, key KeyProvider) string {
-	return utils.AesDecrypt(cipher, key())
+func decryptContact(ctx context.Context, cipher string, key KeyProvider) string {
+	return utils.AesDecrypt(cipher, key(ctx))
 } // 解密借用记录联系方式
 
 // hasBorrowHistory 判断是否有借用中（3）或已归还（4）的记录。

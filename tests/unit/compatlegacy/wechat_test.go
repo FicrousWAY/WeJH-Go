@@ -11,7 +11,6 @@ import (
 	"wejh-go/app/application/theme"
 	"wejh-go/app/application/user"
 	"wejh-go/app/compat/legacy"
-	"wejh-go/app/utils"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
@@ -69,11 +68,11 @@ func serveWithSession(h gin.HandlerFunc, body string) *httptest.ResponseRecorder
 	return w
 } // 执行带会话的处理器
 
-// legacyBody 用旧版的写法（同一个 utils.JsonSuccessResponse）生成期望的响应正文。
+// legacyBody 用冻结旧版的写法（gin.H 信封）生成期望的响应正文。
 func legacyBody(data interface{}) string {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
-	r.GET("/", func(c *gin.Context) { utils.JsonSuccessResponse(c, data) }) // 旧版成功响应
+	r.GET("/", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"data": data, "code": 1, "msg": "OK"}) }) // 旧版 utils.JsonSuccessResponse 的写法
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/", nil))
 	return w.Body.String()

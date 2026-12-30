@@ -28,8 +28,8 @@ type PersonalInfoRepository interface {
 	SavePersonalInfo(ctx context.Context, info PersonalInfo) error
 }
 
-// KeyProvider 返回加密密钥（旧版 app/config.GetEncryptKey，B-002）。
-type KeyProvider func() string
+// KeyProvider 返回加密密钥；同一请求内由入口预取，逐条解密时不会重复访问 Redis。
+type KeyProvider func(ctx context.Context) string
 
 // PersonalInfoService 是个人信息的新应用 API。
 type PersonalInfoService interface {
@@ -59,11 +59,11 @@ func (s *personalInfoService) Get(ctx context.Context, studentID string) (*Perso
 	if err != nil {
 		return nil, err
 	}
-	info.Contact = utils.AesDecrypt(info.Contact, s.key())
+	info.Contact = utils.AesDecrypt(info.Contact, s.key(ctx))
 	return &info, nil
 } // 查询个人信息
 
 func (s *personalInfoService) Save(ctx context.Context, info PersonalInfo) error {
-	info.Contact = utils.AesEncrypt(info.Contact, s.key())
+	info.Contact = utils.AesEncrypt(info.Contact, s.key(ctx))
 	return s.repo.SavePersonalInfo(ctx, info)
 } // 保存个人信息

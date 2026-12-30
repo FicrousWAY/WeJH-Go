@@ -31,12 +31,12 @@ type ImportExportRepository interface {
 	BorrowRepository
 	SupplyExists(ctx context.Context, name, kind, spec, organization string, campus uint8) (bool, error)
 	InsertSupply(ctx context.Context, s Supply) error
-	// FirstSupplyBy 按名称、种类、规格、组织、校区（非零值）取第一条物资（带软删除条件）。
+	// FirstSupplyBy 按名称、种类、规格、组织、校区（非零值）取第一条物资（带软删除条件）；不存在时返回 ErrNotFound。
 	FirstSupplyBy(ctx context.Context, name, kind, spec, organization string, campus uint8) (Supply, error)
 	LastSupplyID(ctx context.Context, campus uint8, organization, kind, name, spec string) (int, error)
 	// LendScoped 执行 stock - n、borrowed + n，带软删除条件（旧版 PassSuppliesRecord）。
 	LendScoped(ctx context.Context, supplyID int, n uint) error
-	// ExportBorrows 查询校区与组织（非零值）匹配、状态为 3 或 4 的借用记录（不排序，Contact 为密文）。
+	// ExportBorrows 查询校区与组织（非零值）匹配、状态为 3 或 4 的借用记录（按主键顺序，Contact 为密文）。
 	ExportBorrows(ctx context.Context, campus uint8, organization string) ([]BorrowRecord, error)
 }
 
@@ -64,15 +64,27 @@ func (s *importExportService) Import(ctx context.Context, identity string, cmd I
 	switch {
 	case errors.Is(err, ErrNotFound):
 		if err := s.repo.SavePersonalInfo(ctx, PersonalInfo{Name: cmd.Name, Gender: cmd.Gender, StudentID: cmd.StudentID,
-			College: cmd.College, Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key())}); err != nil {
+			College: cmd.College, Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key(ctx))}); err != nil {
 			return err
 		}
 	case err != nil:
 		return err
 	default:
-		_ = utils.AesDecrypt(info.Contact, s.key()) // 旧版查询成功时会解密（空密文 panic）
+		_ = utils.AesDecrypt(info.Contact, s.key(ctx)) // 旧版查询成功时会解密（空密文 panic）
 	}
-	if cmd.Kind != suppliesKind {
+	formal := cmd.Kind == suppliesKind
+	if formal {
+		supply, err := s.repo.FirstSupplyBy(ctx, cmd.SuppliesName, cmd.Kind, cmd.Spec, identity, cmd.Campus)
+		if errors.Is(err, ErrNotFound) {
+			return ErrFormalSupplyMissing
+		}
+		if err != nil {
+			return err
+		}
+		if cmd.Count > supply.Stock {
+			return ErrStockNotEnough
+		}
+	} else {
 		exists, err := s.repo.SupplyExists(ctx, cmd.SuppliesName, cmd.Kind, cmd.Spec, identity, cmd.Campus)
 		if err != nil {
 			return err
@@ -82,37 +94,20 @@ func (s *importExportService) Import(ctx context.Context, identity string, cmd I
 				return err
 			}
 		}
-	} else {
-		exists, err := s.repo.SupplyExists(ctx, cmd.SuppliesName, cmd.Kind, cmd.Spec, identity, cmd.Campus)
-		if err != nil {
-			return err
-		}
-		if !exists {
-			return ErrFormalSupplyMissing
-		}
-		supply, err := s.repo.FirstSupplyBy(ctx, cmd.SuppliesName, cmd.Kind, cmd.Spec, identity, cmd.Campus)
-		if err != nil {
-			return err
-		}
-		if cmd.Count > supply.Stock {
-			return ErrStockNotEnough
-		}
-		id, err := s.repo.LastSupplyID(ctx, cmd.Campus, identity, cmd.Kind, cmd.SuppliesName, cmd.Spec)
-		if err != nil {
-			return err
-		}
-		if err := s.repo.LendScoped(ctx, id, cmd.Count); err != nil {
-			return err
-		}
 	}
 	id, err := s.repo.LastSupplyID(ctx, cmd.Campus, identity, cmd.Kind, cmd.SuppliesName, cmd.Spec)
 	if err != nil {
 		return err
 	}
+	if formal {
+		if err := s.repo.LendScoped(ctx, id, cmd.Count); err != nil {
+			return err
+		}
+	}
 	applyTime := s.now()
 	borrowTime := s.now()
 	return s.repo.InsertBorrow(ctx, BorrowRecord{Name: cmd.Name, Gender: cmd.Gender, StudentID: cmd.StudentID, College: cmd.College,
-		Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key()), Campus: cmd.Campus, SuppliesID: id, Count: cmd.Count,
+		Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key(ctx)), Campus: cmd.Campus, SuppliesID: id, Count: cmd.Count,
 		Organization: identity, Status: 3, ApplyTime: applyTime, BorrowTime: borrowTime})
 } // 导入一条借用中的记录
 
@@ -128,14 +123,15 @@ func (s *importExportService) ExportRows(ctx context.Context, identity string, c
 		return nil, ErrNotSuppliesAdmin
 	}
 	for i := range records {
-		records[i].Contact = decryptContact(records[i].Contact, s.key)
+		records[i].Contact = decryptContact(ctx, records[i].Contact, s.key)
 	}
 	if err != nil {
 		return nil, err
 	}
+	lookup := newSupplyLookup(ctx, s.repo, records)
 	rows := make([]ExportRow, 0, len(records))
 	for _, r := range records {
-		supply, err := s.repo.FirstSupplyUnscoped(ctx, r.SuppliesID)
+		supply, err := lookup.get(ctx, r.SuppliesID)
 		if err != nil {
 			return nil, err
 		}

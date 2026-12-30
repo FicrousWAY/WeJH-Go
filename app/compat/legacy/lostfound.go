@@ -9,8 +9,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/lostfound"
-	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -64,15 +62,10 @@ type lostKindDTO struct {
 	KindName string `json:"kind_name"`
 }
 
-// lostPublisher 与旧版失物招领 getPublisher 一致：未登录时写入未登录错误并返回 nil。
-func lostPublisher(c *gin.Context, users user.Service, svc lostfound.Service) *string {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
-		return nil
-	}
-	p := svc.PublisherOf(u.Username, u.Type)
-	return &p
+// lostPublisher 返回当前管理员的发布者名称（守卫已确认其身份）。
+func lostPublisher(c *gin.Context, svc lostfound.Service) string {
+	u := adminUser(c)
+	return svc.PublisherOf(u.Username, u.Type)
 } // 当前用户的发布者名称
 
 // lostImages 与旧版一致地断言三张图片（nil 视为空字符串）。
@@ -101,7 +94,7 @@ func lostPage(c *gin.Context, list []lostfound.Record, total int64, pageSize int
 				LostOrFoundTime: r.LostOrFoundTime, PickupPlace: r.PickupPlace, Contact: r.Contact, Introduction: r.Introduction})
 		}
 	}
-	utils.JsonSuccessResponse(c, gin.H{
+	success(c, gin.H{
 		"data":           out,
 		"total_page_num": math.Ceil(float64(total) / float64(pageSize)),
 	})
@@ -110,10 +103,10 @@ func lostPage(c *gin.Context, list []lostfound.Record, total int64, pageSize int
 // lostWriteError 把写入错误映射回旧版：非发布者为 NotAdmin，其余为系统异常。
 func lostWriteError(c *gin.Context, err error) {
 	if errors.Is(err, lostfound.ErrNotPublisher) {
-		apiException.AbortWithException(c, apiException.NotAdmin, nil)
+		fail(c, apiException.NotAdmin, nil)
 		return
 	}
-	apiException.AbortWithException(c, apiException.ServerError, err)
+	fail(c, apiException.ServerError, err)
 } // 映射失物招领写入错误
 
 // GetLostRecords 适配 GET /api/func/lost；campus 与 kind 在框架解码后再做一次 QueryUnescape（旧版行为）。
@@ -137,13 +130,12 @@ func GetLostRecords(svc lostfound.Service) gin.HandlerFunc {
 		campus, _ := url.QueryUnescape(c.Query("campus"))
 		kind, _ := url.QueryUnescape(c.Query("kind"))
 		var data lostListQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		list, total, err := svc.PublicList(c, campus, kind, data.LostOrFound, data.PageNum, data.PageSize)
+		list, total, err := svc.PublicList(c.Request.Context(), campus, kind, data.LostOrFound, data.PageNum, data.PageSize)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		lostPage(c, list, total, data.PageSize)
@@ -164,17 +156,16 @@ func GetLostRecords(svc lostfound.Service) gin.HandlerFunc {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/lost [get]
-func GetLostRecordsByAdmin(svc lostfound.Service, users user.Service) gin.HandlerFunc {
+func GetLostRecordsByAdmin(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data lostListQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		publisher := *lostPublisher(c, users, svc)
-		list, total, err := svc.AdminList(c, publisher, data.LostOrFound, data.PageNum, data.PageSize)
+		publisher := lostPublisher(c, svc)
+		list, total, err := svc.AdminList(c.Request.Context(), publisher, data.LostOrFound, data.PageNum, data.PageSize)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		lostPage(c, list, total, data.PageSize)
@@ -194,9 +185,9 @@ func GetLostRecordsByAdmin(svc lostfound.Service, users user.Service) gin.Handle
 //	@Router			/func/lost/kind_list [get]
 func GetLostKindList(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		kinds, err := svc.Kinds(c)
+		kinds, err := svc.Kinds(c.Request.Context())
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		var out []lostKindDTO
@@ -206,7 +197,7 @@ func GetLostKindList(svc lostfound.Service) gin.HandlerFunc {
 				out = append(out, lostKindDTO(k))
 			}
 		}
-		utils.JsonSuccessResponse(c, out)
+		success(c, out)
 	} // 失物类别列表
 } // 适配旧版失物类别列表
 
@@ -224,23 +215,18 @@ func GetLostKindList(svc lostfound.Service) gin.HandlerFunc {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/lost [post]
-func InsertLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
+func InsertLostRecord(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lostForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		publisher := *lostPublisher(c, users, svc)
+		publisher := lostPublisher(c, svc)
 		img1, img2, img3 := lostImages(postForm)
-		err := svc.Create(c, publisher, lostfound.Record{Type: postForm.Type, Campus: postForm.Campus, Kind: postForm.Kind,
+		err := svc.Create(c.Request.Context(), publisher, lostfound.Record{Type: postForm.Type, Campus: postForm.Campus, Kind: postForm.Kind,
 			Img1: img1, Img2: img2, Img3: img3, ItemName: postForm.ItemName, LostOrFoundPlace: postForm.LostOrFoundPlace,
 			LostOrFoundTime: postForm.LostOrFoundTime, PickupPlace: postForm.PickupPlace, Contact: postForm.Contact, Introduction: postForm.Introduction})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 发布失物招领
 } // 适配旧版发布失物招领
 
@@ -258,28 +244,23 @@ func InsertLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/lost [put]
-func UpdateLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
+func UpdateLostRecord(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lostForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		publisher := lostPublisher(c, users, svc)
-		old, err := svc.Authorize(c, publisher, postForm.ID)
+		publisher := lostPublisher(c, svc)
+		old, err := svc.Authorize(c.Request.Context(), publisher, postForm.ID)
 		if err != nil {
 			lostWriteError(c, err)
 			return
 		}
 		img1, img2, img3 := lostImages(postForm)
-		err = svc.Update(c, old, postForm.ID, lostfound.Record{Campus: postForm.Campus, Kind: postForm.Kind, Img1: img1, Img2: img2, Img3: img3,
+		err = svc.Update(c.Request.Context(), old, postForm.ID, lostfound.Record{Campus: postForm.Campus, Kind: postForm.Kind, Img1: img1, Img2: img2, Img3: img3,
 			ItemName: postForm.ItemName, LostOrFoundPlace: postForm.LostOrFoundPlace, LostOrFoundTime: postForm.LostOrFoundTime,
 			PickupPlace: postForm.PickupPlace, Contact: postForm.Contact, Introduction: postForm.Introduction})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 更新失物招领
 } // 适配旧版更新失物招领
 
@@ -295,18 +276,18 @@ func UpdateLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/lost [delete]
-func DeleteLostRecord(svc lostfound.Service, users user.Service) gin.HandlerFunc {
+func DeleteLostRecord(svc lostfound.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		lostID, err := strconv.Atoi(c.Query("lost_id"))
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		publisher := lostPublisher(c, users, svc)
-		if err := svc.Delete(c, publisher, lostID); err != nil {
+		publisher := lostPublisher(c, svc)
+		if err := svc.Delete(c.Request.Context(), publisher, lostID); err != nil {
 			lostWriteError(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 标记失物招领已处理
 } // 适配旧版删除失物招领

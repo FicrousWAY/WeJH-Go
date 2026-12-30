@@ -7,8 +7,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/notice"
-	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -35,24 +33,19 @@ type noticeDTO struct {
 	Content     string    `json:"content"`
 }
 
-// noticePublisher 与旧版 getPublisher 一致：未登录时写入未登录错误并返回 nil（调用方随后解引用会 panic）。
-func noticePublisher(c *gin.Context, users user.Service, svc notice.Service) *string {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
-		return nil
-	}
-	p := svc.PublisherOf(u.Username, u.Type)
-	return &p
+// noticePublisher 返回当前管理员的发布者名称（守卫已确认其身份）。
+func noticePublisher(c *gin.Context, svc notice.Service) string {
+	u := adminUser(c)
+	return svc.PublisherOf(u.Username, u.Type)
 } // 当前用户的发布者名称
 
 // noticeWriteError 把更新、删除的错误映射回旧版：非发布者为 NotAdmin，其余为系统异常。
 func noticeWriteError(c *gin.Context, err error) {
 	if errors.Is(err, notice.ErrNotPublisher) {
-		apiException.AbortWithException(c, apiException.NotAdmin, nil)
+		fail(c, apiException.NotAdmin, nil)
 		return
 	}
-	apiException.AbortWithException(c, apiException.ServerError, err)
+	fail(c, apiException.ServerError, err)
 } // 映射通知写入错误
 
 // InsertNotice 适配 POST /api/foru/information。
@@ -69,14 +62,13 @@ func noticeWriteError(c *gin.Context, err error) {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/information [post]
-func InsertNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
+func InsertNotice(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm noticeForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		publisher := *noticePublisher(c, users, svc)
+		publisher := noticePublisher(c, svc)
 		var img1, img2, img3 string
 		if postForm.Img1 != nil {
 			img1 = postForm.Img1.(string)
@@ -87,11 +79,7 @@ func InsertNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 		if postForm.Img3 != nil {
 			img3 = postForm.Img3.(string)
 		}
-		if err := svc.Create(c, publisher, postForm.Title, postForm.Content, img1, img2, img3); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Create(c.Request.Context(), publisher, postForm.Title, postForm.Content, img1, img2, img3))
 	} // 发布通知
 } // 适配旧版发布通知
 
@@ -108,19 +96,18 @@ func InsertNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/information [put]
-func UpdateNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
+func UpdateNotice(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm noticeForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		publisher := noticePublisher(c, users, svc)
-		if err := svc.Update(c, publisher, postForm.ID, postForm.Title, postForm.Content); err != nil {
+		publisher := noticePublisher(c, svc)
+		if err := svc.Update(c.Request.Context(), publisher, postForm.ID, postForm.Title, postForm.Content); err != nil {
 			noticeWriteError(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 更新通知
 } // 适配旧版更新通知
 
@@ -136,19 +123,19 @@ func UpdateNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/information [delete]
-func DeleteNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
+func DeleteNotice(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		noticeID, err := strconv.Atoi(c.Query("notice_id"))
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		publisher := noticePublisher(c, users, svc)
-		if err := svc.Delete(c, publisher, noticeID); err != nil {
+		publisher := noticePublisher(c, svc)
+		if err := svc.Delete(c.Request.Context(), publisher, noticeID); err != nil {
 			noticeWriteError(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 删除通知
 } // 适配旧版删除通知
 
@@ -163,15 +150,11 @@ func DeleteNotice(svc notice.Service, users user.Service) gin.HandlerFunc {
 //	@x-auth			"foru"
 //	@x-init-state	"initialized"
 //	@Router			/foru/information [get]
-func GetNoticeByAdmin(svc notice.Service, users user.Service) gin.HandlerFunc {
+func GetNoticeByAdmin(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		publisher := *noticePublisher(c, users, svc)
-		list, err := svc.ListForAdmin(c, publisher)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toNoticeDTOs(list))
+		publisher := noticePublisher(c, svc)
+		list, err := svc.ListForAdmin(c.Request.Context(), publisher)
+		reply(c, toNoticeDTOs(list), err)
 	} // 管理端通知列表
 } // 适配旧版管理端通知列表
 
@@ -188,12 +171,8 @@ func GetNoticeByAdmin(svc notice.Service, users user.Service) gin.HandlerFunc {
 //	@Router			/func/information [get]
 func GetNotice(svc notice.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		list, err := svc.ListAll(c)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toNoticeDTOs(list))
+		list, err := svc.ListAll(c.Request.Context())
+		reply(c, toNoticeDTOs(list), err)
 	} // 全部通知
 } // 适配旧版通知列表
 

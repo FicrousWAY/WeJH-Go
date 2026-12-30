@@ -15,7 +15,8 @@ scripts/build_contract_bins.sh > "$out/bins.sha256"
 (cd tests/contract/harness && go build -o "$repo/.refactor/bin/harness" .)
 (cd deploy/sql && go build -o "$repo/.refactor/bin/dbmigrate" ./cmd/dbmigrate)
 set +e
-"$repo/.refactor/bin/harness" -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out "$out" "$@" 2>&1 | tee "$out/console.txt"
+# Scenarios are split over parallel harness instances (own ports, databases, Redis pair); SHARDS=1 runs them in one process.
+"$repo/.refactor/bin/harness" -shards "${SHARDS:-4}" -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out "$out" "$@" 2>&1 | tee "$out/console.txt"
 code=${PIPESTATUS[0]}
 set -e
 echo "exit=$code" >> "$out/console.txt"

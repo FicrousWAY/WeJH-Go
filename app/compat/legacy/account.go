@@ -7,7 +7,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/theme"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -56,20 +55,16 @@ func accountError(c *gin.Context, err error) {
 	case errors.Is(err, user.ErrOpenIDBound):
 		err = apiException.OpenIDError
 	}
-	apiException.AbortWithError(c, err)
+	failErr(c, err)
 } // 映射账户错误
 
 // finishRegistration 与旧版注册后续步骤一致：创建默认主题权限，再写入登录会话。
 func finishRegistration(c *gin.Context, themes theme.Service, u *user.User, studentID string) {
-	if err := themes.EnsureDefault(c, studentID); err != nil {
-		apiException.AbortWithException(c, apiException.ServerError, err)
+	if err := themes.EnsureDefault(c.Request.Context(), studentID); err != nil {
+		fail(c, apiException.ServerError, err)
 		return
 	}
-	if err := setSession(c, u); err != nil {
-		apiException.AbortWithException(c, apiException.ServerError, err)
-		return
-	}
-	utils.JsonSuccessResponse(c, nil)
+	reply(c, nil, setSession(c, u))
 } // 完成注册
 
 // CreateStudentUser 适配 POST /api/user/create/student；学号、用户名、身份证号先转大写。
@@ -87,14 +82,13 @@ func finishRegistration(c *gin.Context, themes theme.Service, u *user.User, stud
 func CreateStudentUser(users user.Service, themes theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createStudentUserForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		postForm.StudentID = strings.ToUpper(postForm.StudentID)
 		postForm.Username = strings.ToUpper(postForm.Username)
 		postForm.IDCardNumber = strings.ToUpper(postForm.IDCardNumber)
-		u, err := users.RegisterStudent(c, user.RegisterCommand{Username: postForm.Username, Password: postForm.Password,
+		u, err := users.RegisterStudent(c.Request.Context(), user.RegisterCommand{Username: postForm.Username, Password: postForm.Password,
 			StudentID: postForm.StudentID, IDCardNumber: postForm.IDCardNumber, Email: postForm.Email, Type: postForm.Type})
 		if err != nil {
 			accountError(c, err)
@@ -119,19 +113,18 @@ func CreateStudentUser(users user.Service, themes theme.Service) gin.HandlerFunc
 func BindOrCreateStudentUserFromWechat(users user.Service, themes theme.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createStudentUserWechatForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		openID, err := users.WechatOpenID(postForm.Code)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.OpenIDError, err)
+			fail(c, apiException.OpenIDError, err)
 			return
 		}
 		postForm.StudentID = strings.ToUpper(postForm.StudentID)
 		postForm.Username = strings.ToUpper(postForm.Username)
 		postForm.IDCardNumber = strings.ToUpper(postForm.IDCardNumber)
-		u, err := users.RegisterStudent(c, user.RegisterCommand{Username: postForm.Username, Password: postForm.Password,
+		u, err := users.RegisterStudent(c.Request.Context(), user.RegisterCommand{Username: postForm.Username, Password: postForm.Password,
 			StudentID: postForm.StudentID, IDCardNumber: postForm.IDCardNumber, Email: postForm.Email, Type: postForm.Type, WechatOpenID: &openID})
 		if err != nil {
 			accountError(c, err)
@@ -145,11 +138,11 @@ func BindOrCreateStudentUserFromWechat(users user.Service, themes theme.Service)
 func checkAccountOwner(c *gin.Context, users user.Service, studentID string) *user.User {
 	u, err := currentUser(c, users)
 	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
+		fail(c, apiException.NotLogin, err)
 		return nil
 	}
 	if u.Username != studentID {
-		apiException.AbortWithException(c, apiException.StudentIdError, nil)
+		fail(c, apiException.StudentIdError, nil)
 		return nil
 	}
 	return u
@@ -171,19 +164,18 @@ func checkAccountOwner(c *gin.Context, users user.Service, studentID string) *us
 func DelAccount(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm accountIdentityForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		u := checkAccountOwner(c, users, postForm.StudentID)
 		if u == nil {
 			return
 		}
-		if err := users.DeleteAccount(c, u, postForm.IDCard); err != nil {
-			apiException.AbortWithError(c, err)
+		if err := users.DeleteAccount(c.Request.Context(), u, postForm.IDCard); err != nil {
+			failErr(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 注销当前账号
 } // 适配旧版注销账号
 
@@ -203,19 +195,18 @@ func DelAccount(users user.Service) gin.HandlerFunc {
 func ResetPass(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm rePassForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		u := checkAccountOwner(c, users, postForm.StudentID)
 		if u == nil {
 			return
 		}
-		if err := users.ResetPassword(c, u, postForm.IDCard, postForm.Password); err != nil {
-			apiException.AbortWithError(c, err)
+		if err := users.ResetPassword(c.Request.Context(), u, postForm.IDCard, postForm.Password); err != nil {
+			failErr(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, nil)
+		success(c, nil)
 	} // 重置当前账号密码
 } // 适配旧版重置密码
 
@@ -235,15 +226,10 @@ func ResetPass(users user.Service) gin.HandlerFunc {
 func CreateAdminAccount(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm adminAccountForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := users.CreateAdmin(c, postForm.UserName, postForm.Password, postForm.AdminType); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, users.CreateAdmin(c.Request.Context(), postForm.UserName, postForm.Password, postForm.AdminType))
 	} // 创建管理账号
 } // 适配旧版创建管理账号
 
@@ -262,16 +248,11 @@ func CreateAdminAccount(users user.Service) gin.HandlerFunc {
 func GetUserBindStatus(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data bindStatusQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		zf, oauth, err := users.BindStatus(c, data.StudentID)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, gin.H{"zf_status": zf, "oauth_status": oauth})
+		zf, oauth, err := users.BindStatus(c.Request.Context(), data.StudentID)
+		reply(c, gin.H{"zf_status": zf, "oauth_status": oauth}, err)
 	} // 查询学号绑定状态
 } // 适配旧版查询绑定状态
 
@@ -286,17 +267,6 @@ func GetUserBindStatus(users user.Service) gin.HandlerFunc {
 //	@x-auth			"admin"
 //	@x-init-state	"initialized"
 //	@Router			/admin/check [get]
-func CheckAdmin(users user.Service) gin.HandlerFunc {
-	return func(c *gin.Context) {
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
-			return
-		}
-		if u.Type != user.Admin {
-			apiException.AbortWithException(c, apiException.NotAdmin, nil)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
-	} // 校验当前用户是管理员
+func CheckAdmin(c *gin.Context) {
+	success(c, nil) // 权限已由 RequireAdmin 守卫校验
 } // 适配旧版管理员检查

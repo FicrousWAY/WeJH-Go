@@ -13,25 +13,31 @@ tags="${BUILD_TAGS-${CAND_TAGS-}}"  # perturbed candidates use the candidate rel
 
 # name | file | sed expression | scenario filter | expected diff marker
 perturbations=(
-  "response-msg|app/utils/jsonResponse.go|s/stateCode.OK, \"OK\"/stateCode.OK, \"Ok\"/|^SYS-001$|\$.msg"
+  "response-msg|app/compat/legacy/respond.go|s/Data: data, Msg: \"OK\"/Data: data, Msg: \"Ok\"/|^SYS-001$|\$.msg"
   "db-write|app/application/announcement/service_impl.go|s/Record{Title: cmd.Title,/Record{Title: cmd.Title + \"!\",/|^ADM-010$|announcements["
   "redis-ttl|app/application/academic/academic.go|s/string(raw), time.Hour)/string(raw), 2*time.Hour)/|^FUN-022$|redis["
-  "external-call|app/infrastructure/yxyClient/electricityService.go|s/params.Set(\"campus\", campus)/params.Set(\"campus\", campus+\"_\")/|^YXY-001$|external call"
+  "external-call|app/infrastructure/yxyClient/electricity.go|s/{campus}}, elecBalanceErrors/{campus + \"_\"}}, elecBalanceErrors/|^YXY-001$|external call"
+  "background-call|app/infrastructure/yxyClient/card.go|s/c.silentLogin(deviceID, uid, phoneNum)/_ = phoneNum/|^YXY-010$|external call"
   "cookie|app/compat/legacy/login.go|s/MaxAge: 3600 \* 24 \* 7/MaxAge: 3600 * 24 * 6/|^USR-002$|set-cookie"
+  "session-key|config/session/store.go|s/\"session_\"/\"sess_\"/|^USR-002$|redis["
+  "session-kept|app/compat/legacy/respond.go|s/errors.Is(err, user.ErrNotFound)/err != nil/|^USR-004$|Q-007 candidate"
+  "session-cleared|app/compat/legacy/respond.go|s/errors.Is(err, user.ErrNotFound)/false/|^USR-030$|redis["
   "file|app/application/imageupload/imageupload.go|s/Quality: 40/Quality: 41/|^LST-020$|files:"
-  "status-code|app/apiException/apiException.go|s/_ = c.AbortWithError(200, apiError)/_ = c.AbortWithError(400, apiError)/|^ADM-001$|status"
-  "config-key|config/api/yxyApi/yxyApi.go|s/\"biz.yxy.host\"/\"biz.yxy.hosts\"/|^YXY-001$|external call"
+  "status-code|app/compat/legacy/respond.go|s/c.AbortWithError(http.StatusOK, apiErr)/c.AbortWithError(http.StatusBadRequest, apiErr)/|^ADM-001$|status"
+  "config-key|register/resources.go|s/\"biz.yxy.host\"/\"biz.yxy.hosts\"/|^YXY-001$|external call"
+  "batch-order|app/repositories/suppliesRepository/adminborrow.go|s/Order(\"id\").Limit(1)/Order(\"id desc\").Limit(1)/|^SUP-031$|\$.data"
+  "batch-supplies|app/repositories/suppliesRepository/borrow.go|s/out\[int(m.ID)\] = supplyFromModel(m)/out[int(m.ID)] = supplyFromModel(rows[0])/|^SUP-031$|\$.data"
 )
 
 (cd tests/contract/harness && go build -o "$repo/.refactor/bin/harness" .)
 (cd deploy/sql && go build -o "$repo/.refactor/bin/dbmigrate" ./cmd/dbmigrate)
 [ -x .refactor/bin/legacy.bin ] || scripts/build_contract_bins.sh >/dev/null
 
-overall=0
 summary="$out/summary.txt"
 : > "$summary"
-for p in "${perturbations[@]}"; do
-  IFS='|' read -r name file expr filter marker <<<"$p"
+check() { # $1 perturbation, $2 harness instance; writes one line to $out/<name>.result
+  local name file expr filter marker work before after code
+  IFS='|' read -r name file expr filter marker <<<"$1"
   work="$repo/.refactor/perturb/$name"
   command rm -rf "$work"
   mkdir -p "$work"
@@ -41,21 +47,34 @@ for p in "${perturbations[@]}"; do
   sed -i.bak -e "$expr" "$work/$file"
   after="$(shasum -a 256 "$work/$file" | cut -d' ' -f1)"
   if [ "$before" = "$after" ]; then
-    echo "$name: PERTURBATION NOT APPLIED (sed matched nothing)" | tee -a "$summary"
-    overall=1
-    continue
+    echo "$name: PERTURBATION NOT APPLIED (sed matched nothing)" > "$out/$name.result"
+    return
   fi
-  (cd "$work" && go build -tags="$tags" -trimpath -o "$work/candidate.bin" .)
-  set +e
-  .refactor/bin/harness -ref .refactor/bin/legacy.bin -cand "$work/candidate.bin" -out "$out/$name" -filter "$filter" > "$out/$name.console.txt" 2>&1
-  code=$?
-  set -e
+  if ! (cd "$work" && go build -tags="$tags" -trimpath -o "$work/candidate.bin" .) > "$out/$name.build.txt" 2>&1; then
+    echo "$name: PERTURBATION DOES NOT BUILD (see $name.build.txt)" > "$out/$name.result"
+    return
+  fi
+  command rm -f "$out/$name.build.txt"
+  code=0
+  .refactor/bin/harness -instance "$2" -ref .refactor/bin/legacy.bin -cand "$work/candidate.bin" -out "$out/$name" -filter "$filter" > "$out/$name.console.txt" 2>&1 || code=$?
   if [ "$code" -ne 0 ] && grep -qF -- "$marker" "$out/$name.console.txt"; then
-    echo "$name: DETECTED (harness exit $code, marker '$marker' present)" | tee -a "$summary"
+    echo "$name: DETECTED (harness exit $code, marker '$marker' present)" > "$out/$name.result"
   else
-    echo "$name: NOT DETECTED (harness exit $code, marker '$marker' missing)" | tee -a "$summary"
-    overall=1
+    echo "$name: NOT DETECTED (harness exit $code, marker '$marker' missing)" > "$out/$name.result"
   fi
+}
+# One lane per harness instance; each lane runs its share of the perturbations one after another.
+lanes="${CONTRACT_INSTANCES:-4}"
+for lane in $(seq 0 $((lanes - 1))); do
+  ( for i in "${!perturbations[@]}"; do [ $((i % lanes)) -eq "$lane" ] && check "${perturbations[$i]}" "$lane"; done; true ) &
+done
+wait
+overall=0
+for p in "${perturbations[@]}"; do
+  name="${p%%|*}"
+  cat "$out/$name.result" | tee -a "$summary"
+  grep -q ': DETECTED' "$out/$name.result" || overall=1
+  command rm -f "$out/$name.result"
 done
 echo "overall=$overall" | tee -a "$summary"
 exit "$overall"

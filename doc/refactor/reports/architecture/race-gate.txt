@@ -1,0 +1,1 @@
+scenarios=97 steps=1204 failed=0 lifecycleDiffs=0 (candidate built with -race; 0 DATA RACE reports in process logs)

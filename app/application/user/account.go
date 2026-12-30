@@ -6,6 +6,8 @@ import (
 	"encoding/hex"
 	"errors"
 	"time"
+
+	"go.uber.org/zap"
 )
 
 // ErrUserExists 表示用户名已注册（旧版 apiException.UserAlreadyExisted）。
@@ -27,9 +29,8 @@ type RegisterCommand struct {
 
 // hashPassword 返回旧版使用的 SHA-256 十六进制哈希。
 func hashPassword(password string) string {
-	h := sha256.New()
-	h.Write([]byte(password))
-	return hex.EncodeToString(h.Sum(nil))
+	sum := sha256.Sum256([]byte(password))
+	return hex.EncodeToString(sum[:])
 } // 计算密码哈希
 
 // RegisterStudent 与旧版 CreateStudentUser / CreateStudentUserWechat 一致。
@@ -55,7 +56,7 @@ func (s *service) createStudent(ctx context.Context, cmd RegisterCommand) (*User
 		return nil, err
 	}
 	u := &User{JHPassword: hashPassword(cmd.Password), Username: cmd.Username, Type: int(cmd.Type), StudentID: cmd.StudentID, CreateTime: time.Now()}
-	s.encrypt(u)
+	s.encrypt(ctx, u)
 	err := s.repo.Insert(ctx, u)
 	return u, err
 } // 创建学生账号
@@ -74,7 +75,7 @@ func (s *service) ResetPassword(ctx context.Context, u *User, iid, password stri
 		return err
 	}
 	u.JHPassword = hashPassword(password)
-	s.encrypt(u)
+	s.encrypt(ctx, u)
 	return s.repo.UpdateNonZero(ctx, *u)
 } // 重置密码
 
@@ -91,3 +92,18 @@ func (s *service) BindStatus(ctx context.Context, studentID string) (bool, bool,
 	}
 	return u.ZFPassword != "", u.OauthPassword != "", nil
 } // 查询绑定状态
+
+// SetThemePreference 保存主题偏好并记录结果（日志内容与旧版相同）。
+func (s *service) SetThemePreference(ctx context.Context, id int, theme string) error {
+	if err := s.repo.UpdateThemePreference(ctx, id, theme); err != nil {
+		zap.L().Error("更新用户主题偏好数据库失败", zap.Int("userID", id), zap.Error(err))
+		return err
+	}
+	zap.L().Info("更新用户主题偏好成功", zap.Int("userID", id), zap.String("theme", theme))
+	return nil
+} // 保存主题偏好
+
+// ExistingStudentIDs 返回给定学号中实际存在的学号。
+func (s *service) ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error) {
+	return s.repo.ExistingStudentIDs(ctx, studentIDs)
+} // 查询存在的学号

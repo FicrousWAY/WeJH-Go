@@ -9,6 +9,7 @@ import (
 	"wejh-go/dao/model"
 	"wejh-go/dao/query"
 
+	"gorm.io/gen/field"
 	"gorm.io/gorm"
 )
 
@@ -110,6 +111,32 @@ func (r *Repository) DeleteByID(ctx context.Context, id int) error {
 	_, err := do.Delete()
 	return err
 } // 按主键删除用户
+
+// UpdateThemePreference 对应 Model(&User{}).Where("id = ?", id).Update("theme_preference", theme)。
+func (r *Repository) UpdateThemePreference(ctx context.Context, id int, theme string) error {
+	u := r.q.User
+	_, err := u.WithContext(ctx).Where(u.ID.Eq(int64(id))).Update(u.ThemePreference, theme)
+	return err
+} // 更新主题偏好
+
+// ClearYxyDevice 对应 Model(&User{}).Where("id = ?", id).Updates(map{"device_id": "", ["yxy_uid": ""]})。
+func (r *Repository) ClearYxyDevice(ctx context.Context, id int, clearUID bool) error {
+	u := r.q.User
+	columns := []field.AssignExpr{u.DeviceID.Value("")}
+	if clearUID {
+		columns = append(columns, u.YxyUID.Value(""))
+	}
+	_, err := u.WithContext(ctx).Where(u.ID.Eq(int64(id))).UpdateSimple(columns...)
+	return err
+} // 清空易校园设备号
+
+// ExistingStudentIDs 对应 Select("student_id").Where("student_id IN ?", ids).Find(&users)。
+func (r *Repository) ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error) {
+	u := r.q.User
+	var out []string
+	err := u.WithContext(ctx).Where(u.StudentID.In(studentIDs...)).Pluck(u.StudentID, &out)
+	return out, err
+} // 查询存在的学号
 
 // toModel 把应用层用户映射为生成模型；零值时间映射为 nil（旧版零值时间在 Updates 中被跳过）。
 func toModel(usr user.User) model.User {

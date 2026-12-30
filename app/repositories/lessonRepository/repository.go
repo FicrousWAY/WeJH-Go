@@ -4,10 +4,11 @@ package lessonRepository
 import (
 	"context"
 
-	"gorm.io/gen/field"
 	"wejh-go/app/application/lesson"
 	"wejh-go/dao/model"
 	"wejh-go/dao/query"
+
+	"gorm.io/gen/field"
 )
 
 // Repository 是 lesson.Repository 的 GORM Gen 实现。

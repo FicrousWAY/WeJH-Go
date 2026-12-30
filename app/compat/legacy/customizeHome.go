@@ -1,10 +1,8 @@
 package legacy
 
 import (
-	"wejh-go/app/apiException"
 	"wejh-go/app/application/customizehome"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -27,17 +25,12 @@ type updateCustomizeHomeForm struct {
 //	@Router			/func/home/get [get]
 func GetCustomizeHome(svc customizehome.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		homes, err := svc.Get(c, user.Username)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, homes)
+		homes, err := svc.Get(c.Request.Context(), user.Username)
+		reply(c, homes, err)
 	} // 查询当前用户的首页项
 } // 适配旧版查询自定义首页
 
@@ -57,19 +50,13 @@ func GetCustomizeHome(svc customizehome.Service, users user.Service) gin.Handler
 func UpdateCustomizeHome(svc customizehome.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm updateCustomizeHomeForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		if err := svc.Save(c, user.Username, postForm.Content); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Save(c.Request.Context(), user.Username, postForm.Content))
 	} // 保存当前用户的首页项
 } // 适配旧版更新自定义首页

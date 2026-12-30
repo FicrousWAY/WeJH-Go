@@ -17,7 +17,7 @@ type LostAndFoundRecord struct {
 	Campus           string     `gorm:"column:campus;type:longtext" json:"campus"`
 	Kind             string     `gorm:"column:kind;type:longtext" json:"kind"`
 	PublishTime      *time.Time `gorm:"column:publish_time;type:timestamp" json:"publish_time"`
-	IsProcessed      bool       `gorm:"column:is_processed;type:tinyint(1)" json:"is_processed"`
+	IsProcessed      bool       `gorm:"column:is_processed;type:tinyint(1);index:idx_lost_and_found_records_is_processed,priority:1" json:"is_processed"`
 	Img1             string     `gorm:"column:img1;type:longtext" json:"img1"`
 	Img2             string     `gorm:"column:img2;type:longtext" json:"img2"`
 	Img3             string     `gorm:"column:img3;type:longtext" json:"img3"`

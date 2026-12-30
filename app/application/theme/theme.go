@@ -118,11 +118,14 @@ type Repository interface {
 	ReassignCurrentTheme(ctx context.Context, isDarkMode bool, from, to int) error
 	UpdatePermissionJSON(ctx context.Context, studentID, permissionJSON string) error
 
-	// ExistingStudentIDs 返回 users 表中存在的学号（不排序，可能重复）。
-	ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error)
-
 	// Transaction 在同一事务连接上执行 fn，fn 返回错误时回滚。
 	Transaction(ctx context.Context, fn func(tx Repository) error) error
+}
+
+// Students 是授权时校验学号所需的用户模块端口（users 表归用户模块所有）。
+type Students interface {
+	// ExistingStudentIDs 返回存在的学号（不排序，可能重复）。
+	ExistingStudentIDs(ctx context.Context, studentIDs []string) ([]string, error)
 }
 
 // Service 是主题与主题权限的新应用 API；所有错误在旧版协议中都映射为系统异常。

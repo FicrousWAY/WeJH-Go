@@ -1,0 +1,2 @@
+contract fixtures ready
+scenarios=97 steps=1206 failed=0 lifecycleDiffs=0 covered=104/104 unknownRouteRefs=0 approvedChangeSteps=16

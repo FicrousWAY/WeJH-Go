@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step 4.1 checks for the SQL baseline, run only against disposable fixture databases.
+# Checks for the SQL migrations (000001 baseline = legacy AutoMigrate schema, 000002 = lookup indexes), run only against disposable fixture databases.
 #   scripts/verify_schema_baseline.sh <report-dir>
 # Prerequisite: Docker. Builds the frozen legacy binary and lets it AutoMigrate a disposable schema
 # (the legacy reference), then verifies deploy/sql/migrations against it. Exit non-zero on any failure.
@@ -19,6 +19,8 @@ scripts/contract_env.sh up >/dev/null
 scripts/build_contract_bins.sh >/dev/null
 (cd deploy/sql && go build -o "$repo/.refactor/bin/dbmigrate" ./cmd/dbmigrate)
 M="$repo/.refactor/bin/dbmigrate"
+latest=$(sed -n 's/^const RequiredSchemaVersion = //p' config/database/database.go)  # version required by the application
+indexes() { q "select table_name, index_name, group_concat(column_name, ':', ifnull(sub_part,''), ':', collation order by seq_in_index) from information_schema.statistics where table_schema='$1' and table_name<>'schema_migrations' group by 1,2 order by 1,2"; }
 
 # 1. Legacy reference schema: the frozen binary AutoMigrates an empty disposable schema, then exits.
 work="$repo/.refactor/schema-work"; command rm -rf "$work"; mkdir -p "$work"
@@ -36,12 +38,13 @@ pass "legacy AutoMigrate created 18 business tables in bl_legacy"
 # 2. Fresh schema from SQL equals the legacy schema; up is idempotent.
 q "DROP DATABASE IF EXISTS bl_fresh; CREATE DATABASE bl_fresh DEFAULT CHARACTER SET utf8mb4"
 "$M" -dsn "$(dsn bl_fresh)" up > "$out/fresh-up.txt" 2>&1 || fail "up on fresh database"
-grep -q 'version=1 dirty=false' "$out/fresh-up.txt" || fail "fresh database not at version 1"
+grep -q "version=$latest dirty=false" "$out/fresh-up.txt" || fail "fresh database not at version $latest"
 "$M" -dsn "$(dsn bl_fresh)" up > "$out/fresh-up-again.txt" 2>&1 || fail "second up"
-grep -q 'version=1 dirty=false' "$out/fresh-up-again.txt" || fail "second up changed the version"
-pass "fresh database migrated to version 1; second up is a no-op"
-"$M" -dsn "$(dsn bl_legacy)" check > "$out/check-legacy.txt" 2>&1 || fail "legacy AutoMigrate schema differs from migrations (see check-legacy.txt)"
-pass "legacy AutoMigrate schema equals the migrations (business tables, columns, defaults, comments, indexes, collation)"
+grep -q "version=$latest dirty=false" "$out/fresh-up-again.txt" || fail "second up changed the version"
+pass "fresh database migrated to version $latest; second up is a no-op"
+"$M" -dsn "$(dsn bl_fresh)" check > "$out/check-fresh.txt" 2>&1 || fail "fresh database differs from migrations at version $latest"
+"$M" -dsn "$(dsn bl_legacy)" check > "$out/check-legacy.txt" 2>&1 || fail "legacy AutoMigrate schema differs from the baseline migration (see check-legacy.txt)"
+pass "legacy AutoMigrate schema equals the baseline migration (business tables, columns, defaults, comments, indexes, collation)"
 
 # 3. Existing database with data: seed the legacy-created schema with representative rows (soft delete,
 #    nullable borrow/return times, encrypted contact, config/init data, CJK text), copy it, adopt the copy.
@@ -68,6 +71,16 @@ after=$(q "CHECKSUM TABLE $tables" | sort)
 echo "$after" > "$out/adopt-checksums.txt"
 "$M" -dsn "$(dsn bl_existing)" adopt > "$out/adopt-again.txt" 2>&1 && fail "second adopt should be refused"
 pass "existing database copy (~$rows rows) adopted at version 1 with identical table checksums; re-adopt refused"
+
+# 3b. The adopted copy is upgraded in place: only indexes are added, data and columns stay identical, and it ends up
+#     with the same indexes as a fresh database.
+"$M" -dsn "$(dsn bl_existing)" up > "$out/up-adopted.txt" 2>&1 || fail "up on the adopted database"
+grep -q "version=$latest dirty=false" "$out/up-adopted.txt" || fail "adopted database not at version $latest"
+[ "$before" = "$(q "CHECKSUM TABLE $tables" | sort)" ] || fail "data changed during the upgrade"
+indexes bl_fresh > "$out/indexes-fresh.txt"; indexes bl_existing > "$out/indexes-upgraded.txt"
+cmp -s "$out/indexes-fresh.txt" "$out/indexes-upgraded.txt" || fail "upgraded and fresh databases have different indexes"
+"$M" -dsn "$(dsn bl_existing)" check > "$out/check-upgraded.txt" 2>&1 || fail "upgraded database differs from migrations"
+pass "adopted copy upgraded to version $latest with identical table checksums and the same indexes as a fresh database"
 
 # 4. Drifted existing database is refused and left unversioned.
 q "DROP DATABASE IF EXISTS bl_drift; CREATE DATABASE bl_drift DEFAULT CHARACTER SET utf8mb4"

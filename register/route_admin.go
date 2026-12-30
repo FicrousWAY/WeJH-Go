@@ -11,7 +11,7 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 
 	admin := r.Group("/admin", legacy.RequireAdmin(deps.user))
 	{
-		admin.GET("/check", legacy.CheckAdmin(deps.user))
+		admin.GET("/check", legacy.CheckAdmin)
 		announcement := admin.Group("/announcement")
 		{
 			announcement.POST("/create", legacy.CreateAnnouncement(deps.announcement))
@@ -58,17 +58,17 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 		forU.POST("/upload_img", legacy.UploadImg(deps.imageUpload, deps.sysconfig.WebpURL))
 		lost := forU.Group("/lost")
 		{
-			lost.POST("", legacy.InsertLostRecord(deps.lostfound, deps.user))
-			lost.PUT("", legacy.UpdateLostRecord(deps.lostfound, deps.user))
-			lost.GET("", legacy.GetLostRecordsByAdmin(deps.lostfound, deps.user))
-			lost.DELETE("", legacy.DeleteLostRecord(deps.lostfound, deps.user))
+			lost.POST("", legacy.InsertLostRecord(deps.lostfound))
+			lost.PUT("", legacy.UpdateLostRecord(deps.lostfound))
+			lost.GET("", legacy.GetLostRecordsByAdmin(deps.lostfound))
+			lost.DELETE("", legacy.DeleteLostRecord(deps.lostfound))
 		}
 		notice := forU.Group("/information")
 		{
-			notice.POST("", legacy.InsertNotice(deps.notice, deps.user))
-			notice.GET("", legacy.GetNoticeByAdmin(deps.notice, deps.user))
-			notice.DELETE("", legacy.DeleteNotice(deps.notice, deps.user))
-			notice.PUT("", legacy.UpdateNotice(deps.notice, deps.user))
+			notice.POST("", legacy.InsertNotice(deps.notice))
+			notice.GET("", legacy.GetNoticeByAdmin(deps.notice))
+			notice.DELETE("", legacy.DeleteNotice(deps.notice))
+			notice.PUT("", legacy.UpdateNotice(deps.notice))
 		}
 	}
 
@@ -79,30 +79,30 @@ func adminRouterInit(r *gin.RouterGroup, deps dependencies) {
 		{
 			qa := suppliesBorrow.Group("/qa")
 			{
-				qa.GET("", legacy.GetQAListByAdmin(deps.qa, deps.user))
-				qa.POST("", legacy.CreateQA(deps.qa, deps.user))
-				qa.PUT("", legacy.UpdateQA(deps.qa, deps.user))
-				qa.DELETE("", legacy.DeleteQA(deps.qa, deps.user))
+				qa.GET("", legacy.GetQAListByAdmin(deps.qa))
+				qa.POST("", legacy.CreateQA(deps.qa))
+				qa.PUT("", legacy.UpdateQA(deps.qa))
+				qa.DELETE("", legacy.DeleteQA(deps.qa))
 			}
 			supplies := suppliesBorrow.Group("/supplies")
 			{
-				supplies.POST("", legacy.InsertSupplies(deps.supply, deps.user))
-				supplies.PUT("", legacy.UpdateSupplies(deps.supply, deps.user))
-				supplies.DELETE("", legacy.DeleteSupplies(deps.supply, deps.user))
-				supplies.GET("", legacy.GetSuppliesByAdmin(deps.supply, deps.user))
+				supplies.POST("", legacy.InsertSupplies(deps.supply))
+				supplies.PUT("", legacy.UpdateSupplies(deps.supply))
+				supplies.DELETE("", legacy.DeleteSupplies(deps.supply))
+				supplies.GET("", legacy.GetSuppliesByAdmin(deps.supply))
 			}
-			suppliesBorrow.GET("/student-info", legacy.GetPersonalInfoByAdmin(deps.personalInfo, deps.user))
-			suppliesBorrow.POST("/supplies-import", legacy.InsertSuppliesRecord(deps.importExport, deps.user))
-			suppliesBorrow.GET("/supplies-export", legacy.ExportSuppliesRecord(deps.importExport, deps.user, deps.sysconfig.FileURL))
+			suppliesBorrow.GET("/student-info", legacy.GetPersonalInfoByAdmin(deps.personalInfo))
+			suppliesBorrow.POST("/supplies-import", legacy.InsertSuppliesRecord(deps.importExport))
+			suppliesBorrow.GET("/supplies-export", legacy.ExportSuppliesRecord(deps.importExport, deps.sysconfig.FileURL))
 
-			suppliesBorrow.GET("record", legacy.GetSuppliesRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("supplies-check", legacy.CheckRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("batch-supplies-check", legacy.BatchCheckRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("cancel-reject", legacy.CancelRejectRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("supplies-return", legacy.ReturnRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("batch-supplies-return", legacy.BatchReturnRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.POST("supplies-cancel", legacy.CancelReturnRecordByAdmin(deps.adminBorrow, deps.user))
-			suppliesBorrow.PUT("supplies-update", legacy.UpdateRecordByAdmin(deps.adminBorrow, deps.user))
+			suppliesBorrow.GET("record", legacy.GetSuppliesRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("supplies-check", legacy.CheckRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("batch-supplies-check", legacy.BatchCheckRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("cancel-reject", legacy.CancelRejectRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("supplies-return", legacy.ReturnRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("batch-supplies-return", legacy.BatchReturnRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.POST("supplies-cancel", legacy.CancelReturnRecordByAdmin(deps.adminBorrow))
+			suppliesBorrow.PUT("supplies-update", legacy.UpdateRecordByAdmin(deps.adminBorrow))
 
 		}
 	}

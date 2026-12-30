@@ -6,8 +6,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/supplies"
-	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -68,16 +66,6 @@ func groupSupplies(list []supplies.Supply, admin bool) []map[string]interface{} 
 	return response
 } // 按名称分组物资
 
-// checkSuppliesAdmin 与旧版一致地解引用身份并校验（身份只可能是两者之一，校验总会通过）。
-func checkSuppliesAdmin(c *gin.Context, users user.Service) (string, bool) {
-	identity := *suppliesIdentity(c, users)
-	if identity != supplies.IdentityStudentAffairs && identity != supplies.IdentityAdmin {
-		apiException.AbortWithException(c, apiException.NotAdmin, nil)
-		return "", false
-	}
-	return identity, true
-} // 校验物资管理身份
-
 // GetSuppliesList 适配 GET /api/func/supplies-borrow/supplies?campus=。
 //
 //	@Summary		查询可借物资
@@ -93,16 +81,11 @@ func checkSuppliesAdmin(c *gin.Context, users user.Service) (string, bool) {
 func GetSuppliesList(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data supplyCampusQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		list, err := svc.ListForUser(c, data.Campus)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, groupSupplies(list, false))
+		list, err := svc.ListForUser(c.Request.Context(), data.Campus)
+		reply(c, groupSupplies(list, false), err)
 	} // 用户物资列表
 } // 适配旧版物资列表
 
@@ -118,24 +101,19 @@ func GetSuppliesList(svc supplies.SupplyService) gin.HandlerFunc {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies [get]
-func GetSuppliesByAdmin(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
+func GetSuppliesByAdmin(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data supplyCampusQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		identity := *suppliesIdentity(c, users)
-		list, err := svc.ListForAdmin(c, identity, data.Campus)
+		identity := suppliesIdentity(c)
+		list, err := svc.ListForAdmin(c.Request.Context(), identity, data.Campus)
 		if errors.Is(err, supplies.ErrNotSuppliesAdmin) {
-			apiException.AbortWithException(c, apiException.NotAdmin, nil)
+			fail(c, apiException.NotAdmin, nil)
 			return
 		}
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, groupSupplies(list, true))
+		reply(c, groupSupplies(list, true), err)
 	} // 管理端物资列表
 } // 适配旧版管理端物资列表
 
@@ -152,28 +130,20 @@ func GetSuppliesByAdmin(svc supplies.SupplyService, users user.Service) gin.Hand
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies [post]
-func InsertSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
+func InsertSupplies(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		identity, ok := checkSuppliesAdmin(c, users)
-		if !ok {
-			return
-		}
+		identity := suppliesIdentity(c)
 		img := func() string {
 			if postForm.Img != nil {
 				return postForm.Img.(string)
 			}
 			return ""
 		} // 与旧版一致：非字符串图片 panic
-		if err := svc.Insert(c, identity, postForm.Name, postForm.Campus, specInputs(postForm.Specs), img); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Insert(c.Request.Context(), identity, postForm.Name, postForm.Campus, specInputs(postForm.Specs), img))
 	} // 新增物资
 } // 适配旧版新增物资
 
@@ -191,17 +161,13 @@ func InsertSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerF
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies [put]
-func UpdateSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
+func UpdateSupplies(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		identity, ok := checkSuppliesAdmin(c, users)
-		if !ok {
-			return
-		}
+		identity := suppliesIdentity(c)
 		imgRequired := func() string {
 			return postForm.Img.(string)
 		} // 新建规格时旧版不判空直接断言
@@ -211,11 +177,7 @@ func UpdateSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerF
 			}
 			return ""
 		} // 修改已有规格时旧版先判空
-		if err := svc.Update(c, identity, postForm.Name, postForm.Campus, specInputs(postForm.Specs), imgRequired, imgOptional); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Update(c.Request.Context(), identity, postForm.Name, postForm.Campus, specInputs(postForm.Specs), imgRequired, imgOptional))
 	} // 修改物资
 } // 适配旧版修改物资
 
@@ -232,21 +194,14 @@ func UpdateSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerF
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies [delete]
-func DeleteSupplies(svc supplies.SupplyService, users user.Service) gin.HandlerFunc {
+func DeleteSupplies(svc supplies.SupplyService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Query("id"))
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		identity, ok := checkSuppliesAdmin(c, users)
-		if !ok {
-			return
-		}
-		if err := svc.Delete(c, identity, id); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		identity := suppliesIdentity(c)
+		reply(c, nil, svc.Delete(c.Request.Context(), identity, id))
 	} // 删除物资
 } // 适配旧版删除物资

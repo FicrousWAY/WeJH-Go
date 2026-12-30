@@ -1,0 +1,13 @@
+response-msg: DETECTED (harness exit 1, marker '$.msg' present)
+db-write: DETECTED (harness exit 1, marker 'announcements[' present)
+redis-ttl: DETECTED (harness exit 1, marker 'redis[' present)
+external-call: DETECTED (harness exit 1, marker 'external call' present)
+background-call: DETECTED (harness exit 1, marker 'external call' present)
+cookie: DETECTED (harness exit 1, marker 'set-cookie' present)
+session-key: DETECTED (harness exit 1, marker 'redis[' present)
+file: DETECTED (harness exit 1, marker 'files:' present)
+status-code: DETECTED (harness exit 1, marker 'status' present)
+config-key: DETECTED (harness exit 1, marker 'external call' present)
+batch-order: DETECTED (harness exit 1, marker '$.data' present)
+batch-supplies: DETECTED (harness exit 1, marker '$.data' present)
+overall=0

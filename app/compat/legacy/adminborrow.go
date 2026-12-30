@@ -7,8 +7,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/supplies"
-	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -75,55 +73,32 @@ type adminRecordDTO struct {
 	Status       int       `json:"status"`
 }
 
-// borrowAdminOK 与旧版各管理端接口一致：先检查登录，再要求管理员或学生事务大厅（否则系统异常）。
-func borrowAdminOK(c *gin.Context, users user.Service) bool {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
-		return false
-	}
-	if !supplies.IsSuppliesAdminType(u.Type) {
-		apiException.AbortWithException(c, apiException.ServerError, nil)
-		return false
-	}
-	return true
-} // 管理端鉴权
-
 // borrowAdminError 把管理端借用错误映射回旧版 apiException。
 func borrowAdminError(c *gin.Context, err error) {
 	switch {
 	case errors.Is(err, supplies.ErrAlreadyRejected):
-		apiException.AbortWithException(c, apiException.RecordAlreadyRejected, nil)
+		fail(c, apiException.RecordAlreadyRejected, nil)
 	case errors.Is(err, supplies.ErrStockNotEnough):
-		apiException.AbortWithException(c, apiException.StockNotEnough, nil)
+		fail(c, apiException.StockNotEnough, nil)
 	case errors.Is(err, supplies.ErrNotBorrowing):
-		apiException.AbortWithException(c, apiException.NotBorrowingRecord, nil)
+		fail(c, apiException.NotBorrowingRecord, nil)
 	case errors.Is(err, supplies.ErrRecordExists):
-		apiException.AbortWithException(c, apiException.RecordAlreadyExisted, nil)
+		fail(c, apiException.RecordAlreadyExisted, nil)
 	case errors.Is(err, supplies.ErrInvalidStatus), errors.Is(err, supplies.ErrNotPending), errors.Is(err, supplies.ErrNotRejected),
 		errors.Is(err, supplies.ErrNotReturned), errors.Is(err, supplies.ErrIDCountMismatch), errors.Is(err, supplies.ErrApplyLookupError):
-		apiException.AbortWithException(c, apiException.ServerError, nil)
+		fail(c, apiException.ServerError, nil)
 	default:
-		apiException.AbortWithException(c, apiException.ServerError, err)
+		fail(c, apiException.ServerError, err)
 	}
 } // 映射管理端借用错误
 
-// bindThen 解码 JSON 请求体，再做管理端鉴权；两步都通过时返回 true。
-func bindThen(c *gin.Context, users user.Service, form interface{}) bool {
-	if err := c.ShouldBindJSON(form); err != nil {
-		apiException.AbortWithException(c, apiException.ParamError, err)
-		return false
-	}
-	return borrowAdminOK(c, users)
-} // 解码并鉴权
-
-// respond 在 err 为空时输出成功，否则映射错误。
-func respond(c *gin.Context, err error) {
+// borrowReply 在 err 为空时输出成功，否则映射管理端借用错误。
+func borrowReply(c *gin.Context, err error) {
 	if err != nil {
 		borrowAdminError(c, err)
 		return
 	}
-	utils.JsonSuccessResponse(c, nil)
+	success(c, nil)
 } // 输出结果
 
 // GetSuppliesRecordByAdmin 适配 GET /api/stuac/supplies-borrow/record。
@@ -146,17 +121,13 @@ func respond(c *gin.Context, err error) {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/record [get]
-func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data adminRecordQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		if !borrowAdminOK(c, users) {
-			return
-		}
-		list, total, err := svc.Records(c, supplies.AdminRecordQuery{PageNum: data.PageNum, PageSize: data.PageSize, Status: data.Status,
+		list, total, err := svc.Records(c.Request.Context(), supplies.AdminRecordQuery{PageNum: data.PageNum, PageSize: data.PageSize, Status: data.Status,
 			Choice: data.Choice, ID: data.ID, Campus: data.Campus, StudentID: data.StudentID, SuppliesName: data.SuppliesName, Spec: data.Spec})
 		if err != nil {
 			borrowAdminError(c, err)
@@ -169,7 +140,7 @@ func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService, users user.Servic
 				Dormitory: j.Dormitory, Contact: j.Contact, SuppliesID: j.SuppliesID, SuppliesName: r.Supply.Name, Kind: r.Supply.Kind,
 				Spec: r.Supply.Spec, Count: j.Count, ApplyTime: j.ApplyTime, BorrowTime: j.BorrowTime, ReturnTime: j.ReturnTime, Status: j.Status})
 		}
-		utils.JsonSuccessResponse(c, gin.H{
+		success(c, gin.H{
 			"total_page_num": math.Ceil(float64(total) / float64(data.PageSize)),
 			"data":           out,
 		})
@@ -189,11 +160,11 @@ func GetSuppliesRecordByAdmin(svc supplies.AdminBorrowService, users user.Servic
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-check [post]
-func CheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func CheckRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data checkRecordForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.Check(c, data.ID, data.SuppliesCheck == 1))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.Check(c.Request.Context(), data.ID, data.SuppliesCheck == 1))
 		}
 	} // 单条审批
 } // 适配旧版单条审批
@@ -211,11 +182,11 @@ func CheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/batch-supplies-check [post]
-func BatchCheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func BatchCheckRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data batchCheckRecordForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.BatchCheck(c, data.IDs, data.SuppliesCheck == 1))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.BatchCheck(c.Request.Context(), data.IDs, data.SuppliesCheck == 1))
 		}
 	} // 批量审批
 } // 适配旧版批量审批
@@ -233,11 +204,11 @@ func BatchCheckRecordByAdmin(svc supplies.AdminBorrowService, users user.Service
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/cancel-reject [post]
-func CancelRejectRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func CancelRejectRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data recordIDForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.CancelReject(c, data.ID))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.CancelReject(c.Request.Context(), data.ID))
 		}
 	} // 取消驳回
 } // 适配旧版取消驳回
@@ -255,11 +226,11 @@ func CancelRejectRecordByAdmin(svc supplies.AdminBorrowService, users user.Servi
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-return [post]
-func ReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func ReturnRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data returnRecordForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.Return(c, data.ID, data.SuppliesReturn == 1))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.Return(c.Request.Context(), data.ID, data.SuppliesReturn == 1))
 		}
 	} // 归还清点
 } // 适配旧版归还清点
@@ -277,11 +248,11 @@ func ReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gi
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/batch-supplies-return [post]
-func BatchReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func BatchReturnRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data batchReturnRecordForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.BatchReturn(c, data.IDs, data.SuppliesReturn == 1))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.BatchReturn(c.Request.Context(), data.IDs, data.SuppliesReturn == 1))
 		}
 	} // 批量归还清点
 } // 适配旧版批量归还清点
@@ -299,11 +270,11 @@ func BatchReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Servic
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-cancel [post]
-func CancelReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func CancelReturnRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data recordIDForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.CancelReturn(c, data.ID))
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.CancelReturn(c.Request.Context(), data.ID))
 		}
 	} // 取消确认归还
 } // 适配旧版取消确认归还
@@ -321,11 +292,11 @@ func CancelReturnRecordByAdmin(svc supplies.AdminBorrowService, users user.Servi
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-update [put]
-func UpdateRecordByAdmin(svc supplies.AdminBorrowService, users user.Service) gin.HandlerFunc {
+func UpdateRecordByAdmin(svc supplies.AdminBorrowService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data updateRecordForm
-		if bindThen(c, users, &data) {
-			respond(c, svc.Update(c, supplies.UpdateRecordCommand{ID: data.ID, Name: data.Name, Gender: data.Gender, College: data.College,
+		if bindJSON(c, &data) {
+			borrowReply(c, svc.Update(c.Request.Context(), supplies.UpdateRecordCommand{ID: data.ID, Name: data.Name, Gender: data.Gender, College: data.College,
 				Dormitory: data.Dormitory, Contact: data.Contact, SuppliesID: data.SupplisID, Count: data.Count}))
 		}
 	} // 修改借用记录

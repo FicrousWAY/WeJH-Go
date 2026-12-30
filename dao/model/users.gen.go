@@ -13,11 +13,11 @@ const TableNameUser = "users"
 // User mapped from table <users>
 type User struct {
 	ID              int64      `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
-	Username        string     `gorm:"column:username;type:longtext" json:"username"`
+	Username        string     `gorm:"column:username;type:longtext;index:idx_users_username,priority:1" json:"username"`
 	Type            int64      `gorm:"column:type;type:bigint" json:"type"`
-	StudentID       string     `gorm:"column:student_id;type:longtext" json:"student_id"`
+	StudentID       string     `gorm:"column:student_id;type:longtext;index:idx_users_student_id,priority:1" json:"student_id"`
 	JhPassword      string     `gorm:"column:jh_password;type:longtext" json:"jh_password"`
-	WechatOpenID    string     `gorm:"column:wechat_open_id;type:longtext" json:"wechat_open_id"`
+	WechatOpenID    string     `gorm:"column:wechat_open_id;type:longtext;index:idx_users_wechat_open_id,priority:1" json:"wechat_open_id"`
 	UnionID         string     `gorm:"column:union_id;type:longtext" json:"union_id"`
 	LibPassword     string     `gorm:"column:lib_password;type:longtext" json:"lib_password"`
 	ZfPassword      string     `gorm:"column:zf_password;type:longtext" json:"zf_password"`

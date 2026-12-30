@@ -21,7 +21,7 @@ verify-legacy-slow:
 	scripts/build_contract_bins.sh >/dev/null
 	cd tests/contract/harness && go build -o ../../../.refactor/bin/harness .
 	cd deploy/sql && go build -o ../../.refactor/bin/dbmigrate ./cmd/dbmigrate
-	.refactor/bin/harness -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out $(or $(REPORT),.refactor/runs/slow-$(STAMP)) -probe-duration 10s -scenarios 'tests/contract/scenarios-slow/*.yaml'
+	.refactor/bin/harness -shards 4 -ref .refactor/bin/legacy.bin -cand .refactor/bin/candidate.bin -out $(or $(REPORT),.refactor/runs/slow-$(STAMP)) -probe-duration 10s -scenarios 'tests/contract/scenarios-slow/*.yaml'
 
 # Step 4.1 checks for deploy/sql/migrations on disposable databases (run after one equivalence gate run,
 # which writes the legacy fixture config it reuses).
@@ -61,7 +61,7 @@ verify-function-comments:
 # Step 7.1 aggregate gate; exits non-zero if any gate fails. verify-swagger runs the route coverage check, the full
 # differential gate, the slow suite and the response-based doc check; no-runtime-ddl and schema-baseline reuse the
 # fixture state it leaves. Each gate writes its own report under .refactor/runs/ (do not pass one REPORT for all).
-# The harness sensitivity check (verify-harness-sensitivity, about 15 minutes) is run separately.
+# The harness sensitivity check (verify-harness-sensitivity, about two minutes) is run separately.
 verify-refactor: verify-route-inventory verify-swagger verify-no-runtime-ddl verify-schema-baseline verify-generated verify-swagger-generated verify-function-comments
 
 # ---- Swagger (Phase 6; doc/refactor/plan-swagger.md) ----

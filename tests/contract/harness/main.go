@@ -120,11 +120,36 @@ func main() {
 	candSchema := flag.String("cand-schema", "sql", "候选侧建表方式（automigrate 或 sql；Step 4.2 起为 sql）")
 	migrateBin := flag.String("dbmigrate", ".refactor/bin/dbmigrate", "dbmigrate 二进制（cand-schema=sql 时使用）")
 	rehearse := flag.Bool("rehearse-rollback", false, "执行回滚演练（Step 7.2）：候选、冻结旧版、候选先后接入同一数据库与 Redis")
+	bench := flag.String("bench", "", "性能基准：值为结果标签，测量 -cand 指定的二进制（配置格式与建表方式取自 -cand-config、-cand-schema）")
+	benchUsers := flag.Int("bench-users", 50000, "性能基准的用户数（其他大表按比例生成）")
+	benchSeq := flag.Int("bench-seq", 40, "性能基准每个接口的顺序请求数")
+	benchConc := flag.Int("bench-conc", 32, "性能基准的并发数")
+	benchTotal := flag.Int("bench-total", 480, "性能基准每个接口的并发请求总数")
+	benchFilter := flag.String("bench-filter", "", "只测量名称包含该子串的接口")
+	instance := flag.Int("instance", 0, "并行实例编号：与其他实例使用不同的端口、数据库、Redis 与工作目录")
+	shards := flag.Int("shards", 1, "把场景分成若干份并行运行（各用一个实例），再合并为一份报告")
+	shard := flag.String("shard", "", "只运行第 i 份场景，格式 i/n（由 -shards 启动的子进程使用）")
+	approvedSchemaPath := flag.String("approved-schema", "doc/refactor/approvedSchema.csv", "经批准只在候选侧存在的索引清单（key,decision,summary）")
 	approved := flag.String("approved", "doc/refactor/approvedChanges.csv", "经批准的有意行为变更清单（id,decision,summary）")
 	flag.Parse()
+	if *bench != "" && *candBin != "" && *out != "" {
+		migrateBinPath = mustAbs(*migrateBin)
+		os.Exit(runBench(*bench, *candBin, *candConfig, *candSchema, *fixtures, *work, *out, benchOptions{Users: *benchUsers, Seq: *benchSeq, Conc: *benchConc, ConcTotal: *benchTotal, Filter: *benchFilter},
+			Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}))
+	}
 	if *refBin == "" || *candBin == "" || *out == "" {
 		fmt.Fprintln(os.Stderr, "-ref, -cand and -out are required")
 		os.Exit(2)
+	}
+	if *shards > 1 && *shard == "" {
+		os.Exit(runShards(*shards, *out, *contracts, *full))
+	}
+	inf := Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration, Instance: *instance}
+	if *shard != "" {
+		if _, err := fmt.Sscanf(*shard, "%d/%d", &inf.Shard, &inf.Shards); err != nil {
+			fmt.Fprintln(os.Stderr, "invalid -shard:", *shard)
+			os.Exit(2)
+		}
 	}
 	rep := &Report{StartedAt: time.Now().Format(time.RFC3339), RefBin: *refBin, CandBin: *candBin, CoverageEnforce: *full, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}
 	keepAll = *fullReport
@@ -132,13 +157,15 @@ func main() {
 		candSchemaMode, migrateBinPath = *candSchema, mustAbs(*migrateBin)
 		os.Exit(rehearseRollback(*refBin, *candBin, *fixtures, *work, *out, Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration}))
 	}
-	if err := loadApproved(*approved); err != nil {
-		fmt.Fprintln(os.Stderr, "approved list:", err)
-		os.Exit(2)
+	for path, into := range map[string]map[string]bool{*approved: approvedIDs, *approvedSchemaPath: approvedSchema} {
+		if err := loadApproved(path, into); err != nil {
+			fmt.Fprintln(os.Stderr, "approved list:", err)
+			os.Exit(2)
+		}
 	}
 	refConfigFormat, candConfigFormat = *refConfig, *candConfig
 	candSchemaMode, migrateBinPath = *candSchema, mustAbs(*migrateBin)
-	code := run(rep, *refBin, *candBin, *scen, *fixtures, *contracts, *work, *filter, *full, Infra{MySQLAddr: *mysqlAddr, MySQLPass: *mysqlPass, SessionDriver: *sessionDriver, ProbeDuration: *probeDuration})
+	code := run(rep, *refBin, *candBin, *scen, *fixtures, *contracts, *work, *filter, *full, inf)
 	if err := writeReport(*out, rep); err != nil {
 		fmt.Fprintln(os.Stderr, "write report:", err)
 		code = 1
@@ -164,6 +191,9 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 	absWork, _ := filepath.Abs(work)
 	ref := &Side{Name: "ref", Bin: mustAbs(refBin), Port: 18081, DBName: "wejh_contract_ref", RedisPort: 16379, StubPort: 19081, Work: filepath.Join(absWork, "ref"), ConfigFormat: refConfigFormat, SchemaMode: "automigrate"}
 	cand := &Side{Name: "cand", Bin: mustAbs(candBin), Port: 18082, DBName: "wejh_contract_cand", RedisPort: 16380, StubPort: 19082, Work: filepath.Join(absWork, "cand"), ConfigFormat: candConfigFormat, SchemaMode: candSchemaMode, Migrate: migrateBinPath}
+	for _, s := range []*Side{ref, cand} {
+		s.useInstance(inf.Instance, absWork)
+	}
 	sides := []*Side{ref, cand}
 	for _, s := range sides {
 		if err := s.setup(inf); err != nil {
@@ -201,10 +231,8 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 		if err1 != nil || err2 != nil {
 			return fmt.Errorf("schema read: %v %v", err1, err2)
 		}
-		for _, k := range unionKeys(rs, cs) {
-			if rs[k] != cs[k] {
-				rep.Lifecycle = append(rep.Lifecycle, fmt.Sprintf("schema %s: ref %q cand %q", k, rs[k], cs[k]))
-			}
+		for _, d := range schemaDiffs(rs, cs) {
+			rep.Lifecycle = append(rep.Lifecycle, "schema "+d)
 		}
 		started = true
 		return nil
@@ -223,9 +251,10 @@ func run(rep *Report, refBin, candBin, scen, fixtures, contracts, work, filter s
 	defer stopBoth()
 
 	covered := map[string]bool{}
+	mine := shardScenarios(suites, re, inf.Shard, inf.Shards)
 	for _, su := range suites {
 		for _, sc := range su.Scenarios {
-			if re != nil && !re.MatchString(sc.ID) {
+			if !mine[sc.ID] {
 				continue
 			}
 			base := append(append([]StubRule{}, su.Stub...), sc.Stub...)
@@ -641,8 +670,30 @@ func approvedChangeResult(res StepResult, c *ApprovedChange, cand *Side) (StepRe
 	return res, nil
 } // 判定经批准的变更步骤
 
+// approvedSchema 是经批准只在候选侧存在的索引（键为"表#index:索引名"）。
+var approvedSchema = map[string]bool{}
+
+// schemaDiffs 比较两侧业务表结构：清单中的索引允许（且必须）只在候选侧存在，其余任何差异都要报告。
+func schemaDiffs(ref, cand map[string]string) []string {
+	var out []string
+	for _, k := range unionKeys(ref, cand) {
+		if approvedSchema[k] && ref[k] == "" && cand[k] != "" {
+			continue
+		}
+		if ref[k] != cand[k] {
+			out = append(out, fmt.Sprintf("%s: ref %q cand %q", k, ref[k], cand[k]))
+		}
+	}
+	for _, k := range sortedKeys(approvedSchema) {
+		if ref[k] != "" || cand[k] == "" {
+			out = append(out, fmt.Sprintf("%s: approved index expected only on the candidate: ref %q cand %q", k, ref[k], cand[k]))
+		}
+	}
+	return out
+} // 比较表结构并套用批准清单
+
 // loadApproved 读入批准清单；每行须有 id、批准依据（决策编号）与说明。
-func loadApproved(path string) error {
+func loadApproved(path string, into map[string]bool) error {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -661,7 +712,7 @@ func loadApproved(path string) error {
 		if len(r) != 3 || strings.TrimSpace(r[0]) == "" || strings.TrimSpace(r[1]) == "" || strings.TrimSpace(r[2]) == "" {
 			return fmt.Errorf("%s line %d: need id,decision,summary", path, i+1)
 		}
-		approvedIDs[r[0]] = true
+		into[r[0]] = true
 	}
 	return nil
 } // 读入经批准的变更清单

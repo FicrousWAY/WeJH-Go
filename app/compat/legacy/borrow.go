@@ -7,7 +7,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/supplies"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -55,19 +54,17 @@ type userBorrowDTO struct {
 //	@Router			/func/supplies-borrow/borrow [get]
 func GetBorrowRecord(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
 		var data userBorrowQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		list, err := svc.ListForUser(c, data.Campus, data.Status, u.StudentID)
+		list, err := svc.ListForUser(c.Request.Context(), data.Campus, data.Status, u.StudentID)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		out := make([]userBorrowDTO, 0, len(list))
@@ -76,7 +73,7 @@ func GetBorrowRecord(svc supplies.BorrowService, users user.Service) gin.Handler
 			out = append(out, userBorrowDTO{ID: r.ID, Count: r.Count, Status: r.Status, Campus: r.Campus, Name: b.Supply.Name,
 				Img: b.Supply.Img, Kind: b.Supply.Kind, Spec: b.Supply.Spec, ApplyTime: r.ApplyTime, BorrowTime: r.BorrowTime, ReturnTime: r.ReturnTime})
 		}
-		utils.JsonSuccessResponse(c, out)
+		success(c, out)
 	} // 当前用户的借用记录
 } // 适配旧版借用记录列表
 
@@ -96,35 +93,33 @@ func GetBorrowRecord(svc supplies.BorrowService, users user.Service) gin.Handler
 //	@Router			/func/supplies-borrow/borrow [post]
 func ApplyBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
-		applicant, err := svc.Applicant(c, u.StudentID)
+		applicant, err := svc.Applicant(c.Request.Context(), u.StudentID)
 		if errors.Is(err, supplies.ErrPersonalInfoMissing) {
-			apiException.AbortWithException(c, apiException.PersonalInfoNotFill, err)
+			fail(c, apiException.PersonalInfoNotFill, err)
 			return
 		}
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		var data applyBorrowForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		err = svc.Apply(c, applicant, data.SuppliesID, data.Count)
+		err = svc.Apply(c.Request.Context(), applicant, data.SuppliesID, data.Count)
 		switch {
 		case errors.Is(err, supplies.ErrStockNotEnough):
-			apiException.AbortWithException(c, apiException.StockNotEnough, nil)
+			fail(c, apiException.StockNotEnough, nil)
 		case errors.Is(err, supplies.ErrRecordExists):
-			apiException.AbortWithException(c, apiException.RecordAlreadyExisted, nil)
+			fail(c, apiException.RecordAlreadyExisted, nil)
 		case err != nil:
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 		default:
-			utils.JsonSuccessResponse(c, nil)
+			success(c, nil)
 		}
 	} // 申请借用
 } // 适配旧版申请借用
@@ -143,20 +138,14 @@ func ApplyBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc
 //	@Router			/func/supplies-borrow/borrow [delete]
 func CancelBorrow(svc supplies.BorrowService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
 		var data cancelBorrowQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		if err := svc.Cancel(c, u.StudentID, data.BorrowID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Cancel(c.Request.Context(), u.StudentID, data.BorrowID))
 	} // 取消借用
 } // 适配旧版取消借用

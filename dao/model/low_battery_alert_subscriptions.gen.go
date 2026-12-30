@@ -9,7 +9,7 @@ const TableNameLowBatteryAlertSubscription = "low_battery_alert_subscriptions"
 // LowBatteryAlertSubscription mapped from table <low_battery_alert_subscriptions>
 type LowBatteryAlertSubscription struct {
 	ID        int64  `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
-	UserID    int64  `gorm:"column:user_id;type:bigint" json:"user_id"`
+	UserID    int64  `gorm:"column:user_id;type:bigint;index:idx_low_battery_alert_subscriptions_user_id,priority:1" json:"user_id"`
 	Campus    string `gorm:"column:campus;type:longtext" json:"campus"`
 	Threshold int64  `gorm:"column:threshold;type:bigint" json:"threshold"`
 	Count     int64  `gorm:"column:count;type:bigint" json:"count"`

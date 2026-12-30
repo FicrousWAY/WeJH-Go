@@ -11,11 +11,15 @@ rehearsed on disposable Docker MySQL/Redis fixtures (evidence: `doc/refactor/rep
 | Binary start | `./wejh` (runs the HTTP server) | `./wejh` (default command is the HTTP server; `./wejh server` is the same, `./wejh cron` runs the cron jobs alone) |
 | Config file | `./config.yaml` | `./conf/config.yaml` (mygo format; key mapping in decisions.md D-008; `--config` selects another directory) |
 | Schema | created/altered by GORM AutoMigrate at every start | owned by `deploy/sql/migrations`; the app never runs DDL and refuses to start on a missing, dirty or mismatched schema version |
+| Schema version | none | 2: 000001 is the legacy schema, 000002 adds 10 lookup indexes and no column (D-056). The app refuses any other version |
+| MySQL connections | no upper limit, 2 idle | at most 100 per instance, up to 100 idle (`db.max_open_conns`, `db.max_idle_conns`); keep instances × limit below `max_connections` (default 151) |
 | Database account | had DDL rights (runs AutoMigrate at start) | DML only (`SELECT, INSERT, UPDATE, DELETE`) is enough |
 | Logs | WeJH-SDK zap, `log.loggerDir`/`log.name` | nlog JSON lines at `log.filename` (D-010) |
 | JSON encoder | README release build used `-tags jsoniter` | default `encoding/json` (D-008); responses are byte-identical in the gate |
 | Swagger UI | none | `/api/swagger/*` only when `app.env` is exactly `dev` or `test` (D-050); production keeps 200404 there |
-| Session store | Redis, cookie `wejh-session`, store secret unchanged | same store, name and secret: sessions are shared in both directions |
+| Session store | Redis, cookie `wejh-session`, store secret unchanged | same keys, encoding, name and secret: sessions are shared in both directions |
+| Removed settings | `wechat.driver` (memory/redis) | not read any more: the only WeChat call is code2Session, which uses no cache |
+| Config reload | file watched, but no setting was re-read | read once at start; restart after a change |
 
 Pinned versions: Go 1.24.7, Gin 1.11.0, GORM 1.31.0, GORM Gen 0.3.26, gin-contrib/sessions 1.0.4, mygo 1.6.11,
 golang-migrate 4.19.1 (dbmigrate only), swaggo/swag 1.16.6, gin-swagger 1.6.1. Tested database servers: MySQL 9.7.4 LTS,
@@ -30,6 +34,10 @@ Redis 8.12.0 (D-008). The production MySQL version and time zone were never prov
    `dbmigrate -dsn ... adopt`. Adopt compares the live business tables with the migrations in a scratch database
    `<DB>__wejh_baseline_check` and records the version only if they are identical; otherwise it changes nothing and
    prints the differences. Fresh databases use `up` instead. Use an account with DDL rights for this step only.
+   **Then run `dbmigrate -dsn ... up`**: adopt records version 1 (the legacy schema) and `up` applies 000002, which adds
+   10 indexes with `ALGORITHM=INPLACE, LOCK=NONE` (reads and writes continue; no data or column changes). It can run
+   while legacy still serves traffic, because legacy works unchanged on the indexed schema (rehearsal phase B). Expect the
+   duration to grow with the `users`, `lessons` and `borrow_records` tables; pick a quiet period.
 4. **Runtime account**: grant the application account `SELECT, INSERT, UPDATE, DELETE` on the database.
 5. **Configure**: convert `config.yaml` to `conf/config.yaml` with the D-008 table. Set `app.env: prod` explicitly
    (an unset value is treated as non-production by mygo, but the docs route only opens for exactly `dev`/`test`).
@@ -49,14 +57,14 @@ Rehearsed in `reports/7.2/rehearsal` (all 18 checks pass):
 4. Everything written by the refactored build (lessons, theme preference, announcements, borrow applications) was
    read back by legacy byte for byte. Responses to the same requests were identical before and after the switch.
 
-There is **no automatic DDL rollback**: migrations have no down files. Rolling back the application never needs one as
-long as the schema stays at the adopted baseline (it does: the refactor adds no schema change). If a future migration
-changes the schema, rolling back past it means restoring the backup.
+There is **no automatic DDL rollback**: migrations have no down files. Rolling back the application does not need one:
+version 2 differs from the legacy schema only by added indexes, and legacy starts and runs on it without changing them.
+If a future migration changes columns, rolling back past it means restoring the backup.
 
 ## 4. Roll forward again (legacy → refactored)
 
 Start the refactored binary again; no migration step is needed if legacy ran in between, because legacy's AutoMigrate
-leaves the baseline schema and `schema_migrations` unchanged (rehearsal phase C). The candidate's version check
+leaves the schema (including the 000002 indexes) and `schema_migrations` unchanged (rehearsal phase C). The candidate's version check
 passes, and data written by legacy is served identically.
 
 ## 5. Backup and restore
@@ -86,7 +94,9 @@ Both builds use the same relative paths under the working directory; mount them 
   (legacy `zfCircuit.duration`). It calls the funnel class-table API with the configured probe account; after more than
   50 funnel errors the breaker opens (200527) until a probe succeeds (LIF-001).
 - The HTTP server also starts the companion cron jobs when any are configured; `./wejh cron` runs them alone.
-- Shutdown on SIGTERM waits up to 5 s for in-flight requests and exits 0.
+- After a successful campus-card query the yxy session is refreshed in the background (legacy made the user wait for it).
+  Its result is ignored, as before.
+- Shutdown on SIGTERM waits up to 5 s for in-flight requests and background refreshes, and exits 0.
 
 ## 8. Known limitations
 
@@ -94,3 +104,6 @@ Both builds use the same relative paths under the working directory; mount them 
   200500 under that driver anyway (G-7), so production must keep the Redis driver.
 - The rehearsal used disposable fixtures, not a production data copy (owner decision D-008, G-8).
 - The WeChat Code2Session success path is covered by unit tests only (owner decision D-052).
+- While the database is unavailable, logged-in requests answer "not logged in" (200503), as legacy does. Sessions are
+  kept, so users continue without a new login once it recovers (D-057); legacy cleared them, and does so again after a
+  rollback.

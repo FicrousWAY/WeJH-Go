@@ -56,11 +56,13 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, I
 | 7.1 Complete acceptance gate (all local gates PASS; H-1 fixed; G-5 closed; route mapping complete; CI updated) | PASS (D-051–D-053; GitHub run 48979924824) | 7.1 | reports/7.1, acceptance-7.1.md |
 | Route check vs upstream main; busconfig ported; reference = upstream main 92391c7 | PASS (D-055) | upstream-sync | reports/route-check, reports/upstream-sync |
 | 7.2 Rollback rehearsal (candidate → legacy → candidate on shared data, 18/18), operations runbook, final report | PASS (D-054) | 7.2 | reports/7.2, operations.md, final-report.md |
+| Architecture and performance pass (owner request 2026-12-30): lookup indexes (schema version 2), fewer round trips, shared HTTP pool, no globals, module boundaries tested, unused modules removed | PASS (D-056) | architecture | reports/architecture, reports/perf |
+| Q-007 fix (owner decision): a database error no longer clears the session | PASS (D-057) | q-007 | reports/q-007 |
 
-- Last passing gate: upstream-sync (reference upstream main 92391c7: gate 95/1178/104, slow 7/68, swaggercheck 104 ops 0 errors, route inventory 104/104, sensitivity 8/8, rollback rehearsal 18/18).
+- Last passing gate: q-007 (reference upstream main 92391c7: gate 97/1206/104 with 16 approved-change steps, slow 7/68, swaggercheck 104 ops 0 errors, schema, no-DDL, generated, sensitivity 14/14, rollback rehearsal 18/18).
 - Runtime changes made so far: all 103 routes run through app/compat/legacy adapters -> app/application services -> Gen repositories / integration adapters (D-014–D-033); Go 1.24.7, Gin 1.11.0, GORM 1.31.0, sessions 1.0.4, mygo v1.6.11; ndb DB connection; mygo config (conf/config.yaml); nlog logging; no runtime DDL (schema via deploy/sql dbmigrate); release build without jsoniter.
 - Current blocker: none. Refactor complete (2026-12-12).
-- Exact next action: none in the runbook; all steps complete (see doc/refactor/final-report.md for deferred items and the release procedure in operations.md).
+- Exact next action: none open; commit when the owner asks. Release needs `dbmigrate adopt` followed by `dbmigrate up` (operations.md section 2).
 - Open coverage gaps: none open. G-1 accepted by the owner on unit-level evidence (D-052). G-5 closed (CON-001/002), G-6 and G-8 closed by D-008, G-2/3/4/7 closed earlier. H-1 fixed (D-051).
 
 ## Resume here (updated 2026-12-09 after Step 5.4)

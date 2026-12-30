@@ -48,10 +48,7 @@ func (c *nlogCore) Write(entry zapcore.Entry, fields []zapcore.Field) error {
 	for _, f := range fields {
 		f.AddTo(enc)
 	}
-	data := logrus.Fields{}
-	for k, v := range enc.Fields {
-		data[k] = v
-	}
+	data := logrus.Fields(enc.Fields)
 	level := toLogrusLevel(entry.Level)
 	e := c.logger.WithTime(entry.Time)
 	if level == logrus.PanicLevel {

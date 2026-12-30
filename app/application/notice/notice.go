@@ -5,6 +5,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"wejh-go/app/application/user"
 )
 
 // ErrNotPublisher 表示当前管理员不是该通知的发布者（旧版 apiException.NotAdmin）。
@@ -14,7 +16,6 @@ var ErrNotPublisher = errors.New("not the publisher")
 const (
 	PublisherForU  = `"For You" 工程`
 	PublisherAdmin = "Admin"
-	adminUserType  = 3 // 旧版 models.Admin
 )
 
 // Notice 是一条通知；PublishTime 为 NULL 时为零值时间（与旧版非指针模型一致）。
@@ -51,9 +52,9 @@ type Service interface {
 	// PublisherOf 由用户名与用户类型得出发布者名称（For You 账号、管理员，其他为空）。
 	PublisherOf(username string, userType int) string
 	Create(ctx context.Context, publisher, title, content, img1, img2, img3 string) error
-	// Update 与 Delete 的 publisher 为指针：与旧版一致，先按 id 查询，比较发布者时才解引用（nil 时 panic）。
-	Update(ctx context.Context, publisher *string, id int, title, content string) error
-	Delete(ctx context.Context, publisher *string, id int) error
+	// Update 与 Delete 只允许发布者本人操作（管理员也不例外，与旧版一致）。
+	Update(ctx context.Context, publisher string, id int, title, content string) error
+	Delete(ctx context.Context, publisher string, id int) error
 	ListForAdmin(ctx context.Context, publisher string) ([]Notice, error)
 	ListAll(ctx context.Context) ([]Notice, error)
 }
@@ -74,7 +75,7 @@ func (s *service) PublisherOf(username string, userType int) string {
 	if username == "zhforu" || username == "pfforu" || username == "mgsforu" {
 		return PublisherForU
 	}
-	if userType == adminUserType {
+	if userType == user.Admin {
 		return PublisherAdmin
 	}
 	return ""
@@ -84,23 +85,23 @@ func (s *service) Create(ctx context.Context, publisher, title, content, img1, i
 	return s.repo.Insert(ctx, Notice{Title: title, PublishTime: s.now(), Publisher: publisher, Content: content, Img1: img1, Img2: img2, Img3: img3})
 } // 发布通知
 
-func (s *service) Update(ctx context.Context, publisher *string, id int, title, content string) error {
+func (s *service) Update(ctx context.Context, publisher string, id int, title, content string) error {
 	n, err := s.repo.FirstByID(ctx, id)
 	if err != nil {
 		return err
 	}
-	if *publisher != n.Publisher {
+	if publisher != n.Publisher {
 		return ErrNotPublisher
 	}
 	return s.repo.UpdateTitleContent(ctx, id, title, content)
 } // 发布者更新通知标题与内容
 
-func (s *service) Delete(ctx context.Context, publisher *string, id int) error {
+func (s *service) Delete(ctx context.Context, publisher string, id int) error {
 	n, err := s.repo.FirstByID(ctx, id)
 	if err != nil {
 		return err
 	}
-	if *publisher != n.Publisher {
+	if publisher != n.Publisher {
 		return ErrNotPublisher
 	}
 	_ = s.repo.DeleteByID(ctx, id) // 旧版忽略删除错误，仍删除图片并返回成功

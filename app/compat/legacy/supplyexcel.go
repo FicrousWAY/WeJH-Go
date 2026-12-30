@@ -6,8 +6,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/supplies"
-	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -48,29 +46,25 @@ type excelQuery struct {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-import [post]
-func InsertSuppliesRecord(svc supplies.ImportExportService, users user.Service) gin.HandlerFunc {
+func InsertSuppliesRecord(svc supplies.ImportExportService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm suppliesRecordForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		identity, ok := checkSuppliesAdmin(c, users)
-		if !ok {
-			return
-		}
-		err := svc.Import(c, identity, supplies.ImportCommand{StudentID: postForm.StudentID, Name: postForm.Name, Gender: postForm.Gender,
+		identity := suppliesIdentity(c)
+		err := svc.Import(c.Request.Context(), identity, supplies.ImportCommand{StudentID: postForm.StudentID, Name: postForm.Name, Gender: postForm.Gender,
 			College: postForm.College, Dormitory: postForm.Dormitory, Contact: postForm.Contact, Kind: postForm.Kind,
 			SuppliesName: postForm.SuppliesName, Spec: postForm.Spec, Campus: postForm.Campus, Count: postForm.Count})
 		switch {
 		case errors.Is(err, supplies.ErrStockNotEnough):
-			apiException.AbortWithException(c, apiException.StockNotEnough, nil)
+			fail(c, apiException.StockNotEnough, nil)
 		case errors.Is(err, supplies.ErrFormalSupplyMissing):
-			apiException.AbortWithException(c, apiException.ServerError, nil)
+			fail(c, apiException.ServerError, nil)
 		case err != nil:
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 		default:
-			utils.JsonSuccessResponse(c, nil)
+			success(c, nil)
 		}
 	} // 导入借用记录
 } // 适配旧版导入借用记录
@@ -88,29 +82,24 @@ func InsertSuppliesRecord(svc supplies.ImportExportService, users user.Service) 
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/supplies-export [get]
-func ExportSuppliesRecord(svc supplies.ImportExportService, users user.Service, fileURLPrefix func() string) gin.HandlerFunc {
+func ExportSuppliesRecord(svc supplies.ImportExportService, fileURLPrefix func() string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data excelQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		identity := *suppliesIdentity(c, users)
-		rows, err := svc.ExportRows(c, identity, data.Campus)
+		identity := suppliesIdentity(c)
+		rows, err := svc.ExportRows(c.Request.Context(), identity, data.Campus)
 		if errors.Is(err, supplies.ErrNotSuppliesAdmin) {
-			apiException.AbortWithException(c, apiException.NotAdmin, nil)
+			fail(c, apiException.NotAdmin, nil)
 			return
 		}
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
 		fileName, err := writeBorrowExcel(rows)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, fileURLPrefix()+fileName)
+		reply(c, fileURLPrefix()+fileName, err)
 	} // 导出借用记录
 } // 适配旧版导出借用记录
 

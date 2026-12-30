@@ -1,5 +1,5 @@
 // Package sysconfig 实现系统配置（configs 表 + Redis 缓存）的新应用 API，语义与旧版 app/config 逐一对应：
-// 读取先查 Redis，未命中时打印错误、读数据库并把结果（找不到时为空字符串）无过期写回 Redis；
+// 读取先查 Redis，未命中时读数据库并把结果（找不到时为空字符串）无过期写回 Redis；
 // 写入先写 Redis，再按 key 新建或更新记录；检查只看 Redis 中是否存在；删除同时删 Redis 与数据库。
 package sysconfig
 
@@ -7,6 +7,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"go.uber.org/zap"
 )
 
 // ErrNotFound 表示 configs 表中没有该 key。
@@ -48,47 +50,59 @@ type Repository interface {
 
 // Cache 是 Redis 缓存端口；与旧版一致，写入与删除的错误被忽略，Exists 出错视为不存在。
 type Cache interface {
-	Get(key string) (string, error)
+	// GetMany 一次往返读取多个 key；结果与 keys 一一对应，未命中的为 nil。
+	GetMany(keys ...string) ([]*string, error)
 	Set(key, value string)
 	Exists(key string) bool
 	Del(key string)
 }
 
-// SystemInfo 是 /systeminfo 设置的九项配置。
+// SystemInfo 是 /systeminfo 设置、/info 读取的九项配置。
 type SystemInfo struct {
 	Year, Term, TermStartDate, ScoreYear, ScoreTerm string
 	JpgURL, FileURL, RegisterTips, SchoolBusURL     string
-}
-
-// TermInfo 是 /info 读取的学期信息。
-type TermInfo struct {
-	Year, Term, StartDate, ScoreYear, ScoreTerm string
 }
 
 // Store 是系统配置的新应用 API。
 type Store struct {
 	repo  Repository
 	cache Cache
-	log   func(err error)
 	now   func() time.Time
 }
 
-// NewStore 创建系统配置；log 输出缓存未命中的错误（旧版 print(err)）。
-func NewStore(repo Repository, cache Cache, log func(err error)) *Store {
-	return &Store{repo: repo, cache: cache, log: log, now: time.Now}
+// NewStore 创建系统配置。
+func NewStore(repo Repository, cache Cache) *Store {
+	return &Store{repo: repo, cache: cache, now: time.Now}
 } // 创建系统配置
 
-// get 与旧版 getConfig 一致。
-func (s *Store) get(key string) string {
-	val, err := s.cache.Get(key)
-	if err == nil {
-		return val
+// getMany 一次往返读取多项配置；未命中的逐项读数据库，并把结果（找不到时为空字符串）写回缓存，与旧版 getConfig 一致。
+func (s *Store) getMany(keys ...string) []string {
+	cached, err := s.cache.GetMany(keys...)
+	if err != nil {
+		zap.L().Warn("读取配置缓存失败", zap.Error(err))
+		cached = make([]*string, len(keys))
 	}
-	s.log(err)
+	out := make([]string, len(keys))
+	for i, key := range keys {
+		if cached[i] != nil {
+			out[i] = *cached[i]
+		} else {
+			out[i] = s.load(key)
+		}
+	}
+	return out
+} // 批量读取配置
+
+// load 从数据库读取一项配置并写回缓存。
+func (s *Store) load(key string) string {
 	e, _ := s.repo.FirstByKey(context.Background(), key)
 	s.cache.Set(key, e.Value)
 	return e.Value
-} // 读取配置
+} // 回源读取配置
+
+func (s *Store) get(key string) string {
+	return s.getMany(key)[0]
+} // 读取一项配置
 
 // set 与旧版 setConfig 一致。
 func (s *Store) set(key, value string) error {
@@ -112,8 +126,40 @@ func (s *Store) del(key string) error {
 	return s.repo.DeleteByKey(context.Background(), key)
 } // 删除配置
 
-// EncryptKey 返回敏感字段加密密钥。
-func (s *Store) EncryptKey() string { return s.get(keyEncrypt) } // 读取加密密钥
+// encryptKeyContextKey 是预取的加密密钥在请求 context 中的键。
+type encryptKeyContextKey struct{}
+
+// WithEncryptKey 把 Gate 预取的加密密钥放入请求 context，供 EncryptKey 使用。
+func WithEncryptKey(ctx context.Context, key string) context.Context {
+	return context.WithValue(ctx, encryptKeyContextKey{}, key)
+} // 保存预取的密钥
+
+// Gate 供每个请求入口的初始化守卫使用：一次往返同时读取初始化标记（值为 "True" 才算已初始化）与加密密钥。
+// 密钥只有命中缓存时才返回（ok 为 true）；未命中时留给真正需要密钥的步骤回源，与旧版写回缓存的时机一致。
+func (s *Store) Gate() (initialized bool, encryptKey string, ok bool) {
+	cached, err := s.cache.GetMany(keyInit, keyEncrypt)
+	if err != nil {
+		zap.L().Warn("读取配置缓存失败", zap.Error(err))
+		cached = make([]*string, 2)
+	}
+	if cached[0] != nil {
+		initialized = *cached[0] == "True"
+	} else {
+		initialized = s.load(keyInit) == "True"
+	}
+	if cached[1] == nil {
+		return initialized, "", false
+	}
+	return initialized, *cached[1], true
+} // 读取初始化标记并预取加密密钥
+
+// EncryptKey 返回敏感字段加密密钥：优先使用本次请求入口已预取的值，因此一个请求内无论解密多少条记录都不再访问 Redis。
+func (s *Store) EncryptKey(ctx context.Context) string {
+	if key, ok := ctx.Value(encryptKeyContextKey{}).(string); ok {
+		return key
+	}
+	return s.get(keyEncrypt)
+} // 读取加密密钥
 
 // SetEncryptKey 设置加密密钥。
 func (s *Store) SetEncryptKey(v string) error { return s.set(keyEncrypt, v) } // 设置加密密钥
@@ -129,9 +175,6 @@ func (s *Store) BusConfigURL() string { return s.get(keyBusConfigURL) } // 读�
 
 // SetBusConfigURL 对应 upstream main 的 config.SetBusConfigUrl（PR #119，D-055）。
 func (s *Store) SetBusConfigURL(v string) error { return s.set(keyBusConfigURL, v) } // 设置校车配置地址
-
-// Initialized 与旧版 config.GetInit 一致：配置值为 "True" 才算已初始化（缓存未命中时回源并回写）。
-func (s *Store) Initialized() bool { return s.get(keyInit) == "True" } // 是否已初始化
 
 // SetInit 标记系统已初始化。
 func (s *Store) SetInit() error { return s.set(keyInit, "True") } // 标记已初始化
@@ -168,9 +211,9 @@ func (s *Store) SetSystemInfo(info SystemInfo) error {
 	return nil
 } // 设置系统信息
 
-// Info 与旧版 /info 的读取顺序一致：学期五项，然后校车、图片、文件 URL 与注册提示。
-func (s *Store) Info() (TermInfo, string, string, string, string) {
-	t := TermInfo{Year: s.get(keyTermYear), Term: s.get(keyTerm), StartDate: s.get(keyTermStartDate),
-		ScoreYear: s.get(keyScoreTermYear), ScoreTerm: s.get(keyScoreTerm)}
-	return t, s.get(keySchoolBusURL), s.get(keyWebpURL), s.get(keyFileURL), s.get(keyRegisterTips)
+// Info 一次往返读取 /info 所需的九项配置（旧版逐项读取，共九次）。
+func (s *Store) Info() SystemInfo {
+	v := s.getMany(keyTermYear, keyTerm, keyTermStartDate, keyScoreTermYear, keyScoreTerm, keySchoolBusURL, keyWebpURL, keyFileURL, keyRegisterTips)
+	return SystemInfo{Year: v[0], Term: v[1], TermStartDate: v[2], ScoreYear: v[3], ScoreTerm: v[4],
+		SchoolBusURL: v[5], JpgURL: v[6], FileURL: v[7], RegisterTips: v[8]}
 } // 读取 /info 所需配置

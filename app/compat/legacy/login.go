@@ -5,7 +5,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
@@ -43,31 +42,30 @@ func setSession(c *gin.Context, u *user.User) error {
 func AuthByPassword(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm passwordLoginForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		u, err := users.FindByUsername(c, postForm.Username)
+		u, err := users.FindByUsername(c.Request.Context(), postForm.Username)
 		if errors.Is(err, user.ErrNotFound) {
-			apiException.AbortWithException(c, apiException.UserNotFind, err)
+			fail(c, apiException.UserNotFind, err)
 			return
 		}
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		if err := users.Authenticate(c, u, postForm.Password); err != nil {
+		if err := users.Authenticate(c.Request.Context(), u, postForm.Password); err != nil {
 			if errors.Is(err, user.ErrWrongPassword) {
 				err = apiException.NoThatPasswordOrWrong
 			}
-			apiException.AbortWithError(c, err) // 统一用户中心的 apiException 错误原样返回
+			failErr(c, err) // 统一用户中心的 apiException 错误原样返回
 			return
 		}
 		if err := setSession(c, u); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, userData{User: userInfoDTO(u)})
+		success(c, userData{User: userInfoDTO(u)})
 	} // 校验密码并登录
 } // 适配旧版密码登录
 
@@ -88,10 +86,10 @@ func AuthBySession(users user.Service) gin.HandlerFunc {
 			err = setSession(c, u)
 		}
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, sessionUserData{User: sessionUserView{
+		success(c, sessionUserData{User: sessionUserView{
 			Bind:            sessionBindStatusDTO{Yxy: u.YxyUid != "", Zf: u.ZFPassword != ""},
 			CreateTime:      u.CreateTime,
 			ID:              u.ID,
@@ -119,25 +117,24 @@ func AuthBySession(users user.Service) gin.HandlerFunc {
 func WeChatLogin(users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm wechatLoginForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		openID, err := users.WechatOpenID(postForm.Code)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.OpenIDError, err)
+			fail(c, apiException.OpenIDError, err)
 			return
 		}
-		u := users.FindByWechatOpenID(c, openID)
+		u := users.FindByWechatOpenID(c.Request.Context(), openID)
 		if u == nil {
-			apiException.AbortWithException(c, apiException.UserNotFind, nil)
+			fail(c, apiException.UserNotFind, nil)
 			return
 		}
 		if err := setSession(c, u); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
+			fail(c, apiException.ServerError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, wechatUserData{User: wechatUserView{
+		success(c, wechatUserData{User: wechatUserView{
 			Bind:       bindStatusDTO{Oauth: u.OauthPassword != "", Yxy: u.YxyUid != "", Zf: u.ZFPassword != ""},
 			CreateTime: u.CreateTime,
 			ID:         u.ID,

@@ -4,7 +4,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/lesson"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -59,20 +58,14 @@ type deleteLessonForm struct {
 func CreateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lessonForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		if err := svc.Create(c, postForm.toLesson(0, user.Username)); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Create(c.Request.Context(), postForm.toLesson(0, user.Username)))
 	} // 为当前用户创建课程
 } // 适配旧版创建课程
 
@@ -92,21 +85,15 @@ func CreateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 func GetLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm fetchLessonForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		list, err := svc.List(c, user.Username, postForm.Term, postForm.Year)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toLessonDTOs(list))
+		list, err := svc.List(c.Request.Context(), user.Username, postForm.Term, postForm.Year)
+		reply(c, toLessonDTOs(list), err)
 	} // 查询当前用户某学期的课程
 } // 适配旧版查询课程
 
@@ -127,19 +114,14 @@ func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm lessonForm
 		if err := c.ShouldBindJSON(&postForm); err != nil || postForm.ID == 0 {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		if err := svc.Update(c, postForm.toLesson(postForm.ID, user.Username)); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Update(c.Request.Context(), postForm.toLesson(postForm.ID, user.Username)))
 	} // 更新当前用户的课程
 } // 适配旧版更新课程
 
@@ -159,20 +141,14 @@ func UpdateLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 func DeleteLesson(svc lesson.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteLessonForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		user, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		user := loginUser(c, users)
+		if user == nil {
 			return
 		}
-		if err := svc.Delete(c, int64(postForm.ID), user.Username); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Delete(c.Request.Context(), int64(postForm.ID), user.Username))
 	} // 删除当前用户的课程
 } // 适配旧版删除课程
 

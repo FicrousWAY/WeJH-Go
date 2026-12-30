@@ -66,12 +66,22 @@ scenarios:
         actor: student2
         sql: ["RENAME TABLE users TO users_off"]
         request: {method: POST, path: /api/user/info}
-        expect: {code: 200503}
-      - name: restored, session was cleared by the failed lookup
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 200503}}
+      - name: restored, legacy cleared the session on the failed lookup and the candidate kept it
         actor: student2
         sql: ["RENAME TABLE users_off TO users"]
         request: {method: POST, path: /api/user/info}
-        expect: {code: 200503}
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 1}}
+      - name: a user that really no longer exists still loses the session
+        actor: student2
+        sql: ["UPDATE users SET id = 905 WHERE id = 5"]
+        request: {method: POST, path: /api/user/info}
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 200503}}
+      - name: and has to log in again even if the row comes back
+        actor: student2
+        sql: ["UPDATE users SET id = 5 WHERE id = 905"]
+        request: {method: POST, path: /api/user/info}
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 200503}}
 
   - id: USR-005
     desc: login branches for local-password types, NULL type, duplicate usernames and database failure (Step 5.3 group 4 evidence)
@@ -96,12 +106,15 @@ scenarios:
         sql: ["RENAME TABLE users TO users_off"]
         request: {method: POST, path: /api/user/login, json: {username: admin, password: adminpass}}
         expect: {code: 200500}
-      - {name: session login fails, actor: admin, request: {method: POST, path: /api/user/login/session}, expect: {code: 200500}}
-      - name: restored
+      - name: session login fails
+        actor: admin
+        request: {method: POST, path: /api/user/login/session}
+        approvedChange: {id: Q-007, legacy: {code: 200500}, candidate: {code: 200500}}
+      - name: restored, the candidate can still renew the session
         sql: ["RENAME TABLE users_off TO users"]
         actor: admin
         request: {method: POST, path: /api/user/login/session}
-        expect: {code: 200500}
+        approvedChange: {id: Q-007, legacy: {code: 200500}, candidate: {code: 1}}
 
   - id: USR-006
     desc: account lifecycle database failures and edge cases (Step 5.3 group 4 evidence) - insert/update/delete blocked by triggers, duplicate student id, existing theme permission, repass of a user with type 0 and NULL create time
@@ -146,12 +159,12 @@ scenarios:
         actor: admin
         sql: ["DROP TRIGGER contract_block_user_delete", "RENAME TABLE users TO users_off"]
         request: {method: GET, path: /api/admin/user/status, query: "student_id=x"}
-        expect: {code: 200503}
-      - name: restored
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 200503}}
+      - name: restored, the administrator stays logged in
         actor: admin
         sql: ["RENAME TABLE users_off TO users"]
         request: {method: GET, path: /api/admin/check}
-        expect: {code: 200503}
+        approvedChange: {id: Q-007, legacy: {code: 200503}, candidate: {code: 1}}
 
   - id: USR-007
     desc: binding write-back errors are ignored (Step 5.3 group 4 evidence) - zf/oauth/yxy succeed while an UPDATE trigger blocks the row write; yxy login repeated with identical values (Save upsert fallback)

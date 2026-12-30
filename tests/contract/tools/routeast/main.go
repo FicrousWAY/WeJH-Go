@@ -348,6 +348,25 @@ func extractContract(handler string) *contract {
 			switch x := n.(type) {
 			case *ast.CallExpr:
 				if id, ok := x.Fun.(*ast.Ident); ok {
+					switch id.Name { // 兼容层的公共协议函数（respond.go）：按它们代表的协议动作记录
+					case "bindJSON", "bindQuery":
+						b := binding{Call: "ShouldB" + id.Name[1:]}
+						b.Type, b.Fields = resolveBindType(p, f, fd, x.Args[1])
+						ct.Bindings = append(ct.Bindings, b)
+						add(&ct.APIExceptions, "ParamError")
+						return true
+					case "success", "reply":
+						add(&ct.Responses, "Envelope")
+						if id.Name == "reply" {
+							add(&ct.APIExceptions, "ServerError")
+						}
+						return true
+					case "fail", "failErr", "writeError":
+						if id.Name == "failErr" {
+							add(&ct.APIExceptions, "ServerError")
+						}
+						return true
+					}
 					if h := findFunc(p, id.Name); h != nil {
 						visit(h, id.Name) // 同包辅助函数（如 termQuery、yxyResult、currentUser）一并解析
 					}

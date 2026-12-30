@@ -20,7 +20,7 @@ func userRouterInit(r *gin.RouterGroup, deps dependencies) {
 
 		user.POST("/del", legacy.RequireLogin, legacy.DelAccount(deps.user))
 		user.POST("/repass", legacy.RequireLogin, legacy.ResetPass(deps.user))
-		user.POST("/theme", legacy.RequireLogin, legacy.SetThemePreference(deps.themePref, deps.user))
+		user.POST("/theme", legacy.RequireLogin, legacy.SetThemePreference(deps.user))
 
 		bind := user.Group("/bind", legacy.RequireLogin)
 		{

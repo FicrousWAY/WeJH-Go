@@ -3,7 +3,6 @@ package legacy
 import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/imageupload"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -30,9 +29,9 @@ func UploadImg(svc imageupload.Service, urlPrefix func() string) gin.HandlerFunc
 		_ = c.SaveUploadedFile(img, "./tmp/"+img.Filename)
 		fileName, err := svc.Convert(img.Filename)
 		if err != nil {
-			apiException.AbortWithException(c, apiException.ImgTypeError, err)
+			fail(c, apiException.ImgTypeError, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, urlPrefix()+fileName)
+		success(c, urlPrefix()+fileName)
 	} // 上传图片
 } // 适配旧版上传图片

@@ -17,6 +17,9 @@ db:
   username: "root"
   password: ""
   database: "wejh_db"
+  # 连接池（可选，以下为默认值）：max_open_conns 应小于 MySQL 的 max_connections（默认 151）除以应用实例数
+  # max_open_conns: 100
+  # max_idle_conns: 100
 
 # Redis（mygo nedis 键名；旧版 redis.host/port/db/pass）
 redis:
@@ -41,7 +44,7 @@ biz:
     student_id:
     oauth_password:
     zf_password:
-    duration:
+    duration: # 探活间隔，例如 1m，必填
     apis:
       -
   user_center:

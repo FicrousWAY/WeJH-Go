@@ -20,11 +20,6 @@ var (
 	ErrApplyLookupError = errors.New("apply lookup failed")     // 旧版改为不带原错误的系统异常
 )
 
-// IsSuppliesAdminType 判断用户类型是否为管理员或学生事务大厅（旧版各管理端接口的鉴权）。
-func IsSuppliesAdminType(userType int) bool {
-	return userType == userTypeAdmin || userType == userTypeStudentAffairs
-} // 物资管理端鉴权
-
 // AdminRecordQuery 是管理端借用记录查询条件，取值与旧版 GetSuppliesRecordByAdminData 一致。
 type AdminRecordQuery struct {
 	PageNum, PageSize, Status, Choice, ID int
@@ -52,8 +47,9 @@ type AdminBorrowRepository interface {
 	BorrowRepository
 	// AdminRecordPage 执行旧版 GetRecordByAdmin 的联表查询（计数与分页共用同一条链，Contact 为密文）。
 	AdminRecordPage(ctx context.Context, q AdminRecordQuery) ([]BorrowRecord, int64, error)
-	// FirstBorrowByOthers 按学号、学院、物资、数量、校区、申请时间（非零值）取第一条记录。
-	FirstBorrowByOthers(ctx context.Context, r BorrowRecord) (BorrowRecord, error)
+	// MatchBorrows 为每条联表结果按学号、学院、物资、数量、校区、申请时间（非零值）取主键最小的记录，
+	// 结果与 rows 一一对应，只含 ID 与 Name；任一条没有匹配时返回 ErrNotFound。
+	MatchBorrows(ctx context.Context, rows []BorrowRecord) ([]BorrowRecord, error)
 	// BorrowsByIDs 对应 Where("id IN ?", ids).Find（不排序，Contact 为密文）。
 	BorrowsByIDs(ctx context.Context, ids []int) ([]BorrowRecord, error)
 	MarkBorrowed(ctx context.Context, id int, at time.Time) error
@@ -117,19 +113,20 @@ func (s *adminBorrowService) Records(ctx context.Context, q AdminRecordQuery) ([
 		return nil, 0, err
 	}
 	for i := range rows {
-		rows[i].Contact = decryptContact(rows[i].Contact, s.key)
+		rows[i].Contact = decryptContact(ctx, rows[i].Contact, s.key)
 	}
+	real, err := s.repo.MatchBorrows(ctx, rows)
+	if err != nil {
+		return nil, 0, err
+	}
+	lookup := newSupplyLookup(ctx, s.repo, rows)
 	out := make([]AdminRecord, 0, len(rows))
-	for _, r := range rows {
-		supply, err := s.repo.FirstSupplyUnscoped(ctx, r.SuppliesID)
+	for i, r := range rows {
+		supply, err := lookup.get(ctx, r.SuppliesID)
 		if err != nil {
 			return nil, 0, err
 		}
-		real, err := s.repo.FirstBorrowByOthers(ctx, r)
-		if err != nil {
-			return nil, 0, err
-		}
-		out = append(out, AdminRecord{Joined: r, Real: real, Supply: supply})
+		out = append(out, AdminRecord{Joined: r, Real: real[i], Supply: supply})
 	}
 	return out, total, nil
 } // 管理端借用记录列表
@@ -140,7 +137,7 @@ func (s *adminBorrowService) lookup(ctx context.Context, id int) (BorrowRecord, 
 	if err != nil {
 		return BorrowRecord{}, err
 	}
-	r.Contact = decryptContact(r.Contact, s.key)
+	r.Contact = decryptContact(ctx, r.Contact, s.key)
 	return r, nil
 } // 取借用记录并解密
 
@@ -151,7 +148,7 @@ func (s *adminBorrowService) lookupMany(ctx context.Context, ids []int) ([]Borro
 		return nil, err
 	}
 	for i := range records {
-		records[i].Contact = decryptContact(records[i].Contact, s.key)
+		records[i].Contact = decryptContact(ctx, records[i].Contact, s.key)
 	}
 	if len(records) != len(ids) {
 		return nil, ErrIDCountMismatch
@@ -160,7 +157,7 @@ func (s *adminBorrowService) lookupMany(ctx context.Context, ids []int) ([]Borro
 } // 批量取借用记录并解密
 
 // checkPending 校验待审批状态与（通过时）库存。
-func (s *adminBorrowService) checkPending(ctx context.Context, r BorrowRecord, pass bool) error {
+func checkPending(ctx context.Context, r BorrowRecord, pass bool, supplyOf func(context.Context, int) (Supply, error)) error {
 	if r.Status == 2 {
 		return ErrAlreadyRejected
 	}
@@ -168,7 +165,7 @@ func (s *adminBorrowService) checkPending(ctx context.Context, r BorrowRecord, p
 		return ErrNotPending
 	}
 	if pass {
-		supply, err := s.repo.FirstSupplyUnscoped(ctx, r.SuppliesID)
+		supply, err := supplyOf(ctx, r.SuppliesID)
 		if err != nil {
 			return err
 		}
@@ -184,7 +181,7 @@ func (s *adminBorrowService) Check(ctx context.Context, id int, pass bool) error
 	if err != nil {
 		return err
 	}
-	if err := s.checkPending(ctx, r, pass); err != nil {
+	if err := checkPending(ctx, r, pass, s.repo.FirstSupplyUnscoped); err != nil {
 		return err
 	}
 	if !pass {
@@ -201,8 +198,9 @@ func (s *adminBorrowService) BatchCheck(ctx context.Context, ids []int, pass boo
 	if err != nil {
 		return err
 	}
+	lookup := newSupplyLookup(ctx, s.repo, records)
 	for _, r := range records {
-		if err := s.checkPending(ctx, r, pass); err != nil {
+		if err := checkPending(ctx, r, pass, lookup.get); err != nil {
 			return err
 		}
 	}
@@ -212,11 +210,7 @@ func (s *adminBorrowService) BatchCheck(ctx context.Context, ids []int, pass boo
 	if err := s.repo.MarkBorrowedMany(ctx, ids, s.now()); err != nil {
 		return err
 	}
-	passed, err := s.repo.BorrowsByIDs(ctx, ids)
-	if err != nil {
-		return err
-	}
-	for _, r := range passed {
+	for _, r := range records {
 		if err := s.repo.Lend(ctx, r.SuppliesID, r.Count); err != nil {
 			return err
 		}
@@ -284,13 +278,10 @@ func (s *adminBorrowService) BatchReturn(ctx context.Context, ids []int, confirm
 			return err
 		}
 	}
-	rows, err := s.repo.BorrowsByIDs(ctx, ids)
-	if err != nil {
-		return err
-	}
-	supplyList := make([]Supply, 0, len(rows))
-	for _, r := range rows {
-		supply, err := s.repo.FirstSupplyUnscoped(ctx, r.SuppliesID)
+	lookup := newSupplyLookup(ctx, s.repo, records)
+	supplyList := make([]Supply, 0, len(records))
+	for _, r := range records {
+		supply, err := lookup.get(ctx, r.SuppliesID)
 		if err != nil {
 			return err
 		}
@@ -299,7 +290,7 @@ func (s *adminBorrowService) BatchReturn(ctx context.Context, ids []int, confirm
 	if confirm {
 		for i, supply := range supplyList {
 			if supply.Kind == suppliesKind {
-				if err := s.repo.GiveBack(ctx, supply.ID, rows[i].Count); err != nil {
+				if err := s.repo.GiveBack(ctx, supply.ID, records[i].Count); err != nil {
 					return err
 				}
 			}
@@ -311,9 +302,9 @@ func (s *adminBorrowService) BatchReturn(ctx context.Context, ids []int, confirm
 	for i, supply := range supplyList {
 		if supply.Kind == suppliesKind {
 			_ = s.repo.ResetToPendingMany(ctx, ids)
-			last = s.repo.GiveBack(ctx, supply.ID, rows[i].Count)
+			last = s.repo.GiveBack(ctx, supply.ID, records[i].Count)
 		} else {
-			last = s.repo.DeleteBorrow(ctx, rows[i].ID)
+			last = s.repo.DeleteBorrow(ctx, records[i].ID)
 		}
 	}
 	return last
@@ -351,7 +342,7 @@ func (s *adminBorrowService) Update(ctx context.Context, cmd UpdateRecordCommand
 	if r.SuppliesID != cmd.SuppliesID {
 		existing, err := s.repo.FirstActiveBorrow(ctx, cmd.SuppliesID, r.StudentID)
 		if err == nil {
-			_ = decryptContact(existing.Contact, s.key)
+			_ = decryptContact(ctx, existing.Contact, s.key)
 			return ErrRecordExists
 		}
 		if !errors.Is(err, ErrNotFound) {
@@ -366,5 +357,5 @@ func (s *adminBorrowService) Update(ctx context.Context, cmd UpdateRecordCommand
 		return ErrStockNotEnough
 	}
 	return s.repo.UpdateBorrowNonZero(ctx, BorrowRecord{ID: cmd.ID, Name: cmd.Name, Gender: cmd.Gender, College: cmd.College,
-		Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key()), SuppliesID: cmd.SuppliesID, Count: cmd.Count})
+		Dormitory: cmd.Dormitory, Contact: utils.AesEncrypt(cmd.Contact, s.key(ctx)), SuppliesID: cmd.SuppliesID, Count: cmd.Count})
 } // 管理端修改未审核记录

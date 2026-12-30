@@ -6,7 +6,6 @@ import (
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/academic"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -29,30 +28,28 @@ type roomForm struct {
 func academicError(c *gin.Context, err error) {
 	var cacheErr academic.CacheError
 	if errors.As(err, &cacheErr) {
-		apiException.AbortWithException(c, apiException.ServerError, cacheErr.Err)
+		fail(c, apiException.ServerError, cacheErr.Err)
 		return
 	}
-	apiException.AbortWithError(c, err)
+	failErr(c, err)
 } // 映射查询错误
 
 // termQuery 是课表、成绩、期中成绩、考试共用的适配逻辑：先解码请求体，再检查登录。
 func termQuery(c *gin.Context, svc academic.Service, users user.Service, kind string) {
 	var postForm termForm
-	if err := c.ShouldBindJSON(&postForm); err != nil {
-		apiException.AbortWithException(c, apiException.ParamError, err)
+	if !bindJSON(c, &postForm) {
 		return
 	}
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
+	u := loginUser(c, users)
+	if u == nil {
 		return
 	}
-	result, err := svc.Term(c, u, kind, postForm.Year, postForm.Term)
+	result, err := svc.Term(c.Request.Context(), u, kind, postForm.Year, postForm.Term)
 	if err != nil {
 		academicError(c, err)
 		return
 	}
-	utils.JsonSuccessResponse(c, result)
+	success(c, result)
 } // 学期类查询
 
 // GetClassTable 适配 POST /api/func/zf/classtable。
@@ -147,38 +144,35 @@ func GetExam(svc academic.Service, users user.Service) gin.HandlerFunc {
 func GetRoom(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm roomForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
-		result, err := svc.Room(c, u, academic.RoomQuery{Year: postForm.Year, Term: postForm.Term, Campus: postForm.Campus,
+		result, err := svc.Room(c.Request.Context(), u, academic.RoomQuery{Year: postForm.Year, Term: postForm.Term, Campus: postForm.Campus,
 			Weekday: postForm.Weekday, Sections: postForm.Sections, Week: postForm.Week})
 		if err != nil {
 			academicError(c, err)
 			return
 		}
-		utils.JsonSuccessResponse(c, result)
+		success(c, result)
 	} // 查询空教室
 } // 适配旧版空教室
 
 // libraryQuery 是图书馆两个接口共用的适配逻辑（无请求体）。
 func libraryQuery(c *gin.Context, users user.Service, query func(u *user.User) (interface{}, error)) {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
+	u := loginUser(c, users)
+	if u == nil {
 		return
 	}
 	list, err := query(u)
 	if err != nil {
-		apiException.AbortWithError(c, err)
+		failErr(c, err)
 		return
 	}
-	utils.JsonSuccessResponse(c, list)
+	success(c, list)
 } // 图书馆查询
 
 // GetLibraryCurrent 适配 POST /api/func/library/current。
@@ -194,7 +188,7 @@ func libraryQuery(c *gin.Context, users user.Service, query func(u *user.User) (
 //	@Router			/func/library/current [post]
 func GetLibraryCurrent(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryCurrent(c, u) }) // 当前借阅
+		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryCurrent(c.Request.Context(), u) }) // 当前借阅
 	} // 查询当前借阅
 } // 适配旧版当前借阅
 
@@ -211,6 +205,6 @@ func GetLibraryCurrent(svc academic.Service, users user.Service) gin.HandlerFunc
 //	@Router			/func/library/history [post]
 func GetLibraryHistory(svc academic.Service, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryHistory(c, u) }) // 历史借阅
+		libraryQuery(c, users, func(u *user.User) (interface{}, error) { return svc.LibraryHistory(c.Request.Context(), u) }) // 历史借阅
 	} // 查询历史借阅
 } // 适配旧版历史借阅

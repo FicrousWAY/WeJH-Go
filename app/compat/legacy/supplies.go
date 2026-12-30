@@ -3,28 +3,15 @@ package legacy
 import (
 	"time"
 
-	"wejh-go/app/apiException"
 	"wejh-go/app/application/supplies"
 	"wejh-go/app/application/user"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
 
-// suppliesIdentity 与旧版 suppliesController.getIdentity 一致：未登录写入未登录错误，
-// 非学生事务大厅/管理员写入系统异常，两种情况都返回 nil（调用方随后解引用会 panic）。
-func suppliesIdentity(c *gin.Context, users user.Service) *string {
-	u, err := currentUser(c, users)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.NotLogin, err)
-		return nil
-	}
-	identity, err := supplies.IdentityOf(u.Type)
-	if err != nil {
-		apiException.AbortWithException(c, apiException.ServerError, nil)
-		return nil
-	}
-	return &identity
+// suppliesIdentity 返回当前物资管理员的身份名称；RequireSuppliesAdmin 只放行学生事务中心与超级管理员，因此必定有身份。
+func suppliesIdentity(c *gin.Context) string {
+	return supplies.IdentityOf(adminUser(c).Type)
 } // 当前用户的物资管理身份
 
 // 以下请求体与旧版 suppliesController/QA.go 中的定义逐字段一致（含 binding 规则）。
@@ -78,19 +65,14 @@ func toQADTOs(list []supplies.QA) []qaDTO {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/qa [post]
-func CreateQA(svc supplies.QAService, users user.Service) gin.HandlerFunc {
+func CreateQA(svc supplies.QAService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data createQAForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		identity := *suppliesIdentity(c, users)
-		if err := svc.Create(c, identity, data.Title, data.Content); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		identity := suppliesIdentity(c)
+		reply(c, nil, svc.Create(c.Request.Context(), identity, data.Title, data.Content))
 	} // 发布问答
 } // 适配旧版发布问答
 
@@ -109,16 +91,11 @@ func CreateQA(svc supplies.QAService, users user.Service) gin.HandlerFunc {
 func GetQAList(svc supplies.QAService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data qaListQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		list, err := svc.ListByPublisher(c, data.Publisher)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toQADTOs(list))
+		list, err := svc.ListByPublisher(c.Request.Context(), data.Publisher)
+		reply(c, toQADTOs(list), err)
 	} // 按发布方查询问答
 } // 适配旧版问答列表
 
@@ -133,15 +110,11 @@ func GetQAList(svc supplies.QAService) gin.HandlerFunc {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/qa [get]
-func GetQAListByAdmin(svc supplies.QAService, users user.Service) gin.HandlerFunc {
+func GetQAListByAdmin(svc supplies.QAService) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		identity := *suppliesIdentity(c, users)
-		list, err := svc.ListForAdmin(c, identity)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toQADTOs(list))
+		identity := suppliesIdentity(c)
+		list, err := svc.ListForAdmin(c.Request.Context(), identity)
+		reply(c, toQADTOs(list), err)
 	} // 管理端问答列表
 } // 适配旧版管理端问答列表
 
@@ -158,19 +131,14 @@ func GetQAListByAdmin(svc supplies.QAService, users user.Service) gin.HandlerFun
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/qa [put]
-func UpdateQA(svc supplies.QAService, users user.Service) gin.HandlerFunc {
+func UpdateQA(svc supplies.QAService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data updateQAForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		identity := suppliesIdentity(c, users)
-		if err := svc.Update(c, identity, data.ID, data.Title, data.Content); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		identity := suppliesIdentity(c)
+		reply(c, nil, svc.Update(c.Request.Context(), identity, data.ID, data.Title, data.Content))
 	} // 更新问答
 } // 适配旧版更新问答
 
@@ -186,19 +154,14 @@ func UpdateQA(svc supplies.QAService, users user.Service) gin.HandlerFunc {
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/qa [delete]
-func DeleteQA(svc supplies.QAService, users user.Service) gin.HandlerFunc {
+func DeleteQA(svc supplies.QAService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data deleteQAQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		identity := suppliesIdentity(c, users)
-		if err := svc.Delete(c, identity, data.ID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		identity := suppliesIdentity(c)
+		reply(c, nil, svc.Delete(c.Request.Context(), identity, data.ID))
 	} // 删除问答
 } // 适配旧版删除问答
 
@@ -248,17 +211,12 @@ func toPersonalInfoDTO(info *supplies.PersonalInfo) *personalInfoDTO {
 //	@Router			/func/supplies-borrow/info [get]
 func GetPersonalInfo(svc supplies.PersonalInfoService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
-		info, err := svc.Get(c, u.StudentID)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toPersonalInfoDTO(info))
+		info, err := svc.Get(c.Request.Context(), u.StudentID)
+		reply(c, toPersonalInfoDTO(info), err)
 	} // 查询当前用户个人信息
 } // 适配旧版查询个人信息
 
@@ -278,22 +236,16 @@ func GetPersonalInfo(svc supplies.PersonalInfoService, users user.Service) gin.H
 func SavePersonalInfo(svc supplies.PersonalInfoService, users user.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data personalInfoForm
-		if err := c.ShouldBindJSON(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &data) {
 			return
 		}
-		u, err := currentUser(c, users)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.NotLogin, err)
+		u := loginUser(c, users)
+		if u == nil {
 			return
 		}
-		err = svc.Save(c, supplies.PersonalInfo{Name: data.Name, Gender: data.Gender, StudentID: u.StudentID,
+		err := svc.Save(c.Request.Context(), supplies.PersonalInfo{Name: data.Name, Gender: data.Gender, StudentID: u.StudentID,
 			College: data.College, Dormitory: data.Dormitory, Contact: data.Contact})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 保存当前用户个人信息
 } // 适配旧版保存个人信息
 
@@ -310,23 +262,13 @@ func SavePersonalInfo(svc supplies.PersonalInfoService, users user.Service) gin.
 //	@x-auth			"stuac"
 //	@x-init-state	"initialized"
 //	@Router			/stuac/supplies-borrow/student-info [get]
-func GetPersonalInfoByAdmin(svc supplies.PersonalInfoService, users user.Service) gin.HandlerFunc {
+func GetPersonalInfoByAdmin(svc supplies.PersonalInfoService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var data personalInfoQuery
-		if err := c.ShouldBindQuery(&data); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindQuery(c, &data) {
 			return
 		}
-		identity := suppliesIdentity(c, users)
-		if *identity != supplies.IdentityStudentAffairs && *identity != supplies.IdentityAdmin {
-			apiException.AbortWithException(c, apiException.NotAdmin, nil)
-			return
-		}
-		info, err := svc.Get(c, data.StudentID)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toPersonalInfoDTO(info))
+		info, err := svc.Get(c.Request.Context(), data.StudentID)
+		reply(c, toPersonalInfoDTO(info), err)
 	} // 管理端查询学生个人信息
 } // 适配旧版管理端查询个人信息

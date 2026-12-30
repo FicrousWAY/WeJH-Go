@@ -5,6 +5,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"wejh-go/app/application/user"
 )
 
 // ErrNotPublisher 表示当前管理员既不是发布者也不是超级管理员（旧版 apiException.NotAdmin）。
@@ -12,8 +14,6 @@ var ErrNotPublisher = errors.New("not the publisher")
 
 // PublisherAdmin 是超级管理员的发布者名称。
 const PublisherAdmin = "Admin"
-
-const adminUserType = 3 // 旧版 models.Admin
 
 // Record 是一条失物招领记录；字段与旧版 models.LostAndFoundRecord 一致，NULL 时间读作零值。
 type Record struct {
@@ -76,12 +76,12 @@ type Service interface {
 	AdminList(ctx context.Context, publisher, lostOrFound string, pageNum, pageSize int) ([]Record, int64, error)
 	Kinds(ctx context.Context) ([]Kind, error)
 	Create(ctx context.Context, publisher string, r Record) error
-	// Authorize 取记录并校验发布者（发布者本人或超级管理员）；publisher 在查询之后才解引用，与旧版一致。
-	Authorize(ctx context.Context, publisher *string, id int) (Record, error)
+	// Authorize 取记录并校验发布者（发布者本人或超级管理员）。
+	Authorize(ctx context.Context, publisher string, id int) (Record, error)
 	// Update 删除不再使用的旧图片后写入可编辑字段；edit 中的 Type、PublishTime、Publisher 不会写入。
 	Update(ctx context.Context, old Record, id int, edit Record) error
 	// Delete 校验后把记录标记为已处理、清空图片，再删除三张旧图片。
-	Delete(ctx context.Context, publisher *string, id int) error
+	Delete(ctx context.Context, publisher string, id int) error
 }
 
 // service 是失物招领 API 的实现。
@@ -111,7 +111,7 @@ func (s *service) PublisherOf(username string, userType int) string {
 	case "mgsstuac":
 		return "莫干山学生事务大厅"
 	}
-	if userType == adminUserType {
+	if userType == user.Admin {
 		return PublisherAdmin
 	}
 	return ""
@@ -170,12 +170,12 @@ func (s *service) Create(ctx context.Context, publisher string, r Record) error 
 	return s.repo.Insert(ctx, r)
 } // 发布记录
 
-func (s *service) Authorize(ctx context.Context, publisher *string, id int) (Record, error) {
+func (s *service) Authorize(ctx context.Context, publisher string, id int) (Record, error) {
 	r, err := s.repo.FirstByID(ctx, id)
 	if err != nil {
 		return Record{}, err
 	}
-	if *publisher != r.Publisher && *publisher != PublisherAdmin {
+	if publisher != r.Publisher && publisher != PublisherAdmin {
 		return Record{}, ErrNotPublisher
 	}
 	return r, nil
@@ -197,7 +197,7 @@ func (s *service) removeUnused(old Record, a, b, c string) {
 	}
 } // 删除不再使用的旧图片
 
-func (s *service) Delete(ctx context.Context, publisher *string, id int) error {
+func (s *service) Delete(ctx context.Context, publisher string, id int) error {
 	r, err := s.Authorize(ctx, publisher, id)
 	if err != nil {
 		return err

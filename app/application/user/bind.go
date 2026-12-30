@@ -32,7 +32,7 @@ func (s *service) BindFunnelPassword(ctx context.Context, u *User, loginType, pa
 			zap.String("api", host))
 		return err
 	}
-	s.encrypt(u)
+	s.encrypt(ctx, u)
 	_ = s.repo.SaveAllColumns(ctx, *u)
 	return nil
 } // 绑定正方或统一认证密码
@@ -48,26 +48,24 @@ func (s *service) SendYxyCode(phoneNum string) (error, error) {
 	return nil, s.ports.YxySendCode(token, deviceID, phoneNum)
 } // 发送易校园验证码
 
-// LoginYxy 与旧版 LoginYxy 一致：登录成功后依次写入设备号、易校园 uid、手机号，
-// 每一步都加密并整行写回，再解密供下一步使用（写回错误被忽略）。
+// LoginYxy 登录易校园成功后写入设备号、易校园 uid 与手机号（写回错误被忽略，与旧版一致）。
+// 旧版对三个字段各做一次"加密、整行写回、再解密"，最终结果与一次写入相同。
 func (s *service) LoginYxy(ctx context.Context, u *User, code, phoneNum string) error {
 	deviceID := s.ports.NewDeviceID()
 	uid, err := s.ports.YxyLoginByCode(code, deviceID, phoneNum)
 	if err != nil {
 		return err
 	}
-	save := func(apply func()) {
-		apply()
-		s.encrypt(u)
-		_ = s.repo.SaveAllColumns(ctx, *u)
-	} // 修改一个字段后加密并整行写回
-	save(func() { u.DeviceID = deviceID }) // 写设备号
-	s.decrypt(u)
-	save(func() { u.YxyUid = uid }) // 写易校园 uid
-	s.decrypt(u)
-	save(func() { u.PhoneNum = phoneNum }) // 写手机号
+	u.DeviceID, u.YxyUid, u.PhoneNum = deviceID, uid, phoneNum
+	s.encrypt(ctx, u)
+	_ = s.repo.SaveAllColumns(ctx, *u)
 	return nil
 } // 绑定易校园账号
+
+// UnbindYxy 解除易校园绑定。
+func (s *service) UnbindYxy(ctx context.Context, id int, clearUID bool) error {
+	return s.repo.ClearYxyDevice(ctx, id, clearUID)
+} // 解绑易校园
 
 // ForgetPassword 与旧版 userServices.DelPassword 一致：仅当 ports.InvalidCredential(err) 为真时，
 // 按类型清除正方（ZF）、统一认证（OAUTH）或图书馆（Library）密码，加密后整行写回（忽略写回错误）。
@@ -83,6 +81,6 @@ func (s *service) ForgetPassword(ctx context.Context, u *User, err error, passwo
 	case "Library":
 		u.LibPassword = ""
 	}
-	s.encrypt(u)
+	s.encrypt(ctx, u)
 	_ = s.repo.SaveAllColumns(ctx, *u)
 } // 清除失效的密码

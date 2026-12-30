@@ -24,16 +24,20 @@ type Errors struct {
 	NotBindYxy, SessionExpired, NotBindCard, CampusMismatch, ParamError error
 }
 
-// Client 是易校园 HTTP 客户端端口（旧版 yxyServices，含电费房间号与用电记录的 Redis 缓存）。
+// Client 是易校园服务端口。
 type Client interface {
 	BusInfo(search string) (interface{}, error)
 	BusAnnouncement(page, pageSize int) (interface{}, error)
 	CardBalance(deviceID, uid, phoneNum string) (interface{}, error)
 	CardRecords(deviceID, uid, phoneNum, queryTime string) (interface{}, error)
 	ElecBalance(uid, campus string) (interface{}, error)
-	ElecRoomStrConcat(uid, campus string) (string, error)
+	// ElecRoomStrConcat 取房间号（缓存 7 天）。
+	ElecRoomStrConcat(ctx context.Context, uid, campus string) (string, error)
 	ElecRechargeRecords(uid, campus, page, room string) (interface{}, error)
-	ElecConsumptionRecords(uid, campus, room string) (interface{}, error)
+	// ElecConsumptionRecords 查询用电记录（缓存到当天午夜）。
+	ElecConsumptionRecords(ctx context.Context, uid, campus, room string) (interface{}, error)
+	// ForgetCardToken 删除校园卡授权令牌缓存，失败时忽略。
+	ForgetCardToken(ctx context.Context, uid string)
 }
 
 // Subscription 是低电量提醒订阅（JSON 字段名见适配层，旧版 threshold 拼写为 threshhold）。
@@ -47,8 +51,6 @@ type Subscription struct {
 
 // Repository 是易校园相关的仓储端口。
 type Repository interface {
-	// Unbind 对应 Model(&User{}).Where("id = ?", id).Updates(map{device_id: "", [yxy_uid: ""]})。
-	Unbind(ctx context.Context, userID int, clearUID bool) error
 	// FirstSubscriptionExact 对应 Where("user_id = ? AND campus = ?").First；不存在时返回 ErrNotFound。
 	FirstSubscriptionExact(ctx context.Context, userID int, campus string) (Subscription, error)
 	// FirstSubscription 对应 Where(LowBatteryAlertSubscription{UserID, Campus}).First（零值跳过）；不存在时返回 ErrNotFound。
@@ -58,8 +60,10 @@ type Repository interface {
 	BumpSubscription(ctx context.Context, userID int, campus string, threshold int) error
 }
 
-// TokenCache 删除校园卡授权令牌缓存（旧版 "card:auth_token:<uid>"，忽略错误）。
-type TokenCache func(uid string)
+// Accounts 是解除绑定所需的用户模块端口（users 表归用户模块所有）。
+type Accounts interface {
+	UnbindYxy(ctx context.Context, id int, clearUID bool) error
+}
 
 // Service 是易校园的新应用 API。返回的 PassThrough 错误应原样返回，其余为系统异常。
 type Service interface {
@@ -76,15 +80,15 @@ type Service interface {
 
 // service 是易校园 API 的实现，逐步对应旧版 yxyController 与 yxyServices 中的规则。
 type service struct {
-	client Client
-	repo   Repository
-	tokens TokenCache
-	errs   Errors
+	client   Client
+	repo     Repository
+	accounts Accounts
+	errs     Errors
 }
 
 // NewService 创建易校园服务。
-func NewService(client Client, repo Repository, tokens TokenCache, errs Errors) Service {
-	return &service{client: client, repo: repo, tokens: tokens, errs: errs}
+func NewService(client Client, repo Repository, accounts Accounts, errs Errors) Service {
+	return &service{client: client, repo: repo, accounts: accounts, errs: errs}
 } // 创建易校园服务
 
 // normalizeCampus 与旧版一致：除 "mgs" 外一律视为 "zhpf"。
@@ -97,10 +101,10 @@ func normalizeCampus(campus string) string {
 
 // unbind 与旧版 yxyServices.Unbind 一致：清空设备号（clearUID 时也清空易校园 uid），删除令牌缓存；错误被调用方忽略。
 func (s *service) unbind(ctx context.Context, u *user.User, clearUID bool) {
-	if err := s.repo.Unbind(ctx, u.ID, clearUID); err != nil {
+	if err := s.accounts.UnbindYxy(ctx, u.ID, clearUID); err != nil {
 		return
 	}
-	s.tokens(u.YxyUid)
+	s.client.ForgetCardToken(ctx, u.YxyUid)
 } // 解绑易校园
 
 func (s *service) BusInfo(search string) (interface{}, error) {
@@ -197,7 +201,7 @@ func (s *service) ElecBalance(ctx context.Context, u *user.User, campus string) 
 
 // room 取（缓存的）房间号。
 func (s *service) room(ctx context.Context, u *user.User, campus string) (string, error) {
-	room, err := s.client.ElecRoomStrConcat(u.YxyUid, campus)
+	room, err := s.client.ElecRoomStrConcat(ctx, u.YxyUid, campus)
 	if err != nil {
 		return "", s.elecError(ctx, u, err)
 	}
@@ -229,7 +233,7 @@ func (s *service) ElecConsumptionRecords(ctx context.Context, u *user.User, camp
 	if err != nil {
 		return nil, err
 	}
-	records, err := s.client.ElecConsumptionRecords(u.YxyUid, campus, room)
+	records, err := s.client.ElecConsumptionRecords(ctx, u.YxyUid, campus, room)
 	if err != nil {
 		return nil, s.mismatchOnly(err)
 	}

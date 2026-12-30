@@ -1,0 +1,11 @@
+key,decision,summary
+users#index:idx_users_username,D-056,login by user name
+users#index:idx_users_student_id,D-056,bind status and theme grants by student id
+users#index:idx_users_wechat_open_id,D-056,WeChat login by openid
+lessons#index:idx_lessons_username,D-056,custom lessons of a user
+customize_homes#index:idx_customize_homes_username,D-056,home items of a user
+theme_permissions#index:idx_theme_permissions_student_id,D-056,theme permission of a student
+borrow_records#index:idx_borrow_records_student_id,D-056,borrow records of a student
+borrow_records#index:idx_borrow_records_status_apply_time,D-056,admin borrow list order
+lost_and_found_records#index:idx_lost_and_found_records_is_processed,D-056,open lost and found records
+low_battery_alert_subscriptions#index:idx_low_battery_alert_subscriptions_user_id,D-056,subscription counter of a user

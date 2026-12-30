@@ -5,7 +5,6 @@ import (
 
 	"wejh-go/app/apiException"
 	"wejh-go/app/application/schoolbus"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -46,21 +45,16 @@ type deleteSchoolBusForm struct {
 func CreateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createSchoolBusForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		if _, err := time.ParseInLocation("15:04:05", postForm.StartTime, time.Local); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
-		err := svc.Create(c, schoolbus.Bus{Line: postForm.Line, Departure: postForm.Departure, Destination: postForm.Destination,
+		err := svc.Create(c.Request.Context(), schoolbus.Bus{Line: postForm.Line, Departure: postForm.Departure, Destination: postForm.Destination,
 			Type: postForm.Type, StartTime: postForm.StartTime})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 新增班次
 } // 适配旧版新增班次
 
@@ -80,22 +74,17 @@ func CreateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 func UpdateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm updateSchoolBusForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
 		if _, err := time.ParseInLocation("15:04:05", postForm.StartTime, time.Local); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+			fail(c, apiException.ParamError, err)
 			return
 		}
 		println(postForm.StartTime) // 旧版输出到标准错误
-		err := svc.Update(c, schoolbus.Bus{ID: postForm.ID, Line: postForm.Line, Departure: postForm.Departure,
+		err := svc.Update(c.Request.Context(), schoolbus.Bus{ID: postForm.ID, Line: postForm.Line, Departure: postForm.Departure,
 			Destination: postForm.Destination, Type: postForm.Type, StartTime: postForm.StartTime})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 修改班次
 } // 适配旧版修改班次
 
@@ -115,14 +104,9 @@ func UpdateSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 func DeleteSchoolBus(svc schoolbus.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteSchoolBusForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Delete(c, postForm.ID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Delete(c.Request.Context(), postForm.ID))
 	} // 删除班次
 } // 适配旧版删除班次

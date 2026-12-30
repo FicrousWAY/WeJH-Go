@@ -15,7 +15,7 @@ type BorrowRecord struct {
 	ID           int64      `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
 	Name         string     `gorm:"column:name;type:longtext" json:"name"`
 	Gender       string     `gorm:"column:gender;type:longtext" json:"gender"`
-	StudentID    string     `gorm:"column:student_id;type:longtext" json:"student_id"`
+	StudentID    string     `gorm:"column:student_id;type:longtext;index:idx_borrow_records_student_id,priority:1" json:"student_id"`
 	College      string     `gorm:"column:college;type:longtext" json:"college"`
 	Dormitory    string     `gorm:"column:dormitory;type:longtext" json:"dormitory"`
 	Contact      string     `gorm:"column:contact;type:longtext" json:"contact"`
@@ -23,10 +23,10 @@ type BorrowRecord struct {
 	SuppliesID   int64      `gorm:"column:supplies_id;type:bigint" json:"supplies_id"`
 	Count        uint64     `gorm:"column:count;type:bigint unsigned" json:"count"`
 	Organization string     `gorm:"column:organization;type:longtext" json:"organization"`
-	ApplyTime    *time.Time `gorm:"column:apply_time;type:timestamp" json:"apply_time"`
+	ApplyTime    *time.Time `gorm:"column:apply_time;type:timestamp;index:idx_borrow_records_status_apply_time,priority:2" json:"apply_time"`
 	BorrowTime   *time.Time `gorm:"column:borrow_time;type:timestamp" json:"borrow_time"`
 	ReturnTime   *time.Time `gorm:"column:return_time;type:timestamp" json:"return_time"`
-	Status       int64      `gorm:"column:status;type:bigint" json:"status"`
+	Status       int64      `gorm:"column:status;type:bigint;index:idx_borrow_records_status_apply_time,priority:1" json:"status"`
 }
 
 // TableName BorrowRecord's table name

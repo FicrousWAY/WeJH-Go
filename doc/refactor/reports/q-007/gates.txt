@@ -1,0 +1,9 @@
+gate exit=0 40s | scenarios=97 steps=1206 failed=0 lifecycleDiffs=0 covered=104/104 unknownRouteRefs=0 approvedChangeSteps=16
+slow exit=0 68s | scenarios=7 steps=68 failed=0 lifecycleDiffs=0 covered=5/104 unknownRouteRefs=0 approvedChangeSteps=0
+swaggercheck exit=0 0s | operations=104 matchedSteps=1263 errors=0 unverified=8
+no-ddl exit=0 6s | ALL PASS
+schema exit=0 12s | ALL PASS
+generated exit=0 8s | ALL PASS
+rollback exit=0 2s | rehearsal checks=18 failed=0
+sensitivity exit=0 21s | overall=0
+done

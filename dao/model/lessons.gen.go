@@ -9,7 +9,7 @@ const TableNameLesson = "lessons"
 // Lesson mapped from table <lessons>
 type Lesson struct {
 	ID          int64  `gorm:"column:id;type:bigint;primaryKey;autoIncrement:true" json:"id"`
-	Username    string `gorm:"column:username;type:longtext" json:"username"`
+	Username    string `gorm:"column:username;type:longtext;index:idx_lessons_username,priority:1" json:"username"`
 	Campus      string `gorm:"column:campus;type:longtext" json:"campus"`
 	LessonName  string `gorm:"column:lesson_name;type:longtext" json:"lesson_name"`
 	LessonPlace string `gorm:"column:lesson_place;type:longtext" json:"lesson_place"`

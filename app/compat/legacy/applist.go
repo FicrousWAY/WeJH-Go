@@ -1,9 +1,7 @@
 package legacy
 
 import (
-	"wejh-go/app/apiException"
 	"wejh-go/app/application/applist"
-	"wejh-go/app/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -45,12 +43,8 @@ const legacyAppListLimit = 10
 //	@Router			/applist [post]
 func GetAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		list, err := svc.List(c, legacyAppListLimit)
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, toAppListDTOs(list))
+		list, err := svc.List(c.Request.Context(), legacyAppListLimit)
+		reply(c, toAppListDTOs(list), err)
 	} // 查询应用列表并按旧格式输出
 } // 适配旧版应用列表
 
@@ -70,18 +64,13 @@ func GetAppList(svc applist.Service) gin.HandlerFunc {
 func CreateAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm createAppListForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		err := svc.Create(c, applist.CreateCommand{
+		err := svc.Create(c.Request.Context(), applist.CreateCommand{
 			Title: postForm.Title, Route: postForm.Route, BackgroundColor: postForm.BackgroundColor, Icon: postForm.Icon, Require: postForm.Require,
 		})
-		if err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, err)
 	} // 校验并创建应用列表项
 } // 适配旧版创建应用列表项
 
@@ -101,15 +90,10 @@ func CreateAppList(svc applist.Service) gin.HandlerFunc {
 func UpdateAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm appListDTO
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Update(c, applist.UpdateCommand(postForm)); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Update(c.Request.Context(), applist.UpdateCommand(postForm)))
 	} // 更新应用列表项
 } // 适配旧版更新应用列表项
 
@@ -129,15 +113,10 @@ func UpdateAppList(svc applist.Service) gin.HandlerFunc {
 func DeleteAppList(svc applist.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var postForm deleteAppListForm
-		if err := c.ShouldBindJSON(&postForm); err != nil {
-			apiException.AbortWithException(c, apiException.ParamError, err)
+		if !bindJSON(c, &postForm) {
 			return
 		}
-		if err := svc.Delete(c, postForm.ID); err != nil {
-			apiException.AbortWithException(c, apiException.ServerError, err)
-			return
-		}
-		utils.JsonSuccessResponse(c, nil)
+		reply(c, nil, svc.Delete(c.Request.Context(), postForm.ID))
 	} // 校验并删除应用列表项
 } // 适配旧版删除应用列表项
 

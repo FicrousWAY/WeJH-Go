@@ -148,31 +148,14 @@ func (r *Repository) HardDeleteSupply(ctx context.Context, id int) error {
 	return err
 } // 硬删除物资
 
-// FirstBorrowBySupply 对应 Where(BorrowRecord{SuppliesID: sid}).First。
-func (r *Repository) FirstBorrowBySupply(ctx context.Context, supplyID int) (supplies.BorrowRecord, error) {
-	t := r.q.BorrowRecord
-	do := t.WithContext(ctx)
-	if supplyID != 0 {
-		do = do.Where(t.SuppliesID.Eq(int64(supplyID)))
-	}
-	m, err := do.First()
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return supplies.BorrowRecord{}, supplies.ErrNotFound
-	}
-	if err != nil {
-		return supplies.BorrowRecord{}, err
-	}
-	return supplies.BorrowRecord{ID: int(m.ID), SuppliesID: int(m.SuppliesID), Status: int(m.Status), Contact: m.Contact}, nil
-} // 取物资的第一条借用记录
-
-// BorrowsBySupply 对应 Where(BorrowRecord{SuppliesID: sid}).Find。
+// BorrowsBySupply 对应 Where(BorrowRecord{SuppliesID: sid}).Find，按主键排序（第一条即旧版 First 的结果）。
 func (r *Repository) BorrowsBySupply(ctx context.Context, supplyID int) ([]supplies.BorrowRecord, error) {
 	t := r.q.BorrowRecord
 	do := t.WithContext(ctx)
 	if supplyID != 0 {
 		do = do.Where(t.SuppliesID.Eq(int64(supplyID)))
 	}
-	rows, err := do.Find()
+	rows, err := do.Order(t.ID).Find()
 	if err != nil {
 		return nil, err
 	}
