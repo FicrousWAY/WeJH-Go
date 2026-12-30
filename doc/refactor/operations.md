@@ -2,7 +2,7 @@
 
 This is the operator's reference for moving production from the legacy build (the original repository's main, zjutjh/WeJH-Go 92391c7; D-055) to the
 refactored build, and back if needed. Nothing here was executed against production; every procedure below was
-rehearsed on disposable Docker MySQL/Redis fixtures (evidence: `doc/refactor/reports/7.2/`).
+rehearsed on disposable Docker MySQL/Redis fixtures (evidence: `doc/refactor/reports/q-007/rollback.txt`).
 
 ## 1. What changes for operators
 
@@ -46,7 +46,7 @@ Redis 8.12.0 (D-008). The production MySQL version and time zone were never prov
 
 ## 3. Rollback (refactored → legacy)
 
-Rehearsed in `reports/7.2/rehearsal` (all 18 checks pass):
+Rehearsed (`reports/q-007/rollback.txt`, all 18 checks pass):
 
 1. Stop the refactored binary (SIGTERM; in-flight requests get the 5 s grace period, LIF-003/004).
 2. Start the legacy binary with its original `./config.yaml` in the same working directory, with the account it used

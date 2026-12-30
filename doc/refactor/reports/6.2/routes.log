@@ -1,3 +1,0 @@
-scripts/route_inventory.sh . doc/refactor/reports/6.2/routes
-static=103 runtime=103 errors=0
-inv=0

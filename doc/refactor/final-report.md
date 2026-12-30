@@ -1,5 +1,8 @@
 # WeJH-Go compatible refactor: final report (Step 7.2, 2026-12-12)
 
+> Reports of individual steps (for example reports/7.1, reports/7.2 and reports/upstream-sync) were removed from the tree on
+> 2026-12-30 and remain in the git history; reports/README.md lists what is kept and how to read the rest.
+
 Branch `refactor/gbc-mygo-gen` (fork FicrousWAY/WeJH-Go). Reference: the original repository's main, zjutjh/WeJH-Go 92391c7 (D-055; until 2026-12-12 the frozen commit 5e35679, which lacked `POST /api/admin/set/busconfig`). No production release,
 production migration or real external call was made; all evidence comes from disposable fixtures and CI.
 

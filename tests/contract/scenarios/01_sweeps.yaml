@@ -1,5 +1,5 @@
 suite: sweeps
-# Generated from the route inventory (doc/refactor/reports/5.4-a5/routes/routes.static.json) for Step 6.1 (D-045):
+# Generated from the route inventory (scripts/route_inventory.sh) for Step 6.1 (D-045):
 # every route is called in the state where its guard rejects it, so each documented guard error code is observed.
 # The liveness probe calls funnel classtable once per login type at startup.
 stub:

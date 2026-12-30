@@ -1,3 +1,0 @@
-FATAL: candidate setup: dial tcp 127.0.0.1:13306: connect: connection refused
-FAIL setup / fatal
-    candidate setup: dial tcp 127.0.0.1:13306: connect: connection refused

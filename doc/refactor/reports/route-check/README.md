@@ -7,13 +7,13 @@ not merged into `main`.
 
 ## Route inventory
 
-- Upstream `main`: static 104 = runtime 104 (routes-upstream-main/). Refactored build: static 103 = runtime 103 (routes-candidate/).
+- Upstream `main`: static 104 = runtime 104 (routes-upstream-main/). Refactored build: static 103 = runtime 103 (routes-candidate/, removed from the tree on 2026-12-30; see commit 6436d77).
 - Comparison (compare-upstream-main.txt): the only difference is **`POST /api/admin/set/busconfig`**, present upstream
   and missing from the refactored build. The other 103 routes match in method, path, middleware order and handler chain.
 
 ## Every route called on both builds
 
-`upstream-main-vs-candidate/` runs the full scenario suite plus tests/contract/scenarios-upstream (UPS-001) with the
+`upstream-main-vs-candidate.txt` is the summary of a run of the full scenario suite plus tests/contract/scenarios-upstream (UPS-001) with the
 upstream `main` binary (jsoniter tags, as the release build) as reference: 95 scenarios, 1173 steps, 7 differences,
 all in UPS-001. Per-route table: routes.md (scripts/route_check_report.py).
 

@@ -725,3 +725,13 @@ Append execution records using the template in `doc/claudeCodeRefactor.en.md`. P
 - Commands executed and exit codes (reports/q-007/gates.txt): gate 0 (97 scenarios / 1206 steps / 0 failed / 104/104, 16 approved-change steps); slow 0 (7/68); swaggercheck 0 (104 operations, 1263 steps, 0 errors); verify-no-runtime-ddl 0; verify-schema-baseline 0; verify-generated 0; rollback rehearsal 0 (18/18); sensitivity 0 (14/14); gofmt, vet, unit tests and comment audit 0; Swagger regeneration without a diff.
 - Not run: GitHub CI (nothing was pushed); the race-enabled gate was not repeated for this change.
 - Status: PASS. Next action: commit when requested.
+
+### 2026-12-30 SGT — Remove raw logs and old route inventories
+- Objective and reason: owner request to clean up redundant log files, `routes.static.json` and `routes.runtime.jsonl` where they serve no purpose.
+- Removed from doc/refactor/reports: 253 `.log` files and 82 per-step route inventory files. No script, test or CI job reads them, and their results are recorded in this log. Earlier entries still name them as evidence; retrieve one with `git show 6436d77:<path>`.
+- Kept: `doc/refactor/reports/route-check/routes-upstream-main/`, the upstream main inventory that `scripts/compare_route_inventories.py` compares with. `scripts/route_inventory.sh` still writes both files, by default under the ignored `.refactor/runs/`.
+
+### 2026-12-30 SGT — Remove superseded step reports
+- Objective and reason: owner request to clean up the remaining report files as well.
+- Removed: 1537 files of finished steps under doc/refactor/reports (console output, report.json, checksums, schema dumps, diffs). Kept: architecture/, q-007/, perf/, route-check/ without its raw report, and 4.1-a1/captured-ddl.sql, which the released migration 000001 names. New reports/README.md lists them and explains how to read the removed files from commit 6436d77.
+- Correction (retained): the first `git rm` stopped without deleting anything, because one listed file had an uncommitted edit; that file was removed separately and the command repeated.

@@ -1,5 +1,8 @@
 # Step 7.1 acceptance matrix (2026-12-10)
 
+> The step reports named below were removed from the tree on 2026-12-30 (see reports/README.md). They remain in the git
+> history: `git show 6436d77:doc/refactor/reports/7.1/<file>`.
+
 Evidence root: `doc/refactor/reports/7.1/` (gate summary `gates.txt`; each gate has its own log and report
 directory). A first attempt whose `make` arguments were never split by zsh (no gate actually ran) is kept in
 `attempt1-zsh-nosplit/` and is not counted as evidence.

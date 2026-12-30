@@ -1,2 +1,0 @@
-files=156 functions=539 missing=397
-exit status 1

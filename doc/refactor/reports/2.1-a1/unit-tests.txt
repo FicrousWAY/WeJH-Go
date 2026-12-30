@@ -1,2 +1,0 @@
-ok  	wejh-go/tests/unit/compatlegacy	(cached)
-unit exit=0

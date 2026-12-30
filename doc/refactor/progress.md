@@ -1,5 +1,7 @@
 # Refactor Progress
 
+> Evidence folders of finished steps were removed from the tree on 2026-12-30; see reports/README.md.
+
 Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN, DISCOVERED, BASELINE_PENDING, IN_PROGRESS, PENDING.
 
 | Step | Status | Last attempt | Evidence |
